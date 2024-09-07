@@ -1,5 +1,7 @@
 .App {
   text-align: center;
+  background-color: #ffffff; 
+  min-height: 100vh;
 }
 
 .App-logo {
@@ -7,33 +9,104 @@
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
 .App-header {
-  background-color: #0c317a;
-  min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding: 11px;
+  background-color: #ffffff; 
   color: white;
 }
 
-.App-link {
-  color: #dd1321;
-  padding-top: 40px; 
+.Navigator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background-color: #0c60a5; 
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.App-header a img {
+  margin: 4 auto; 
+  margin-left: 5px;
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+nav ul li {
+  margin-right: 20px;
+}
+
+nav ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  font-family:Arial, Helvetica, sans-serif;
+  padding: 10px 20px; 
+}
+
+nav ul li a:hover {
+  background-color: #0d4d96; 
+  border-radius: 8px; 
+  transition: background-color 0.3s ease, color 0.3s ease; 
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d1d1;
+  border-radius: 30px;
+  background-color: #edf2f2;
+  padding: 4px 15px;
+  width: 550px;
+  margin: 0 auto;
+  margin-left: 35px; 
+}
+
+.search-bar input {
+  border: none;
+  background-color: transparent;
+  font-size: 16px;
+  padding: 5px;
+  width: 100%;
+  outline: none;
+  color: #7a7a7a;
+}
+
+.search-bar .search-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.search-bar .search-btn i {
+  color: #007bff; 
+  font-size: 18px;
+}
+
+.search-bar input::placeholder {
+  color: #7a7a7a;
+}
+
+.search-bar input:focus {
+  outline: none;
+}
+
+.search-bar input:focus {
+  border: none;
+  outline: none;
+}
+
+.search-bar:focus-within {
+  border: 1px solid #007bff; 
+}
+
+h1 {
+  color: #db232d; 
 }

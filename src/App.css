@@ -13,14 +13,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 11px;
+  padding: 10px;
   background-color: #ffffff; 
   color: white;
 }
 
 .Navigator {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   padding: 12px;
   background-color: #0c60a5; 
@@ -32,6 +32,10 @@
   margin-left: 5px;
 }
 
+.Navigator ul li i {
+  margin-right: 10px; 
+}
+
 nav ul {
   list-style-type: none;
   margin: 0;
@@ -40,7 +44,9 @@ nav ul {
 }
 
 nav ul li {
-  margin-right: 20px;
+  margin-left: 40px;
+  margin: 0px; 
+  align-items: center;
 }
 
 nav ul li a {
@@ -48,7 +54,7 @@ nav ul li a {
   text-decoration: none;
   font-size: 16px;
   font-family:Arial, Helvetica, sans-serif;
-  padding: 10px 20px; 
+  padding: 12px 20px; 
 }
 
 nav ul li a:hover {
@@ -72,7 +78,7 @@ nav ul li a:hover {
 .search-bar input {
   border: none;
   background-color: transparent;
-  font-size: 16px;
+  font-size: 15px;
   padding: 5px;
   width: 100%;
   outline: none;
@@ -86,7 +92,7 @@ nav ul li a:hover {
 }
 
 .search-bar .search-btn i {
-  color: #007bff; 
+  color: #0a54a3; 
   font-size: 18px;
 }
 
@@ -105,6 +111,38 @@ nav ul li a:hover {
 
 .search-bar:focus-within {
   border: 1px solid #007bff; 
+}
+
+.dropdowns {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+}
+
+.dropdown {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  padding: 10px 5px;
+  background-color: #ffffff;
+  border-radius: 5px;
+}
+
+.dropdown i {
+  font-size: 14px;
+  color: #0a54a3;
+}
+
+.dropdown span {
+  font-size: 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #151414;
+}
+
+.dropdown:hover {
+  background-color: #f0f0f0;
+  border-radius: 5px;
 }
 
 h1 {

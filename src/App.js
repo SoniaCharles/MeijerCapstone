@@ -7,7 +7,9 @@ import Frederiks from './Frederiks'
 import TrueGoodness from './TrueGoodness'
 import CraftedMarket from './CraftedMarket';
 import MeijerBrand from './MeijerBrand';
+import AllDepartments from './AllDepartments';
 import meijer_logo from "./assets/meijer_logo.png"
+
 
 function App() {
   return (
@@ -44,9 +46,11 @@ function App() {
         <header className="Navigator">
           <nav>
             <ul>
-              <li>
-                <i class="fa-solid fa-list"></i>        
-                All Departments
+              <li>         
+                <Link to="/AllDepartments">
+                  <i class="fa-solid fa-list"></i>
+                  All Departments
+                </Link>
               </li>
               <li><Link to="/PurpleCow">Purple Cow</Link></li>
               <li><Link to="/Fresh">Fresh</Link></li>
@@ -64,6 +68,8 @@ function App() {
             <Route path="/Frederiks" element={<Frederiks />} />
             <Route path="/CraftedMarket" element={<CraftedMarket />} />
             <Route path="/MeijerBrand" element={<MeijerBrand />} />
+            <Route path="/AllDepartments" element={<AllDepartments />} />
+
         </Routes>
       </div>
     </Router>

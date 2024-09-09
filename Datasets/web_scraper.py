@@ -32,7 +32,7 @@ with open('meijer_product_list.csv', 'r') as csvfile:
         
         if i % 100 == 0:
             driver.quit()
-            driver = uc.Chrome(options=options)
+            driver = uc.Chrome()
 
         item_url = 'https://www.meijer.com/shopping/product/'
         for letter in row[1].lower():

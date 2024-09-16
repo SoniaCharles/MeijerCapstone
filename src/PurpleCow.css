@@ -1,0 +1,50 @@
+.purple-cow-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.purple-cow-header {
+    background-color: #6f42c1;
+    border-radius: 15px;
+    color: white;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    h1 {
+        color: white;
+        font-weight: bold;
+    }
+}
+
+.purple-cow-info {
+    background-color: #43119e;
+    border-radius: 15px;
+    color: white;
+    padding: 1px;
+    font-family: Arial, Helvetica, sans-serif;
+    h2 {
+        color: white;
+        font-weight: bold;
+    }
+}
+
+.shop-category-section {
+    margin-top: 40px;
+}
+
+.category-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.category-item {
+    flex: 1;
+    margin: 20px;
+    text-align: center;
+}
+
+.category-item img {
+    max-width: 100px; 
+    height: auto;
+}
+

@@ -1,5 +1,6 @@
 import './PurpleCow.css';
 import './PurpleCowTubResults';
+import { Link } from 'react-router-dom';
 import tubs from './assets/purplecow-tub.png'
 import cup from './assets/purplecow-cup.png'
 import bars from './assets/purplecow-bars.png'
@@ -30,7 +31,9 @@ function PurpleCow() {
                     <div className="category-item">
                         <img src={tubs}  alt="Tubs" />
                         <p>
-                            <a href="/PurpleCowTubResults">Tubs</a>
+                            <Link to="/PurpleCowTubResults" class="link">
+                                Tubs
+                            </Link>
                         </p>
                     </div>
                     <div className="category-item">

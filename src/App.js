@@ -10,6 +10,7 @@ import MeijerBrand from './MeijerBrand';
 import AllDepartments from './AllDepartments';
 import FreshDeli from './Fresh-Deli';
 import meijer_logo from "./assets/meijer_logo.png"
+import PurpleCowTubResults from './PurpleCowTubResults';
 
 
 function App() {
@@ -71,6 +72,7 @@ function App() {
             <Route path="/MeijerBrand" element={<MeijerBrand />} />
             <Route path="/AllDepartments" element={<AllDepartments />} />
             <Route path="/Fresh-Deli" element={<FreshDeli />} />
+            <Route path="/PurpleCowTubResults" element={<PurpleCowTubResults />} />
         </Routes>
       </div>
     </Router>

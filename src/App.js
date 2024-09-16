@@ -11,6 +11,7 @@ import AllDepartments from './AllDepartments';
 import FreshDeli from './Fresh-Deli';
 import meijer_logo from "./assets/meijer_logo.png"
 import PurpleCowTubResults from './PurpleCowTubResults';
+import Login from './Login';
 
 
 function App() {
@@ -30,7 +31,11 @@ function App() {
           <div className="dropdowns">
             <div className="dropdown">
               <i className="fas fa-user"></i> 
-                <span>Sign In</span>
+                <span>
+                  <Link to="/Login" class="link">
+                    Sign In
+                  </Link>
+                </span>
               <i className="fas fa-chevron-down"></i> 
             </div>
             <div className="dropdown">
@@ -73,6 +78,7 @@ function App() {
             <Route path="/AllDepartments" element={<AllDepartments />} />
             <Route path="/Fresh-Deli" element={<FreshDeli />} />
             <Route path="/PurpleCowTubResults" element={<PurpleCowTubResults />} />
+            <Route path="/login" element={<Login />} />
         </Routes>
       </div>
     </Router>

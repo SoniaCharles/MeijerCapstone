@@ -1,0 +1,72 @@
+.page-nav {
+    display: flex;
+    align-items: center;
+    padding-top: 20px;
+    width: 85%;
+    margin: 0 auto;
+}
+
+.page-nav p {
+    margin: 20px 5px;
+}
+
+.meijer-banner {
+    width: 85%;
+    margin: 0 auto;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    justify-content: center;
+}
+
+.meijer-title {
+    font-size: 40px;
+    padding: 0;
+    margin: 0;
+    color: #084f8C;
+}
+
+.meijer-info {
+    background: #DB232D;
+    color: white;
+    width: 85%;
+    margin: 0 auto;
+    padding: 30px 30px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    justify-content: center;
+}
+
+.meijer-all-categories {
+    display: flex;
+    justify-content: space-around;
+    width: 70%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    box-sizing: border-box;
+    color: black;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.meijer-category {
+    background: #EAF2F7;
+    border-radius: 50%;
+    flex: 1;
+    width: 20%;
+    aspect-ratio: 1/1;
+    box-sizing: border-box;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}

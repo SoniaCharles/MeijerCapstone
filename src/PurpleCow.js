@@ -6,8 +6,13 @@ import cones from './assets/purplecow-cones.png'
 import limited_edition from './assets/purplecow-limited-edition.png'
 
 function PurpleCow() {
-    return (
+    return ( 
         <div className="purple-cow-container">
+            <div className="purple-cow-redirect">
+                <p>
+                    <a href="/">Meijer</a> | Purple Cow
+                </p>
+            </div>
             <div className="purple-cow-header">
                 <h1>Purple Cow</h1>
                 <p>The phrase "purple cow" refers to something remarkable, amazing, unique, stand-out, eye-catching, or unusual. That's how you'll feel after trying our ice cream.</p>

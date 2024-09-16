@@ -1,11 +1,65 @@
 import './TrueGoodness.css';
+import dairy from './assets/truegoodness-dairy.png'
+import frozen from './assets/truegoodness-frozen.png'
+import pantry from './assets/truegoodness-pantry.png'
+import pet from './assets/truegoodness-pet.png'
+import produce from './assets/truegoodness-produce.png'
+import snacks from './assets/truegoodness-snacks.png'
+import logo from './assets/truegoodness_logo.png'
 
 function TrueGoodness() {
-    return (
-        <div>
-        <h1>Shop True Goodness Products</h1>
+    return ( 
+        <div className="true-goodness-container">
+            <div className="true-goodness-redirect">
+                <p>
+                    <a href="/">Meijer</a> | True Goodness
+                </p>
+            </div>
+            <div className="true-goodness-header">
+                <img src={logo} alt="Logo" />
+            </div>
+            <br></br>
+            <div className="true-goodness-info">
+                <h2>honest to goodness</h2>
+                <p>
+                    What you see is what you get, honest to goodness. 
+                    Fill up on wholesome, organic, and full-flavored foods the way nature intended.our promise
+                    True Goodness by Meijer® is free from artificial flavors and preservatives, high fructose corn syrup, hydrogenated oils, and over a hundred more chemicals and additives.
+                </p>
+            </div>
+
+            <div className="shop-category-section">
+                <h2>Shop by Category</h2>
+                <div className="category-container">
+                    <div className="category-item">
+                        <img src={dairy}  alt="Dairy" />
+                        <p>Dairy</p>
+                    </div>
+                    <div className="category-item">
+                        <img src={snacks} alt="Snacks" />
+                        <p>Snacks</p>
+                    </div>
+                    <div className="category-item">
+                        <img src={produce} alt="Produce" />
+                        <p>Produce</p>
+                    </div>
+                    <div className="category-item">
+                        <img src={frozen} alt="Frozen" />
+                        <p>Frozen</p>
+                    </div>
+                    <div className="category-item">
+                        <img src={pantry} alt="Pantry" />
+                        <p>Pantry</p>
+                    </div>
+                    <div className="category-item">
+                        <img src={pet} alt="Pet" />
+                        <p>Pet Care</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
     );
 }
-  
+
 export default TrueGoodness;

@@ -1,4 +1,5 @@
 import './PurpleCow.css';
+import './PurpleCowTubResults';
 import tubs from './assets/purplecow-tub.png'
 import cup from './assets/purplecow-cup.png'
 import bars from './assets/purplecow-bars.png'
@@ -28,7 +29,9 @@ function PurpleCow() {
                 <div className="category-container">
                     <div className="category-item">
                         <img src={tubs}  alt="Tubs" />
-                        <p>Tubs</p>
+                        <p>
+                            <a href="/PurpleCowTubResults">Tubs</a>
+                        </p>
                     </div>
                     <div className="category-item">
                         <img src={cup} alt="Cups" />

@@ -8,6 +8,7 @@ import TrueGoodness from './TrueGoodness'
 import CraftedMarket from './CraftedMarket';
 import MeijerBrand from './MeijerBrand';
 import AllDepartments from './AllDepartments';
+import FreshDeli from './Fresh-Deli';
 import meijer_logo from "./assets/meijer_logo.png"
 
 
@@ -69,7 +70,7 @@ function App() {
             <Route path="/CraftedMarket" element={<CraftedMarket />} />
             <Route path="/MeijerBrand" element={<MeijerBrand />} />
             <Route path="/AllDepartments" element={<AllDepartments />} />
-
+            <Route path="/Fresh-Deli" element={<FreshDeli />} />
         </Routes>
       </div>
     </Router>

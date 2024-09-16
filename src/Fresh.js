@@ -31,9 +31,11 @@ function Fresh() {
             </div>
             <p class="shop">Shop By Category</p>
             <div class="fresh-all-categories">
-                <div class="fresh-category">
-                    <p>deli</p>
-                </div>
+                    <div class="fresh-category">
+                    <Link to="/Fresh-Deli" class="link">
+                        <p>deli</p>
+                    </Link>
+                    </div>
                 <div class="fresh-category">
                     <p>bakery</p>
                 </div>

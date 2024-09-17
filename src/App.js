@@ -16,6 +16,10 @@ import FreshProduce from './Fresh-Produce';
 import FreshMeat from './Fresh-Meat';
 import meijer_logo from "./assets/meijer_logo.png"
 import PurpleCowTubResults from './PurpleCowTubResults';
+import PurpleCowCupResults from './PurpleCowCupResults';
+import PurpleCowBarResults from './PurpleCowBarResults';
+import PurpleCowConesResults from './PurpleCowConesResults';
+import  PurpleCowLimitedResults from './PurpleCowLimitedResults';
 import Login from './Login';
 
 
@@ -88,6 +92,10 @@ function App() {
             <Route path="/Fresh-Produce" element={<FreshProduce />} />
             <Route path="/Fresh-Meat" element={<FreshMeat />} />
             <Route path="/PurpleCowTubResults" element={<PurpleCowTubResults />} />
+            <Route path="/PurpleCowCupResults" element={<PurpleCowCupResults />} />
+            <Route path="/PurpleCowBarResults" element={<PurpleCowBarResults />} />
+            <Route path="/PurpleCowConesResults" element={<PurpleCowConesResults />} />
+            <Route path="/PurpleCowLimitedResults" element={<PurpleCowLimitedResults />} />
             <Route path="/login" element={<Login />} />
         </Routes>
       </div>

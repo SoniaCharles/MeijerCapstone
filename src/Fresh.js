@@ -6,7 +6,7 @@ function Fresh() {
     return (
         <div>
             <div class="page-nav">
-                <Link to="/">
+                <Link to="/" class="page-nav-link">
                     <p>Meijer</p>
                 </Link>
                 <p> | </p>
@@ -37,16 +37,24 @@ function Fresh() {
                     </Link>
                     </div>
                 <div class="fresh-category">
-                    <p>bakery</p>
+                    <Link to="/Fresh-Bakery" class="link">
+                        <p>bakery</p>
+                    </Link>
                 </div>
                 <div class="fresh-category">
-                    <p>snacks</p>
+                    <Link to="/Fresh-Snacks" class="link">
+                        <p>snacks</p>
+                    </Link>
                 </div>
                 <div class="fresh-category">
+                    <Link to="/Fresh-Produce" class="link">
                     <p>produce</p>
+                    </Link>
                 </div>
                 <div class="fresh-category">
-                    <p>meat</p>
+                    <Link to="/Fresh-Meat" class="link">
+                        <p>meat</p>
+                    </Link>
                 </div>
             </div>
         </div>

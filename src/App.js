@@ -10,6 +10,10 @@ import CraftedMarket from './CraftedMarket';
 import MeijerBrand from './MeijerBrand';
 import AllDepartments from './AllDepartments';
 import FreshDeli from './Fresh-Deli';
+import FreshBakery from './Fresh-Bakery';
+import FreshSnacks from './Fresh-Snacks';
+import FreshProduce from './Fresh-Produce';
+import FreshMeat from './Fresh-Meat';
 import meijer_logo from "./assets/meijer_logo.png"
 import PurpleCowTubResults from './PurpleCowTubResults';
 import Login from './Login';
@@ -79,6 +83,10 @@ function App() {
             <Route path="/MeijerBrand" element={<MeijerBrand />} />
             <Route path="/AllDepartments" element={<AllDepartments />} />
             <Route path="/Fresh-Deli" element={<FreshDeli />} />
+            <Route path="/Fresh-Bakery" element={<FreshBakery />} />
+            <Route path="/Fresh-Snacks" element={<FreshSnacks />} />
+            <Route path="/Fresh-Produce" element={<FreshProduce />} />
+            <Route path="/Fresh-Meat" element={<FreshMeat />} />
             <Route path="/PurpleCowTubResults" element={<PurpleCowTubResults />} />
             <Route path="/login" element={<Login />} />
         </Routes>

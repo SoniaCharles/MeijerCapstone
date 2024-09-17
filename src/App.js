@@ -1,6 +1,7 @@
 import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
+import Home from './Home'
 import PurpleCow from './PurpleCow'
 import Fresh from './Fresh'
 import Frederiks from './Frederiks'
@@ -69,6 +70,7 @@ function App() {
           </nav>
         </header>
         <Routes>
+            <Route path="/" element={<Home />} />
             <Route path="/PurpleCow" element={<PurpleCow />} />
             <Route path="/Fresh" element={<Fresh />} />
             <Route path="/TrueGoodness" element={<TrueGoodness />} />

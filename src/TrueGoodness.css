@@ -1,6 +1,8 @@
 .true-goodness-container {
     text-align: center;
+    width: 85%; 
     padding: 20px;
+    margin: 0 auto;
 }
 
 .true-goodness-redirect {

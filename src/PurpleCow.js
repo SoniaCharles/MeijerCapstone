@@ -1,5 +1,9 @@
 import './PurpleCow.css';
 import './PurpleCowTubResults';
+import './PurpleCowCupResults';
+import './PurpleCowBarResults';
+import './PurpleCowConesResults';
+import './PurpleCowLimitedResults';
 import { Link } from 'react-router-dom';
 import tubs from './assets/purplecow-tub.png'
 import cup from './assets/purplecow-cup.png'
@@ -29,28 +33,34 @@ function PurpleCow() {
                 <h2>Shop by Category</h2>
                 <div className="category-container">
                     <div className="category-item">
-                        <img src={tubs}  alt="Tubs" />
-                        <p>
-                            <Link to="/PurpleCowTubResults" class="link">
-                                Tubs
-                            </Link>
-                        </p>
+                        <Link to="/PurpleCowTubResults" class="link">
+                            <img src={tubs}  alt="Tubs" />
+                            <p>Tubs</p>
+                        </Link>
+                    </div>
+                    <div className="category-item"> 
+                        <Link to="/PurpleCowCupResults" class="link">
+                            <img src={cup} alt="Cups" />
+                            <p>Cups</p>
+                        </Link>  
                     </div>
                     <div className="category-item">
-                        <img src={cup} alt="Cups" />
-                        <p>Cups</p>
+                        <Link to="/PurpleCowBarResults" class="link">
+                            <img src={bars} alt="Sandwiches, Bars, & Ice Pops" />
+                            <p>Sandwiches, Bars, & Ice Pops</p>
+                        </Link>
                     </div>
                     <div className="category-item">
-                        <img src={bars} alt="Sandwiches, Bars, & Ice Pops" />
-                        <p>Sandwiches, Bars, & Ice Pops</p>
+                        <Link to="/PurpleCowConesResults" class="link">
+                            <img src={cones} alt="Cones" />
+                            <p>Cones</p> 
+                        </Link>   
                     </div>
                     <div className="category-item">
-                        <img src={cones} alt="Cones" />
-                        <p>Cones</p>
-                    </div>
-                    <div className="category-item">
+                        <Link to="/PurpleCowLimitedResults" class="link">
                         <img src={limited_edition} alt="Limited Edition Flavors" />
-                        <p>Limited Edition Flavors</p>
+                            <p>Limited Edition Flavors</p>
+                        </Link>
                     </div>
                 </div>
             </div>

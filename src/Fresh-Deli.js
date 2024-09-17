@@ -1,15 +1,15 @@
-import './Fresh-Deli.css';
+import './Fresh-Results.css';
 import { Link } from 'react-router-dom';
 
 function FreshDeli() {
     return (
         <div>
             <div class="page-nav">
-                <Link to="/">
+                <Link to="/" class="page-nav-link">
                     <p>Meijer</p>
                 </Link>
                 <p> | </p>
-                <Link to="/Fresh">
+                <Link to="/Fresh" class="page-nav-link">
                     <p>Fresh</p>
                 </Link>
                 <p> | </p>

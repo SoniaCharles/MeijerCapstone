@@ -22,6 +22,12 @@ import FrederiksCandy from './Frederiks-Candy'
 import TrueGoodness from './TrueGoodness'
 import CraftedMarket from './CraftedMarket';
 import MeijerBrand from './MeijerBrand';
+import MeijerPantry from './Meijer-Pantry'
+import MeijerDairy from './Meijer-Dairy'
+import MeijerSnacks from './Meijer-Snacks'
+import MeijerFrozen from './Meijer-Frozen'
+import MeijerBeverage from './Meijer-Beverage'
+import SimplyGive from './SimplyGive'; 
 import AllDepartments from './AllDepartments';
 import meijer_logo from "./assets/meijer_logo.png"
 import PurpleCowTubResults from './PurpleCowTubResults';
@@ -114,19 +120,12 @@ function App() {
             <Route path="/Frederiks-Candy" element={<FrederiksCandy />} />
             <Route path="/CraftedMarket" element={<CraftedMarket />} />
             <Route path="/MeijerBrand" element={<MeijerBrand />} />
-            <Route path="/AllDepartments" element={<AllDepartments />} />
-            <Route path="/PurpleCowTubResults" element={<PurpleCowTubResults />} />
-            <Route path="/PurpleCowCupResults" element={<PurpleCowCupResults />} />
-            <Route path="/PurpleCowBarResults" element={<PurpleCowBarResults />} />
-            <Route path="/PurpleCowConesResults" element={<PurpleCowConesResults />} />
-            <Route path="/PurpleCowLimitedResults" element={<PurpleCowLimitedResults />} />
-            <Route path="/TrueGoodnessDairy" element={<TrueGoodnessDairy />} />
-            <Route path="/TrueGoodnessProduce" element={<TrueGoodnessProduce />} />
-            <Route path="/TrueGoodnessSnacks" element={<TrueGoodnessSnacks />} />
-            <Route path="/TrueGoodnessFrozen" element={<TrueGoodnessFrozen />} />
-            <Route path="/TrueGoodnessPantry" element={<TrueGoodnessPantry />} />
-            <Route path="/TrueGoodnessPet" element={<TrueGoodnessPet />} />
-            <Route path="/login" element={<Login />} />
+            <Route path="/Meijer-Pantry" element={<MeijerPantry />} />
+            <Route path="/Meijer-Dairy" element={<MeijerDairy />} />
+            <Route path="/Meijer-Snacks" element={<MeijerSnacks />} />
+            <Route path="/Meijer-Frozen" element={<MeijerFrozen />} />
+            <Route path="/Meijer-Beverage" element={<MeijerBeverage />} />
+            <Route path="/SimplyGive" element={<SimplyGive />} />
         </Routes>
       </div>
     </Router>

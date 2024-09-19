@@ -1,10 +1,15 @@
 import './Fresh.css';
 import { Link } from 'react-router-dom';
 import image_placeholder from "./assets/fresh-image-placeholder.svg";
+import deli from "./assets/fresh-deli-icon.jpg";
+import bakery from "./assets/fresh-bakery-icon.jpg";
+import snack from "./assets/fresh-snack-icon.jpg";
+import produce from "./assets/fresh-produce-icon.jpg";
+import meat from "./assets/fresh-meat-icon.jpg";
 
 function Fresh() {
     return (
-        <div>
+        <div class="page">
             <div class="page-nav">
                 <Link to="/" class="page-nav-link">
                     <p>Meijer</p>
@@ -32,28 +37,33 @@ function Fresh() {
             <p class="shop">Shop By Category</p>
             <div class="fresh-all-categories">
                     <div class="fresh-category">
-                    <Link to="/Fresh-Deli" class="link">
-                        <p>deli</p>
+                    <Link to="/Fresh-Deli" class="fresh-link">
+                        <img src={deli} alt="deli icon" class="fresh-icon"/>
+                        <p>Deli</p>
                     </Link>
                     </div>
                 <div class="fresh-category">
-                    <Link to="/Fresh-Bakery" class="link">
-                        <p>bakery</p>
+                    <Link to="/Fresh-Bakery" class="fresh-link">
+                        <img src={bakery} alt="bakery icon" class="fresh-icon" />
+                        <p>Bakery</p> 
                     </Link>
                 </div>
                 <div class="fresh-category">
-                    <Link to="/Fresh-Snacks" class="link">
-                        <p>snacks</p>
+                    <Link to="/Fresh-Snacks" class="fresh-link">
+                        <img src={snack} alt="snack icon" class="fresh-icon" />
+                        <p>Snacks</p>
                     </Link>
                 </div>
                 <div class="fresh-category">
-                    <Link to="/Fresh-Produce" class="link">
-                    <p>produce</p>
+                    <Link to="/Fresh-Produce" class="fresh-link">
+                        <img src={produce} alt="produce icon" class="fresh-icon" />
+                        <p>Produce</p>
                     </Link>
                 </div>
                 <div class="fresh-category">
-                    <Link to="/Fresh-Meat" class="link">
-                        <p>meat</p>
+                    <Link to="/Fresh-Meat" class="fresh-link">
+                        <img src={meat} alt="meat icon" class="fresh-icon" />
+                        <p>Meat</p>
                     </Link>
                 </div>
             </div>

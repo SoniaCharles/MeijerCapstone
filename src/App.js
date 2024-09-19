@@ -2,30 +2,44 @@ import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import Home from './Home'
+// Purple Cow
 import PurpleCow from './PurpleCow'
-import Fresh from './Fresh'
-import Frederiks from './Frederiks'
-import TrueGoodness from './TrueGoodness'
-import MeijerBrand from './MeijerBrand';
-import SimplyGive from './SimplyGive'; 
-import AllDepartments from './AllDepartments';
-import FreshDeli from './Fresh-Deli';
-import FreshBakery from './Fresh-Bakery';
-import FreshSnacks from './Fresh-Snacks';
-import FreshProduce from './Fresh-Produce';
-import FreshMeat from './Fresh-Meat';
-import meijer_logo from "./assets/meijer_logo.png"
 import PurpleCowTubResults from './PurpleCowTubResults';
 import PurpleCowCupResults from './PurpleCowCupResults';
 import PurpleCowBarResults from './PurpleCowBarResults';
 import PurpleCowConesResults from './PurpleCowConesResults';
 import PurpleCowLimitedResults from './PurpleCowLimitedResults';
+// Fresh
+import Fresh from './Fresh'
+import FreshDeli from './Fresh-Deli';
+import FreshBakery from './Fresh-Bakery';
+import FreshSnacks from './Fresh-Snacks';
+import FreshProduce from './Fresh-Produce';
+import FreshMeat from './Fresh-Meat';
+// True Goodness
+import TrueGoodness from './TrueGoodness'
 import TrueGoodnessDairy from './TrueGoodnessDairy';
 import TrueGoodnessFrozen from './TrueGoodnessFrozen';
 import TrueGoodnessPantry from './TrueGoodnessPantry';
 import TrueGoodnessProduce from './TrueGoodnessProduce';
 import TrueGoodnessSnacks from './TrueGoodnessSnacks';
 import TrueGoodnessPet from './TrueGoodnessPet';
+// Frederik's
+import Frederiks from './Frederiks'
+import FrederiksDeli from './Frederiks-Deli'
+import FrederiksBakery from './Frederiks-Bakery'
+import FrederiksPantry from './Frederiks-Pantry'
+import FrederiksFrozen from './Frederiks-Frozen'
+import FrederiksMeat from './Frederiks-Meat'
+import FrederiksSeafood from './Frederiks-Seafood'
+import FrederiksDairy from './Frederiks-Dairy'
+import FrederiksBeverage from './Frederiks-Beverage'
+import FrederiksCandy from './Frederiks-Candy'
+// Meijer Brand
+import MeijerBrand from './MeijerBrand';
+import SimplyGive from './SimplyGive'; 
+import AllDepartments from './AllDepartments';
+import meijer_logo from "./assets/meijer_logo.png"
 import Login from './Login';
 
 
@@ -85,30 +99,44 @@ function App() {
         </header>
         <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/PurpleCow" element={<PurpleCow />} />
-            <Route path="/Fresh" element={<Fresh />} />
-            <Route path="/TrueGoodness" element={<TrueGoodness />} />
-            <Route path="/Frederiks" element={<Frederiks />} />
-            <Route path="/MeijerBrand" element={<MeijerBrand />} />
-            <Route path="/SimplyGive" element={<SimplyGive />} />
+            <Route path="/login" element={<Login />} />
             <Route path="/AllDepartments" element={<AllDepartments />} />
-            <Route path="/Fresh-Deli" element={<FreshDeli />} />
-            <Route path="/Fresh-Bakery" element={<FreshBakery />} />
-            <Route path="/Fresh-Snacks" element={<FreshSnacks />} />
-            <Route path="/Fresh-Produce" element={<FreshProduce />} />
-            <Route path="/Fresh-Meat" element={<FreshMeat />} />
+            {/* Purple Cow */}
+            <Route path="/PurpleCow" element={<PurpleCow />} />
             <Route path="/PurpleCowTubResults" element={<PurpleCowTubResults />} />
             <Route path="/PurpleCowCupResults" element={<PurpleCowCupResults />} />
             <Route path="/PurpleCowBarResults" element={<PurpleCowBarResults />} />
             <Route path="/PurpleCowConesResults" element={<PurpleCowConesResults />} />
             <Route path="/PurpleCowLimitedResults" element={<PurpleCowLimitedResults />} />
+            {/* Fresh */}
+            <Route path="/Fresh" element={<Fresh />} />
+            <Route path="/Fresh-Deli" element={<FreshDeli />} />
+            <Route path="/Fresh-Bakery" element={<FreshBakery />} />
+            <Route path="/Fresh-Snacks" element={<FreshSnacks />} />
+            <Route path="/Fresh-Produce" element={<FreshProduce />} />
+            <Route path="/Fresh-Meat" element={<FreshMeat />} />
+            {/* True Goodness */}
+            <Route path="/TrueGoodness" element={<TrueGoodness />} />
             <Route path="/TrueGoodnessDairy" element={<TrueGoodnessDairy />} />
             <Route path="/TrueGoodnessProduce" element={<TrueGoodnessProduce />} />
             <Route path="/TrueGoodnessSnacks" element={<TrueGoodnessSnacks />} />
             <Route path="/TrueGoodnessFrozen" element={<TrueGoodnessFrozen />} />
             <Route path="/TrueGoodnessPantry" element={<TrueGoodnessPantry />} />
             <Route path="/TrueGoodnessPet" element={<TrueGoodnessPet />} />
-            <Route path="/login" element={<Login />} />
+            {/* Frederik's */}
+            <Route path="/Frederiks" element={<Frederiks />} />
+            <Route path="/Frederiks-Deli" element={<FrederiksDeli />} />
+            <Route path="/Frederiks-Bakery" element={<FrederiksBakery />} />
+            <Route path="/Frederiks-Pantry" element={<FrederiksPantry />} />
+            <Route path="/Frederiks-Frozen" element={<FrederiksFrozen />} />
+            <Route path="/Frederiks-Meat" element={<FrederiksMeat />} />
+            <Route path="/Frederiks-Seafood" element={<FrederiksSeafood />} />
+            <Route path="/Frederiks-Dairy" element={<FrederiksDairy />} />
+            <Route path="/Frederiks-Beverage" element={<FrederiksBeverage />} />
+            <Route path="/Frederiks-Candy" element={<FrederiksCandy />} />
+            {/* Meijer Brand */}
+            <Route path="/MeijerBrand" element={<MeijerBrand />} />
+            <Route path="/SimplyGive" element={<SimplyGive />} />
         </Routes>
       </div>
     </Router>

@@ -19,7 +19,7 @@ function Frederiks() {
     };
 
     return (
-        <div>
+        <div class="page">
             <div class="page-nav">
                 <Link to="/">
                     <p>Meijer</p>
@@ -49,57 +49,57 @@ function Frederiks() {
                 <button class="scroll" onClick={() => scrollCategories(-150)}>&lt;</button>
                 <div class="all-categories" id="carousel-items">
                     <div class="category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
+                    <Link to="/Frederiks-Deli" class="frederiks-link">
                         <img src={deli} alt="deli icon" class="frederiks-icon" />
-                        <p>deli</p>
+                        <p>Deli</p>
                     </Link>
                     </div>
                     <div class="category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
+                    <Link to="/Frederiks-Bakery" class="frederiks-link">
                         <img src={bakery} alt="bakery icon" class="frederiks-icon" />
-                        <p>bakery</p>
+                        <p>Bakery</p>
                     </Link>
                     </div>
                     <div class="category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
+                    <Link to="/Frederiks-Pantry" class="frederiks-link">
                         <img src={pantry} alt="pantry icon" class="frederiks-icon" />
-                        <p>pantry</p>
+                        <p>Pantry</p>
                     </Link>
                     </div>
                     <div class="category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
+                    <Link to="/Frederiks-Frozen" class="frederiks-link">
                         <img src={frozen} alt="frozen icon" class="frederiks-icon" />
-                        <p>frozen</p>
+                        <p>Frozen</p>
                     </Link>
                     </div>
                     <div class="category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
+                    <Link to="/Frederiks-Meat" class="frederiks-link">
                         <img src={meat} alt="meat icon" class="frederiks-icon" />
-                        <p>meat</p>
+                        <p>Meat</p>
                     </Link>
                     </div>
                     <div class="category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
+                    <Link to="/Frederiks-Seafood" class="frederiks-link">
                         <img src={seafood} alt="seafood icon" class="frederiks-icon" />
-                        <p>seafood</p>
+                        <p>Seafood</p>
                     </Link>
                     </div>
                     <div class="category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
+                    <Link to="/Frederiks-Dairy" class="frederiks-link">
                         <img src={dairy} alt="dairy icon" class="frederiks-icon" />
-                        <p>dairy</p>
+                        <p>Dairy</p>
                     </Link>
                     </div>
                     <div class="category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
+                    <Link to="/Frederiks-Beverage" class="frederiks-link">
                         <img src={beverage} alt="beverages icon" class="frederiks-icon" />
-                        <p>beverages</p>
+                        <p>Beverages</p>
                     </Link>
                     </div>
                     <div class="category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
+                    <Link to="/Frederiks-Candy" class="frederiks-link">
                         <img src={candy} alt="candy icon" class="frederiks-icon" />
-                        <p>candy</p>
+                        <p>Candy</p>
                     </Link>
                     </div>
                 </div>

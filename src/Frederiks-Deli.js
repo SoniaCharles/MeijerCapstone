@@ -1,0 +1,23 @@
+import './Frederiks-Results.css';
+import { Link } from 'react-router-dom';
+
+function FrederiksDeli() {
+    return (
+        <div>
+            <div class="page-nav">
+                <Link to="/" class="page-nav-link">
+                    <p>Meijer</p>
+                </Link>
+                <p> | </p>
+                <Link to="/Frederiks" class="page-nav-link">
+                    <p>Frederiks</p>
+                </Link>
+                <p> | </p>
+                <p>Deli</p>
+            </div>
+            <h1>Shop Frederik's Deli Products</h1>
+        </div>
+    );
+}
+  
+export default FrederiksDeli;

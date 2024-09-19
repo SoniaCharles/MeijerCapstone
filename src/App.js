@@ -7,6 +7,7 @@ import Fresh from './Fresh'
 import Frederiks from './Frederiks'
 import TrueGoodness from './TrueGoodness'
 import MeijerBrand from './MeijerBrand';
+import SimplyGive from './SimplyGive'; 
 import AllDepartments from './AllDepartments';
 import FreshDeli from './Fresh-Deli';
 import FreshBakery from './Fresh-Bakery';
@@ -25,7 +26,6 @@ import TrueGoodnessPantry from './TrueGoodnessPantry';
 import TrueGoodnessProduce from './TrueGoodnessProduce';
 import TrueGoodnessSnacks from './TrueGoodnessSnacks';
 import TrueGoodnessPet from './TrueGoodnessPet';
-
 import Login from './Login';
 
 
@@ -79,6 +79,7 @@ function App() {
               <li><Link to="/TrueGoodness">True Goodness</Link></li>
               <li><Link to="/Frederiks">Frederiks</Link></li>
               <li><Link to="/MeijerBrand">Meijer Brand</Link></li>
+              <li><Link to="/SimplyGive">Simply Give</Link></li>
             </ul>
           </nav>
         </header>
@@ -89,6 +90,7 @@ function App() {
             <Route path="/TrueGoodness" element={<TrueGoodness />} />
             <Route path="/Frederiks" element={<Frederiks />} />
             <Route path="/MeijerBrand" element={<MeijerBrand />} />
+            <Route path="/SimplyGive" element={<SimplyGive />} />
             <Route path="/AllDepartments" element={<AllDepartments />} />
             <Route path="/Fresh-Deli" element={<FreshDeli />} />
             <Route path="/Fresh-Bakery" element={<FreshBakery />} />

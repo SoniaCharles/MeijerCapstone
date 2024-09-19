@@ -1,4 +1,4 @@
-import './PurpleCowResults.css'
+import './PurpleCow.css'
 
 function PurpleCowTubResults() {
     return (

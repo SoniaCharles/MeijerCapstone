@@ -1,10 +1,10 @@
-import './PurpleCowResults.css'
+import './PurpleCow.css'
 
 function PurpleCowBarResults() {
     return (
         
         <div>
-        <h1>Results for Purple Cow Tubs</h1>
+        <h1>Results for Purple Cow Sandwiches, Bars, & Pops</h1>
         </div>
     ); 
 }

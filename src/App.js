@@ -19,7 +19,14 @@ import PurpleCowTubResults from './PurpleCowTubResults';
 import PurpleCowCupResults from './PurpleCowCupResults';
 import PurpleCowBarResults from './PurpleCowBarResults';
 import PurpleCowConesResults from './PurpleCowConesResults';
-import  PurpleCowLimitedResults from './PurpleCowLimitedResults';
+import PurpleCowLimitedResults from './PurpleCowLimitedResults';
+import TrueGoodnessDairy from './TrueGoodnessDairy';
+import TrueGoodnessFrozen from './TrueGoodnessFrozen';
+import TrueGoodnessPantry from './TrueGoodnessPantry';
+import TrueGoodnessProduce from './TrueGoodnessProduce';
+import TrueGoodnessSnacks from './TrueGoodnessSnacks';
+import TrueGoodnessPet from './TrueGoodnessPet';
+
 import Login from './Login';
 
 
@@ -96,6 +103,12 @@ function App() {
             <Route path="/PurpleCowBarResults" element={<PurpleCowBarResults />} />
             <Route path="/PurpleCowConesResults" element={<PurpleCowConesResults />} />
             <Route path="/PurpleCowLimitedResults" element={<PurpleCowLimitedResults />} />
+            <Route path="/TrueGoodnessDairy" element={<TrueGoodnessDairy />} />
+            <Route path="/TrueGoodnessProduce" element={<TrueGoodnessProduce />} />
+            <Route path="/TrueGoodnessSnacks" element={<TrueGoodnessSnacks />} />
+            <Route path="/TrueGoodnessFrozen" element={<TrueGoodnessFrozen />} />
+            <Route path="/TrueGoodnessPantry" element={<TrueGoodnessPantry />} />
+            <Route path="/TrueGoodnessPet" element={<TrueGoodnessPet />} />
             <Route path="/login" element={<Login />} />
         </Routes>
       </div>

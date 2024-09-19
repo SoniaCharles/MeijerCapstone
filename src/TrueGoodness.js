@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './TrueGoodness.css';
 import dairy from './assets/truegoodness-dairy.png'
 import frozen from './assets/truegoodness-frozen.png'
@@ -32,28 +33,40 @@ function TrueGoodness() {
                 <h2>Shop by Category</h2>
                 <div className="category-container">
                     <div className="category-item">
-                        <img src={dairy}  alt="Dairy" />
-                        <p>Dairy</p>
+                        <Link to="/TrueGoodnessDairy" class="link">
+                            <img src={dairy}  alt="Dairy" />
+                            <p>Dairy</p>
+                        </Link>
                     </div>
                     <div className="category-item">
-                        <img src={snacks} alt="Snacks" />
-                        <p>Snacks</p>
+                        <Link to="/TrueGoodnessSnacks" class="link">
+                            <img src={snacks} alt="Snacks" />
+                            <p>Snacks</p>
+                        </Link>
                     </div>
                     <div className="category-item">
-                        <img src={produce} alt="Produce" />
-                        <p>Produce</p>
+                        <Link to="/TrueGoodnessProduce" class="link">
+                            <img src={produce} alt="Produce" />
+                            <p>Produce</p>
+                        </Link>
                     </div>
                     <div className="category-item">
-                        <img src={frozen} alt="Frozen" />
-                        <p>Frozen</p>
+                        <Link to="/TrueGoodnessFrozen" class="link">
+                            <img src={frozen} alt="Frozen" />
+                            <p>Frozen</p>
+                        </Link>
                     </div>
                     <div className="category-item">
-                        <img src={pantry} alt="Pantry" />
-                        <p>Pantry</p>
+                        <Link to="/TrueGoodnessPantry" class="link">
+                            <img src={pantry} alt="Pantry" />
+                            <p>Pantry</p>
+                        </Link>
                     </div>
                     <div className="category-item">
-                        <img src={pet} alt="Pet" />
-                        <p>Pet Care</p>
+                        <Link to="/TrueGoodnessPantry" class="link">
+                            <img src={pet} alt="Pet" />
+                            <p>Pet Care</p>
+                        </Link>
                     </div>
                 </div>
             </div>

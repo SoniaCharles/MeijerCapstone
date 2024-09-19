@@ -1,10 +1,10 @@
-import './PurpleCowResults.css'
+import './PurpleCow.css'
 
 function PurpleCowLimitedResults() {
     return (
         
         <div>
-        <h1>Results for Purple Cow Tubs</h1>
+        <h1>Results for Purple Cow Limited Edition Flavors</h1>
         </div>
     ); 
 }

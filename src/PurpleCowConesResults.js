@@ -1,10 +1,10 @@
-import './PurpleCowResults.css'
+import './PurpleCow.css'
 
 function PurpleCowConesResults() {
     return (
         
         <div>
-        <h1>Results for Purple Cow Tubs</h1>
+        <h1>Results for Purple Cow Cones</h1>
         </div>
     ); 
 }

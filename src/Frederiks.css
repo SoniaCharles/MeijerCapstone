@@ -88,9 +88,15 @@
 }
 
 .scroll {
-    width: 5%;
-    color: blue;
-    background: grey;
+    width: 4%;
+    color: #084F8C;
+    background: #EAF2F7;
+    margin-bottom: 60px;
+}
+
+.scroll:hover {
+    opacity: 80%;
+    color: white;
 }
 
 .category {
@@ -110,4 +116,13 @@
 
 .frederiks-icon {
     width: 85%;
+}
+
+.frederiks-link {
+    color: black;
+    text-decoration: none;
+}
+
+.frederiks-link:hover {
+    color:#8C7434;
 }

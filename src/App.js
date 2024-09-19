@@ -6,7 +6,6 @@ import PurpleCow from './PurpleCow'
 import Fresh from './Fresh'
 import Frederiks from './Frederiks'
 import TrueGoodness from './TrueGoodness'
-import CraftedMarket from './CraftedMarket';
 import MeijerBrand from './MeijerBrand';
 import AllDepartments from './AllDepartments';
 import FreshDeli from './Fresh-Deli';
@@ -79,7 +78,6 @@ function App() {
               <li><Link to="/Fresh">Fresh</Link></li>
               <li><Link to="/TrueGoodness">True Goodness</Link></li>
               <li><Link to="/Frederiks">Frederiks</Link></li>
-              <li><Link to="/CraftedMarket">Crafted Market</Link></li>
               <li><Link to="/MeijerBrand">Meijer Brand</Link></li>
             </ul>
           </nav>
@@ -90,7 +88,6 @@ function App() {
             <Route path="/Fresh" element={<Fresh />} />
             <Route path="/TrueGoodness" element={<TrueGoodness />} />
             <Route path="/Frederiks" element={<Frederiks />} />
-            <Route path="/CraftedMarket" element={<CraftedMarket />} />
             <Route path="/MeijerBrand" element={<MeijerBrand />} />
             <Route path="/AllDepartments" element={<AllDepartments />} />
             <Route path="/Fresh-Deli" element={<FreshDeli />} />

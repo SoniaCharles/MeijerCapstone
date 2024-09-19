@@ -7,7 +7,7 @@ import snack from "./assets/fresh-snack-icon.jpg";
 import produce from "./assets/fresh-produce-icon.jpg";
 import meat from "./assets/fresh-meat-icon.jpg";
 
-function Fresh() {
+function Fresh() {    
     return (
         <div class="page">
             <div class="page-nav">
@@ -35,38 +35,38 @@ function Fresh() {
                 </div>
             </div>
             <p class="shop">Shop By Category</p>
-            <div class="fresh-all-categories">
+                <div class="fresh-all-categories">
+                        <div class="fresh-category">
+                        <Link to="/Fresh-Deli" class="fresh-link">
+                            <img src={deli} alt="deli icon" class="fresh-icon"/>
+                            <p>Deli</p>
+                        </Link>
+                        </div>
                     <div class="fresh-category">
-                    <Link to="/Fresh-Deli" class="fresh-link">
-                        <img src={deli} alt="deli icon" class="fresh-icon"/>
-                        <p>Deli</p>
-                    </Link>
+                        <Link to="/Fresh-Bakery" class="fresh-link">
+                            <img src={bakery} alt="bakery icon" class="fresh-icon" />
+                            <p>Bakery</p> 
+                        </Link>
                     </div>
-                <div class="fresh-category">
-                    <Link to="/Fresh-Bakery" class="fresh-link">
-                        <img src={bakery} alt="bakery icon" class="fresh-icon" />
-                        <p>Bakery</p> 
-                    </Link>
+                    <div class="fresh-category">
+                        <Link to="/Fresh-Snacks" class="fresh-link">
+                            <img src={snack} alt="snack icon" class="fresh-icon" />
+                            <p>Snacks</p>
+                        </Link>
+                    </div>
+                    <div class="fresh-category">
+                        <Link to="/Fresh-Produce" class="fresh-link">
+                            <img src={produce} alt="produce icon" class="fresh-icon" />
+                            <p>Produce</p>
+                        </Link>
+                    </div>
+                    <div class="fresh-category">
+                        <Link to="/Fresh-Meat" class="fresh-link">
+                            <img src={meat} alt="meat icon" class="fresh-icon" />
+                            <p>Meat</p>
+                        </Link>
+                    </div>
                 </div>
-                <div class="fresh-category">
-                    <Link to="/Fresh-Snacks" class="fresh-link">
-                        <img src={snack} alt="snack icon" class="fresh-icon" />
-                        <p>Snacks</p>
-                    </Link>
-                </div>
-                <div class="fresh-category">
-                    <Link to="/Fresh-Produce" class="fresh-link">
-                        <img src={produce} alt="produce icon" class="fresh-icon" />
-                        <p>Produce</p>
-                    </Link>
-                </div>
-                <div class="fresh-category">
-                    <Link to="/Fresh-Meat" class="fresh-link">
-                        <img src={meat} alt="meat icon" class="fresh-icon" />
-                        <p>Meat</p>
-                    </Link>
-                </div>
-            </div>
         </div>
     );
 }

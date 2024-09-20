@@ -1,3 +1,4 @@
+import React from 'react'; // Add this line
 import './Fresh.css';
 import { Link } from 'react-router-dom';
 import image_placeholder from "./assets/fresh-image-placeholder.svg";
@@ -9,64 +10,64 @@ import meat from "./assets/fresh-meat-icon.jpg";
 
 function Fresh() {    
     return (
-        <div class="page">
-            <div class="page-nav">
-                <Link to="/" class="page-nav-link">
+        <div className="page"> {/* Change class to className */}
+            <div className="page-nav"> {/* Change class to className */}
+                <Link to="/" className="page-nav-link"> {/* Change class to className */}
                     <p>Meijer</p>
                 </Link>
                 <p> | </p>
                 <p>Fresh</p>
             </div>
-            <div class="fresh-banner">
+            <div className="fresh-banner"> {/* Change class to className */}
                 <div>
-                    <img src={image_placeholder} class="image-placeholder" alt="placeolder"/>
+                    <img src={image_placeholder} className="image-placeholder" alt="placeholder" /> {/* Change class to className */}
                 </div>
                 <div>
-                    {/* <h2 class="frederiks-title">Fresh by Meijer</h2>
-                    <p class="frederiks-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel scelerisque ante.</p> */}
+                    {/* <h2 className="frederiks-title">Fresh by Meijer</h2>
+                    <p className="frederiks-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel scelerisque ante.</p> */}
                 </div>
             </div>
-            <div class="fresh-info">
+            <div className="fresh-info"> {/* Change class to className */}
                 <div>
-                    <p class="fresh-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel scelerisque ante. Aliquam vitae quam id magna pulvinar congue eu ac turpis. Suspendisse congue at est nec ornare. Fusce volutpat gravida felis, fringilla scelerisque mauris. Maecenas laoreet libero urna, quis tristique enim vulputate ac.</p>
+                    <p className="fresh-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel scelerisque ante. Aliquam vitae quam id magna pulvinar congue eu ac turpis. Suspendisse congue at est nec ornare. Fusce volutpat gravida felis, fringilla scelerisque mauris. Maecenas laoreet libero urna, quis tristique enim vulputate ac.</p>
                 </div>
                 <div>
-                    <img src={image_placeholder} class="image-placeholder" alt="placeolder"/>
+                    <img src={image_placeholder} className="image-placeholder" alt="placeholder" /> {/* Change class to className */}
                 </div>
             </div>
-            <p class="shop">Shop By Category</p>
-                <div class="fresh-all-categories">
-                        <div class="fresh-category">
-                        <Link to="/Fresh-Deli" class="fresh-link">
-                            <img src={deli} alt="deli icon" class="fresh-icon"/>
-                            <p>Deli</p>
-                        </Link>
-                        </div>
-                    <div class="fresh-category">
-                        <Link to="/Fresh-Bakery" class="fresh-link">
-                            <img src={bakery} alt="bakery icon" class="fresh-icon" />
-                            <p>Bakery</p> 
-                        </Link>
-                    </div>
-                    <div class="fresh-category">
-                        <Link to="/Fresh-Snacks" class="fresh-link">
-                            <img src={snack} alt="snack icon" class="fresh-icon" />
-                            <p>Snacks</p>
-                        </Link>
-                    </div>
-                    <div class="fresh-category">
-                        <Link to="/Fresh-Produce" class="fresh-link">
-                            <img src={produce} alt="produce icon" class="fresh-icon" />
-                            <p>Produce</p>
-                        </Link>
-                    </div>
-                    <div class="fresh-category">
-                        <Link to="/Fresh-Meat" class="fresh-link">
-                            <img src={meat} alt="meat icon" class="fresh-icon" />
-                            <p>Meat</p>
-                        </Link>
-                    </div>
+            <p className="shop">Shop By Category</p> {/* Change class to className */}
+            <div className="fresh-all-categories"> {/* Change class to className */}
+                <div className="fresh-category"> {/* Change class to className */}
+                    <Link to="/Fresh-Deli" className="fresh-link"> {/* Change class to className */}
+                        <img src={deli} alt="deli icon" className="fresh-icon" /> {/* Change class to className */}
+                        <p>Deli</p>
+                    </Link>
                 </div>
+                <div className="fresh-category"> {/* Change class to className */}
+                    <Link to="/Fresh-Bakery" className="fresh-link"> {/* Change class to className */}
+                        <img src={bakery} alt="bakery icon" className="fresh-icon" /> {/* Change class to className */}
+                        <p>Bakery</p> 
+                    </Link>
+                </div>
+                <div className="fresh-category"> {/* Change class to className */}
+                    <Link to="/Fresh-Snacks" className="fresh-link"> {/* Change class to className */}
+                        <img src={snack} alt="snack icon" className="fresh-icon" /> {/* Change class to className */}
+                        <p>Snacks</p>
+                    </Link>
+                </div>
+                <div className="fresh-category"> {/* Change class to className */}
+                    <Link to="/Fresh-Produce" className="fresh-link"> {/* Change class to className */}
+                        <img src={produce} alt="produce icon" className="fresh-icon" /> {/* Change class to className */}
+                        <p>Produce</p>
+                    </Link>
+                </div>
+                <div className="fresh-category"> {/* Change class to className */}
+                    <Link to="/Fresh-Meat" className="fresh-link"> {/* Change class to className */}
+                        <img src={meat} alt="meat icon" className="fresh-icon" /> {/* Change class to className */}
+                        <p>Meat</p>
+                    </Link>
+                </div>
+            </div>
         </div>
     );
 }

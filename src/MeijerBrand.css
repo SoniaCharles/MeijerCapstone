@@ -58,8 +58,6 @@
 }
 
 .meijer-category {
-    background: #EAF2F7;
-    border-radius: 50%;
     flex: 1;
     width: 20%;
     aspect-ratio: 1/1;
@@ -69,4 +67,17 @@
     justify-content: center;
     align-items: center;
     text-align: center;
+}
+
+.meijer-icon {
+    width: 80%;
+}
+
+.meijer-link {
+    color: black;
+    text-decoration: None;
+}
+
+.meijer-link:hover {
+    color:#DB232D;
 }

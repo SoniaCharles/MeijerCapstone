@@ -37,6 +37,11 @@ import FrederiksBeverage from './Frederiks-Beverage'
 import FrederiksCandy from './Frederiks-Candy'
 // Meijer Brand
 import MeijerBrand from './MeijerBrand';
+import MeijerPantry from './Meijer-Pantry'
+import MeijerDairy from './Meijer-Dairy'
+import MeijerSnacks from './Meijer-Snacks'
+import MeijerFrozen from './Meijer-Frozen'
+import MeijerBeverage from './Meijer-Beverage'
 import SimplyGive from './SimplyGive'; 
 import AllDepartments from './AllDepartments';
 import meijer_logo from "./assets/meijer_logo.png"
@@ -136,6 +141,11 @@ function App() {
             <Route path="/Frederiks-Candy" element={<FrederiksCandy />} />
             {/* Meijer Brand */}
             <Route path="/MeijerBrand" element={<MeijerBrand />} />
+            <Route path="/Meijer-Pantry" element={<MeijerPantry />} />
+            <Route path="/Meijer-Dairy" element={<MeijerDairy />} />
+            <Route path="/Meijer-Snacks" element={<MeijerSnacks />} />
+            <Route path="/Meijer-Frozen" element={<MeijerFrozen />} />
+            <Route path="/Meijer-Beverage" element={<MeijerBeverage />} />
             <Route path="/SimplyGive" element={<SimplyGive />} />
         </Routes>
       </div>

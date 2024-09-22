@@ -19,7 +19,7 @@ driver.set_page_load_timeout(120)
 file = 'meijer_product_list.csv'
 df = pd.read_csv(file)
 
-
+    
 with open('meijer_product_list.csv', 'r') as csvfile:
     next(csvfile)
     meijer_file = csv.reader(csvfile, delimiter=',', quotechar='|')

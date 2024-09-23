@@ -1,4 +1,5 @@
 import './AllDepartments.css'; 
+import React from 'react';
 
 function AllDepartments() {
     return (

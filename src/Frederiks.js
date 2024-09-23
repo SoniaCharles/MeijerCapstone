@@ -1,3 +1,4 @@
+import React from 'react'; 
 import './Frederiks.css';
 import { Link } from 'react-router-dom';
 import image_placeholder from "./assets/frederiks-image-placeholder.svg";

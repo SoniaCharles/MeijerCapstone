@@ -1,3 +1,4 @@
+import React from 'react';
 import './SimplyGive.css'
 
 function SimplyGive() {

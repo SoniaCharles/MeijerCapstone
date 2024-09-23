@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import React from 'react'; 
+>>>>>>> main
 import { Link } from 'react-router-dom';
 import './TrueGoodness.css';
 import dairy from './assets/truegoodness-dairy.png'

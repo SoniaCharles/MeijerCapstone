@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import React from 'react';
+>>>>>>> main
 import './SimplyGive.css'
 
 function SimplyGive() {

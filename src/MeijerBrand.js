@@ -1,3 +1,4 @@
+import React from 'react';
 import './MeijerBrand.css';
 import { Link } from 'react-router-dom';
 import image_placeholder from "./assets/meijer-image-placeholder.svg";

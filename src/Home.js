@@ -6,7 +6,7 @@ import React from 'react';
 function Home() {
   return (
     <div>
-      <h1>Welcome to Meijer!</h1>
+      <h1>CD working?</h1>
     </div>
   );
 }

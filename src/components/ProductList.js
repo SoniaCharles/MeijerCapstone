@@ -1,4 +1,5 @@
-import { React, useEffect } from 'react';
+import {  useEffect } from 'react';
+import React from 'react';
 import { useDispatch, useSelector } from "react-redux";
 import { GetProducts } from '../services/products';
 import { Row, Col } from 'react-bootstrap';
@@ -14,10 +15,11 @@ export default () => {
 
 
     return products.map(e => 
-        <div style={{ marginBottom: '1rem' }}>
+        <div>
             <ListRow product={e} />
         </div>
         );
+   
     
    
 }

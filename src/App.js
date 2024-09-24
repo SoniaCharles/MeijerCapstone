@@ -105,10 +105,11 @@ function App() {
               <li><Link to="/SimplyGive">Simply Give</Link></li>
             </ul>
           </nav>
+        
+        </header>
         <Provider store={store}>
           <ProductList />
         </Provider>
-        </header>
         
 
         <Routes>

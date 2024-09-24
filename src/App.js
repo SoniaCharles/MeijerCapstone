@@ -3,6 +3,7 @@ import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import Home from './Home'
+import store from './app/store';
 // Purple Cow
 import PurpleCow from './PurpleCow'
 import PurpleCowTubResults from './PurpleCowTubResults';
@@ -47,6 +48,8 @@ import SimplyGive from './SimplyGive';
 import AllDepartments from './AllDepartments';
 import meijer_logo from "./assets/meijer_logo.png"
 import Login from './Login';
+import ProductList from './components/ProductList';
+import { Provider } from 'react-redux';
 
 
 function App() {
@@ -102,7 +105,12 @@ function App() {
               <li><Link to="/SimplyGive">Simply Give</Link></li>
             </ul>
           </nav>
+        <Provider store={store}>
+          <ProductList />
+        </Provider>
         </header>
+        
+
         <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
@@ -150,6 +158,7 @@ function App() {
             <Route path="/SimplyGive" element={<SimplyGive />} />
         </Routes>
       </div>
+      
     </Router>
   );
 }

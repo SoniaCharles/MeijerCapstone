@@ -4,8 +4,8 @@ namespace Products.Core
 {
     public class ProductsServices : IProductsServices
     {
-        private MeijerDbContext _context;
-        public ProductsServices(MeijerDbContext context) 
+        private ProductDbContext _context;
+        public ProductsServices(ProductDbContext context) 
         {
             _context = context;
         }
@@ -26,10 +26,10 @@ namespace Products.Core
 
         public Product EditProduct(Product product)
         {
-            var dbProduct = _context.Products.First(e => e.Id == product.Id);
+            var dbProduct = _context.Products.First(e => e.Product_Index == product.Product_Index);
             
             dbProduct.Brand = product.Brand;
-            dbProduct.Item_Name = product.Item_Name;
+            dbProduct.Item = product.Item;
             dbProduct.UPC = product.UPC;
             dbProduct.Retail_Price = product.Retail_Price;
             dbProduct.Description = product.Description;
@@ -44,14 +44,27 @@ namespace Products.Core
 
         public Product GetProduct(int id)
         {
-            return _context.Products.First(e => e.Id == id);
+            return _context.Products.First(e => e.Product_Index == id);
         }
 
        
 
         public List<Product> GetProducts()
         {
-            return _context.Products.ToList();
+            return _context.Products.Select( b => 
+                new Product
+                {
+                    Product_Index = Convert.ToInt32(b.Product_Index),
+                    Brand = b.Brand,
+                    Item = b.Item,
+                    UPC = Convert.ToInt64(b.UPC),
+                    Retail_Price = Convert.ToDouble(b.Retail_Price),
+                    Description = b.Description,
+                    Img_URL = b.Img_URL,
+                    Product_Category = b.Product_Category,
+                    BrandID = Convert.ToInt32(b.BrandID),
+                }
+             ).Take(5).ToList();
         }
     }
 }

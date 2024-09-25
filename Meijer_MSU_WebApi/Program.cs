@@ -12,11 +12,20 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddDbContext<MeijerDbContext>();
+builder.Services.AddDbContext<ProductDbContext>();
 builder.Services.AddDbContext<BrandDbContext>();
 
 builder.Services.AddTransient<IProductsServices, ProductsServices>();
 builder.Services.AddTransient<IBrandsServices, BrandsServices>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ProductsPolicy",
+        builder =>
+        {
+            builder.WithOrigins("*").AllowAnyHeader().AllowAnyMethod();
+        });
+});
 
 var app = builder.Build();
 
@@ -26,6 +35,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+app.UseCors("ProductsPolicy");
 
 app.UseHttpsRedirection();
 

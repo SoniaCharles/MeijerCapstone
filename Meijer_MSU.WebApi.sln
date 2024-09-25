@@ -9,6 +9,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Brands.DB", "Brands.DB\Bran
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Brands.Core", "Brands.Core\Brands.Core.csproj", "{63DDFF02-061B-472B-ABDB-AD3EE0D14711}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Products.DB", "Products.DB\Products.DB.csproj", "{92E64421-FDF1-413A-8F09-763C3C005154}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Products.Core", "Products.Core\Products.Core.csproj", "{CF86EDBE-19C6-4F53-9289-7BA174505921}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +31,14 @@ Global
 		{63DDFF02-061B-472B-ABDB-AD3EE0D14711}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{63DDFF02-061B-472B-ABDB-AD3EE0D14711}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{63DDFF02-061B-472B-ABDB-AD3EE0D14711}.Release|Any CPU.Build.0 = Release|Any CPU
+		{92E64421-FDF1-413A-8F09-763C3C005154}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92E64421-FDF1-413A-8F09-763C3C005154}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92E64421-FDF1-413A-8F09-763C3C005154}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92E64421-FDF1-413A-8F09-763C3C005154}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF86EDBE-19C6-4F53-9289-7BA174505921}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF86EDBE-19C6-4F53-9289-7BA174505921}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF86EDBE-19C6-4F53-9289-7BA174505921}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF86EDBE-19C6-4F53-9289-7BA174505921}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

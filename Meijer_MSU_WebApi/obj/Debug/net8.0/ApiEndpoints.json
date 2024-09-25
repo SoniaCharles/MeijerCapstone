@@ -25,5 +25,15 @@
     ],
     "ReturnTypes": [],
     "EndpointName": "GetBrand"
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.ProductsController",
+    "Method": "GetProducts",
+    "RelativePath": "Products",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
   }
 ]

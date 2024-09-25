@@ -103,6 +103,7 @@ function App() {
             </ul>
           </nav>
         </header>
+        <div class="promotion">join our <b>mPerks program</b> and earn exclusive rewards</div>
         <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />

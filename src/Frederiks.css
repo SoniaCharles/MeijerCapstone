@@ -95,8 +95,9 @@
 }
 
 .scroll:hover {
-    opacity: 80%;
+    background: #084F8C;
     color: white;
+    opacity: 0.8;
 }
 
 .category {

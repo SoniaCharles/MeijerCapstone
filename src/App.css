@@ -150,3 +150,8 @@ nav ul li a:hover {
 h1 {
   color: #db232d; 
 }
+
+.promotion {
+  background-color: #EBF4F8;
+  padding: 10px 0;
+}

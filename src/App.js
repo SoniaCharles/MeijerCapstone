@@ -107,11 +107,15 @@ function App() {
           </nav>
         
         </header>
+<<<<<<< HEAD
         <Provider store={store}>
           <ProductList />
         </Provider>
         
 
+=======
+        <div class="promotion">join our <b>mPerks program</b> and earn exclusive rewards</div>
+>>>>>>> origin/main
         <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />

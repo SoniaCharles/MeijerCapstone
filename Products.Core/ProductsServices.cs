@@ -1,0 +1,57 @@
+﻿using Products.DB;
+
+namespace Products.Core
+{
+    public class ProductsServices : IProductsServices
+    {
+        private MeijerDbContext _context;
+        public ProductsServices(MeijerDbContext context) 
+        {
+            _context = context;
+        }
+
+        public Product CreateProduct(Product product)
+        {
+            _context.Add(product);
+            _context.SaveChanges();
+
+            return product;
+        }
+
+        public void DeleteProduct(Product product)
+        {
+            _context.Products.Remove(product);
+            _context.SaveChanges();
+        }
+
+        public Product EditProduct(Product product)
+        {
+            var dbProduct = _context.Products.First(e => e.Id == product.Id);
+            
+            dbProduct.Brand = product.Brand;
+            dbProduct.Item_Name = product.Item_Name;
+            dbProduct.UPC = product.UPC;
+            dbProduct.Retail_Price = product.Retail_Price;
+            dbProduct.Description = product.Description;
+            dbProduct.Img_URL = product.Img_URL;
+
+            _context.SaveChanges();
+
+            return dbProduct;
+        }
+
+       
+
+        public Product GetProduct(int id)
+        {
+            return _context.Products.First(e => e.Id == id);
+        }
+
+       
+
+        public List<Product> GetProducts()
+        {
+            return _context.Products.ToList();
+        }
+    }
+}

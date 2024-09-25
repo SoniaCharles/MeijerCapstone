@@ -1,0 +1,29 @@
+[
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.BrandsController",
+    "Method": "GetBrands",
+    "RelativePath": "Brands",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.BrandsController",
+    "Method": "GetBrand",
+    "RelativePath": "Brands/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "EndpointName": "GetBrand"
+  }
+]

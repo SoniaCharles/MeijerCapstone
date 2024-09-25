@@ -12,3 +12,17 @@ C:\Users\CSE498\source\repos\Meijer_MSU_WebApi\Brands.DB\obj\Debug\net8.0\refint
 C:\Users\CSE498\source\repos\Meijer_MSU_WebApi\Brands.DB\obj\Debug\net8.0\Brands.DB.pdb
 C:\Users\CSE498\source\repos\Meijer_MSU_WebApi\Brands.DB\obj\Debug\net8.0\Brands.DB.genruntimeconfig.cache
 C:\Users\CSE498\source\repos\Meijer_MSU_WebApi\Brands.DB\obj\Debug\net8.0\ref\Brands.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\bin\Debug\net8.0\Brands.DB.deps.json
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\bin\Debug\net8.0\Brands.DB.runtimeconfig.json
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\bin\Debug\net8.0\Brands.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\bin\Debug\net8.0\Brands.DB.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\Brands.DB.csproj.AssemblyReference.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\Brands.DB.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\Brands.DB.AssemblyInfoInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\Brands.DB.AssemblyInfo.cs
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\Brands.DB.csproj.CoreCompileInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\Brands.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\refint\Brands.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\Brands.DB.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\Brands.DB.genruntimeconfig.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repository\teammeijercapstone24\Brands.DB\obj\Debug\net8.0\ref\Brands.DB.dll

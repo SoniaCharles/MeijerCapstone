@@ -4588,11 +4588,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
+      "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
       "projectName": "Meijer_MSU.WebApi",
-      "projectPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
+      "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
       "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Meijer_MSU_WebApi\\obj\\",
+      "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Meijer_MSU_WebApi\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -4610,17 +4610,17 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Brands.Core\\Brands.Core.csproj": {
-              "projectPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Brands.Core\\Brands.Core.csproj"
+            "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj": {
+              "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj"
             },
-            "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Brands.DB\\Brands.DB.csproj": {
-              "projectPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Brands.DB\\Brands.DB.csproj"
+            "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
+              "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj"
             },
-            "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Products.Core\\Products.Core.csproj": {
-              "projectPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Products.Core\\Products.Core.csproj"
+            "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Products.Core\\Products.Core.csproj": {
+              "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Products.Core\\Products.Core.csproj"
             },
-            "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Products.DB\\Products.DB.csproj": {
-              "projectPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Products.DB\\Products.DB.csproj"
+            "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Products.DB\\Products.DB.csproj": {
+              "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Products.DB\\Products.DB.csproj"
             }
           }
         }

@@ -2812,11 +2812,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Products.Core\\Products.Core.csproj",
+      "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Products.Core\\Products.Core.csproj",
       "projectName": "Products.Core",
-      "projectPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Products.Core\\Products.Core.csproj",
+      "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Products.Core\\Products.Core.csproj",
       "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Products.Core\\obj\\",
+      "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Products.Core\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -2834,8 +2834,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Products.DB\\Products.DB.csproj": {
-              "projectPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Products.DB\\Products.DB.csproj"
+            "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Products.DB\\Products.DB.csproj": {
+              "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Products.DB\\Products.DB.csproj"
             }
           }
         }

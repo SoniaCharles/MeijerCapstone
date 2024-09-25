@@ -4112,11 +4112,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Brands.DB\\Brands.DB.csproj",
+      "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj",
       "projectName": "Brands.DB",
-      "projectPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Brands.DB\\Brands.DB.csproj",
+      "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj",
       "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\CSE498\\source\\repos\\Meijer_MSU_WebApi\\Brands.DB\\obj\\",
+      "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.DB\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",

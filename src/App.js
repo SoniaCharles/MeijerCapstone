@@ -46,7 +46,10 @@ import MeijerBeverage from './Meijer-Beverage'
 import SimplyGive from './SimplyGive'; 
 import AllDepartments from './AllDepartments';
 import meijer_logo from "./assets/meijer_logo.png"
+// Login pages 
 import Login from './Login';
+import SignInOverlay from './SignInOverlay';
+import CreateAccount from './CreateAccount';
 
 
 function App() {
@@ -67,8 +70,8 @@ function App() {
             <div className="dropdown">
               <i className="fas fa-user"></i> 
                 <span>
-                  <Link to="/Login" class="link">
-                    Sign In
+                  <Link to="/SignInOverlay" class="link" >
+                    Sign Up
                   </Link>
                 </span>
               <i className="fas fa-chevron-down"></i> 
@@ -106,7 +109,9 @@ function App() {
         <div class="promotion">join our <b>mPerks program</b> and earn exclusive rewards</div>
         <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
+            <Route path="/Login" element={<Login />} />
+            <Route path="/SignInOverlay" element={<SignInOverlay />} />
+            <Route path="/CreateAccount" element={<CreateAccount />} />
             <Route path="/AllDepartments" element={<AllDepartments />} />
             {/* Purple Cow */}
             <Route path="/PurpleCow" element={<PurpleCow />} />

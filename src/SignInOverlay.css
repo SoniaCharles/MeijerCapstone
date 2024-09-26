@@ -66,5 +66,9 @@
     background-color: #0072ce;
 }
 
+.create-account:hover, .login:hover {
+    background-color:  #dd1321;
+}
+
 
 

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; 
 import './Login.css'; 
 
+
+
 function Login() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -10,22 +12,37 @@ function Login() {
     const navigate = useNavigate(); 
 
     // Simulated login function
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
-
+    
         if (!username || !password) {
             setError('Please enter both username and password.');
             return;
         }
-
-        
-        if (username === 'capstone' && password === 'teammeijer') {
-            alert('Login successful! Username: ' + username);
-            navigate('/'); // Redirect to home page
-        } else {
-            setError('Invalid username or password');
+    
+        try {
+            const response = await fetch('/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, password }),
+            });
+    
+            const data = await response.json();
+    
+            if (data.success) {
+                alert('Login successful! Username: ' + username);
+                navigate('/');  // Redirect to home page on successful login
+            } else {
+                setError(data.message);  // Show the error message returned from the server
+            }
+        } catch (err) {
+            console.error('Error during login:', err);
+            setError('An error occurred during login.');
         }
     };
+    
 
     return (
         <div className="login-container">

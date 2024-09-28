@@ -10,5 +10,7 @@ namespace Products.Core
         Product CreateProduct(Product product);
         void DeleteProduct(Product product);
         Product EditProduct(Product product);
+
+       
     }
 }

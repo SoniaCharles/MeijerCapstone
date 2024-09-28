@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "+XpXdSBID1M=",
+  "dgSpecHash": "Akd3eS4cpIY=",
   "success": true,
-  "projectFilePath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
+  "projectFilePath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository_9_28\\teammeijercapstone24\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\CSE498\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\CSE498\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",

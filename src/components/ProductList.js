@@ -13,9 +13,19 @@ export default () => {
     }, []);
 
 
+    const flexboxStyle = {
+        marginBottom: '24px',
+        flex: '0 0 25%',
+        mexWidth: '25%',
+
+    };
+
+    
+
+
 
     return products.map(e => 
-        <div>
+        <div style={flexboxStyle}>
             <ListRow product={e} />
         </div>
         );
@@ -25,17 +35,37 @@ export default () => {
 }
 
 const ListRow = ({ product }) => {
-    return <div>
-        <Row>
 
-            <Col>{product.brand}</Col>
-            <Col>{product.item_name}</Col>
-            <Col>{product.upc}</Col>
-            <Col>{product.retail_price}</Col>
-            <Col>{product.description}</Col>
-            <Col>{product.img_url}</Col>
-            <img src={product.img_url} alt="product image" />
-        </Row>
-        <hr />
+    const divStyle = {
+        height: '100%',
+        width: '100%',
+        borderRadius: '4px',
+        boxShadow: '0 0 6px 0 rgba(70, 72, 82, 0.2)',
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        backgroundColor: '#fff',
+    };
+    const nameStyle = {
+        color: '#2a2e30',
+        font: 'Source Sans Pro',
+        fontSize: '14px',
+        fontWeight: '400',
+        letterSpacing: '.16px',
+        lineHeight: '18px',
+        marginBottom: '0',
+    };
+
+    const imageStyle = {
+        height: '160px',
+        width: '160px'
+    };
+    return <div style={divStyle}>
+        <img src={product.img_URL} height='160px' width='160px' alt={product.item} />
+        <h2 style={nameStyle}>{product.item}</h2>
+        <h3>${product.retail_Price}</h3>
+        
+        
     </div>
 }

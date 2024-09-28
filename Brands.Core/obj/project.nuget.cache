@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "J2GAE4UpqJ8=",
+  "dgSpecHash": "GExY+6P42jA=",
   "success": true,
-  "projectFilePath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
+  "projectFilePath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository_9_28\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\CSE498\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\CSE498\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",

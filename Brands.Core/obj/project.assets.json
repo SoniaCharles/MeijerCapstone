@@ -2773,11 +2773,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
+      "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository_9_28\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
       "projectName": "Brands.Core",
-      "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
+      "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository_9_28\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
       "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.Core\\obj\\",
+      "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository_9_28\\teammeijercapstone24\\Brands.Core\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -2795,8 +2795,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
-              "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj"
+            "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository_9_28\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
+              "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repository_9_28\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj"
             }
           }
         }

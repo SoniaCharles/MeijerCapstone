@@ -1,0 +1,46 @@
+.product-tile{
+    height: '400px';
+    width: '0px';
+    border-radius: '4px';
+    box-shadow: '0 0 6px 0 rgba(70, 72, 82, 0.2)';
+    position: 'relative';
+    display: 'flex';
+    flex-direction: 'column';
+    justify-content: 'space-between';
+    background-color: '#fff';
+    margin:'auto';
+    text-align: 'center';
+    align-items: 'center';
+
+};
+.product-name {
+    color: '#2a2e30';
+    font: 'Source Sans Pro';
+    font-size: '14px';
+    font-weight: '400';
+    letter-spacing: '.16px';
+    line-height: '18px';
+    margin-bottom: '0';
+    color: 'white';
+};
+
+.product-image {
+    height: '160px';
+    width: '160px';
+    position: 'relative'; 
+};
+.product-price {
+    position: 'relative';
+    color: white;
+}
+.add-cart-btn {
+    display: 'flex';
+    align-items: 'right';
+    width: '90%';
+};
+
+.product-grid {
+    margin-bottom: '24px';
+    flex: '0 0 25%';
+    max-width: '25%';
+};    

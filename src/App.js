@@ -60,7 +60,7 @@ function App() {
           </Link>
           <div className="search-bar">
             <input type="text" placeholder="Search" />
-            <button type="submit" className="search-btn">
+            <button type="submit" title='why' className="search-btn" >
               <i className="fas fa-search"></i>
             </button>
           </div>

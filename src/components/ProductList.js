@@ -3,6 +3,8 @@ import React from 'react';
 import { useDispatch, useSelector } from "react-redux";
 import { GetProducts } from '../services/products';
 import { Row, Col } from 'react-bootstrap';
+import AddToCartButton from './AddToCartButton';
+import './ProductList.css';
 
 export default () => {
     const dispatch = useDispatch();
@@ -16,7 +18,8 @@ export default () => {
     const flexboxStyle = {
         marginBottom: '24px',
         flex: '0 0 25%',
-        mexWidth: '25%',
+        maxWidth: '25%',
+
 
     };
 
@@ -37,8 +40,8 @@ export default () => {
 const ListRow = ({ product }) => {
 
     const divStyle = {
-        height: '100%',
-        width: '100%',
+        height: '400px',
+        width: '87%',
         borderRadius: '4px',
         boxShadow: '0 0 6px 0 rgba(70, 72, 82, 0.2)',
         position: 'relative',
@@ -46,6 +49,10 @@ const ListRow = ({ product }) => {
         flexDirection: 'column',
         justifyContent: 'space-between',
         backgroundColor: '#fff',
+        margin:'auto',
+        textAlign: 'center',
+        alignItems: 'center',
+    
     };
     const nameStyle = {
         color: '#2a2e30',
@@ -59,10 +66,27 @@ const ListRow = ({ product }) => {
 
     const imageStyle = {
         height: '160px',
-        width: '160px'
+        width: '160px',
+        position: 'relative',
+        
+       
     };
+    const priceStyle = {
+        position: 'relative',
+
+    }
+    const buttonBox = {
+        display: 'flex',
+        alignItems: 'flex-start',
+        width: '100%',
+    };
+
     return <div style={divStyle}>
-        <img src={product.img_URL} height='160px' width='160px' alt={product.item} />
+        <img src={product.img_URL} style={imageStyle} alt={product.item} />
+        <div style={buttonBox}>
+            <AddToCartButton />
+        </div>
+        
         <h2 style={nameStyle}>{product.item}</h2>
         <h3>${product.retail_Price}</h3>
         

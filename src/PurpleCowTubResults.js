@@ -19,7 +19,9 @@ function PurpleCowTubResults() {
         display: 'flex',
         flexWrap: 'wrap',
         marginLeft: '-12px',
-        marginRight: '-12px'
+        marginRight: '-12px',
+        left: '120px'
+
     };
     return (
         <div>
@@ -40,9 +42,9 @@ function PurpleCowTubResults() {
                     <ProductList />
                 </Provider>  
             </div>
-            
+
         </div>
-    ); 
+    );
 }
 
 export default PurpleCowTubResults; 

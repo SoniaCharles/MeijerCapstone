@@ -65,7 +65,7 @@ namespace Products.Core
                                 Img_URL = b.Img_URL,
                                 Product_Category = b.Product_Category,
                                 BrandID = Convert.ToInt32(b.BrandID),
-                            }).Take(5).ToList();
+                            }).Take(40).ToList();
         }
 
         

@@ -73,6 +73,7 @@ const ListRow = ({ product }) => {
     };
     const priceStyle = {
         position: 'relative',
+        marginRight: 'auto',
 
     }
     const buttonBox = {

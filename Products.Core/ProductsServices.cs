@@ -1,4 +1,5 @@
-﻿using Products.DB;
+﻿using Microsoft.EntityFrameworkCore;
+using Products.DB;
 
 namespace Products.Core
 {
@@ -52,19 +53,20 @@ namespace Products.Core
         public List<Product> GetProducts()
         {
             return _context.Products
+                            .AsNoTracking()                            
                             .Where(b => b.Brand == "Purple Cow")
                             .Where(b => b.Product_Category == "Tubs")
                             .Select(b => new Product
                             {
-                                Product_Index = Convert.ToInt32(b.Product_Index),
-                                Brand = b.Brand,
+                                //Product_Index = Convert.ToInt32(b.Product_Index),
+                                //Brand = b.Brand,
                                 Item = b.Item,
-                                UPC = Convert.ToInt64(b.UPC),
+                                //UPC = Convert.ToInt64(b.UPC),
                                 Retail_Price = Convert.ToDouble(b.Retail_Price),
-                                Description = b.Description,
+                                //Description = b.Description,
                                 Img_URL = b.Img_URL,
-                                Product_Category = b.Product_Category,
-                                BrandID = Convert.ToInt32(b.BrandID),
+                                //Product_Category = b.Product_Category,
+                                //BrandID = Convert.ToInt32(b.BrandID),
                             }).Take(40).ToList();
         }
 

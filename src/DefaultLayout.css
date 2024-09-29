@@ -1,0 +1,159 @@
+.App {
+  text-align: center;
+  background-color: #ffffff; 
+  min-height: 100vh;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+.App-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: #ffffff; 
+  color: white;
+}
+
+.Navigator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  background-color: #0c60a5; 
+  color: white;
+}
+
+.App-header a img {
+  margin: 4 auto; 
+  margin-left: 5px;
+}
+
+.Navigator ul li i {
+  margin-right: 10px; 
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+nav ul li {
+  margin-left: 40px;
+  margin: 0px; 
+  align-items: center;
+}
+
+nav ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  font-family:Arial, Helvetica, sans-serif;
+  padding: 12px 20px; 
+}
+
+nav ul li a:hover {
+  background-color: #0d4d96; 
+  border-radius: 8px; 
+  transition: background-color 0.3s ease, color 0.3s ease; 
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d1d1;
+  border-radius: 30px;
+  background-color: #edf2f2;
+  padding: 4px 15px;
+  width: 525px;
+  height: 30px; 
+  margin: 0 auto;
+  margin-left: 35px; 
+}
+
+.search-bar input {
+  border: none;
+  background-color: transparent;
+  font-size: 15px;
+  padding: 2px;
+  width: 100%;
+  outline: none;
+  color: #7a7a7a;
+}
+
+.search-bar .search-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: right
+}
+
+.search-bar .search-btn i {
+  color: #0a54a3; 
+  font-size: 18px;
+}
+
+.search-bar input::placeholder {
+  color: #7a7a7a;
+}
+
+.search-bar input:focus {
+  outline: none;
+}
+
+.search-bar input:focus {
+  border: none;
+  outline: none;
+}
+
+.search-bar:focus-within {
+  border: 1px solid #007bff; 
+}
+
+.dropdowns {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+}
+
+.dropdown {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  padding: 10px 5px;
+  background-color: #ffffff;
+  border-radius: 5px;
+}
+
+.dropdown i {
+  font-size: 14px;
+  color: #0a54a3;
+}
+
+.dropdown span {
+  font-size: 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #151414;
+}
+
+.dropdown:hover {
+  background-color: #f0f0f0;
+  border-radius: 5px;
+}
+
+h1 {
+  color: #db232d; 
+}
+
+.promotion {
+  background-color: #EBF4F8;
+  padding: 10px 0;
+  text-align: center;
+}
+

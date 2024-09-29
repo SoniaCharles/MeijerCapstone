@@ -50,112 +50,192 @@ import meijer_logo from "./assets/meijer_logo.png"
 import Login from './Login';
 import SignInOverlay from './SignInOverlay';
 import CreateAccount from './CreateAccount';
-
+// navigation pages
+import DefaultLayout from './DefaultLayout';
+import AuthLayout from './AuthLayout';
 
 function App() {
   return (
     <Router>
-      <div className="App">
-        <header className="App-header">
-          <Link to="/">
-            <img src={meijer_logo} style={{ width: '100px', height: 'auto' }} className="App-logo" alt="meijer_logo" />
-          </Link>
-          <div className="search-bar">
-            <input type="text" placeholder="Search" />
-            <button type="submit" className="search-btn">
-              <i className="fas fa-search"></i>
-            </button>
-          </div>
-          <div className="dropdowns">
-            <div className="dropdown">
-              <i className="fas fa-user"></i> 
-                <span>
-                  <Link to="/SignInOverlay" class="link" >
-                    Sign Up
-                  </Link>
-                </span>
-              <i className="fas fa-chevron-down"></i> 
-            </div>
-            <div className="dropdown">
-              <i className="fas fa-shopping-bag"></i> 
-                <span>Pickup</span>
-              <i className="fas fa-chevron-down"></i> 
-            </div>
-            <div className="dropdown">
-              <i className="fas fa-shopping-cart"></i> 
-                <span>Cart</span>
-              <i className="fas fa-chevron-down"></i> 
-            </div>
-          </div>
-        </header>
-        <header className="Navigator">
-          <nav>
-            <ul>
-              <li>         
-                <Link to="/AllDepartments">
-                  <i class="fa-solid fa-list"></i>
-                  All Departments
-                </Link>
-              </li>
-              <li><Link to="/PurpleCow">Purple Cow</Link></li>
-              <li><Link to="/Fresh">Fresh</Link></li>
-              <li><Link to="/TrueGoodness">True Goodness</Link></li>
-              <li><Link to="/Frederiks">Frederiks</Link></li>
-              <li><Link to="/MeijerBrand">Meijer Brand</Link></li>
-              <li><Link to="/SimplyGive">Simply Give</Link></li>
-            </ul>
-          </nav>
-        </header>
-        <div class="promotion">join our <b>mPerks program</b> and earn exclusive rewards</div>
-        <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/Login" element={<Login />} />
-            <Route path="/SignInOverlay" element={<SignInOverlay />} />
-            <Route path="/CreateAccount" element={<CreateAccount />} />
-            <Route path="/AllDepartments" element={<AllDepartments />} />
-            {/* Purple Cow */}
-            <Route path="/PurpleCow" element={<PurpleCow />} />
-            <Route path="/PurpleCowTubResults" element={<PurpleCowTubResults />} />
-            <Route path="/PurpleCowCupResults" element={<PurpleCowCupResults />} />
-            <Route path="/PurpleCowBarResults" element={<PurpleCowBarResults />} />
-            <Route path="/PurpleCowConesResults" element={<PurpleCowConesResults />} />
-            <Route path="/PurpleCowLimitedResults" element={<PurpleCowLimitedResults />} />
-            {/* Fresh */}
-            <Route path="/Fresh" element={<Fresh />} />
-            <Route path="/Fresh-Deli" element={<FreshDeli />} />
-            <Route path="/Fresh-Bakery" element={<FreshBakery />} />
-            <Route path="/Fresh-Snacks" element={<FreshSnacks />} />
-            <Route path="/Fresh-Produce" element={<FreshProduce />} />
-            <Route path="/Fresh-Meat" element={<FreshMeat />} />
-            {/* True Goodness */}
-            <Route path="/TrueGoodness" element={<TrueGoodness />} />
-            <Route path="/TrueGoodnessDairy" element={<TrueGoodnessDairy />} />
-            <Route path="/TrueGoodnessProduce" element={<TrueGoodnessProduce />} />
-            <Route path="/TrueGoodnessSnacks" element={<TrueGoodnessSnacks />} />
-            <Route path="/TrueGoodnessFrozen" element={<TrueGoodnessFrozen />} />
-            <Route path="/TrueGoodnessPantry" element={<TrueGoodnessPantry />} />
-            <Route path="/TrueGoodnessPet" element={<TrueGoodnessPet />} />
-            {/* Frederik's */}
-            <Route path="/Frederiks" element={<Frederiks />} />
-            <Route path="/Frederiks-Deli" element={<FrederiksDeli />} />
-            <Route path="/Frederiks-Bakery" element={<FrederiksBakery />} />
-            <Route path="/Frederiks-Pantry" element={<FrederiksPantry />} />
-            <Route path="/Frederiks-Frozen" element={<FrederiksFrozen />} />
-            <Route path="/Frederiks-Meat" element={<FrederiksMeat />} />
-            <Route path="/Frederiks-Seafood" element={<FrederiksSeafood />} />
-            <Route path="/Frederiks-Dairy" element={<FrederiksDairy />} />
-            <Route path="/Frederiks-Beverage" element={<FrederiksBeverage />} />
-            <Route path="/Frederiks-Candy" element={<FrederiksCandy />} />
-            {/* Meijer Brand */}
-            <Route path="/MeijerBrand" element={<MeijerBrand />} />
-            <Route path="/Meijer-Pantry" element={<MeijerPantry />} />
-            <Route path="/Meijer-Dairy" element={<MeijerDairy />} />
-            <Route path="/Meijer-Snacks" element={<MeijerSnacks />} />
-            <Route path="/Meijer-Frozen" element={<MeijerFrozen />} />
-            <Route path="/Meijer-Beverage" element={<MeijerBeverage />} />
-            <Route path="/SimplyGive" element={<SimplyGive />} />
-        </Routes>
-      </div>
+      <Routes>
+        {/* DefaultLayout for pages with header and navigation */}
+        <Route 
+          path="/" 
+          element={<DefaultLayout><Home /></DefaultLayout>} 
+        />
+        <Route 
+          path="/AllDepartments" 
+          element={<DefaultLayout><AllDepartments /></DefaultLayout>} 
+        />
+
+        {/* Purple Cow Routes */}
+        <Route 
+          path="/PurpleCow" 
+          element={<DefaultLayout><PurpleCow /></DefaultLayout>} 
+        />
+        <Route 
+          path="/PurpleCowTubResults" 
+          element={<DefaultLayout><PurpleCowTubResults /></DefaultLayout>} 
+        />
+        <Route 
+          path="/PurpleCowCupResults" 
+          element={<DefaultLayout><PurpleCowCupResults /></DefaultLayout>} 
+        />
+        <Route 
+          path="/PurpleCowBarResults" 
+          element={<DefaultLayout><PurpleCowBarResults /></DefaultLayout>} 
+        />
+        <Route 
+          path="/PurpleCowConesResults" 
+          element={<DefaultLayout><PurpleCowConesResults /></DefaultLayout>} 
+        />
+        <Route 
+          path="/PurpleCowLimitedResults" 
+          element={<DefaultLayout><PurpleCowLimitedResults /></DefaultLayout>} 
+        />
+
+        {/* Fresh Routes */}
+        <Route 
+          path="/Fresh" 
+          element={<DefaultLayout><Fresh /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Fresh-Deli" 
+          element={<DefaultLayout><FreshDeli /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Fresh-Bakery" 
+          element={<DefaultLayout><FreshBakery /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Fresh-Snacks" 
+          element={<DefaultLayout><FreshSnacks /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Fresh-Produce" 
+          element={<DefaultLayout><FreshProduce /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Fresh-Meat" 
+          element={<DefaultLayout><FreshMeat /></DefaultLayout>} 
+        />
+
+        {/* True Goodness Routes */}
+        <Route 
+          path="/TrueGoodness" 
+          element={<DefaultLayout><TrueGoodness /></DefaultLayout>} 
+        />
+        <Route 
+          path="/TrueGoodnessDairy" 
+          element={<DefaultLayout><TrueGoodnessDairy /></DefaultLayout>} 
+        />
+        <Route 
+          path="/TrueGoodnessFrozen" 
+          element={<DefaultLayout><TrueGoodnessFrozen /></DefaultLayout>} 
+        />
+        <Route 
+          path="/TrueGoodnessPantry" 
+          element={<DefaultLayout><TrueGoodnessPantry /></DefaultLayout>} 
+        />
+        <Route 
+          path="/TrueGoodnessProduce" 
+          element={<DefaultLayout><TrueGoodnessProduce /></DefaultLayout>} 
+        />
+        <Route 
+          path="/TrueGoodnessSnacks" 
+          element={<DefaultLayout><TrueGoodnessSnacks /></DefaultLayout>} 
+        />
+        <Route 
+          path="/TrueGoodnessPet" 
+          element={<DefaultLayout><TrueGoodnessPet /></DefaultLayout>} 
+        />
+
+        {/* Frederik's Routes */}
+        <Route 
+          path="/Frederiks" 
+          element={<DefaultLayout><Frederiks /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Frederiks-Deli" 
+          element={<DefaultLayout><FrederiksDeli /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Frederiks-Bakery" 
+          element={<DefaultLayout><FrederiksBakery /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Frederiks-Pantry" 
+          element={<DefaultLayout><FrederiksPantry /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Frederiks-Frozen" 
+          element={<DefaultLayout><FrederiksFrozen /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Frederiks-Meat" 
+          element={<DefaultLayout><FrederiksMeat /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Frederiks-Seafood" 
+          element={<DefaultLayout><FrederiksSeafood /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Frederiks-Dairy" 
+          element={<DefaultLayout><FrederiksDairy /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Frederiks-Beverage" 
+          element={<DefaultLayout><FrederiksBeverage /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Frederiks-Candy" 
+          element={<DefaultLayout><FrederiksCandy /></DefaultLayout>} 
+        />
+
+        {/* Meijer Brand Routes */}
+        <Route 
+          path="/MeijerBrand" 
+          element={<DefaultLayout><MeijerBrand /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Meijer-Pantry" 
+          element={<DefaultLayout><MeijerPantry /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Meijer-Dairy" 
+          element={<DefaultLayout><MeijerDairy /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Meijer-Snacks" 
+          element={<DefaultLayout><MeijerSnacks /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Meijer-Frozen" 
+          element={<DefaultLayout><MeijerFrozen /></DefaultLayout>} 
+        />
+        <Route 
+          path="/Meijer-Beverage" 
+          element={<DefaultLayout><MeijerBeverage /></DefaultLayout>} 
+        />
+        <Route 
+          path="/SimplyGive" 
+          element={<DefaultLayout><SimplyGive /></DefaultLayout>} 
+        />
+
+        {/* AuthLayout for login-related pages */}
+        <Route 
+          path="/Login" 
+          element={<AuthLayout><Login /></AuthLayout>} 
+        />
+        <Route 
+          path="/SignInOverlay" 
+          element={<AuthLayout><SignInOverlay /></AuthLayout>} 
+        />
+        <Route 
+          path="/CreateAccount" 
+          element={<AuthLayout><CreateAccount /></AuthLayout>} 
+        />
+      </Routes>
     </Router>
   );
 }

@@ -6,7 +6,6 @@
     box-sizing: border-box;
     text-align: center;
     background-color: #EBF4F8;
-    border: 2px solid #DB232D;
     border-radius: 20px;
 }
 
@@ -99,3 +98,7 @@
     text-decoration: underline;
 }
 
+.rewards-link {
+    text-decoration: none;
+    color: white;
+}

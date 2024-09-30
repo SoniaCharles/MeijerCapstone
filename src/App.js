@@ -3,6 +3,7 @@ import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import Home from './Home'
+import MPerks from './mPerks'
 // Purple Cow
 import PurpleCow from './PurpleCow'
 import PurpleCowTubResults from './PurpleCowTubResults';
@@ -66,6 +67,11 @@ function App() {
         <Route 
           path="/AllDepartments" 
           element={<DefaultLayout><AllDepartments /></DefaultLayout>} 
+        />
+
+        <Route 
+          path="/mPerks" 
+          element={<DefaultLayout><MPerks /></DefaultLayout>} 
         />
 
         {/* Purple Cow Routes */}

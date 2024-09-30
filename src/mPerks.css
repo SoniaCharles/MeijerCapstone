@@ -1,0 +1,106 @@
+.mperks-about-banner {
+    width: 75%;
+    background-color: #0C60A5;
+    margin: 0 auto;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    box-sizing: border-box;
+    padding: 10px 40px;
+    margin-top: 20px;
+}
+
+.mperks-about-link {
+    font-weight: bold;
+}
+
+.mperks-about-link:hover {
+    text-decoration: underline;
+}
+
+.mperks-shopping {
+    width: 85%;
+    margin: 0 auto;
+    background-color: #0C60A5;
+    border-radius: 20px;
+    box-sizing: border-box;
+    margin-top: 40px;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.simply-give-link {
+    text-decoration: none;
+    color: white;
+}
+
+.order-history-button {
+    background-color: white;
+    color:#0C60A5;
+    display: inline-block;
+    border-radius: 20px;
+}
+
+.shopping-status {
+    margin: 0;
+    padding: 0;
+    margin-bottom: 20px;
+    font-size: 32px;
+    font-style: italic;
+}
+
+.oh-text {
+    margin: 0;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.point-count {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 0;
+    margin-top: 10px;
+}
+
+.points {
+    text-align: end;
+}
+
+.rewards-nav {
+    width: 85%;
+    margin: 0 auto;
+    border-bottom: 1px solid black;
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+.star-image {
+    width: 30%;
+}
+
+.badges {
+    width: 75%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.badge-header {
+    font-size: 28px;
+    font-weight: bold;
+    padding-top: 50px;
+    padding-left: 40px;
+}
+
+.badges-earned {
+    display: flex;
+    justify-content: space-between;
+}
+
+.badge {
+    width: 20%;
+}

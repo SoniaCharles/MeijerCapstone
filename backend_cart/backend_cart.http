@@ -1,0 +1,6 @@
+@backend_cart_HostAddress = http://localhost:5105
+
+GET {{backend_cart_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

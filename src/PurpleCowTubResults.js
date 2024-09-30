@@ -39,7 +39,7 @@ function PurpleCowTubResults() {
             <h1>Results for Purple Cow Tubs</h1>
             <div style={imageGrid}>
                 <Provider store={store}>
-                    <ProductList />
+                    <ProductList brand="Purple Cow" category="Tubs" />
                 </Provider>  
             </div>
 

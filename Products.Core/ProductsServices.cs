@@ -50,12 +50,12 @@ namespace Products.Core
 
        
 
-        public List<Product> GetProducts()
+        public List<Product> GetProducts(string brand, string category)
         {
             return _context.Products
                             .AsNoTracking()                            
-                            .Where(b => b.Brand == "Purple Cow")
-                            .Where(b => b.Product_Category == "Tubs")
+                            .Where(b => b.Brand == brand)
+                            .Where(b => b.Product_Category == category)
                             .Select(b => new Product
                             {
                                 //Product_Index = Convert.ToInt32(b.Product_Index),

@@ -20,9 +20,9 @@ namespace Meijer_MSU_WebApi.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetProducts()
+        public IActionResult GetProducts(string brand, string category)
         {
-            return Ok(_productsServices.GetProducts());
+            return Ok(_productsServices.GetProducts(brand, category));
         }
 
     

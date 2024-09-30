@@ -6,12 +6,12 @@ import { Row, Col } from 'react-bootstrap';
 import AddToCartButton from './AddToCartButton';
 import './ProductList.css';
 
-export default () => {
+export default (props) => {
     const dispatch = useDispatch();
     const products = useSelector(state => state.productsReducer.products);
 
     useEffect(() => {
-        GetProducts(dispatch);
+        GetProducts(dispatch, props.brand, props.category);
     }, []);
 
 
@@ -23,17 +23,11 @@ export default () => {
 
     };
 
-    
-
-
-
     return products.map(e => 
         <div style={flexboxStyle}>
             <ListRow product={e} />
         </div>
-        );
-   
-    
+        );    
    
 }
 

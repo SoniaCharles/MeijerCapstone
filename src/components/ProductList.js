@@ -76,13 +76,28 @@ const ListRow = ({ product }) => {
         width: '100%',
     };
 
+    const words = product.item.split(/\s+/);
+    // console.log('not formatted: ', words);
+
+    for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+        if (word.length > 0) {
+            // Capitalize the first letter, make the rest lowercase
+            words[i] = word[0].toUpperCase() + word.slice(1).toLowerCase();
+        }
+    }
+
+    // Join the words back into a single string
+    const formatted_item = words.join(' ');
+    // console.log('formatted: ', formatted_item);
+
     return <div style={divStyle}>
         <img src={product.img_URL} style={imageStyle} alt={product.item} />
         <div style={buttonBox}>
             <AddToCartButton />
         </div>
-        
-        <h2 style={nameStyle}>{product.item}</h2>
+         
+        <h2 style={nameStyle}>{formatted_item}</h2>
         <h3>${product.retail_Price}</h3>
         
         

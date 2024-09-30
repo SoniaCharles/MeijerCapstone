@@ -6,7 +6,6 @@ const axiosInstance = axios.create({
 })
 
 export const GetProducts = async (dispatch, brand, category) => {
-    console.log(typeof brand,typeof category);
     try {
         // api call
         const { data } = await axiosInstance.get('/', {

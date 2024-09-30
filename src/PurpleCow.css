@@ -60,3 +60,18 @@
     height: auto;
 }
 
+.product-grid {
+    flex: '0 0 75%';
+    max-width: '75%';
+    padding-left: '12px';
+    padding-right: '12px';
+    position: 'relative';
+    width: '100%';
+    box-sizing: 'border-box';
+    display: 'flex';
+    flex-wrap: 'wrap';
+    margin-left: '-12px';
+    margin-right: '-12px';
+    left: '170px';
+}
+

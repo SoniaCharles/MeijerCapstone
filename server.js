@@ -22,30 +22,24 @@ const sqlConfig = {
 };
 
 
-app.post('/login', async (req, res) => {
-  const { username, password } = req.body;
+// Add this new route to handle account creation
+app.post('/create-account', async (req, res) => {
+  const { firstName, lastName, email, phoneNumber, password } = req.body;
 
   try {
- 
-    let pool = await sql.connect(sqlConfig);
+      let pool = await sql.connect(sqlConfig);
+      await pool.request()
+          .input('firstName', sql.NVarChar(50), firstName)
+          .input('lastName', sql.NVarChar(50), lastName)
+          .input('email', sql.NVarChar(50), email)
+          .input('phoneNumber', sql.NVarChar(15), phoneNumber) // Adjust size based on your database
+          .input('password', sql.NVarChar(50), password) // Ensure to hash the password in production
+          .query('INSERT INTO Customers (FirstName, LastName, Email, Phone1, Password) VALUES (@firstName, @lastName, @email, @phoneNumber, @password)');
 
- 
-    let result = await pool.request()
-      .input('username', sql.NVarChar(50), username)  // Email (nvarchar(50))
-      .input('password', sql.NVarChar(50), password)  // Password (nvarchar(50))
-      .query('SELECT * FROM Customers WHERE Email = @username AND Password = @password');
-
-    if (result.recordset.length > 0) {
-      
-      res.json({ success: true, message: 'Login successful!' });
-    } else {
-     
-      res.status(401).json({ success: false, message: 'Invalid username or password' });
-    }
-
+      res.json({ success: true, message: 'Account created successfully!' });
   } catch (err) {
-    console.error('SQL error:', err);
-    res.status(500).json({ success: false, message: 'Server error' });
+      console.error('SQL error:', err);
+      res.status(500).json({ success: false, message: 'Server error' });
   }
 });
 

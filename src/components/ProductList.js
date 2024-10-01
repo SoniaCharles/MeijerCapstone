@@ -34,8 +34,8 @@ export default (props) => {
 const ListRow = ({ product }) => {
 
     const divStyle = {
-        height: '400px',
-        width: '87%',
+        height: '500px',
+        width: '85%',
         borderRadius: '4px',
         boxShadow: '0 0 6px 0 rgba(70, 72, 82, 0.2)',
         position: 'relative',
@@ -44,8 +44,6 @@ const ListRow = ({ product }) => {
         justifyContent: 'space-between',
         backgroundColor: '#fff',
         margin:'auto',
-        textAlign: 'center',
-        alignItems: 'center',
     
     };
     const nameStyle = {
@@ -56,7 +54,12 @@ const ListRow = ({ product }) => {
         letterSpacing: '.16px',
         lineHeight: '18px',
         marginBottom: '0',
+        marginLeft: '15px',
+        marginRight: '15px',
     };
+    const imageDiv = {
+        justifyContent: 'center'
+    }
 
     const imageStyle = {
         height: '160px',
@@ -65,16 +68,20 @@ const ListRow = ({ product }) => {
         
        
     };
-    const priceStyle = {
-        position: 'relative',
-        marginRight: 'auto',
-
-    }
+    const priceDiv = {
+        textAlign: 'left',
+        
+    };
+    
     const buttonBox = {
         display: 'flex',
-        alignItems: 'flex-start',
         width: '100%',
     };
+    const inStockStyle = {
+        fontSize: '3',
+        marginTop: '0'
+    };
+
 
     const words = product.item.split(/\s+/);
     // console.log('not formatted: ', words);
@@ -92,13 +99,24 @@ const ListRow = ({ product }) => {
     // console.log('formatted: ', formatted_item);
 
     return <div style={divStyle}>
-        <img src={product.img_URL} style={imageStyle} alt={product.item} />
+        <div style={imageDiv}>
+            <img src={product.img_URL} style={imageStyle} alt={product.item} />
+        </div>
+        
         <div style={buttonBox}>
             <AddToCartButton />
         </div>
          
         <h2 style={nameStyle}>{formatted_item}</h2>
-        <h3>${product.retail_Price}</h3>
+        
+        <div style={priceDiv}>
+            <h3 style={{ marginLeft: '10px', marginBottom: '0px' }}>${product.retail_Price}</h3>
+        </div>
+       
+        
+        
+        <hr  style={{ width:"85%", color:"gray", size:"1", marginTop: "40px" }}></hr>
+        <p style={inStockStyle}>In Stock</p>
         
         
     </div>

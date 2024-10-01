@@ -2,7 +2,7 @@ import { ActionCreators } from '../app/productsReducer';
 import axios from 'axios'
 
 const axiosInstance = axios.create({
-    baseURL: 'https://localhost:44392/Products'
+    baseURL: 'http://localhost:5293/Products'
 })
 
 export const GetProducts = async (dispatch, brand, category) => {

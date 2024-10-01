@@ -20,7 +20,7 @@ function PurpleCowTubResults() {
         flexWrap: 'wrap',
         marginLeft: '-12px',
         marginRight: '-12px',
-        left: '170px'
+        left: '190px'
 
     };
     return (

@@ -37,11 +37,16 @@ function PurpleCowTubResults() {
                 <p>Tubs</p>
             </div>
             <h1>Results for Purple Cow Tubs</h1>
+<<<<<<< HEAD
             <div style={imageGrid}>
                 <Provider store={store}>
                     <ProductList brand="Purple Cow" category="Tubs" />
                 </Provider>  
             </div>
+=======
+            {/* < !-- add box here -- > */}
+
+>>>>>>> origin/main
 
         </div>
     );

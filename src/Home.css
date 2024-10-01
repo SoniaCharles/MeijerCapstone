@@ -1,0 +1,104 @@
+.brand-promo {
+    width: 65%;
+    margin: 0 auto;
+    margin-top: 60px;
+    padding: 20px 80px;
+    box-sizing: border-box;
+    text-align: center;
+    background-color: #EBF4F8;
+    border-radius: 20px;
+}
+
+.brand-promo-title {
+    font-size: 32px;
+    /* font-family: "Oswald", sans-serif; */
+    padding: 0;
+    margin: 0;
+}
+
+.brand-promo-about {
+    font-size: 18px;
+}
+
+.brand-link {
+    color: black;
+    text-decoration: none;
+}
+
+.brand-link:hover {
+    color:#DB232D;
+}
+
+.brand-all-categories {
+    display: flex;
+    justify-content: space-around;
+    width: 75%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    box-sizing: border-box;
+    color: black;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.brand-category {
+    /* background: #EAF2F7;
+    border-radius: 50%; */
+    flex: 1;
+    width: 20%;
+    aspect-ratio: 1/1;
+    box-sizing: border-box;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.brand-icon {
+    width: 80%;
+}
+
+.rewards-promo {
+    width: 65%;
+    margin: 0 auto;
+    margin-top: 60px;
+    padding: 10px 80px;
+    box-sizing: border-box;
+    text-align: center;
+    background-color: #0C60A5;
+    color: white;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.rewards-graphic {
+    padding-top: 5px;
+    align-self: center;
+    margin: 0;
+}
+
+.rewards-about {
+    padding: 0 20px;
+    box-sizing: border-box;
+    font-size: 18px;
+}
+
+.rewards-promo-title {
+    font-size: 32px;
+    padding-top: 20px;
+    margin: 0;
+}
+
+.learn-more {
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.rewards-link {
+    text-decoration: none;
+    color: white;
+}

@@ -1,4 +1,5 @@
 import './CreateAccount.css';
+<<<<<<< HEAD
 import { useState } from 'react';
 import React from 'react';
 
@@ -45,13 +46,26 @@ function CreateAccount() {
         <div className="login-container">
             <h2>Create Account</h2>
             <form onSubmit={handleSubmit}>
+=======
+import { Link } from 'react-router-dom';
+import React from 'react';
+
+function CreateAccount() {
+    return (
+        <div className="login-container">
+            <h2>Create Account</h2>
+            <form>
+>>>>>>> origin/main
                 <div className="input-group">
                     <label>First Name</label>
                     <input
                         type="text"
                         placeholder="First Name"
+<<<<<<< HEAD
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
+=======
+>>>>>>> origin/main
                         required
                     />
                 </div>
@@ -60,18 +74,26 @@ function CreateAccount() {
                     <input
                         type="text"
                         placeholder="Last Name"
+<<<<<<< HEAD
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
+=======
+>>>>>>> origin/main
                         required
                     />
                 </div>
                 <div className="input-group">
                     <label>Email</label>
                     <input
+<<<<<<< HEAD
                         type="email"
                         placeholder="Enter your email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+=======
+                        type="text"
+                        placeholder="Enter your email"
+>>>>>>> origin/main
                         required
                     />
                 </div>
@@ -80,8 +102,11 @@ function CreateAccount() {
                     <input
                         type="text"
                         placeholder="Enter your phone number"
+<<<<<<< HEAD
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
+=======
+>>>>>>> origin/main
                         required
                     />
                 </div>
@@ -90,8 +115,11 @@ function CreateAccount() {
                     <input
                         type="password"
                         placeholder="Enter your password"
+<<<<<<< HEAD
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+=======
+>>>>>>> origin/main
                         required
                     />
                 </div>
@@ -100,5 +128,10 @@ function CreateAccount() {
         </div>
     );
 }
+<<<<<<< HEAD
 
 export default CreateAccount;
+=======
+  
+export default CreateAccount;
+>>>>>>> origin/main

@@ -60,6 +60,7 @@
     height: auto;
 }
 
+<<<<<<< HEAD
 .product-grid {
     flex: '0 0 75%';
     max-width: '75%';
@@ -75,3 +76,8 @@
     left: '170px';
 }
 
+=======
+h1 {
+    text-align: center;
+}
+>>>>>>> origin/main

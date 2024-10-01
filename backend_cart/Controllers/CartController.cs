@@ -27,7 +27,7 @@ namespace backend_cart.Controllers
 
             var occurance = cart.Select(x => x.ProductIndex == product.ProductIndex).ToList();
             // No trace of the item in the list then add the product to cart. 
-            if (occurance.Count == 0)
+            if (occurance.Count == 0 || item == null)
             {
                 //Adding product to the cart
                 cart.Add(product);

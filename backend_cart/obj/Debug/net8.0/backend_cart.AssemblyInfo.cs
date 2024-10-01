@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("backend_cart")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+63bf28d953a5ca3099ec0b6776231a7f28d9b3c6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4626fc10c662c2249707d5174c2a40af08051fd2")]
 [assembly: System.Reflection.AssemblyProductAttribute("backend_cart")]
 [assembly: System.Reflection.AssemblyTitleAttribute("backend_cart")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

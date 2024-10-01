@@ -1,0 +1,104 @@
+import './CreateAccount.css';
+import { useState } from 'react';
+import React from 'react';
+
+function CreateAccount() {
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [email, setEmail] = useState('');
+    const [phoneNumber, setPhoneNumber] = useState('');
+    const [password, setPassword] = useState('');
+
+    const handleSubmit = async (event) => {
+        event.preventDefault(); // Prevent the default form submission
+
+        const userData = {
+            firstName,
+            lastName,
+            email,
+            phoneNumber,
+            password,
+        };
+
+        try {
+            const response = await fetch('/create-account', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(userData),
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                alert('Account created successfully!');
+            } else {
+                alert('Error creating account: ' + data.message);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Error creating account');
+        }
+    };
+
+    return (
+        <div className="login-container">
+            <h2>Create Account</h2>
+            <form onSubmit={handleSubmit}>
+                <div className="input-group">
+                    <label>First Name</label>
+                    <input
+                        type="text"
+                        placeholder="First Name"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        required
+                    />
+                </div>
+                <div className="input-group">
+                    <label>Last Name</label>
+                    <input
+                        type="text"
+                        placeholder="Last Name"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        required
+                    />
+                </div>
+                <div className="input-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                    />
+                </div>
+                <div className="input-group">
+                    <label>Phone Number</label>
+                    <input
+                        type="text"
+                        placeholder="Enter your phone number"
+                        value={phoneNumber}
+                        onChange={(e) => setPhoneNumber(e.target.value)}
+                        required
+                    />
+                </div>
+                <div className="input-group">
+                    <label>Set a password</label>
+                    <input
+                        type="password"
+                        placeholder="Enter your password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                    />
+                </div>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    );
+}
+
+export default CreateAccount;

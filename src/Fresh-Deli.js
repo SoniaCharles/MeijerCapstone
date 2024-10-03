@@ -1,6 +1,7 @@
 import './Fresh-Results.css';
 import { Link } from 'react-router-dom';
 import React from 'react';
+import ResultsPage from './components/ResultsPage';
 
 function FreshDeli() {
     return (
@@ -17,6 +18,7 @@ function FreshDeli() {
                 <p>Deli</p>
             </div>
             <h1>Shop Fresh Deli Products</h1>
+            <ResultsPage brand="Fresh From Meijer" category="Deli" />
         </div>
     );
 }

@@ -60,24 +60,35 @@
     height: auto;
 }
 
-<<<<<<< HEAD
-.product-grid {
-    flex: '0 0 75%';
-    max-width: '75%';
-    padding-left: '12px';
-    padding-right: '12px';
-    position: 'relative';
-    width: '100%';
-    box-sizing: 'border-box';
-    display: 'flex';
-    flex-wrap: 'wrap';
-    margin-left: '-12px';
-    margin-right: '-12px';
-    left: '170px';
+.row {
+    display: flex;
+    /* flex-wrap: wrap;
+    box-sizing: border-box; */
 }
 
-=======
+.product-grid {
+    flex: 0 0 75%;
+    position: relative;
+    padding: 10px; 
+    flex-wrap: wrap;
+    display: flex;
+    gap: 30px;  
+}
+
+.filters {
+    flex: 0 0 25%;
+    max-width: 25%;
+    padding-left:  12px;
+    padding-right: 12px;
+    position: sticky;
+    display: block;
+    text-align: left;
+    width: 160px;
+    margin-left: 0px;
+    top: 116px;
+
+}
+
 h1 {
     text-align: center;
 }
->>>>>>> origin/main

@@ -1,6 +1,7 @@
 import './PurpleCow.css'
 import { Link } from 'react-router-dom';
 import React from 'react';
+import ResultsPage from './components/ResultsPage';
 
 function PurpleCowLimitedResults() {
     return (   
@@ -17,6 +18,7 @@ function PurpleCowLimitedResults() {
                 <p>Limited Edition</p>
             </div>
             <h1>Results for Purple Cow Limited Edition Flavors</h1>
+            <ResultsPage brand="Purple Cow" category="Limited Edition" />
         </div>
     ); 
 }

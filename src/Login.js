@@ -1,10 +1,10 @@
 import React from 'react';
+import { useState, useNavigate } from 'react';
 import './Login.css'; 
 
 
 
 function Login() {
-<<<<<<< HEAD
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -44,8 +44,6 @@ function Login() {
     };
     
 
-=======
->>>>>>> origin/main
     return (
         <div className="login-container">
             <h2>Login</h2>

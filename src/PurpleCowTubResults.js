@@ -5,24 +5,10 @@ import store from './app/store';
 import { Provider } from 'react-redux';
 import PurpleCowList from './components/PurpleCowList';
 import ProductList from './components/ProductList';
+import ResultsPage from './components/ResultsPage';
 
 
 function PurpleCowTubResults() {
-    const imageGrid = {
-        flex: '0 0 75%',
-        maxWidth: '75%',
-        paddingLeft: '12px',
-        paddingRight: '12px',
-        position: 'relative',
-        width: '100%',
-        boxSizing: 'border-box',
-        display: 'flex',
-        flexWrap: 'wrap',
-        marginLeft: '-12px',
-        marginRight: '-12px',
-        left: '190px'
-
-    };
     return (
         <div>
             <div class="page-nav">
@@ -37,16 +23,13 @@ function PurpleCowTubResults() {
                 <p>Tubs</p>
             </div>
             <h1>Results for Purple Cow Tubs</h1>
-<<<<<<< HEAD
-            <div style={imageGrid}>
-                <Provider store={store}>
-                    <ProductList brand="Purple Cow" category="Tubs" />
-                </Provider>  
-            </div>
-=======
+
+            <ResultsPage brand="Purple Cow" category="Tubs" />
+            
+          
+            
             {/* < !-- add box here -- > */}
 
->>>>>>> origin/main
 
         </div>
     );

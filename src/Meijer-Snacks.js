@@ -1,6 +1,7 @@
 import './Meijer-Results.css';
 import { Link } from 'react-router-dom';
 import React from 'react';
+import ResultsPage from './components/ResultsPage';
 
 function MeijerSnacks() {
     return (
@@ -17,6 +18,7 @@ function MeijerSnacks() {
                 <p>Snacks</p>
             </div>
             <h1>Shop Meijer Snack Products</h1>
+            <ResultsPage brand="Meijer" category="Snacks" />
         </div>
     );
 }

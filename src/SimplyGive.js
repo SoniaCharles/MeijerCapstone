@@ -108,6 +108,7 @@ function SimplyGive() {
           </p>
         </div>
       </div>
+      <br></br>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import './CreateAccount.css';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import useNavigate for redirection
 import React from 'react';
 
 function CreateAccount() {
@@ -8,6 +9,8 @@ function CreateAccount() {
     const [email, setEmail] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('');
     const [password, setPassword] = useState('');
+
+    const navigate = useNavigate();  // Initialize navigate for redirection
 
     const handleSubmit = async (event) => {
         event.preventDefault(); // Prevent the default form submission
@@ -32,6 +35,7 @@ function CreateAccount() {
             const data = await response.json();
             if (data.success) {
                 alert('Account created successfully!');
+                navigate('/mPerks');  // Redirect to mPerks page on successful account creation
             } else {
                 alert('Error creating account: ' + data.message);
             }

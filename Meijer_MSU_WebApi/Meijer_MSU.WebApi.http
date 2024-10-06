@@ -1,0 +1,6 @@
+@Meijer_MSU_WebApi_HostAddress = http://localhost:5293
+
+GET {{Meijer_MSU_WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

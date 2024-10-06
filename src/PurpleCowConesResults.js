@@ -1,6 +1,7 @@
 import './PurpleCow.css'
 import { Link } from 'react-router-dom';
 import React from 'react';
+import ResultsPage from './components/ResultsPage';
 
 function PurpleCowConesResults() {
     return (
@@ -17,6 +18,7 @@ function PurpleCowConesResults() {
                 <p>Cones</p>
             </div>
             <h1>Results for Purple Cow Cones</h1>
+            <ResultsPage brand="Purple Cow" category="Cones" />
         </div>
     ); 
 }

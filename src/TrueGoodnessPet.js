@@ -1,6 +1,7 @@
 import './TrueGoodness.css'
 import { Link } from 'react-router-dom';
 import React from 'react';
+import ResultsPage from './components/ResultsPage';
 
 function TrueGoodnessPet() {
     return (  
@@ -17,6 +18,7 @@ function TrueGoodnessPet() {
                 <p>Pet Care</p>
             </div>
             <h1>Results for True Goodness Pet Care</h1>
+            <ResultsPage brand="True Goodness" category="Pet" />
         </div>
     ); 
 }

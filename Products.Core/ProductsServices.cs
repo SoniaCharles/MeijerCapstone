@@ -1,0 +1,75 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Products.DB;
+
+namespace Products.Core
+{
+    public class ProductsServices : IProductsServices
+    {
+        private ProductDbContext _context;
+        public ProductsServices(ProductDbContext context) 
+        {
+            _context = context;
+        }
+
+        public Product CreateProduct(Product product)
+        {
+            _context.Add(product);
+            _context.SaveChanges();
+
+            return product;
+        }
+
+        public void DeleteProduct(Product product)
+        {
+            _context.Products.Remove(product);
+            _context.SaveChanges();
+        }
+
+        public Product EditProduct(Product product)
+        {
+            var dbProduct = _context.Products.First(e => e.Product_Index == product.Product_Index);
+            
+            dbProduct.Brand = product.Brand;
+            dbProduct.Item = product.Item;
+            dbProduct.UPC = product.UPC;
+            dbProduct.Retail_Price = product.Retail_Price;
+            dbProduct.Description = product.Description;
+            dbProduct.Img_URL = product.Img_URL;
+
+            _context.SaveChanges();
+
+            return dbProduct;
+        }
+
+       
+
+        public Product GetProduct(int id)
+        {
+            return _context.Products.First(e => e.Product_Index == id);
+        }
+
+       
+
+        public List<Product> GetProducts(string brand, string category)
+        {
+            return _context.Products
+                            .AsNoTracking()                            
+                            .Where(b => b.Brand == brand)
+                            .Where(b => b.Product_Category == category)
+                            .Select(b => new Product
+                            {
+                                //Product_Index = Convert.ToInt32(b.Product_Index),
+                                //Brand = b.Brand,
+                                Item = b.Item,
+                                //UPC = Convert.ToInt64(b.UPC),
+                                Retail_Price = Convert.ToDouble(b.Retail_Price),
+                                //Description = b.Description,
+                                Img_URL = b.Img_URL,
+                                //Product_Category = b.Product_Category,
+                                //BrandID = Convert.ToInt32(b.BrandID),
+                            }).Take(40).ToList();
+        }
+
+        
+    }
+}

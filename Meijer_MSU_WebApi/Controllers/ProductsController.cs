@@ -1,0 +1,37 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Products.Core;
+
+
+
+// sends http reqeusts to web app
+namespace Meijer_MSU_WebApi.Controllers
+{
+    [ApiController]
+    [Route("[controller]")]
+    public class ProductsController : ControllerBase
+    {
+        private IProductsServices _productsServices;
+      
+
+        public ProductsController(IProductsServices productsServices)
+        {
+            _productsServices = productsServices;
+            
+        }
+
+        [HttpGet]
+        public IActionResult GetProducts(string brand, string category)
+        {
+            return Ok(_productsServices.GetProducts(brand, category));
+        }
+
+    
+       
+
+
+
+
+
+
+    }
+}

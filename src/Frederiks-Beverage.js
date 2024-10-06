@@ -1,6 +1,7 @@
 import './Frederiks-Results.css';
 import { Link } from 'react-router-dom';
 import React from 'react';
+import ResultsPage from './components/ResultsPage';
 
 function FrederiksBeverage() {
     return (
@@ -17,6 +18,7 @@ function FrederiksBeverage() {
                 <p>Beverages</p>
             </div>
             <h1>Shop Frederik's Beverage Products</h1>
+            <ResultsPage brand="Frederiks By Meijer" category="Beverage" />
         </div>
     );
 }

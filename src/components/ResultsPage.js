@@ -1,4 +1,4 @@
-import {  useEffect } from 'react';
+import {  useEffect, useState } from 'react';
 import React from 'react';
 import ProductList from './ProductList';
 import store from '../app/store';
@@ -6,6 +6,8 @@ import { Provider } from 'react-redux';
 import './ResultsPage.css'
 
 export default (props) => {
+
+    const [loading, setLoading] = useState(true);
 
     return <div className='row'>
                 <div className='col-md-3'>

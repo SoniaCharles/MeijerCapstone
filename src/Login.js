@@ -1,57 +1,59 @@
-import React from 'react';
-import { useState, useNavigate } from 'react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom'; 
 import './Login.css'; 
-
-
 
 function Login() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [userName, setUserName] = useState(''); // State to hold the user's name
     
     const navigate = useNavigate(); 
 
-    // Simulated login function
-    const handleLogin = async (e) => {
-        e.preventDefault();
-    
-        if (!username || !password) {
-            setError('Please enter both username and password.');
-            return;
-        }
-    
-        try {
-            const response = await fetch('/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ username, password }),
-            });
-    
-            const data = await response.json();
-    
-            if (data.success) {
-                alert('Login successful! Username: ' + username);
-                navigate('/');  // Redirect to home page on successful login
-            } else {
-                setError(data.message);  // Show the error message returned from the server
-            }
-        } catch (err) {
-            console.error('Error during login:', err);
-            setError('An error occurred during login.');
-        }
-    };
-    
+const handleLogin = async (e) => {
+    e.preventDefault();
 
+    if (!username || !password) {
+        setError('Please enter both username and password.');
+        return;
+    }
+
+    try {
+        const response = await fetch('/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username, password }),
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            setUserName(data.firstName); // Capture the user's full name
+            localStorage.setItem('userName', data.firstName); // Save username to localStorage
+            alert(`Login successful! Welcome, ${data.firstName}`); // Greet the user
+            navigate('/mPerks'); // Redirect to mPerks page on successful login
+        } else {
+            setError(data.message); // Show the error message returned from the server
+        }
+    } catch (err) {
+        console.error('Error during login:', err);
+        setError('An error occurred during login.');
+    }
+};
+
+    
     return (
         <div className="login-container">
-            <h2>Login</h2>
-            <form>
+            <h2>Sign in</h2>
+            <form onSubmit={handleLogin}>
                 <div className="input-group">
-                    <label>Email</label>
+                    <label>Username</label>
                     <input
                         type="text"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
                         placeholder="Enter your username"
                         required
                     />
@@ -60,10 +62,13 @@ function Login() {
                     <label>Password</label>
                     <input
                         type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
                         placeholder="Enter your password"
                         required
                     />
                 </div>
+                {error && <p className="error-message">{error}</p>}
                 <button type="submit">Login</button>
             </form>
         </div>
@@ -71,5 +76,3 @@ function Login() {
 }
 
 export default Login;
-
-//source: https://blog.logrocket.com/authentication-react-router-v6/

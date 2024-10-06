@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PurpleCow.DB")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f6c3d241853b9fbe1b8786790d3fb20bb7d5e6ff")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+40f63b95bc782c54427881d006de4d69a0c4e2c6")]
 [assembly: System.Reflection.AssemblyProductAttribute("PurpleCow.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PurpleCow.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

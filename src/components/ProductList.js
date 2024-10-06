@@ -30,7 +30,7 @@ export default (props, { route }) => {
         <Row>
             {loading ? (
                 // If loading, show skeleton loaders
-                <Col className='product-grid__product col-xssm-6 col-lg-4 col-xl-3'>
+                <Col className='loader'>
                     <SkeletonLoader />
                 </Col>
             ) : (

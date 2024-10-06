@@ -94,6 +94,13 @@
 
 }
 
+.loader {
+    justify-content: center;
+    align-items: flex-start;
+    height: 300px;
+    
+}
+
 @media (min-width: 375px) {
     .col-xssm-6{
       flex: 0 0 50%;

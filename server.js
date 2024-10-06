@@ -42,7 +42,6 @@ app.post('/create-account', async (req, res) => {
   }
 });
 
-// Route to handle login
 app.post('/login', async (req, res) => {
   const { username, password } = req.body;
 
@@ -51,10 +50,12 @@ app.post('/login', async (req, res) => {
     let result = await pool.request()
       .input('username', sql.NVarChar(50), username)
       .input('password', sql.NVarChar(50), password)
-      .query('SELECT * FROM Customers WHERE Email = @username AND Password = @password');
+      .query('SELECT FirstName, LastName FROM Customers WHERE Email = @username AND Password = @password');
 
     if (result.recordset.length > 0) {
-      res.json({ success: true, message: 'Login successful!' });
+      const user = result.recordset[0];
+      // Set session or token if needed
+      res.json({ success: true, message: 'Login successful!', firstName: user.FirstName, lastName: user.LastName });
     } else {
       res.json({ success: false, message: 'Invalid username or password' });
     }
@@ -63,6 +64,7 @@ app.post('/login', async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
+
 
 // Serve static files for React app
 app.get('*', (req, res) => {

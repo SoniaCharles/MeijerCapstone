@@ -6,10 +6,10 @@ function Login() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [userName, setUserName] = useState(''); // State to hold the user's name
     
     const navigate = useNavigate(); 
 
-    // Simulated login function
     const handleLogin = async (e) => {
         e.preventDefault();
     
@@ -30,16 +30,19 @@ function Login() {
             const data = await response.json();
     
             if (data.success) {
-                alert('Login successful! Username: ' + username);
-                navigate('/mPerks');  // Redirect to mPerks page on successful login
+                setUserName(data.firstName); // Capture the user's full name
+                localStorage.setItem('userName', data.firstName); // Save username to localStorage
+                alert(`Login successful! Welcome, ${data.firstName}`); // Greet the user
+                navigate('/mPerks'); // Redirect to mPerks page on successful login
             } else {
-                setError(data.message);  // Show the error message returned from the server
+                setError(data.message); // Show the error message returned from the server
             }
         } catch (err) {
             console.error('Error during login:', err);
             setError('An error occurred during login.');
         }
     };
+    
     
     return (
         <div className="login-container">

@@ -17,7 +17,7 @@ export default (props) => {
 
 
     return products.map(e => 
-        <div className='product-tile'>
+        <div className='product-grid__product col-xssm-6 col-lg-4 col-xl-3'>
             <ListRow product={e} />
         </div>
         );    
@@ -42,7 +42,7 @@ const ListRow = ({ product }) => {
     const formatted_item = words.join(' ');
     // console.log('formatted: ', formatted_item);
 
-    return <div className="div-style">
+    return <div className="product-tile">
         <div className="image-div">
             <img src={product.img_URL} className="image-style" alt={product.item} />
         </div>

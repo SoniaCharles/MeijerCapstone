@@ -147,3 +147,15 @@ nav ul li a:hover {
   text-align: center;
 }
 
+
+footer {
+  background-color: #c3c3c3;
+  color: white;
+  text-align: center;
+  vertical-align: middle;
+  padding: 2vh 0;    
+  width: 100vw;      
+  height: 3vh;       
+  font-size: 2vh;   
+}
+

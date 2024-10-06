@@ -73,6 +73,9 @@ function DefaultLayout({ children }) {
       </header>
       <div className="promotion">Join our <b>mPerks program</b> and earn exclusive rewards</div>
       <main>{children}</main>
+      {/* <footer> 
+        <p>&copy; Meijer 2024</p>
+      </footer>*/}
     </div>
   );
 }

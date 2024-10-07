@@ -9,6 +9,10 @@
     border-radius: 20px;
 }
 
+.hidden {
+    display: none;
+}
+
 .brand-promo-title {
     font-size: 32px;
     /* font-family: "Oswald", sans-serif; */

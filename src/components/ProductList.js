@@ -22,6 +22,8 @@ export default (props, { route }) => {
         };
 
         fetchData();
+
+        console.log('api call')
         
     }, [dispatch, props.brand, props.category]);
 

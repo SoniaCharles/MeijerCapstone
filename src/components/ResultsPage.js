@@ -4,6 +4,9 @@ import ProductList from './ProductList';
 import store from '../app/store';
 import { Provider } from 'react-redux';
 import './ResultsPage.css'
+import { Col } from 'react-bootstrap';
+import SkeletonLoader from './Skeleton';
+import './Skeleton.css'
 
 export default (props) => {
 

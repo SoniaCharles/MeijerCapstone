@@ -49,36 +49,46 @@ function MPerks() {
                     <div class="badge-container">
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">purple cow champion</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">fresh champion</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">frederik's champion</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">true goodness champion</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">donation champion</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">century</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">filter explorer</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">smart saver</p>
                         </div>
                         <div class="badge">
                             {/* for alignment */}
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">first timer</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
+                            <p className="hidden">welcome back</p>
                         </div>
                         <div class="badge">
                             {/* for alignment */}
@@ -90,36 +100,56 @@ function MPerks() {
                     <div class="badge-container">
                         <div class="badge">
                             <img src={pc_champ}/>
+                            <p>purple cow champion</p>
+                            <div className="description">Purchase 5 Purple Cow products to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             <img src={fresh_champ}/>
+                            <p>fresh champion</p>
+                            <div className="description">Purchase 5 Fresh products to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             <img src={freds_champ}/>
+                            <p>frederik's champion</p>
+                            <div className="description">Purchase 5 Frederik's products to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             <img src={tg_champ}/>
+                            <p>true goodness champion</p>
+                            <div className="description">Purchase 5 True Goodness products to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             <img src={donation_champ}/>
+                            <p>donation champion</p>
+                            <div className="description">Reach $50 in donations to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             <img src={century}/>
+                            <p>century</p>
+                            <div className="description">Spend over $100 to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             <img src={filter_explorer}/>
+                            <p>filter explorer</p>
+                            <div className="description">Use the filter options on an order to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             <img src={smart_saver}/>
+                            <p>smart saver</p>
+                            <div className="description">Use a coupon for the first time to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             {/* for alignment */}
                         </div>
                         <div class="badge">
                             <img src={first_timer}/>
+                            <p>first timer</p>
+                            <div className="description">Place your first order to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             <img src={welcome_back}/>
+                            <p>welcome back</p>
+                            <div className="description">Place your second order to unlock this badge!</div>
                         </div>
                         <div class="badge">
                             {/* for alignment */}

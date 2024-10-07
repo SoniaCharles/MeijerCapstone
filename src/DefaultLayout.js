@@ -1,18 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './DefaultLayout.css';
 import meijer_logo from './assets/meijer_logo.png';
 
-function DefaultLayout({ children, toggleCartOverlay }) {
+function DefaultLayout({ children }) {
   const [userName, setUserName] = useState(null);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if user's name is stored in localStorage or session
+
     const storedUser = localStorage.getItem('userName');
     if (storedUser) {
       setUserName(storedUser);
     }
   }, []);
+
+ 
+  const handleLogout = () => {
+    localStorage.removeItem('userName'); 
+    setUserName(null); 
+    navigate('/'); 
+  };
 
   return (
     <div>
@@ -28,28 +37,37 @@ function DefaultLayout({ children, toggleCartOverlay }) {
         </div>
         <div className="dropdowns">
           {userName ? (
-            <div className="dropdown">
-              <i className="fas fa-user"></i> 
+            <div
+              className={`dropdown ${dropdownOpen ? 'open' : ''}`}
+              onClick={() => setDropdownOpen(!dropdownOpen)} 
+            >
+              <i className="fas fa-user"></i>
               <span>Welcome, {userName}</span>
+              <i className="fas fa-chevron-down"></i>
+              {dropdownOpen && (
+                <div className="dropdown-content">
+                  <button onClick={handleLogout}>Logout</button>
+                </div>
+              )}
             </div>
           ) : (
             <div className="dropdown">
-              <i className="fas fa-user"></i> 
+              <i className="fas fa-user"></i>
               <span>
                 <Link to="/SignInOverlay" className="link">Sign Up</Link>
               </span>
-              <i className="fas fa-chevron-down"></i> 
+              <i className="fas fa-chevron-down"></i>
             </div>
           )}
           <div className="dropdown">
-            <i className="fas fa-shopping-bag"></i> 
-              <span>Pickup</span>
-            <i className="fas fa-chevron-down"></i> 
+            <i className="fas fa-shopping-bag"></i>
+            <span>Pickup</span>
+            <i className="fas fa-chevron-down"></i>
           </div>
-          <div className="dropdown" onClick={toggleCartOverlay}>
-            <i className="fas fa-shopping-cart"></i> 
-              <span>Cart</span>
-            <i className="fas fa-chevron-down"></i> 
+          <div className="dropdown">
+            <i className="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <i className="fas fa-chevron-down"></i>
           </div>
         </div>
       </header>
@@ -73,9 +91,6 @@ function DefaultLayout({ children, toggleCartOverlay }) {
       </header>
       <div className="promotion">Join our <b>mPerks program</b> and earn exclusive rewards</div>
       <main>{children}</main>
-      {/* <footer> 
-        <p>&copy; Meijer 2024</p>
-      </footer>*/}
     </div>
   );
 }

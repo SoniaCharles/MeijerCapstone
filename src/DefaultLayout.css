@@ -8,7 +8,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 10px;
-  background-color: #ffffff; 
+  background-color: #ffffff;
   color: white;
 }
 
@@ -17,17 +17,17 @@
   justify-content: center;
   align-items: center;
   padding: 12px;
-  background-color: #0c60a5; 
+  background-color: #0c60a5;
   color: white;
 }
 
 .App-header a img {
-  margin: 4 auto; 
+  margin: 4 auto;
   margin-left: 5px;
 }
 
 .Navigator ul li i {
-  margin-right: 10px; 
+  margin-right: 10px;
 }
 
 nav ul {
@@ -39,7 +39,6 @@ nav ul {
 
 nav ul li {
   margin-left: 40px;
-  margin: 0px; 
   align-items: center;
 }
 
@@ -47,14 +46,14 @@ nav ul li a {
   color: #ffffff;
   text-decoration: none;
   font-size: 16px;
-  font-family:Arial, Helvetica, sans-serif;
-  padding: 12px 20px; 
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 12px 20px;
 }
 
 nav ul li a:hover {
-  background-color: #0d4d96; 
-  border-radius: 8px; 
-  transition: background-color 0.3s ease, color 0.3s ease; 
+  background-color: #0d4d96;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .search-bar {
@@ -65,9 +64,9 @@ nav ul li a:hover {
   background-color: #edf2f2;
   padding: 4px 15px;
   width: 525px;
-  height: 30px; 
+  height: 30px;
   margin: 0 auto;
-  margin-left: 35px; 
+  margin-left: 35px;
 }
 
 .search-bar input {
@@ -84,11 +83,11 @@ nav ul li a:hover {
   background: none;
   border: none;
   cursor: pointer;
-  text-align: right
+  text-align: right;
 }
 
 .search-bar .search-btn i {
-  color: #0a54a3; 
+  color: #0a54a3;
   font-size: 18px;
 }
 
@@ -96,17 +95,8 @@ nav ul li a:hover {
   color: #7a7a7a;
 }
 
-.search-bar input:focus {
-  outline: none;
-}
-
-.search-bar input:focus {
-  border: none;
-  outline: none;
-}
-
 .search-bar:focus-within {
-  border: 1px solid #007bff; 
+  border: 1px solid #007bff;
 }
 
 .dropdowns {
@@ -123,6 +113,7 @@ nav ul li a:hover {
   padding: 10px 5px;
   background-color: #ffffff;
   border-radius: 5px;
+  position: relative;
 }
 
 .dropdown i {
@@ -141,21 +132,55 @@ nav ul li a:hover {
   border-radius: 5px;
 }
 
+
+.dropdown-content {
+  display: none; 
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  border-radius: 5px;
+  padding: 10px;
+  right: 0;
+  top: 40px; 
+}
+
+.dropdown-content button {
+  background-color: transparent;
+  border: none;
+  color: #151414;
+  padding: 8px 16px;
+  text-align: left;
+  width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.dropdown-content button:hover {
+  background-color: #f0f0f0;
+  border-radius: 5px;
+}
+
+
+.dropdown.open .dropdown-content {
+  display: block;
+}
+
 .promotion {
   background-color: #EBF4F8;
   padding: 10px 0;
   text-align: center;
 }
 
-
 footer {
   background-color: #c3c3c3;
   color: white;
   text-align: center;
   vertical-align: middle;
-  padding: 2vh 0;    
-  width: 100vw;      
-  height: 3vh;       
-  font-size: 2vh;   
+  padding: 2vh 0;
+  width: 100vw;
+  height: 3vh;
+  font-size: 2vh;
 }
-

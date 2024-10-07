@@ -6,6 +6,9 @@ import truegoodness from "./assets/truegoodness.png";
 import frederiks from "./assets/frederiks.png";
 import meijer from "./assets/meijer.png";
 import mgraphic from "./assets/m-graphic.png"
+import ProductList from './components/ProductList';
+import store from './app/store';
+import { Provider } from 'react-redux';
 
 import React from 'react';
 
@@ -61,6 +64,15 @@ function Home() {
         </div>
         </Link>
       </div>
+
+      <script>
+        document.addEventListener("DOMContentLoaded", function() {
+          <Provider className= 'hidden' store={store}>
+            <ProductList className='hidden' brand= "Meijer" category= "Bakery" />
+          </Provider> 
+
+        });
+      </script>
     </div>
   );
 }

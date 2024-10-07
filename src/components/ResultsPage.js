@@ -14,13 +14,23 @@ export default (props) => {
 
     return <div className='row'>
                 <div className='col-md-3'>
-                    <div className='facet-list-container__header'>
-                        <h2>Filters</h2>
+                    <div className='product-grid-with-facets__facets'>
+                        <div className='facet-list-container__header'>
+                            <h2>Filters</h2>
+                        </div>
+                        <br />
+                        <h2>shop by category</h2>
+                        <p>Grocery (40)</p>
+                        <br />
+                        <hr />
+                        <h2>flavor</h2>
+                        <label>
+                            <input type="checkbox" />
+                            caramel (1)
+                        </label>
+                        
+
                     </div>
-                    <br />
-                    <h3>shop by category</h3>
-                    <br />
-                    <p>Gorcery (40)</p>
                 </div>
                 <div className='product-grid-with-facets__product-grid col-md-9'>
                     <div className='product-grid row'>

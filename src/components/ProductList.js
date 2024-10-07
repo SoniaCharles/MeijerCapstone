@@ -22,13 +22,15 @@ export default (props, { route }) => {
         };
 
         fetchData();
+
+        console.log('api call')
         
     }, [dispatch, props.brand, props.category]);
 
 
     return (
         <Row>
-            {loading ? (
+            {/* {loading ? (
                 // If loading, show skeleton loaders
                 <Col className='loader'>
                     <SkeletonLoader />
@@ -39,7 +41,10 @@ export default (props, { route }) => {
                         <ListRow product={e} />
                     </Col>
                 )
-            )}
+            )} */}
+            <Col className='loader'>
+                <SkeletonLoader />
+            </Col>
         </Row>
            
     );

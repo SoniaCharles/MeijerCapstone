@@ -1,9 +1,17 @@
 import './mPerks.css'
 import { Link } from 'react-router-dom';
 import bronze_star from "./assets/bronze-star.svg";
-import hundred_badge from "./assets/100badge.png"
-import pcc_badge from "./assets/pcc-badge.png"
-import holiday_badge from "./assets/holiday-badge.png"
+import badge_placeholder from "./assets/badge-placeholder-one.png"
+import pc_champ from "./assets/badge-pc-champ.png"
+import fresh_champ from "./assets/badge-fresh-champ.png"
+import freds_champ from "./assets/badge-freds-champ.png"
+import tg_champ from "./assets/badge-tg-champ.png"
+import century from "./assets/badge-century.png"
+import donation_champ from "./assets/badge-donation-champ.png"
+import smart_saver from "./assets/badge-smart-saver.png"
+import filter_explorer from "./assets/badge-filter-explorer.png"
+import first_timer from "./assets/badge-first-timer.png"
+import welcome_back from "./assets/badge-welcome-back.png"
 
 import React from 'react'
 
@@ -38,13 +46,86 @@ function MPerks() {
             <div className="badges">
                 <div className="badges-earned">
                     <p className="badge-header">Badges Earned:</p>
-                    <img src={hundred_badge} className="badge" />
-                    <img src={pcc_badge} className="badge" />
-                    <img src={holiday_badge} className="badge" />
+                    <div class="badge-container">
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            {/* for alignment */}
+                        </div>
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            <img src={badge_placeholder}/>
+                        </div>
+                        <div class="badge">
+                            {/* for alignment */}
+                        </div>
+                    </div>
                 </div>
-                {/* <div className="badges-to-collect">
+                <div className="badges-to-collect">
                     <p className="badge-header">Badges To Collect:</p>
-                </div> */}
+                    <div class="badge-container">
+                        <div class="badge">
+                            <img src={pc_champ}/>
+                        </div>
+                        <div class="badge">
+                            <img src={fresh_champ}/>
+                        </div>
+                        <div class="badge">
+                            <img src={freds_champ}/>
+                        </div>
+                        <div class="badge">
+                            <img src={tg_champ}/>
+                        </div>
+                        <div class="badge">
+                            <img src={donation_champ}/>
+                        </div>
+                        <div class="badge">
+                            <img src={century}/>
+                        </div>
+                        <div class="badge">
+                            <img src={filter_explorer}/>
+                        </div>
+                        <div class="badge">
+                            <img src={smart_saver}/>
+                        </div>
+                        <div class="badge">
+                            {/* for alignment */}
+                        </div>
+                        <div class="badge">
+                            <img src={first_timer}/>
+                        </div>
+                        <div class="badge">
+                            <img src={welcome_back}/>
+                        </div>
+                        <div class="badge">
+                            {/* for alignment */}
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     );

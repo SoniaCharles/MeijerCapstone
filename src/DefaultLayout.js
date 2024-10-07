@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import './DefaultLayout.css';
 import meijer_logo from './assets/meijer_logo.png';
 
-function DefaultLayout({ children }) {
+function DefaultLayout({ children, toggleCartOverlay }) {
   const [userName, setUserName] = useState(null);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ function DefaultLayout({ children }) {
               <span>Pickup</span>
             <i className="fas fa-chevron-down"></i> 
           </div>
-          <div className="dropdown">
+          <div className="dropdown" onClick={toggleCartOverlay}>
             <i className="fas fa-shopping-cart"></i> 
               <span>Cart</span>
             <i className="fas fa-chevron-down"></i> 

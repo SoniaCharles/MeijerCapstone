@@ -30,7 +30,7 @@ export default (props, { route }) => {
 
     return (
         <Row>
-            {/* {loading ? (
+            {loading ? (
                 // If loading, show skeleton loaders
                 <Col className='loader'>
                     <SkeletonLoader />
@@ -41,10 +41,7 @@ export default (props, { route }) => {
                         <ListRow product={e} />
                     </Col>
                 )
-            )} */}
-            <Col className='loader'>
-                <SkeletonLoader />
-            </Col>
+            )}
         </Row>
            
     );

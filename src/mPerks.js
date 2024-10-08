@@ -49,46 +49,46 @@ function MPerks() {
                     <div class="badge-container">
                         <div class="badge">
                             <img src={badge_placeholder}/>
-                            <p className="hidden">purple cow champion</p>
+                            <p className="hidden-text">purple cow champion</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
-                            <p className="hidden">fresh champion</p>
+                            <p className="hidden-text">fresh champion</p>
+                        </div>
+                        <div class="badge">
+                            <img src={freds_champ}/>
+                            <p>frederik's champion</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
-                            <p className="hidden">frederik's champion</p>
+                            <p className="hidden-text">true goodness champion</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
-                            <p className="hidden">true goodness champion</p>
+                            <p className="hidden-text">donation champion</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
-                            <p className="hidden">donation champion</p>
+                            <p className="hidden-text">century</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
-                            <p className="hidden">century</p>
+                            <p className="hidden-text">filter explorer</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
-                            <p className="hidden">filter explorer</p>
-                        </div>
-                        <div class="badge">
-                            <img src={badge_placeholder}/>
-                            <p className="hidden">smart saver</p>
+                            <p className="hidden-text">smart saver</p>
                         </div>
                         <div class="badge">
                             {/* for alignment */}
                         </div>
                         <div class="badge">
-                            <img src={badge_placeholder}/>
-                            <p className="hidden">first timer</p>
+                            <img src={first_timer}/>
+                            <p>first timer</p>
                         </div>
                         <div class="badge">
                             <img src={badge_placeholder}/>
-                            <p className="hidden">welcome back</p>
+                            <p className="hidden-text">welcome back</p>
                         </div>
                         <div class="badge">
                             {/* for alignment */}
@@ -109,7 +109,7 @@ function MPerks() {
                             <div className="description">Purchase 5 Fresh products to unlock this badge!</div>
                         </div>
                         <div class="badge">
-                            <img src={freds_champ}/>
+                            <img src={freds_champ} className="collected"/>
                             <p>frederik's champion</p>
                             <div className="description">Purchase 5 Frederik's products to unlock this badge!</div>
                         </div>
@@ -142,7 +142,7 @@ function MPerks() {
                             {/* for alignment */}
                         </div>
                         <div class="badge">
-                            <img src={first_timer}/>
+                            <img src={first_timer} className="collected" />
                             <p>first timer</p>
                             <div className="description">Place your first order to unlock this badge!</div>
                         </div>

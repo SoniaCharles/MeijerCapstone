@@ -139,7 +139,7 @@
     padding-top: 5px;
 }
 
-.hidden {
+.hidden-text {
     color: white;
 }
 
@@ -160,4 +160,8 @@
 
 .badge:hover .description {
     visibility: visible;
+}
+
+.collected {
+    filter: brightness(50%);
 }

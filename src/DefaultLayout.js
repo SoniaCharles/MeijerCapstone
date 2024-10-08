@@ -1,9 +1,19 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import './DefaultLayout.css'
+import './DefaultLayout.css';
 import meijer_logo from './assets/meijer_logo.png';
 
 function DefaultLayout({ children }) {
+  const [userName, setUserName] = useState(null);
+
+  useEffect(() => {
+    // Check if user's name is stored in localStorage or session
+    const storedUser = localStorage.getItem('userName');
+    if (storedUser) {
+      setUserName(storedUser);
+    }
+  }, []);
+
   return (
     <div>
       <header className="App-header">
@@ -17,13 +27,20 @@ function DefaultLayout({ children }) {
           </button>
         </div>
         <div className="dropdowns">
-          <div className="dropdown">
-            <i className="fas fa-user"></i> 
+          {userName ? (
+            <div className="dropdown">
+              <i className="fas fa-user"></i> 
+              <span>Welcome, {userName}</span>
+            </div>
+          ) : (
+            <div className="dropdown">
+              <i className="fas fa-user"></i> 
               <span>
                 <Link to="/SignInOverlay" className="link">Sign Up</Link>
               </span>
-            <i className="fas fa-chevron-down"></i> 
-          </div>
+              <i className="fas fa-chevron-down"></i> 
+            </div>
+          )}
           <div className="dropdown">
             <i className="fas fa-shopping-bag"></i> 
               <span>Pickup</span>
@@ -56,6 +73,9 @@ function DefaultLayout({ children }) {
       </header>
       <div className="promotion">Join our <b>mPerks program</b> and earn exclusive rewards</div>
       <main>{children}</main>
+      {/* <footer> 
+        <p>&copy; Meijer 2024</p>
+      </footer>*/}
     </div>
   );
 }

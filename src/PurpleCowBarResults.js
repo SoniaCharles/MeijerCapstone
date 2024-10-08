@@ -19,7 +19,7 @@ function PurpleCowBarResults() {
             </div>
             <h1>Results for Purple Cow Sandwiches, Bars, & Pops</h1>
 
-            <ResultsPage brand="Purple Cow" category="Bars" />
+            <ResultsPage brand="Purple Cow" category="SandwichesBarsPopsicles" />
         </div>
     ); 
 }

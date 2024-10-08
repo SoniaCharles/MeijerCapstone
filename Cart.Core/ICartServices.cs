@@ -3,9 +3,11 @@ namespace Cart.Core
 {
     public interface ICartServices
     {
-        List<CartProduct> GetCartItems();
-        void AddProducts(CartProduct product);
+        // bool CheckProductInDb(ShoppingCart product);
+        List<ShoppingCart> GetCartItems();
+        List<ShoppingCart> AddProducts(ShoppingCart product);
         void RevomeProducts(int id);
+        // void UpdateQuantity(ShoppingCart product);
         decimal CartValue();
         decimal DonationValue();
         void ClearCart();

@@ -26,6 +26,7 @@ C:/Users/CSE498/source/repos/Meijer_MSU_WebApi/PurpleCow.DB/obj/Debug/net8.0/ref
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.genruntimeconfig.cache
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/ref/PurpleCow.DB.dll
+<<<<<<< HEAD
 /Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/bin/Debug/net8.0/PurpleCow.DB.deps.json
 /Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/bin/Debug/net8.0/PurpleCow.DB.runtimeconfig.json
 /Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/bin/Debug/net8.0/PurpleCow.DB.dll
@@ -40,3 +41,19 @@ C:/Users/CSE498/source/repos/Meijer_MSU_WebApi/PurpleCow.DB/obj/Debug/net8.0/ref
 /Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.genruntimeconfig.cache
 /Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/ref/PurpleCow.DB.dll
+=======
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/bin/Debug/net8.0/PurpleCow.DB.deps.json
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/bin/Debug/net8.0/PurpleCow.DB.runtimeconfig.json
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/bin/Debug/net8.0/PurpleCow.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/bin/Debug/net8.0/PurpleCow.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.csproj.AssemblyReference.cache
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.GeneratedMSBuildEditorConfig.editorconfig
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.AssemblyInfoInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.AssemblyInfo.cs
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.csproj.CoreCompileInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/refint/PurpleCow.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/PurpleCow.DB.genruntimeconfig.cache
+/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/Debug/net8.0/ref/PurpleCow.DB.dll
+>>>>>>> main

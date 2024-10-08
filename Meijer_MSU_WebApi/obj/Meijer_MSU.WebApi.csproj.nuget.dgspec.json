@@ -176,6 +176,9 @@
             "projectReferences": {
               "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
                 "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+              },
+              "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
               }
             }
           }
@@ -238,7 +241,11 @@
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
-            "projectReferences": {}
+            "projectReferences": {
+              "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+              }
+            }
           }
         },
         "warningProperties": {
@@ -257,6 +264,14 @@
           "targetAlias": "net8.0",
           "dependencies": {
             "Microsoft.AspNetCore.OpenApi": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
               "version": "[8.0.8, )"
             },
@@ -350,9 +365,17 @@
               "target": "Package",
               "version": "[8.0.8, )"
             },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
               "version": "[8.0.8, )"
             },

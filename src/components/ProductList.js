@@ -1,31 +1,51 @@
-import {  useEffect } from 'react';
+import {  useEffect, useState } from 'react';
 import React from 'react';
 import { useDispatch, useSelector } from "react-redux";
 import { GetProducts } from '../services/products';
 import { Row, Col } from 'react-bootstrap';
 import AddToCartButton from './AddToCartButton';
 import './ProductList.css';
+import Skeleton from 'react-loading-skeleton';
+import './Skeleton.css'
+import SkeletonLoader from './Skeleton';
 
 
-export default (props) => {
+export default (props, { route }) => {
     const dispatch = useDispatch();
     const products = useSelector(state => state.productsReducer.products);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        GetProducts(dispatch, props.brand, props.category);
-    }, []);
+        const fetchData = async () => {
+            await GetProducts(dispatch, props.brand, props.category);
+            setLoading(false);
+        };
+
+        fetchData();
+        
+    }, [dispatch, props.brand, props.category]);
 
 
-    return products.map(e => 
-        <div className='product-tile'>
-            <ListRow product={e} />
-        </div>
-        );    
-   
+    return (
+        <Row>
+            {loading ? (
+                // If loading, show skeleton loaders
+                <Col className='loader'>
+                    <SkeletonLoader />
+                </Col>
+            ) : (
+                products.map(e => 
+                    <Col key={e.id} className='product-grid__product col-xssm-6 col-lg-4 col-xl-3'>
+                        <ListRow product={e} />
+                    </Col>
+                )
+            )}
+        </Row>
+           
+    );
 }
 
 const ListRow = ({ product }) => {
-
 
     const words = product.item.split(/\s+/);
     // console.log('not formatted: ', words);
@@ -42,9 +62,9 @@ const ListRow = ({ product }) => {
     const formatted_item = words.join(' ');
     // console.log('formatted: ', formatted_item);
 
-    return <div className="div-style">
+    return <div className="product-tile">
         <div className="image-div">
-            <img src={product.img_URL} className="image-style" alt={product.item} />
+            <img src={product.img_URL} className="image-style" alt={product.item} loading='lazy' />
         </div>
         
         <div className="button-box">
@@ -60,9 +80,7 @@ const ListRow = ({ product }) => {
         <hr  style={{ width:"85%", color:"gray", size:"1", marginTop: "40px" }}></hr>
         <div className='in-stock-div'>
             <p className="in-stock-style">In Stock</p>
-        </div>
-        
-        
+        </div>  
         
     </div>
 }

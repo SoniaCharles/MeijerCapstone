@@ -1,26 +1,34 @@
 using Cart.DB;
 using System.Linq;
+using Products.DB;
 
 namespace Cart.Core
 {
     public class CartServices : ICartServices
     {
-        // list of items in the cart. 
-        public static List<CartProduct> cart = [];
+        private ProductDbContext _context; 
 
-        public List<CartProduct> GetCartItems()
+        // list of items in the cart. 
+        public static List<ShoppingCart> cart = [];
+
+        public CartServices(ProductDbContext context)
+        {
+            _context = context;
+        }
+
+        public List<ShoppingCart> GetCartItems()
         {
             // Gets the items in the cart. 
             return cart;
 
         }
-        public void AddProducts(CartProduct product)
+        public List<ShoppingCart> AddProducts(ShoppingCart product)
         {
             // Finds the item in the cart. 
             var item = cart.FirstOrDefault(x => x.ProductIndex == product.ProductIndex);
-            
             var occurance = cart.Select(x => x.ProductIndex == product.ProductIndex).ToList();
-            // No trace of the item in the list then add the product to cart. 
+            // if (CheckProductInDb(product) == true)
+            // {
             if (occurance.Count == 0 || item == null)
             {
                 //Adding product to the cart
@@ -30,8 +38,11 @@ namespace Cart.Core
             //Found a trace of the item
             {
                 // increase the product quantity. 
-                item.ProductQuantity += product.ProductQuantity;
+                item.ProductQuantity += 1;
             }
+            return cart;
+
+            
         }
         public void RevomeProducts(int id)
         {

@@ -54,6 +54,7 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repository_9_28/teammeijercapst
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.genruntimeconfig.cache
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/ref/Brands.DB.dll
+<<<<<<< HEAD
 /Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/bin/Debug/net8.0/Brands.DB.deps.json
 /Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/bin/Debug/net8.0/Brands.DB.runtimeconfig.json
 /Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/bin/Debug/net8.0/Brands.DB.dll
@@ -68,3 +69,19 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repository_9_28/teammeijercapst
 /Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.genruntimeconfig.cache
 /Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/ref/Brands.DB.dll
+=======
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/bin/Debug/net8.0/Brands.DB.deps.json
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/bin/Debug/net8.0/Brands.DB.runtimeconfig.json
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/bin/Debug/net8.0/Brands.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/bin/Debug/net8.0/Brands.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.csproj.AssemblyReference.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.GeneratedMSBuildEditorConfig.editorconfig
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.AssemblyInfoInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.AssemblyInfo.cs
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.csproj.CoreCompileInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/refint/Brands.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/Brands.DB.genruntimeconfig.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/Debug/net8.0/ref/Brands.DB.dll
+>>>>>>> main

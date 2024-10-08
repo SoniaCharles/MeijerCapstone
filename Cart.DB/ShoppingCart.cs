@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Cart.DB
 {
-    public class CartProduct
+    public class ShoppingCart
     {
         public int ProductIndex {get; set;}
         public string Brand {get; set;}

@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using System.Linq;
 using Cart.DB;
 using Cart.Core;
 
@@ -10,80 +9,57 @@ namespace backend_cart.Controllers
     [Route("cart/")]
     public class CartController : ControllerBase
     {
-        public static List<CartProduct> cart = [];
+        public static List<ShoppingCart> cart = [];
 
+        private ICartServices _cartServices ;
+
+
+        public CartController(ICartServices cartServices )
+        {
+            _cartServices = cartServices;   
+        }
 
         [HttpGet("GetCartItems")]
         public IActionResult GetCartItems()
         {
-            return Ok(cart);
+            return Ok(_cartServices.GetCartItems());
 
         }
 
         [HttpPost("AddProduct")]
-        public IActionResult AddProducts(CartProduct product)
+        public IActionResult AddProducts(ShoppingCart product)
         {
-            // Finds the item in the cart. 
-            var item = cart.FirstOrDefault(x => x.ProductIndex == product.ProductIndex);
-
-            var occurance = cart.Select(x => x.ProductIndex == product.ProductIndex).ToList();
-            // No trace of the item in the list then add the product to cart. 
-            if (occurance.Count == 0 || item == null)
-            {
-                //Adding product to the cart
-                cart.Add(product);
-            }
-            else 
-            //Found a trace of the item
-            {
-                // increase the product quantity. 
-                item.ProductQuantity += product.ProductQuantity;
-            }
-            return Ok(cart);
+            _cartServices.AddProducts(product);
+            return Ok("Product Added!");
 
         }
 
         [HttpDelete("RemoveProduct/{id}")]
         public IActionResult RevomeProducts(int id)
         {
-            var item = cart.Where(x => x.ProductIndex != id).ToList();
-            if(item != null)
-            {
-                cart = item;
-            }
-            return Ok(cart);
+            _cartServices.RevomeProducts(id);
+            return Ok("Product Removed!");
         }
 
         [HttpGet("CartValue")]
         public IActionResult CartValue()
         {
-            decimal price = cart.Sum(x => x.RetailPrice * x.ProductQuantity);
-            return Ok(price);
-
+            return Ok(_cartServices.CartValue());
         }
 
 
         [HttpGet("DonationValue")]
         public IActionResult DonationValue()
         {
-             var brands = cart.Select(x => x.BrandID).Distinct().ToList();
-            if (brands.Count > 3)
-            {
-                var Prices_List = cart.OrderBy((x => x.RetailPrice)).ToList();
-                decimal high_value = Prices_List.Select(y => y.RetailPrice).ToList().Max();
-                var other_value_List = Prices_List.Where(z => z.RetailPrice != high_value).ToList();
-                decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice * 0.5M);
-                return Ok(high_value + other_donation_value);
-            }
-            else {return Ok(0);}
+            return Ok(_cartServices.DonationValue());
 
         }
 
         [HttpPost("ClearCart")]
         public IActionResult ClearCart()
         {
-            cart = [];
-            return Ok(cart);
+            _cartServices.ClearCart();
+             return Ok("Cleared Cart!");
         }
 
     }

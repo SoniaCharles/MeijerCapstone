@@ -16,7 +16,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<ProductDbContext>();
 builder.Services.AddDbContext<BrandDbContext>();
-// builder.Services.AddDbContext<CartDbContext>();
+builder.Services.AddDbContext<CartDbContext>();
 
 builder.Services.AddTransient<IProductsServices, ProductsServices>();
 builder.Services.AddTransient<IBrandsServices, BrandsServices>();

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -54,178 +54,191 @@ import CreateAccount from './CreateAccount';
 // navigation pages
 import DefaultLayout from './DefaultLayout';
 import AuthLayout from './AuthLayout';
+import CartOverlay from './CartOverlay';
 
 function App() {
+  const [cartItems, setCartItems] = useState([]); // State for cart items
+  const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
+
+  // Calculate the total price of the cart
+  const totalPrice = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  // Function to toggle cart overlay visibility
+  const toggleCartOverlay = () => {
+    setCartOverlayVisible(!cartOverlayVisible);
+  };
+
   return (
     <Router>
       <Routes>
         {/* DefaultLayout for pages with header and navigation */}
         <Route 
           path="/" 
-          element={<DefaultLayout><Home /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><Home /></DefaultLayout>} 
         />
         <Route 
           path="/AllDepartments" 
-          element={<DefaultLayout><AllDepartments /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><AllDepartments /></DefaultLayout>} 
         />
-
         <Route 
           path="/mPerks" 
-          element={<DefaultLayout><MPerks /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><MPerks /></DefaultLayout>} 
         />
 
         {/* Purple Cow Routes */}
         <Route 
           path="/PurpleCow" 
-          element={<DefaultLayout><PurpleCow /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><PurpleCow /></DefaultLayout>} 
         />
         <Route 
           path="/PurpleCowTubResults" 
-          element={<DefaultLayout><PurpleCowTubResults /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><PurpleCowTubResults /></DefaultLayout>} 
         />
         <Route 
           path="/PurpleCowCupResults" 
-          element={<DefaultLayout><PurpleCowCupResults /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><PurpleCowCupResults /></DefaultLayout>} 
         />
         <Route 
           path="/PurpleCowBarResults" 
-          element={<DefaultLayout><PurpleCowBarResults /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><PurpleCowBarResults /></DefaultLayout>} 
         />
         <Route 
           path="/PurpleCowConesResults" 
-          element={<DefaultLayout><PurpleCowConesResults /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><PurpleCowConesResults /></DefaultLayout>} 
         />
         <Route 
           path="/PurpleCowLimitedResults" 
-          element={<DefaultLayout><PurpleCowLimitedResults /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><PurpleCowLimitedResults /></DefaultLayout>} 
         />
 
         {/* Fresh Routes */}
         <Route 
           path="/Fresh" 
-          element={<DefaultLayout><Fresh /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><Fresh /></DefaultLayout>} 
         />
         <Route 
           path="/Fresh-Deli" 
-          element={<DefaultLayout><FreshDeli /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FreshDeli /></DefaultLayout>} 
         />
         <Route 
           path="/Fresh-Bakery" 
-          element={<DefaultLayout><FreshBakery /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FreshBakery /></DefaultLayout>} 
         />
         <Route 
           path="/Fresh-Snacks" 
-          element={<DefaultLayout><FreshSnacks /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FreshSnacks /></DefaultLayout>} 
         />
         <Route 
           path="/Fresh-Produce" 
-          element={<DefaultLayout><FreshProduce /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FreshProduce /></DefaultLayout>} 
         />
         <Route 
           path="/Fresh-Meat" 
-          element={<DefaultLayout><FreshMeat /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FreshMeat /></DefaultLayout>} 
         />
 
         {/* True Goodness Routes */}
         <Route 
           path="/TrueGoodness" 
-          element={<DefaultLayout><TrueGoodness /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><TrueGoodness /></DefaultLayout>} 
         />
         <Route 
           path="/TrueGoodnessDairy" 
-          element={<DefaultLayout><TrueGoodnessDairy /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><TrueGoodnessDairy /></DefaultLayout>} 
         />
         <Route 
           path="/TrueGoodnessFrozen" 
-          element={<DefaultLayout><TrueGoodnessFrozen /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><TrueGoodnessFrozen /></DefaultLayout>} 
         />
         <Route 
           path="/TrueGoodnessPantry" 
-          element={<DefaultLayout><TrueGoodnessPantry /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><TrueGoodnessPantry /></DefaultLayout>} 
         />
         <Route 
           path="/TrueGoodnessProduce" 
-          element={<DefaultLayout><TrueGoodnessProduce /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><TrueGoodnessProduce /></DefaultLayout>} 
         />
         <Route 
           path="/TrueGoodnessSnacks" 
-          element={<DefaultLayout><TrueGoodnessSnacks /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><TrueGoodnessSnacks /></DefaultLayout>} 
         />
         <Route 
           path="/TrueGoodnessPet" 
-          element={<DefaultLayout><TrueGoodnessPet /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><TrueGoodnessPet /></DefaultLayout>} 
         />
 
         {/* Frederik's Routes */}
         <Route 
           path="/Frederiks" 
-          element={<DefaultLayout><Frederiks /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><Frederiks /></DefaultLayout>} 
         />
         <Route 
           path="/Frederiks-Deli" 
-          element={<DefaultLayout><FrederiksDeli /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FrederiksDeli /></DefaultLayout>} 
         />
         <Route 
           path="/Frederiks-Bakery" 
-          element={<DefaultLayout><FrederiksBakery /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FrederiksBakery /></DefaultLayout>} 
         />
         <Route 
           path="/Frederiks-Pantry" 
-          element={<DefaultLayout><FrederiksPantry /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FrederiksPantry /></DefaultLayout>} 
         />
         <Route 
           path="/Frederiks-Frozen" 
-          element={<DefaultLayout><FrederiksFrozen /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FrederiksFrozen /></DefaultLayout>} 
         />
         <Route 
           path="/Frederiks-Meat" 
-          element={<DefaultLayout><FrederiksMeat /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FrederiksMeat /></DefaultLayout>} 
         />
         <Route 
           path="/Frederiks-Seafood" 
-          element={<DefaultLayout><FrederiksSeafood /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FrederiksSeafood /></DefaultLayout>} 
         />
         <Route 
           path="/Frederiks-Dairy" 
-          element={<DefaultLayout><FrederiksDairy /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FrederiksDairy /></DefaultLayout>} 
         />
         <Route 
           path="/Frederiks-Beverage" 
-          element={<DefaultLayout><FrederiksBeverage /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FrederiksBeverage /></DefaultLayout>} 
         />
         <Route 
           path="/Frederiks-Candy" 
-          element={<DefaultLayout><FrederiksCandy /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><FrederiksCandy /></DefaultLayout>} 
         />
 
         {/* Meijer Brand Routes */}
         <Route 
           path="/MeijerBrand" 
-          element={<DefaultLayout><MeijerBrand /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><MeijerBrand /></DefaultLayout>} 
         />
         <Route 
           path="/Meijer-Pantry" 
-          element={<DefaultLayout><MeijerPantry /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><MeijerPantry /></DefaultLayout>} 
         />
         <Route 
           path="/Meijer-Dairy" 
-          element={<DefaultLayout><MeijerDairy /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><MeijerDairy /></DefaultLayout>} 
         />
         <Route 
           path="/Meijer-Snacks" 
-          element={<DefaultLayout><MeijerSnacks /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><MeijerSnacks /></DefaultLayout>} 
         />
         <Route 
           path="/Meijer-Frozen" 
-          element={<DefaultLayout><MeijerFrozen /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><MeijerFrozen /></DefaultLayout>} 
         />
         <Route 
           path="/Meijer-Beverage" 
-          element={<DefaultLayout><MeijerBeverage /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><MeijerBeverage /></DefaultLayout>} 
         />
+
+        {/* Simply Give */}
         <Route 
           path="/SimplyGive" 
-          element={<DefaultLayout><SimplyGive /></DefaultLayout>} 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><SimplyGive /></DefaultLayout>} 
         />
 
         {/* AuthLayout for login-related pages */}
@@ -242,6 +255,15 @@ function App() {
           element={<AuthLayout><CreateAccount /></AuthLayout>} 
         />
       </Routes>
+
+      {/* Render CartOverlay */}
+      {cartOverlayVisible && (
+        <CartOverlay 
+          cartItems={cartItems} 
+          totalPrice={totalPrice} 
+          onClose={toggleCartOverlay} 
+        />
+      )}
     </Router>
   );
 }

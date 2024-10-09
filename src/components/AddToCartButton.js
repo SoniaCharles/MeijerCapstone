@@ -1,7 +1,12 @@
 import React from 'react';
 
 
-const AddToCartButton = () => {
+const AddToCartButton = ({item}) => {
+
+    const AddProductToCart = async () =>
+    {
+        
+    }
 
     const buttonStyle = {
         backgroundColor: '#0c60a5', /* Blue background */
@@ -25,9 +30,9 @@ const AddToCartButton = () => {
         marginBottom: '25px',
         
     }
-  
+
     return (
-        <button style={buttonStyle} className="circle-button">
+        <button style={buttonStyle} className="circle-button" onClick={AddProductToCart}>
         +
         </button>
     );

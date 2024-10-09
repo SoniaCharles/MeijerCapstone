@@ -22,6 +22,8 @@ export default (props, { route }) => {
         };
 
         fetchData();
+
+        console.log('api call')
         
     }, [dispatch, props.brand, props.category]);
 
@@ -68,7 +70,7 @@ const ListRow = ({ product }) => {
         </div>
         
         <div className="button-box">
-            <AddToCartButton />
+            <AddToCartButton item={product}/>
         </div>
          
         <h2 className="name-style">{formatted_item}</h2>

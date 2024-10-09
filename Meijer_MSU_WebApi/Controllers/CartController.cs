@@ -41,6 +41,13 @@ namespace backend_cart.Controllers
             return Ok("Product Removed!");
         }
 
+        [HttpDelete("ReduceQuantity/{id}")]
+        public IActionResult ReduceQuantity(int id)
+        {
+            _cartServices.ReduceQuantity(id);
+            return Ok("Reduced Quantity!");
+        }
+
         [HttpGet("CartValue")]
         public IActionResult CartValue()
         {

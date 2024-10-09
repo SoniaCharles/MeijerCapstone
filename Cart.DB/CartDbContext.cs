@@ -6,7 +6,7 @@ namespace Cart.DB
 
     public class CartDbContext : DbContext
     {
-        public DbSet<Product> Products {get; set;}
+        public DbSet<ShoppingCart> Cart {get; set;}
 
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

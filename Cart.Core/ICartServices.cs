@@ -7,7 +7,7 @@ namespace Cart.Core
         List<ShoppingCart> GetCartItems();
         List<ShoppingCart> AddProducts(ShoppingCart product);
         void RevomeProducts(int id);
-        // void UpdateQuantity(ShoppingCart product);
+        void ReduceQuantity(int id);
         decimal CartValue();
         decimal DonationValue();
         void ClearCart();

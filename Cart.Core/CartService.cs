@@ -6,12 +6,12 @@ namespace Cart.Core
 {
     public class CartServices : ICartServices
     {
-        private ProductDbContext _context; 
+        private CartDbContext _context; 
 
         // list of items in the cart. 
         public static List<ShoppingCart> cart = [];
 
-        public CartServices(ProductDbContext context)
+        public CartServices(CartDbContext context)
         {
             _context = context;
         }
@@ -26,6 +26,8 @@ namespace Cart.Core
         {
             // Finds the item in the cart. 
             var item = cart.FirstOrDefault(x => x.ProductIndex == product.ProductIndex);
+
+            var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == product.ProductIndex && x.BrandID == product.BrandID);
             var occurance = cart.Select(x => x.ProductIndex == product.ProductIndex).ToList();
             // if (CheckProductInDb(product) == true)
             // {
@@ -33,12 +35,17 @@ namespace Cart.Core
             {
                 //Adding product to the cart
                 cart.Add(product);
+                _context.Add(product);
+                _context.SaveChanges();
             }
             else 
             //Found a trace of the item
             {
                 // increase the product quantity. 
                 item.ProductQuantity += 1;
+                db_item.ProductQuantity += 1;
+                _context.Cart.Update(db_item);
+                _context.SaveChanges();
             }
             return cart;
 
@@ -48,10 +55,33 @@ namespace Cart.Core
         {
             // Finds if the item in the cart or not. if yes makes alist with out the product by matching the product index. 
             var item = cart.Where(x => x.ProductIndex != id).ToList();
+
+            var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == id);
+
             if(item != null)
             {
                 cart = item;
+                _context.Cart.Remove(db_item);
+                _context.SaveChanges();
             }
+        }
+
+        public void ReduceQuantity(int id)
+        {
+            var item = cart.FirstOrDefault(y => y.ProductIndex == id);
+            var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == id);
+            if (db_item != null)
+            {
+                item.ProductQuantity -= 1;
+                db_item.ProductQuantity -= 1;
+                if (db_item.ProductQuantity <= 0)
+                {
+                    RevomeProducts(id);
+                }
+                _context.Cart.Update(db_item);
+                _context.SaveChanges();
+            }
+
         }
 
         public decimal CartValue()
@@ -82,6 +112,9 @@ namespace Cart.Core
         {
             // clears the cart if needed. 
             cart = [];
+            var items = _context.Cart.ToList();
+            _context.Cart.RemoveRange(items);
+            _context.SaveChanges();
         }
         
 

@@ -4,12 +4,14 @@ namespace Cart.DB
 {
     public class ShoppingCart
     {
+        [Key]
         public int ProductIndex {get; set;}
+        public int BrandID {get; set;}
+
         public string Brand {get; set;}
         public string ProductName {get; set;}
         public decimal RetailPrice {get; set;}
-        public int BrandID {get; set;}
-        public int ProductQuantity {get; set;}
+        public int ProductQuantity {get; set;} = 1;
 
     }
 }

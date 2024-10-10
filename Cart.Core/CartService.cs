@@ -8,12 +8,15 @@ namespace Cart.Core
     {
         private CartDbContext _context; 
 
+        private ProductDbContext _product_context;
+
         // list of items in the cart. 
         public static List<ShoppingCart> cart = [];
 
-        public CartServices(CartDbContext context)
+        public CartServices(CartDbContext context, ProductDbContext product_context)
         {
             _context = context;
+            _product_context = product_context;
         }
 
         public List<ShoppingCart> GetCartItems()
@@ -22,30 +25,39 @@ namespace Cart.Core
             return cart;
 
         }
-        public List<ShoppingCart> AddProducts(ShoppingCart product)
-        {
-            // Finds the item in the cart. 
-            var item = cart.FirstOrDefault(x => x.ProductIndex == product.ProductIndex);
 
-            var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == product.ProductIndex && x.BrandID == product.BrandID);
-            var occurance = cart.Select(x => x.ProductIndex == product.ProductIndex).ToList();
-            // if (CheckProductInDb(product) == true)
-            // {
-            if (occurance.Count == 0 || item == null)
+        //changed it to interact with the products database. 
+        public List<ShoppingCart> AddProducts(int id)
+        {
+            var product = _product_context.Products.FirstOrDefault(x => x.Product_Index == id);
+            
+            if (product != null)
             {
-                //Adding product to the cart
-                cart.Add(product);
-                _context.Add(product);
-                _context.SaveChanges();
-            }
-            else 
-            //Found a trace of the item
-            {
-                // increase the product quantity. 
-                item.ProductQuantity += 1;
-                db_item.ProductQuantity += 1;
-                _context.Cart.Update(db_item);
-                _context.SaveChanges();
+                var item = cart.FirstOrDefault(x => x.ProductIndex == id);
+                var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == id);
+                var occurance = cart.Select(x => x.ProductIndex == id).ToList();
+                var cartItem = new ShoppingCart
+                    {
+                        ProductIndex = product.Product_Index,
+                        BrandID = product.BrandID,
+                        Brand = product.Brand,
+                        ProductName = product.Item,
+                        RetailPrice = product.Retail_Price,
+                        ProductQuantity = 1
+                    };
+                if (occurance.Count == 0 || item == null)
+                {
+                    cart.Add(cartItem);
+                    _context.Add(cartItem);
+                    _context.SaveChanges();
+                }
+                else
+                {
+                    item.ProductQuantity += 1;
+                    cartItem.ProductQuantity += 1;
+                    _context.Cart.Update(cartItem);
+                    _context.SaveChanges();
+                }
             }
             return cart;
 
@@ -74,7 +86,7 @@ namespace Cart.Core
             {
                 item.ProductQuantity -= 1;
                 db_item.ProductQuantity -= 1;
-                if (db_item.ProductQuantity <= 0)
+                if (db_item.ProductQuantity <= 0 && item.ProductQuantity <= 0)
                 {
                     RevomeProducts(id);
                 }

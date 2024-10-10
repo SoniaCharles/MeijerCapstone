@@ -18,7 +18,8 @@
           "Microsoft.EntityFrameworkCore.SqlServer": "8.0.8",
           "Products.Core": "1.0.0",
           "Products.DB": "1.0.0",
-          "Swashbuckle.AspNetCore": "6.8.1"
+          "Swashbuckle.AspNetCore": "6.8.1",
+          "Swashbuckle.AspNetCore.Annotations": "6.8.1"
         },
         "runtime": {
           "Meijer_MSU.WebApi.dll": {}
@@ -632,6 +633,17 @@
           "Swashbuckle.AspNetCore.Swagger": "6.8.1",
           "Swashbuckle.AspNetCore.SwaggerGen": "6.8.1",
           "Swashbuckle.AspNetCore.SwaggerUI": "6.8.1"
+        }
+      },
+      "Swashbuckle.AspNetCore.Annotations/6.8.1": {
+        "dependencies": {
+          "Swashbuckle.AspNetCore.SwaggerGen": "6.8.1"
+        },
+        "runtime": {
+          "lib/net8.0/Swashbuckle.AspNetCore.Annotations.dll": {
+            "assemblyVersion": "6.8.1.0",
+            "fileVersion": "6.8.1.756"
+          }
         }
       },
       "Swashbuckle.AspNetCore.Swagger/6.8.1": {
@@ -1328,6 +1340,13 @@
       "sha512": "sha512-JN6ccH37QKtNOwBrvSxc+jBYIB+cw6RlZie2IKoJhjjf6HzBH+2kPJCpxmJ5EHIqmxvq6aQG+0A8XklGx9rAxA==",
       "path": "swashbuckle.aspnetcore/6.8.1",
       "hashPath": "swashbuckle.aspnetcore.6.8.1.nupkg.sha512"
+    },
+    "Swashbuckle.AspNetCore.Annotations/6.8.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-YboZfBC5oS8VNoF/qvCQ1D5sNev7McCMX7iIecr/gaKEqJT6iHgn6YqTAQ90sjB5gsfk+hNa1nB2jdWfc5sy0g==",
+      "path": "swashbuckle.aspnetcore.annotations/6.8.1",
+      "hashPath": "swashbuckle.aspnetcore.annotations.6.8.1.nupkg.sha512"
     },
     "Swashbuckle.AspNetCore.Swagger/6.8.1": {
       "type": "package",

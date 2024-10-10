@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Cart.DB;
 using Cart.Core;
+using Swashbuckle.AspNetCore.Annotations;
 
 
 namespace backend_cart.Controllers
@@ -27,9 +28,9 @@ namespace backend_cart.Controllers
         }
 
         [HttpPost("AddProduct")]
-        public IActionResult AddProducts(ShoppingCart product)
+        public IActionResult AddProducts(int id)
         {
-            _cartServices.AddProducts(product);
+            _cartServices.AddProducts(id);
             return Ok("Product Added!");
 
         }

@@ -8,7 +8,8 @@ namespace Cart.DB
     {
         public DbSet<ShoppingCart> Cart {get; set;}
 
-
+        public DbSet<Product> Products {get; set;}
+        
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(

@@ -882,3 +882,4 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repository_9_28/teammeijercapst
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/obj/Debug/net8.0/Meijer_MSU.WebApi.genruntimeconfig.cache
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/obj/Debug/net8.0/ref/Meijer_MSU.WebApi.dll
 >>>>>>> main
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Swashbuckle.AspNetCore.Annotations.dll

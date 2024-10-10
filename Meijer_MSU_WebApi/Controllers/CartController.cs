@@ -1,10 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Cart.DB;
 using Cart.Core;
-using Swashbuckle.AspNetCore.Annotations;
 
 
-namespace backend_cart.Controllers
+namespace Meijer_MSU_WebApi.Controllers
 {
     [ApiController]
     [Route("cart/")]
@@ -27,11 +26,11 @@ namespace backend_cart.Controllers
 
         }
 
-        [HttpPost("AddProduct")]
+        [HttpPost("AddProduct/{id}")]
         public IActionResult AddProducts(int id)
         {
             _cartServices.AddProducts(id);
-            return Ok("Product Added!");
+            return Ok(new{message = "Product Added!"});
 
         }
 

@@ -48,9 +48,7 @@ export default (props, { route }) => {
 }
 
 const ListRow = ({ product }) => {
-
     const words = product.item.split(/\s+/);
-    // console.log('not formatted: ', words);
 
     for (let i = 0; i < words.length; i++) {
         const word = words[i];
@@ -70,7 +68,7 @@ const ListRow = ({ product }) => {
         </div>
         
         <div className="button-box">
-            <AddToCartButton item={product}/>
+            <AddToCartButton item={product.product_Index}/>
         </div>
          
         <h2 className="name-style">{formatted_item}</h2>

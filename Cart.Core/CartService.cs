@@ -1,6 +1,7 @@
 using Cart.DB;
 using System.Linq;
 using Products.DB;
+using Microsoft.EntityFrameworkCore;
 
 namespace Cart.Core
 {
@@ -29,14 +30,21 @@ namespace Cart.Core
         //changed it to interact with the products database. 
         public List<ShoppingCart> AddProducts(int id)
         {
+            // Finds the shopping cart item in the products database by matchignit with the product index. 
             var product = _product_context.Products.FirstOrDefault(x => x.Product_Index == id);
             
+            // if the product in database 
             if (product != null)
             {
-                var item = cart.FirstOrDefault(x => x.ProductIndex == id);
-                var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == id);
+                // Finds the item in the cart. 
+                var item = cart.FirstOrDefault(x => x.ProductIndex == product.Product_Index);
+
                 var occurance = cart.Select(x => x.ProductIndex == id).ToList();
-                var cartItem = new ShoppingCart
+                // No trace of the item in the list then add the product to cart.
+                if (occurance.Count == 0 || item == null)
+                {
+                    // Addgng new shoppign cart item to the cart. 
+                    var cartItem = new ShoppingCart
                     {
                         ProductIndex = product.Product_Index,
                         BrandID = product.BrandID,
@@ -45,17 +53,17 @@ namespace Cart.Core
                         RetailPrice = product.Retail_Price,
                         ProductQuantity = 1
                     };
-                if (occurance.Count == 0 || item == null)
-                {
+                    //Adding product to the cart and Cart database. 
                     cart.Add(cartItem);
                     _context.Add(cartItem);
                     _context.SaveChanges();
                 }
                 else
+                //Found a trace of the item
                 {
+                    // increase the product quantity
                     item.ProductQuantity += 1;
-                    cartItem.ProductQuantity += 1;
-                    _context.Cart.Update(cartItem);
+                    _context.Cart.Update(item);
                     _context.SaveChanges();
                 }
             }

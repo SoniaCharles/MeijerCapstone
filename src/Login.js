@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; 
+import { useNavigate, Link } from 'react-router-dom'; 
 import './Login.css'; 
 import meijer_logo from './assets/meijer_logo.png'
 
@@ -74,7 +74,11 @@ const handleLogin = async (e) => {
                 <button type="submit">Login</button>
             </form>
             <div className="error-checking" >
-                <p>Forgot password?</p>
+                <p>
+                   <Link to="/ForgotPassword" class="forgot-page-nav">
+                        <p>Forgot password?</p>
+                   </Link> 
+                </p>
             </div>
         </div>
 

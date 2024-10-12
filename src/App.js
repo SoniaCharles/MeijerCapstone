@@ -55,6 +55,7 @@ import CreateAccount from './CreateAccount';
 import DefaultLayout from './DefaultLayout';
 import AuthLayout from './AuthLayout';
 import CartOverlay from './CartOverlay';
+import ForgotPassword from './ForgotPassword'
 
 function App() {
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
@@ -255,6 +256,10 @@ function App() {
         <Route 
           path="/CreateAccount" 
           element={<AuthLayout><CreateAccount /></AuthLayout>} 
+        />
+        <Route 
+          path="/ForgotPassword" 
+          element={<AuthLayout><ForgotPassword /></AuthLayout>} 
         />
       </Routes>
 

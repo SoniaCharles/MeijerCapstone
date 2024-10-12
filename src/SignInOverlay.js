@@ -1,12 +1,29 @@
 import './SignInOverlay.css';
 import { Link } from 'react-router-dom';
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom';
 import mperks from './assets/mperks.png'
 
-function SignInOverlay() {
+function SignInOverlay( { onClose }) {
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        document.body.classList.add('no-scroll');
+        return () => {
+            document.body.classList.remove('no-scroll');
+        };
+    }, []); 
+
+    // Close overlay when navigating to a new page
+    const handleNavigation = (path) => {
+        navigate(path);
+        onClose(); // Trigger overlay close when navigation happens
+    };
+
     return (
         <div className="overlay">
             <div className="overlay-content">
+                <button className="cart-overlay-close" onClick={onClose}>x</button>
                 <div className="overlay-header">
                     <img src={mperks} alt="mperks" />
                 </div>
@@ -21,21 +38,21 @@ function SignInOverlay() {
                     </p>
                     <div className="account-options">
                         <div className="create-account-section">
-                            <Link to="/CreateAccount" className="btn create-account">
+                            <button
+                                className="btn create-account"
+                                onClick={() => handleNavigation('/CreateAccount')}
+                            >
                                 Create Account
-                            </Link>
+                            </button>
                         </div>
                         <div className="login-section">
                             <p>Already have an account?</p>
-                            <Link to="/Login" className="btn login">
+                            <button
+                                className="btn login"
+                                onClick={() => handleNavigation('/Login')}
+                            >
                                 Login
-                            </Link>
-                        </div>
-                        <br></br>
-                        <div className="back-to-home">
-                            <Link to="/" className="home">
-                                Back to home. 
-                            </Link>
+                            </button>
                         </div>
                     </div>
                 </div>

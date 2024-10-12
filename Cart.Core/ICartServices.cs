@@ -10,5 +10,6 @@ namespace Cart.Core
         decimal CartValue();
         decimal DonationValue();
         void ClearCart();
+        int ProductsQuantity();
     }
 }

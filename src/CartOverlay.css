@@ -1,72 +1,75 @@
+html.no-scroll,
+body.no-scroll {
+    overflow: hidden;
+    height: 100%; /* Ensures the body doesn't overflow when scroll is disabled */
+}
+
 .cart-overlay {
     position: fixed;
-    top: 0;
+    top: 108px;
     right: 0;
     bottom: 0;
     left: 0;
-    background: rgba(0, 0, 0, 0.6);
     display: flex;
     justify-content: flex-end;
     z-index: 1000;
 }
 
 .cart-overlay-content {
-    width: 400px;
+    width: 650px;
+    height: 60%;
     background-color: white;
     padding: 20px;
-    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
-    height: 100%;
-    overflow-y: auto;
+    box-shadow: -5px 0 15px 5px rgba(0, 0, 0, 0.4);
+    max-height: 60vh;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center the content vertically */
+    align-items: center; /* Center the content horizontally */
+    position: relative;
+}
+
+.cart-title {
+    position: absolute;
+    top: 30px;
+    left: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #0C60A5;
 }
 
 .cart-overlay-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
     background: none;
     border: none;
-    font-size: 20px;
+    font-size: 24px;
+    color: #0C60A5;
     cursor: pointer;
-    float: right;
+    padding: 10;
+    line-height: 1;
+    width: auto; 
+    height: auto;
 }
 
-.cart-items {
-    list-style: none;
-    padding: 0;
+.cart-overlay-close:hover {
+    color: #0C60A5;
+    background-color: rgb(207, 198, 198);
 }
 
-.cart-item {
-    display: flex;
-    margin-bottom: 15px;
-}
-
-.cart-item-image {
-    width: 50px;
-    height: 50px;
-    margin-right: 10px;
-}
-
-.cart-item-info {
+.cart-empty-message {
+    font-size: 20px;
+    color: #000000;
+    text-align: center;
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
-.cart-total {
-    margin-top: 20px;
-    font-size: 18px;
-}
-
-.cart-actions {
-    margin-top: 20px;
-}
-
-.checkout-btn, .continue-shopping-btn {
-    display: inline-block;
-    padding: 10px 15px;
-    background-color: #007bff;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-right: 10px;
-}
-
-.checkout-btn:hover, .continue-shopping-btn:hover {
-    background-color: #0056b3;
+.cart-empty-message img {
+    display: block;
+    margin: 0 auto 20px; 
+    max-width: 150px; 
 }

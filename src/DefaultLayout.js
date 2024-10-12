@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './DefaultLayout.css';
 import meijer_logo from './assets/meijer_logo.png';
+import Quantity from './components/Quantity';
+
 
 function DefaultLayout({ children, toggleCartOverlay }) {
   const [userName, setUserName] = useState(null);
@@ -66,7 +68,9 @@ function DefaultLayout({ children, toggleCartOverlay }) {
           </div>
           <div className="dropdown" onClick={toggleCartOverlay}>
             <i className="fas fa-shopping-cart"></i>
-            <span className="ItemCount">0</span>
+            <div className= "Products-quantity">
+              <Quantity/>
+            </div>
             <span>Cart</span>
             <i className="fas fa-chevron-down"></i>
           </div>

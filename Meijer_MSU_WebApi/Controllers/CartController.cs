@@ -69,6 +69,12 @@ namespace Meijer_MSU_WebApi.Controllers
              return Ok("Cleared Cart!");
         }
 
+        [HttpGet("ProductsQuantity")]
+        public IActionResult ProductsQuantity()
+        {
+            return Ok(_cartServices.ProductsQuantity());
+        }
+
     }
 }
 

@@ -61,12 +61,14 @@ function App() {
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
 
   // Calculate the total price of the cart
-  const totalPrice = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  // const totalPrice = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   // Function to toggle cart overlay visibility
   const toggleCartOverlay = () => {
     setCartOverlayVisible(!cartOverlayVisible);
   };
+
+  
 
   return (
     <Router>
@@ -260,7 +262,7 @@ function App() {
       {cartOverlayVisible && (
         <CartOverlay 
           cartItems={cartItems} 
-          totalPrice={totalPrice} 
+          // totalPrice={totalPrice} 
           onClose={toggleCartOverlay} 
         />
       )}

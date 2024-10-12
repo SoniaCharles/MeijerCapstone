@@ -38,7 +38,6 @@ namespace Cart.Core
             {
                 // Finds the item in the cart. 
                 var item = cart.FirstOrDefault(x => x.ProductIndex == product.Product_Index);
-
                 var occurance = cart.Select(x => x.ProductIndex == id).ToList();
                 // No trace of the item in the list then add the product to cart.
                 if (occurance.Count == 0 || item == null)
@@ -135,6 +134,12 @@ namespace Cart.Core
             var items = _context.Cart.ToList();
             _context.Cart.RemoveRange(items);
             _context.SaveChanges();
+        }
+
+        public int ProductsQuantity()
+        {
+            int product_quantity = cart.Sum(x => x.ProductQuantity);
+            return int;
         }
         
 

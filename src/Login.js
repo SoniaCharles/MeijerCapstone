@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; 
 import './Login.css'; 
+import meijer_logo from './assets/meijer_logo.png'
 
 function Login() {
     const [username, setUsername] = useState('');
@@ -46,15 +47,16 @@ const handleLogin = async (e) => {
     
     return (
         <div className="login-container">
+            <img src={meijer_logo} alt="meijer logo" /> 
             <h2>Sign in</h2>
             <form onSubmit={handleLogin}>
                 <div className="input-group">
-                    <label>Username</label>
+                    <label>Email Address</label>
                     <input
                         type="text"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        placeholder="Enter your username"
+                        placeholder="Enter your email address"
                         required
                     />
                 </div>
@@ -71,7 +73,11 @@ const handleLogin = async (e) => {
                 {error && <p className="error-message">{error}</p>}
                 <button type="submit">Login</button>
             </form>
+            <div className="error-checking" >
+                <p>Forgot password?</p>
+            </div>
         </div>
+
     );
 }
 

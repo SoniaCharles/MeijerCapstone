@@ -1,16 +1,29 @@
 .login-container {
-    width: 300px;
-    margin: 100px auto;
+    width: 450px !important;
+    height: 600px;
     padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 100px auto;
+    border-radius: 15px;
     text-align: center;
     box-sizing: border-box;
+    position: relative; 
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    border: 2px solid #1d1d1d;
+}
+
+.login-container img {
+    width: 30%; 
+    height: auto; /* Maintain aspect ratio */
+    object-fit: contain; 
+    display: block; /* Ensures no inline spacing below the image */
+    margin: 0 auto; 
 }
 
 h2 {
+    font-size: 25px; 
     margin-bottom: 20px;
+    text-align: left;
+    margin-top: 70px;
 }
 
 .input-group {
@@ -25,13 +38,15 @@ h2 {
     width: 100%;
     text-align: left;
     margin-bottom: 5px;
-    font-weight: bold;
+    font-size: 15px;
     box-sizing: border-box;
 }
 
 .input-group input {
     width: 100%;
+    height: 50px; 
     padding: 8px;
+    font-size: 15px;
     border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
@@ -55,4 +70,9 @@ button:hover {
 .error-message {
     color: red;
     margin-bottom: 10px;
+}
+
+.error_checking {
+    font-size: 12px; 
+    color: #0a4d8c
 }

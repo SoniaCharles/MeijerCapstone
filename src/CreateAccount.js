@@ -2,6 +2,7 @@ import './CreateAccount.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate for redirection
 import React from 'react';
+import meijer_logo from './assets/meijer_logo.png'
 
 function CreateAccount() {
     const [firstName, setFirstName] = useState('');
@@ -46,10 +47,11 @@ function CreateAccount() {
     };
 
     return (
-        <div className="login-container">
+        <div className="create-account-container">
+            <img src={meijer_logo} alt="meijer logo" /> 
             <h2>Create Account</h2>
             <form onSubmit={handleSubmit}>
-                <div className="input-group">
+                <div className="create-account-input-group">
                     <label>First Name</label>
                     <input
                         type="text"
@@ -59,7 +61,7 @@ function CreateAccount() {
                         required
                     />
                 </div>
-                <div className="input-group">
+                <div className="create-account-input-group">
                     <label>Last Name</label>
                     <input
                         type="text"
@@ -69,7 +71,7 @@ function CreateAccount() {
                         required
                     />
                 </div>
-                <div className="input-group">
+                <div className="create-account-input-group">
                     <label>Email</label>
                     <input
                         type="email"
@@ -79,7 +81,7 @@ function CreateAccount() {
                         required
                     />
                 </div>
-                <div className="input-group">
+                <div className="create-account-input-group">
                     <label>Phone Number</label>
                     <input
                         type="text"
@@ -89,7 +91,7 @@ function CreateAccount() {
                         required
                     />
                 </div>
-                <div className="input-group">
+                <div className="create-account-input-group">
                     <label>Set a password</label>
                     <input
                         type="password"

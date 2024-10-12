@@ -38,19 +38,13 @@ function SignInOverlay( { onClose }) {
                     </p>
                     <div className="account-options">
                         <div className="create-account-section">
-                            <button
-                                className="btn create-account"
-                                onClick={() => handleNavigation('/CreateAccount')}
-                            >
+                            <button className="btn create-account" onClick={() => handleNavigation('/CreateAccount')} >
                                 Create Account
                             </button>
                         </div>
                         <div className="login-section">
                             <p>Already have an account?</p>
-                            <button
-                                className="btn login"
-                                onClick={() => handleNavigation('/Login')}
-                            >
+                            <button className="btn login" onClick={() => handleNavigation('/Login')}>
                                 Login
                             </button>
                         </div>

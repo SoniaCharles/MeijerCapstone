@@ -47,6 +47,15 @@
     color:#0C60A5;
     display: inline-block;
     border-radius: 20px;
+    margin-top: 10px;
+}
+
+.coupons-button {
+    background-color: white;
+    color: #0C60A5;
+    display: inline-block;
+    border-radius: 20px;
+    margin-left: 40px;
 }
 
 .shopping-status {
@@ -58,6 +67,12 @@
 }
 
 .oh-text {
+    margin: 0;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.coupon-text {
     margin: 0;
     padding: 10px;
     font-weight: bold;

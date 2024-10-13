@@ -30,10 +30,9 @@ function MPerks() {
         <div>
             <div className="mperks-about-banner">
                 <h2 className="mperks-about-title">Meijer is commited to making an impact across local communities.</h2>
-                <p className="mperks-about-info">Through a points system, mPerks users can keep a shopping streak or earn badges for specific milestones and increase their point total. Different levels of points recieve different promotions and rewards. </p>
-                <p>All mPerks members can begin making a difference by shopping Meijer Brands first. Every third item purchased from a Meijer Brand, Meijer will match that item’s value with a donation to a local charity (based on the user’s location). </p>
+                <p className="mperks-about-info">Through a points system, mPerks users can keep a shopping streak or earn badges for specific milestones and increase their point total. Different levels of points recieve different promotions and rewards. mPerks users can begin making a difference by supporting our Simply Give program by shopping Meijer brands first.</p>
                 <Link to="/SimplyGive" className="simply-give-link">
-                    <p className="mperks-about-link">Learn more about Meijer’s simply give program </p>
+                    <p className="mperks-about-link">Learn more about Meijer’s Simply Give program </p>
                 </Link>
             </div>
             <div className="mperks-shopping">
@@ -41,6 +40,9 @@ function MPerks() {
                     <h3 className="shopping-status">Bronze Level Shopper</h3>
                     <div className="order-history-button">
                         <p className="oh-text">View mPerks History</p>
+                    </div>
+                    <div className="coupons-button">
+                        <p className="coupon-text">View Coupons</p>
                     </div>
                 </div>
                 <div className="points">

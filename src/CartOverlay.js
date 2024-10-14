@@ -9,7 +9,7 @@ import CartPage from './CartPage'
 
 function CartOverlay({ cartItems, onClose }) {
     const navigate = useNavigate();
-    
+
     useEffect(() => {
         document.body.classList.add('no-scroll');
         return () => {
@@ -18,11 +18,11 @@ function CartOverlay({ cartItems, onClose }) {
     }, []);
 
     const handleNavigation = (path) => {
-        navigate(path);
-        onClose(); // Trigger overlay close when navigation happens
+        navigate(path, { state: { cartItems } });
+        onClose(); // Close the overlay when navigating
     };
-
-
+    
+    
     return (
         <div className="cart-overlay">
             <div className="cart-overlay-content">

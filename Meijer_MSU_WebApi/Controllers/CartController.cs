@@ -74,7 +74,7 @@ namespace Meijer_MSU_WebApi.Controllers
         public IActionResult ClearCart()
         {
             _cartServices.ClearCart();
-             return Ok("Cleared Cart!");
+            return Ok(new{message = "Cleared Cart!"});
         }
 
         [HttpGet("ProductsQuantity")]

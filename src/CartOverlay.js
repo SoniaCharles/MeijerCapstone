@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import meijer_logo from './assets/meijer_logo.png'
 import DecreaseQuantityButton from './components/DecreaseQuantityButton';
 import IncreaseQuantityButton from './components/IncreaseQuantityButton';
+import EmptyCartLink from './components/EmptyCartLink';
 
 function CartOverlay({ cartItems, onClose }) {
     useEffect(() => {
@@ -36,6 +37,10 @@ function CartOverlay({ cartItems, onClose }) {
                                     </div> 
                                 </li>
                             ))}
+                            <div>
+                                <EmptyCartLink/>
+                                <button> CHECK OUT</button>
+                            </div>
                         </ul>
                     </div>
 

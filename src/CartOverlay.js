@@ -1,15 +1,24 @@
 import './CartOverlay.css';
 import React, {  useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import meijer_logo from './assets/meijer_logo.png'
+import CartPage from './CartPage'
 
 function CartOverlay({ cartItems, onClose }) {
+    const navigate = useNavigate();
+    
     useEffect(() => {
         document.body.classList.add('no-scroll');
         return () => {
             document.body.classList.remove('no-scroll');
         };
-    }, []); 
+    }, []);
+
+    const handleNavigation = (path) => {
+        navigate(path);
+        onClose(); // Trigger overlay close when navigation happens
+    };
+
 
     return (
         <div className="cart-overlay">
@@ -47,7 +56,9 @@ function CartOverlay({ cartItems, onClose }) {
                 )}
                 {cartItems.length > 0 && (
                     <div className="view-cart">
-                        <button className="view-cart-button">View Cart</button>
+                        <button className="view-cart-button"onClick={() => handleNavigation('/CartPage')}>
+                            View Cart
+                        </button>
                         <button className="empty-cart-button">Empty Cart</button>
                     </div>
                 )}

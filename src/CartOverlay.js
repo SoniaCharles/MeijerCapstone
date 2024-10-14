@@ -2,6 +2,8 @@ import './CartOverlay.css';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import meijer_logo from './assets/meijer_logo.png'
+import DecreaseQuantityButton from './components/DecreaseQuantityButton';
+import IncreaseQuantityButton from './components/IncreaseQuantityButton';
 
 function CartOverlay({ cartItems, onClose }) {
     useEffect(() => {
@@ -28,9 +30,9 @@ function CartOverlay({ cartItems, onClose }) {
                                         .join(' ')}</h3>
                                     <p className='cart-item-price'>Price: ${item.productQuantity * item.retailPrice}</p>
                                     <div className='cart-item-quantity'>
-                                        <button className='decrease-quantity'> - </button>
+                                        <DecreaseQuantityButton product = {item}/>
                                         <span>{item.productQuantity}</span>
-                                        <button className='Increase-quantity'> + </button>
+                                        <IncreaseQuantityButton product = {item}/>
                                     </div> 
                                 </li>
                             ))}

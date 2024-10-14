@@ -41,7 +41,7 @@ function Quantity  ()
         };
         useEffect(() => {
             ProductQuantity();
-            const interval = setInterval(ProductQuantity, 2000);
+            const interval = setInterval(ProductQuantity, 1000);
             return() => clearInterval(interval);
         }, []);
     

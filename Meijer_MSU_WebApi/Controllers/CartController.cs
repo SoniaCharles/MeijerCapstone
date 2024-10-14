@@ -45,7 +45,15 @@ namespace Meijer_MSU_WebApi.Controllers
         public IActionResult ReduceQuantity(int id)
         {
             _cartServices.ReduceQuantity(id);
-            return Ok("Reduced Quantity!");
+            return Ok(new{message = "Reduced Quantity!"});
+        }
+
+        [HttpPost("IncreaseQuantity/{id}")]
+        public IActionResult IncreaseQuantity(int id)
+        {
+            _cartServices.IncreaseQuantity(id);
+            return Ok(new{message = "Increased Quantity!"});
+
         }
 
         [HttpGet("CartValue")]

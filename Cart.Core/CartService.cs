@@ -94,15 +94,31 @@ namespace Cart.Core
             {
                 item.ProductQuantity -= 1;
                 db_item.ProductQuantity -= 1;
-                if (db_item.ProductQuantity <= 0 && item.ProductQuantity <= 0)
-                {
-                    RevomeProducts(id);
-                }
                 _context.Cart.Update(db_item);
                 _context.SaveChanges();
+                if (db_item.ProductQuantity <= 0 && item.ProductQuantity <= 0)
+                {
+                    _context.Cart.Remove(db_item);
+                    _context.SaveChanges();
+                    cart.Remove(item);
+                }    
             }
 
         }
+
+        public void IncreaseQuantity(int id)
+        {
+            var item = cart.FirstOrDefault(y => y.ProductIndex == id);
+            if (item != null)
+            {
+                 item.ProductQuantity += 1;
+                _context.Cart.Update(item);
+                _context.SaveChanges();
+            }
+
+
+        }
+
 
         public decimal CartValue()
         {

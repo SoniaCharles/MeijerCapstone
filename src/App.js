@@ -97,7 +97,7 @@ function App() {
   };
 
   useEffect(() => {GetCartItems();
-  const interval = setInterval(GetCartItems, 2000);
+  const interval = setInterval(GetCartItems, 900);
   return() => clearInterval(interval);},[]);
   
 

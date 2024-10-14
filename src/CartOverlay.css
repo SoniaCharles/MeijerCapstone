@@ -83,8 +83,14 @@ body.no-scroll {
     overflow-y: auto;
     align-items: flex-start;
     margin-top: 50px;
-    margin-left: -30px;
 
+}
+.cart-item{
+    align-items: left;
+    justify-content: left;
+    padding-left: 0px;
+    margin: 0px;
+    width: 650px;
 }
 .cart-item-info
 {
@@ -95,12 +101,22 @@ body.no-scroll {
     border-bottom: black;
     top: 40px;
     padding-bottom: 10px;
-    align-items: center;
 }
+
 .cart-item-image {
     width: 50px;
     height: auto;
     margin-right: 16px;
-    align-items: left;
 
+}
+.cart-item-name
+{
+    font-size: 12px;
+    font-weight: normal;
+}
+.cart-item-quantity
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

@@ -28,6 +28,7 @@ body.no-scroll {
     justify-content: center; /* Center the content vertically */
     align-items: center; /* Center the content horizontally */
     position: relative;
+
 }
 
 .cart-title {
@@ -72,4 +73,34 @@ body.no-scroll {
     display: block;
     margin: 0 auto 20px; 
     max-width: 150px; 
+}
+
+.cart-items
+{
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    overflow-y: auto;
+    align-items: flex-start;
+    margin-top: 50px;
+    margin-left: -30px;
+
+}
+.cart-item-info
+{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    grid-template-columns: 70px 150px 50px 1fr;
+    border-bottom: black;
+    top: 40px;
+    padding-bottom: 10px;
+    align-items: center;
+}
+.cart-item-image {
+    width: 50px;
+    height: auto;
+    margin-right: 16px;
+    align-items: left;
+
 }

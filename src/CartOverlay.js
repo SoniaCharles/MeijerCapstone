@@ -1,8 +1,9 @@
 import './CartOverlay.css';
 import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import meijer_logo from './assets/meijer_logo.png'
 
-function CartOverlay({ onClose }) {
+function CartOverlay({ cartItems, onClose }) {
     useEffect(() => {
         document.body.classList.add('no-scroll');
         return () => {
@@ -15,12 +16,37 @@ function CartOverlay({ onClose }) {
             <div className="cart-overlay-content">
                 <div className="cart-title">Cart</div>
                 <button className="cart-overlay-close" onClick={onClose}>x</button>
-                <div className="cart-empty-message">
-                    <img src={meijer_logo} alt="meijer logo" />
-                    <p>Your cart is currently empty.</p>
-                    <p>Search or browse items to start shopping!</p>
-                </div>
+                {cartItems.length > 0 ? (
+                    <div className="cart-items">
+                        <ul>
+                            {cartItems.map((item, index) => (
+                                <li key={index} className="cart-item-info">
+                                    <img src={item.image_URL} alt={item.productName} className="cart-item-image" />
+                                    <h3>{item.productName}</h3>
+                                    <p className='cart-item-price'>Price: ${item.productQuantity * item.retailPrice}</p>
+                                    <div className='cart-item-quantity'>
+                                        <button className='decrease-quantity'> - </button>
+                                        <span>{item.productQuantity}</span>
+                                        <button className='Increase-quantity'> + </button>
+                                    </div> 
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    ):(
+                        <div className="cart-empty-message">
+                            <img src={meijer_logo} alt="meijer logo" />
+                            <p>Your cart is currently empty.</p>
+                            <p>Search or browse items to start shopping!</p>
+                        </div>
+                )}
+                
             </div>
+            {cartItems.length > 0 && (
+            <div> 
+                <Link>Remove Items</Link>
+            </div>)}
         </div>
     );
 }

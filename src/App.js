@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -59,15 +59,46 @@ import CartOverlay from './CartOverlay';
 function App() {
   const [cartItems, setCartItems] = useState([]); // State for cart items
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
+  const [error, setError] = useState('');
 
-  // Calculate the total price of the cart
-  // const totalPrice = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   // Function to toggle cart overlay visibility
   const toggleCartOverlay = () => {
     setCartOverlayVisible(!cartOverlayVisible);
   };
+  
 
+
+  const GetCartItems = async() =>
+  {
+    try {
+      const response = await fetch('http://localhost:5293/cart/GetCartItems', {
+          method: 'GET',
+          headers: {
+              'Content-Type': 'application/json',
+          },
+      });
+      
+      const data = await response.json();
+      if (response.ok) 
+      {
+        setCartItems(data);
+      } 
+      else 
+      {
+        setError(data.message); 
+      }
+    } 
+    catch (err) 
+    {
+      console.error('Error getting products quantity', err);
+      setError('An error occurred.');
+    }
+  };
+
+  useEffect(() => {GetCartItems();
+  const interval = setInterval(GetCartItems, 2000);
+  return() => clearInterval(interval);},[]);
   
 
   return (
@@ -262,7 +293,6 @@ function App() {
       {cartOverlayVisible && (
         <CartOverlay 
           cartItems={cartItems} 
-          // totalPrice={totalPrice} 
           onClose={toggleCartOverlay} 
         />
       )}

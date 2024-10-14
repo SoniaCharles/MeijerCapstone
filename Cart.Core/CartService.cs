@@ -50,7 +50,8 @@ namespace Cart.Core
                         Brand = product.Brand,
                         ProductName = product.Item,
                         RetailPrice = product.Retail_Price,
-                        ProductQuantity = 1
+                        ProductQuantity = 1,
+                        Image_URL = product.Img_URL
                     };
                     //Adding product to the cart and Cart database. 
                     cart.Add(cartItem);
@@ -139,7 +140,7 @@ namespace Cart.Core
         public int ProductsQuantity()
         {
             int product_quantity = cart.Sum(x => x.ProductQuantity);
-            return int;
+            return product_quantity;
         }
         
 

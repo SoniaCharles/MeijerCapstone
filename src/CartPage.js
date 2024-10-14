@@ -1,21 +1,45 @@
 import './CartPage.css';
 import React from 'react';
-import { Link } from 'react-router-dom';
-import meijer_logo from './assets/meijer_logo.png'
+import { useLocation } from 'react-router-dom'; // Import useLocation to access the state
+import meijer_logo from './assets/meijer_logo.png';
 
 function CartPage() {
+    const location = useLocation(); // Access the location object
+    const cartItems = location.state?.cartItems || []; // Get cartItems from state
+
     return (
         <div className="cart-page">
             <div className="cart-page-content">
-                <div className="cart-title">
-                    Cart
-                </div>
-                <img src={meijer_logo} alt="meijer logo" />
-                <p>Your cart is currently empty.</p>
-                <p>Search or browse items to start shopping!</p>
+                <div className="cart-page-title">Your Cart</div>
+                {cartItems.length > 0 ? (
+                    <div className="cart-page-items">
+                        {cartItems.map((item, index) => (
+                            <div key={index} className="cart-page-item">
+                                <img src={item.image_URL} alt={item.productName} className="cart-page-item-image" />
+                                <div className="cart-page-item-info">
+                                    <h3 className="cart-page-item-name">
+                                        {item.productName.split(' ')
+                                            .map(word => word[0].toUpperCase() + word.slice(1).toLowerCase())
+                                            .join(' ')}
+                                    </h3>
+                                    <p className="cart-page-item-price">
+                                        Price: ${item.productQuantity * item.retailPrice}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div>
+                        <img src={meijer_logo} alt="meijer logo" />
+                        <p>Your cart is currently empty.</p>
+                        <p>Search or browse items to start shopping!</p>
+                    </div>
+                )}
             </div>
         </div>
     );
 }
 
 export default CartPage;
+

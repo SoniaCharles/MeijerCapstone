@@ -1,18 +1,27 @@
 import './CartOverlay.css';
-import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, {  useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import meijer_logo from './assets/meijer_logo.png'
 import DecreaseQuantityButton from './components/DecreaseQuantityButton';
 import IncreaseQuantityButton from './components/IncreaseQuantityButton';
-import EmptyCartLink from './components/EmptyCartLink';
+import EmptyCartButton from './components/EmptyCartButton';
+import CartPage from './CartPage'
 
 function CartOverlay({ cartItems, onClose }) {
+    const navigate = useNavigate();
+    
     useEffect(() => {
         document.body.classList.add('no-scroll');
         return () => {
             document.body.classList.remove('no-scroll');
         };
-    }, []); 
+    }, []);
+
+    const handleNavigation = (path) => {
+        navigate(path);
+        onClose(); // Trigger overlay close when navigation happens
+    };
+
 
     return (
         <div className="cart-overlay">
@@ -21,27 +30,25 @@ function CartOverlay({ cartItems, onClose }) {
                 <button className="cart-overlay-close" onClick={onClose}>x</button>
                 {cartItems.length > 0 ? (
                     <div className='cart-items'>
-                        <ul className="cart-item">
-                            {cartItems.map((item, index) => (
-                                <li key={index} className="cart-item-info">
-                                    <img src={item.image_URL} alt={item.productName} className="cart-item-image" />
-                                    <h3 className='cart-item-name'>{item.productName
-                                        .split(' ')
+                    {cartItems.map((item, index) => (
+                        <div key={index} className="cart-item">
+                            <img src={item.image_URL} alt={item.productName} className="cart-item-image" />
+                            <div className="cart-item-info">
+                                <h3 className='cart-item-name'>
+                                    {item.productName.split(' ')
                                         .map(word => word[0].toUpperCase() + word.slice(1).toLowerCase())
-                                        .join(' ')}</h3>
-                                    <p className='cart-item-price'>Price: ${item.productQuantity * item.retailPrice}</p>
-                                    <div className='cart-item-quantity'>
-                                        <DecreaseQuantityButton product = {item}/>
-                                        <span>{item.productQuantity}</span>
-                                        <IncreaseQuantityButton product = {item}/>
-                                    </div> 
-                                </li>
-                            ))}
-                            <div>
-                                <EmptyCartLink/>
-                                <button> CHECK OUT</button>
+                                        .join(' ')}
+                                </h3>
+                                <p className='cart-item-price'>Price: ${item.productQuantity * item.retailPrice}</p>
+                                <div className='cart-item-quantity'>
+                                    <DecreaseQuantityButton product = {item}/>
+                                    <span>{item.productQuantity}</span>
+                                    <IncreaseQuantityButton product = {item}/>
+                                </div> 
                             </div>
-                        </ul>
+                        </div>
+
+                    ))}
                     </div>
 
                     ):(
@@ -51,7 +58,14 @@ function CartOverlay({ cartItems, onClose }) {
                             <p>Search or browse items to start shopping!</p>
                         </div>
                 )}
-                
+                {cartItems.length > 0 && (
+                    <div className="view-cart">
+                        <button className="view-cart-button"onClick={() => handleNavigation('/CartPage')}>
+                            View Cart
+                        </button>
+                        <EmptyCartButton/>
+                    </div>
+                )}
             </div>
         </div>
     );

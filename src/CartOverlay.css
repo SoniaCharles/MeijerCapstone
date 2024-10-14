@@ -75,48 +75,103 @@ body.no-scroll {
     max-width: 150px; 
 }
 
-.cart-items
-{
+.cart-items {
     display: flex;
     flex-direction: column;
+    align-items: flex-end; 
+    width: 100%; /* Ensure the cart takes up the full width */
     max-height: 100%;
     overflow-y: auto;
-    align-items: flex-start;
-    margin-top: 50px;
+    margin-top: 40px;
+    padding: 10px; /* Add padding to the container */
+}
 
-}
-.cart-item{
-    align-items: left;
-    justify-content: left;
-    padding-left: 0px;
-    margin: 0px;
-    width: 650px;
-}
-.cart-item-info
-{
-    display:flex;
-    align-items: center;
+.cart-item {
+    display: flex;
+    align-items: center; 
     justify-content: space-between;
-    grid-template-columns: 70px 150px 50px 1fr;
-    border-bottom: black;
-    top: 40px;
-    padding-bottom: 10px;
+    width: 43%; /* Make the item card take up half width */
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1px solid #ddd; /* Add border to define the card */
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); 
+    background-color: #fff;
+}
+
+.view-cart {
+    display: flex;
+    flex-direction: row; /* Stack the buttons vertically */
+    width: 100%; /* Make the button section take up full width */
+    gap: 15px; /* Add space between buttons */
+    margin-top: auto; /* Push buttons to the bottom */
+}
+
+.view-cart-button{
+    width: 50%; /* Full width for each button */
+    padding: 8px; /* Increase padding for a larger, more prominent button */
+    border-radius: 15px;
+    background-color: #0C60A5; /* Meijer brand blue */
+    color: white;
+    font-size: 18px; /* Slightly larger font size for readability */
+    margin-top: 5px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+}
+
+.view-cart-button:hover{
+    background-color: #0a4c7a; /* Darken on hover */
 }
 
 .cart-item-image {
-    width: 50px;
+    width: 100px;
     height: auto;
-    margin-right: 16px;
+    margin-right: 15px; 
+}
 
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
 }
-.cart-item-name
-{
-    font-size: 12px;
-    font-weight: normal;
+
+.cart-item-name {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
 }
-.cart-item-quantity
-{
+
+.cart-item-price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #0C60A5;
+    margin-bottom: 10px;
+}
+
+.cart-item-quantity {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+}
+
+.cart-item-quantity button {
+    border: none;
+    background-color: #0C60A5;
+    padding: 5px 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.cart-item-quantity span {
+    padding: 0 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.cart-item-quantity button:hover {
+    background-color: #0f4069;
 }

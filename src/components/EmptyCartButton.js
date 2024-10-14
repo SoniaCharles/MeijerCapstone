@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-
-function EmptyCartLink  ()  {
+import './EmptyCartButton.css'
+function EmptyCartButton  ()  {
     const [error, setError] = useState('');
     const EmptyCart = async () =>
     {
@@ -27,11 +26,11 @@ function EmptyCartLink  ()  {
    
 
     return (
-        <Link className="EmptyCart" onClick={EmptyCart}>
+        <button className="empty-cart-button" onClick={EmptyCart}>
         Empty Cart
-        </Link>
+        </button>
     
     );
 };
 
-export default EmptyCartLink;
+export default EmptyCartButton;

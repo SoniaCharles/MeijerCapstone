@@ -55,6 +55,7 @@ import CreateAccount from './CreateAccount';
 import DefaultLayout from './DefaultLayout';
 import AuthLayout from './AuthLayout';
 import CartOverlay from './CartOverlay';
+import CartPage from './CartPage'
 
 function App() {
   const [cartItems, setCartItems] = useState([]); // State for cart items
@@ -67,7 +68,6 @@ function App() {
     setCartOverlayVisible(!cartOverlayVisible);
   };
   
-
 
   const GetCartItems = async() =>
   {
@@ -272,6 +272,12 @@ function App() {
         <Route 
           path="/SimplyGive" 
           element={<DefaultLayout toggleCartOverlay={toggleCartOverlay}><SimplyGive /></DefaultLayout>} 
+        />
+
+        { /* Cart Page */ }
+        <Route 
+          path="/CartPage" 
+          element={<DefaultLayout ><CartPage /></DefaultLayout>} 
         />
 
         {/* AuthLayout for login-related pages */}

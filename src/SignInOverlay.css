@@ -1,13 +1,17 @@
+html.no-scroll,
+body.no-scroll {
+    overflow: hidden;
+    height: 100%; /* Ensures the body doesn't overflow when scroll is disabled */
+}
+
 .overlay {
     position: fixed;
-    top: 0;
+    top: 108px;
+    right: 200px;
+    bottom: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.6); 
     display: flex;
-    justify-content: center;
-    align-items: center; 
+    justify-content: flex-end;
     z-index: 1000;
 }
 
@@ -19,7 +23,7 @@
     height: 60%; 
     max-width: 90%;
     position: relative;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: -5px 0 15px 5px rgba(0, 0, 0, 0.4);
     text-align: center;
     display: flex;
     flex-direction: column; 
@@ -70,5 +74,24 @@
     background-color:  #dd1321;
 }
 
+.cart-overlay-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #0C60A5;
+    cursor: pointer;
+    padding: 10;
+    line-height: 1;
+    width: auto; 
+    height: auto;
+}
+
+.cart-overlay-close:hover {
+    color: #0C60A5;
+    background-color: rgb(207, 198, 198);
+}
 
 

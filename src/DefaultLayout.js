@@ -5,7 +5,7 @@ import meijer_logo from './assets/meijer_logo.png';
 import Quantity from './components/Quantity';
 
 
-function DefaultLayout({ children, toggleCartOverlay }) {
+function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
   const [userName, setUserName] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ function DefaultLayout({ children, toggleCartOverlay }) {
     }
   }, []);
 
- 
+
   const handleLogout = () => {
     localStorage.removeItem('userName'); 
     setUserName(null); 
@@ -53,10 +53,10 @@ function DefaultLayout({ children, toggleCartOverlay }) {
               )}
             </div>
           ) : (
-            <div className="dropdown">
+            <div className="dropdown" onClick={toggleSignInOverlay}>
               <i className="fas fa-user"></i>
               <span>
-                <Link to="/SignInOverlay" className="link">Sign Up</Link>
+                Sign Up
               </span>
               <i className="fas fa-chevron-down"></i>
             </div>

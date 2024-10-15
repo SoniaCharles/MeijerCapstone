@@ -80,7 +80,7 @@ namespace Products.Core
                                 //Brand = b.Brand,
                                 Item = b.Item,
                                 //UPC = Convert.ToInt64(b.UPC),
-                                Retail_Price = b.Retail_Price
+                                Retail_Price = b.Retail_Price, 
                                 //Description = b.Description,
                                 Img_URL = b.Img_URL,
                                 //Product_Category = b.Product_Category,

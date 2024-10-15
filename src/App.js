@@ -59,6 +59,7 @@ import CartPage from './CartPage'
 import ForgotPassword from './ForgotPassword'
 
 function App() {
+  const [cartItems, setCartItems] = useState([]);
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
   const [error, setError] = useState('');
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -55,16 +55,53 @@ import CreateAccount from './CreateAccount';
 import DefaultLayout from './DefaultLayout';
 import AuthLayout from './AuthLayout';
 import CartOverlay from './CartOverlay';
+import CartPage from './CartPage'
 import ForgotPassword from './ForgotPassword'
 
 function App() {
+  const [cartItems, setCartItems] = useState([]);
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
+  const [error, setError] = useState('');
+
   const [signInOverlayVisible, setSignInOverlayVisible] = useState(false); // State for sign in overlay visibility
 
   // Function to toggle cart overlay visibility
   const toggleCartOverlay = () => {
     setCartOverlayVisible(!cartOverlayVisible);
   };
+  
+
+  const GetCartItems = async() =>
+  {
+    try {
+      const response = await fetch('http://localhost:5293/cart/GetCartItems', {
+          method: 'GET',
+          headers: {
+              'Content-Type': 'application/json',
+          },
+      });
+      
+      const data = await response.json();
+      if (response.ok) 
+      {
+        setCartItems(data);
+      } 
+      else 
+      {
+        setError(data.message); 
+      }
+    } 
+    catch (err) 
+    {
+      console.error('Error getting products quantity', err);
+      setError('An error occurred.');
+    }
+  };
+
+  useEffect(() => {GetCartItems();
+  const interval = setInterval(GetCartItems, 900);
+  return() => clearInterval(interval);},[]);
+  
 
   // Function to toggle cart overlay visibility
   const toggleSignInOverlay = () => {
@@ -244,6 +281,18 @@ function App() {
           element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay}><SimplyGive /></DefaultLayout>} 
         />
 
+        { /* Cart Page */ }
+        <Route 
+          path="/CartPage" 
+          element={<DefaultLayout ><CartPage /></DefaultLayout>} 
+        />
+
+        { /* Cart Page */ }
+        <Route 
+          path="/CartPage" 
+          element={<DefaultLayout ><CartPage /></DefaultLayout>} 
+        />
+
         {/* AuthLayout for login-related pages */}
         <Route 
           path="/Login" 
@@ -266,6 +315,7 @@ function App() {
       {/* Render CartOverlay */}
       {cartOverlayVisible && (
         <CartOverlay 
+          cartItems={cartItems} 
           onClose={toggleCartOverlay} 
         />
       )}

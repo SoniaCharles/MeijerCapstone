@@ -2,6 +2,8 @@ using Brands.Core;
 using Brands.DB;
 using Products.Core;
 using Products.DB;
+using Cart.Core;
+using Cart.DB;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,9 +16,11 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<ProductDbContext>();
 builder.Services.AddDbContext<BrandDbContext>();
+builder.Services.AddDbContext<CartDbContext>();
 
 builder.Services.AddTransient<IProductsServices, ProductsServices>();
 builder.Services.AddTransient<IBrandsServices, BrandsServices>();
+builder.Services.AddTransient<ICartServices, CartServices>();
 
 builder.Services.AddCors(options =>
 {

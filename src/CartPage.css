@@ -1,0 +1,71 @@
+.cart-page {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: #f9f9f9;
+    min-height: 100vh; /* Ensure page takes full height */
+}
+
+.cart-page-content {
+    width: 70%; /* Main content takes up 70% of the page */
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-page-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 35px;
+    margin-left: 12px; 
+    color: #0C60A5; 
+}
+
+.cart-page-items {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    max-height: 100%;
+    overflow-y: auto;
+    margin-top: 40px;
+    padding: 10px; /* Add padding to the container */
+}
+
+.cart-page-item {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+    width: 43%; /* Make the item card take up half width */
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1px solid #ddd; /* Add border to define the card */
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); 
+    background-color: #fff;
+}
+
+.cart-page-item-image {
+    width: 100px;
+    height: auto;
+}
+
+.cart-page-item-info {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-left: 20px;
+}
+
+.cart-page-item-name {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.cart-page-item-price {
+    font-size: 16px;
+    color: #333;
+}
+
+

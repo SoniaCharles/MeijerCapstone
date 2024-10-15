@@ -1,0 +1,17 @@
+.circle-quantity
+{
+  position: absolute;
+  top: 20px;
+  right: 75px; 
+  background-color: #db232d ;
+  color: white;
+  border-radius: 9px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-family: "Source Sans Pro";
+  line-height: 1;
+}

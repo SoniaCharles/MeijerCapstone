@@ -1,0 +1,36 @@
+import React, { useState, useEffect } from 'react';
+import './EmptyCartButton.css'
+function EmptyCartButton  ()  {
+    const [error, setError] = useState('');
+    const EmptyCart = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/ClearCart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.text();
+            console.log('Cleart Cart! ', data);
+            if (!response.ok) {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error clearing the cart', err);
+            setError('An error occurred.');
+        }
+    };
+   
+
+   
+
+    return (
+        <button className="empty-cart-button" onClick={EmptyCart}>
+        Empty Cart
+        </button>
+    
+    );
+};
+
+export default EmptyCartButton;

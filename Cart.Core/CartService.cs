@@ -1,0 +1,164 @@
+using Cart.DB;
+using System.Linq;
+using Products.DB;
+using Microsoft.EntityFrameworkCore;
+
+namespace Cart.Core
+{
+    public class CartServices : ICartServices
+    {
+        private CartDbContext _context; 
+
+        private ProductDbContext _product_context;
+
+        // list of items in the cart. 
+        public static List<ShoppingCart> cart = [];
+
+        public CartServices(CartDbContext context, ProductDbContext product_context)
+        {
+            _context = context;
+            _product_context = product_context;
+        }
+
+        public List<ShoppingCart> GetCartItems()
+        {
+            // Gets the items in the cart. 
+            return cart;
+
+        }
+
+        //changed it to interact with the products database. 
+        public List<ShoppingCart> AddProducts(int id)
+        {
+            // Finds the shopping cart item in the products database by matchignit with the product index. 
+            var product = _product_context.Products.FirstOrDefault(x => x.Product_Index == id);
+            
+            // if the product in database 
+            if (product != null)
+            {
+                // Finds the item in the cart. 
+                var item = cart.FirstOrDefault(x => x.ProductIndex == product.Product_Index);
+                var occurance = cart.Select(x => x.ProductIndex == id).ToList();
+                // No trace of the item in the list then add the product to cart.
+                if (occurance.Count == 0 || item == null)
+                {
+                    // Addgng new shoppign cart item to the cart. 
+                    var cartItem = new ShoppingCart
+                    {
+                        ProductIndex = product.Product_Index,
+                        BrandID = product.BrandID,
+                        Brand = product.Brand,
+                        ProductName = product.Item,
+                        RetailPrice = product.Retail_Price,
+                        ProductQuantity = 1,
+                        Image_URL = product.Img_URL
+                    };
+                    //Adding product to the cart and Cart database. 
+                    cart.Add(cartItem);
+                    _context.Add(cartItem);
+                    _context.SaveChanges();
+                }
+                else
+                //Found a trace of the item
+                {
+                    // increase the product quantity
+                    item.ProductQuantity += 1;
+                    _context.Cart.Update(item);
+                    _context.SaveChanges();
+                }
+            }
+            return cart;
+
+            
+        }
+        public void RevomeProducts(int id)
+        {
+            // Finds if the item in the cart or not. if yes makes alist with out the product by matching the product index. 
+            var item = cart.Where(x => x.ProductIndex != id).ToList();
+
+            var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == id);
+
+            if(item != null)
+            {
+                cart = item;
+                _context.Cart.Remove(db_item);
+                _context.SaveChanges();
+            }
+        }
+
+        public void ReduceQuantity(int id)
+        {
+            var item = cart.FirstOrDefault(y => y.ProductIndex == id);
+            var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == id);
+            if (db_item != null)
+            {
+                item.ProductQuantity -= 1;
+                db_item.ProductQuantity -= 1;
+                _context.Cart.Update(db_item);
+                _context.SaveChanges();
+                if (db_item.ProductQuantity <= 0 && item.ProductQuantity <= 0)
+                {
+                    _context.Cart.Remove(db_item);
+                    _context.SaveChanges();
+                    cart.Remove(item);
+                }    
+            }
+
+        }
+
+        public void IncreaseQuantity(int id)
+        {
+            var item = cart.FirstOrDefault(y => y.ProductIndex == id);
+            if (item != null)
+            {
+                 item.ProductQuantity += 1;
+                _context.Cart.Update(item);
+                _context.SaveChanges();
+            }
+
+
+        }
+
+
+        public decimal CartValue()
+        {
+            // Calculates the cart value. Retail price * quantity. 
+            decimal price = cart.Sum(x => x.RetailPrice * x.ProductQuantity);
+            return price;
+
+        }
+
+        public decimal DonationValue()
+        {
+            // Calculates the donation value( if 3 brand items then, donation = highest_value + 50% of the others)
+            var brands = cart.Select(x => x.BrandID).Distinct().ToList();
+            if (brands.Count > 3)
+            {
+                var Prices_List = cart.OrderBy((x => x.RetailPrice)).ToList();
+                decimal high_value = Prices_List.Select(y => y.RetailPrice).ToList().Max();
+                var other_value_List = Prices_List.Where(z => z.RetailPrice != high_value).ToList();
+                decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice * 0.5M);
+                return high_value + other_donation_value;
+            }
+            else {return 0;}
+
+        }
+
+        public void ClearCart()
+        {
+            // clears the cart if needed. 
+            cart = [];
+            var items = _context.Cart.ToList();
+            _context.Cart.RemoveRange(items);
+            _context.SaveChanges();
+        }
+
+        public int ProductsQuantity()
+        {
+            int product_quantity = cart.Sum(x => x.ProductQuantity);
+            return product_quantity;
+        }
+        
+
+    }
+}

@@ -103,15 +103,15 @@ namespace Products.Core
                             .OrderBy(orderBy)
                             .Select(b => new Product
                             {
-                                //Product_Index = Convert.ToInt32(b.Product_Index),
-                                //Brand = b.Brand,
+                                Product_Index = b.Product_Index,
+                                Brand = b.Brand,
                                 Item = b.Item,
-                                //UPC = Convert.ToInt64(b.UPC),
-                                Retail_Price = Convert.ToDouble(b.Retail_Price),
-                                //Description = b.Description,
+                                UPC = b.UPC,
+                                Retail_Price = b.Retail_Price,
+                                Description = b.Description,
                                 Img_URL = b.Img_URL,
-                                //Product_Category = b.Product_Category,
-                                //BrandID = Convert.ToInt32(b.BrandID),
+                                Product_Category = b.Product_Category,
+                                BrandID = b.BrandID,
                             }).Take(40).ToList();
         }
 

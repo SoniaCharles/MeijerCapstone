@@ -2768,19 +2768,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/robbydewar/.nuget/packages/": {}
+    "/Users/apbudget/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
+      "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
       "projectName": "Brands.Core",
-      "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
-      "packagesPath": "/Users/robbydewar/.nuget/packages/",
-      "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.Core/obj/",
+      "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
+      "packagesPath": "/Users/apbudget/.nuget/packages/",
+      "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+        "/Users/apbudget/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -2792,8 +2792,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
-              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+            "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
             }
           }
         }
@@ -2837,5 +2837,13 @@
         "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "Undefined",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Problem reading the cache file /Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/obj/project.nuget.cache : Invalid property identifier character: <. Path 'version', line 3, position 0."
+    }
+  ]
 }

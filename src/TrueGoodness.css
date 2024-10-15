@@ -39,6 +39,8 @@
         color: white;
         font-weight: bold;
         font-size: 30px; 
+        text-align: center;
+        margin-top: 20px;
     }
     p {
         margin: 10px; 
@@ -47,6 +49,9 @@
 
 .shop-category-section {
     margin-top: 40px;
+    h2 {
+        text-align: center;
+    }
 }
 
 .category-container {

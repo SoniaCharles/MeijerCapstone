@@ -10,6 +10,12 @@
     margin-top: 20px;
 }
 
+.mperks-about-title {
+    margin: 0;
+    margin-top: 20px;
+    text-align: center;
+}
+
 .mperks-about-link {
     font-weight: bold;
 }
@@ -41,6 +47,15 @@
     color:#0C60A5;
     display: inline-block;
     border-radius: 20px;
+    margin-top: 10px;
+}
+
+.coupons-button {
+    background-color: white;
+    color: #0C60A5;
+    display: inline-block;
+    border-radius: 20px;
+    margin-left: 40px;
 }
 
 .shopping-status {
@@ -52,6 +67,12 @@
 }
 
 .oh-text {
+    margin: 0;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.coupon-text {
     margin: 0;
     padding: 10px;
     font-weight: bold;
@@ -164,4 +185,30 @@
 
 .collected {
     filter: brightness(50%);
+}
+
+.tab-name {
+    font-size: 20px;
+    background-color: white;
+    color:#2A2E30;
+}
+
+.tab-name.active {
+    font-weight: bold;
+}
+
+.tab-name.active:hover {
+    color:#2A2E30;
+}
+
+.tab-name:hover {
+    background-color: white;
+    color: red;
+}
+
+.temporary {
+    margin-top: 200px;
+    margin-bottom: 200px;
+    text-align: center;
+    font-size: 32px;
 }

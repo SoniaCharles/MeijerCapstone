@@ -18,7 +18,7 @@ function MeijerFrozen() {
                 <p>Frozen</p>
             </div>
             <h1>Shop Meijer Frozen Products</h1>
-            <ResultsPage brand="Meijer" category="Frozen" />
+            <ResultsPage brand="Meijer" category="Frozen"  />
         </div>
     );
 }

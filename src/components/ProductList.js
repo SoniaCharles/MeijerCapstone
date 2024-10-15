@@ -17,13 +17,13 @@ export default (props, { route }) => {
 
     useEffect(() => {
         const fetchData = async () => {
-            await GetProducts(dispatch, props.brand, props.category);
+            await GetProducts(dispatch, props.brand, props.category, props.sort);
             setLoading(false);
         };
 
         fetchData();
 
-        console.log('api call')
+        console.log('category is:', props.category);
         
     }, [dispatch, props.brand, props.category]);
 

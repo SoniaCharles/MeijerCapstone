@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using Products.DB;
+
 
 namespace Products.Core
 {
@@ -50,12 +52,55 @@ namespace Products.Core
 
        
 
-        public List<Product> GetProducts(string brand, string category)
+        public List<Product> GetProducts(string brand, string category, string sort)
         {
+            Expression<Func<Product, object>> orderBy = b => b.Img_URL;
+
+            Expression<Func<Product, bool>> sqlWhereCategory = b => b.Product_Category == category;
+
+            if (sort == "alpha")
+            {
+                orderBy = b => b.Item;
+            }
+
+            if (category is null)
+            {
+                sqlWhereCategory = b => b == b;
+            }
+
+
             return _context.Products
                             .AsNoTracking()                            
                             .Where(b => b.Brand == brand)
-                            .Where(b => b.Product_Category == category)
+                            .Where(sqlWhereCategory)
+                            .OrderBy(orderBy)
+                            .Select(b => new Product
+                            {
+                                //Product_Index = Convert.ToInt32(b.Product_Index),
+                                //Brand = b.Brand,
+                                Item = b.Item,
+                                //UPC = Convert.ToInt64(b.UPC),
+                                Retail_Price = Convert.ToDouble(b.Retail_Price),
+                                //Description = b.Description,
+                                Img_URL = b.Img_URL,
+                                //Product_Category = b.Product_Category,
+                                //BrandID = Convert.ToInt32(b.BrandID),
+                            }).Take(40).ToList();
+        }
+
+        public List<Product> GetProducts(string brand, string sort)
+        {
+            Expression<Func<Product, object>> orderBy = b => b.Img_URL;
+
+            if (sort == "alpha")
+            {
+                orderBy = b => b.Item;
+            }
+
+            return _context.Products
+                            .AsNoTracking()                            
+                            .Where(b => b.Brand == brand)
+                            .OrderBy(orderBy)
                             .Select(b => new Product
                             {
                                 //Product_Index = Convert.ToInt32(b.Product_Index),

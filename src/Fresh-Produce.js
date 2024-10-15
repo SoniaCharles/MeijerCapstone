@@ -18,7 +18,7 @@ function FreshProduce() {
                 <p>Produce</p>
             </div>
             <h1>Shop Fresh Produce Products</h1>
-            <ResultsPage brand="Fresh From Meijer" category="Produce" />
+            <ResultsPage brand="Fresh From Meijer" category="Produce"  />
         </div>
     );
 }

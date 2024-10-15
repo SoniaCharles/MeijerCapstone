@@ -18,7 +18,7 @@ function FrederiksPantry() {
                 <p>Pantry</p>
             </div>
             <h1>Shop Frederik's Pantry Products</h1>
-            <ResultsPage brand="Frederiks By Meijer" category="Pantry" />
+            <ResultsPage brand="Frederiks By Meijer" category="Pantry"  />
         </div>
     );
 }

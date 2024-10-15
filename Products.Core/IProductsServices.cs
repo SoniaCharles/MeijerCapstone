@@ -5,7 +5,8 @@ namespace Products.Core
 {
     public interface IProductsServices
     {
-        List<Product> GetProducts(string brand, string category);
+        List<Product> GetProducts(string brand, string category, string sort);
+        List<Product> GetProducts(string brand, string sort);
         Product GetProduct(int id);
         Product CreateProduct(Product product);
         void DeleteProduct(Product product);

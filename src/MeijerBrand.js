@@ -7,6 +7,7 @@ import dairy from "./assets/meijer-dairy-icon.jpg";
 import snacks from "./assets/meijer-snacks-icon.jpg";
 import frozen from "./assets/meijer-frozen-icon.jpg";
 import beverages from "./assets/meijer-beverage-icon.png";
+import ResultsPage from './components/ResultsPage';
 
 function MeijerBrand() {
     return (
@@ -67,6 +68,9 @@ function MeijerBrand() {
                         <p>Beverages</p>
                     </Link>
                 </div>
+            </div>
+            <div>
+                <ResultsPage brand="Meijer"/>
             </div>
         </div>
     );

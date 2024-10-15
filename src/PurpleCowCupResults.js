@@ -18,7 +18,7 @@ function PurpleCowCupResults() {
                     <p>Cups</p>
             </div>
             <h1>Results for Purple Cow Cups</h1>
-            <ResultsPage brand="Purple Cow" category="Cups" />
+            <ResultsPage brand="Purple Cow" category="Cups"  />
         </div>
     ); 
 }

@@ -23,10 +23,14 @@ export default (props) => {
                         <p>Grocery (40)</p>
                         <br />
                         <hr />
-                        <h2>flavor</h2>
+                        <h2>sort by</h2>
                         <label>
-                            <input type="checkbox" />
-                            caramel (1)
+                        <span 
+                            style={{ color: 'blue', cursor: 'pointer' }} 
+                            onClick={handleTextClick}
+                        >
+                            A - Z
+                        </span>
                         </label>
                         
 
@@ -35,7 +39,7 @@ export default (props) => {
                 <div className='product-grid-with-facets__product-grid col-md-9'>
                     <div className='product-grid row'>
                         <Provider store={store}>
-                            <ProductList brand= {props.brand} category= {props.category} />
+                            <ProductList brand= {props.brand} category= {props.category} sort= {props.sort} />
                         </Provider> 
                     </div>
                      
@@ -43,3 +47,7 @@ export default (props) => {
     </div>
 
 }
+
+const handleTextClick = () => {
+    alert('Text was clicked!');
+  };

@@ -7,6 +7,7 @@ import bakery from "./assets/fresh-bakery-icon.jpg";
 import snack from "./assets/fresh-snack-icon.jpg";
 import produce from "./assets/fresh-produce-icon.jpg";
 import meat from "./assets/fresh-meat-icon.jpg";
+import ResultsPage from './components/ResultsPage';
 
 function Fresh() {    
     return (
@@ -67,6 +68,9 @@ function Fresh() {
                         <p>Meat</p>
                     </Link>
                 </div>
+            </div>
+            <div>
+                <ResultsPage brand="Fresh From Meijer"/>
             </div>
         </div>
     );

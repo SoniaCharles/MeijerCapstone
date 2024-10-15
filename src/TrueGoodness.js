@@ -8,6 +8,7 @@ import pet from './assets/truegoodness-pet.png'
 import produce from './assets/truegoodness-produce.png'
 import snacks from './assets/truegoodness-snacks.png'
 import logo from './assets/truegoodness_logo.png'
+import ResultsPage from './components/ResultsPage';
 
 function TrueGoodness() {
     return ( 
@@ -70,6 +71,10 @@ function TrueGoodness() {
                         </Link>
                     </div>
                 </div>
+                
+            </div>
+            <div>
+                <ResultsPage brand="True Goodness"/>
             </div>
 
         </div>

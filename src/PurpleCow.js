@@ -11,6 +11,7 @@ import cup from './assets/purplecow-cup.png'
 import bars from './assets/purplecow-bars.png'
 import cones from './assets/purplecow-cones.png'
 import limited_edition from './assets/purplecow-limited-edition.png'
+import ResultsPage from './components/ResultsPage';
 
 function PurpleCow() {
     return ( 
@@ -63,6 +64,11 @@ function PurpleCow() {
                             <p>Limited Edition Flavors</p>
                         </Link>
                     </div>
+
+                    
+                </div>
+                <div>
+                    <ResultsPage brand="Purple Cow"/>
                 </div>
 
         </div>

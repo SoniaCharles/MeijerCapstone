@@ -18,7 +18,7 @@ function PurpleCowLimitedResults() {
                 <p>Limited Edition</p>
             </div>
             <h1>Results for Purple Cow Limited Edition Flavors</h1>
-            <ResultsPage brand="Purple Cow" category="Limited Edition" />
+            <ResultsPage brand="Purple Cow" category="Limited Edition"  />
         </div>
     ); 
 }

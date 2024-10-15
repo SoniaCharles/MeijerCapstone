@@ -11,6 +11,7 @@ import seafood from "./assets/frederiks-seafood-icon.png";
 import dairy from "./assets/frederiks-dairy-icon.jpg";
 import beverage from "./assets/frederiks-beverage-icon.jpg";
 import candy from "./assets/frederiks-candy-icon.png";
+import ResultsPage from './components/ResultsPage';
 
 function Frederiks() {
     // Scroll function to control the carousel
@@ -105,6 +106,9 @@ function Frederiks() {
                     </div>
                 </div>
                 <button class="scroll" onClick={() => scrollCategories(150)}>&gt;</button>
+            </div>
+            <div>
+                <ResultsPage brand="Frederiks By Meijer"/>
             </div>
         </div>
     );

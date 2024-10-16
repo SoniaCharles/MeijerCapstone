@@ -57,6 +57,8 @@ import AuthLayout from './AuthLayout';
 import CartOverlay from './CartOverlay';
 import CartPage from './CartPage'
 import ForgotPassword from './ForgotPassword'
+import ResetPassword from './ResetPassword'
+
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
@@ -309,6 +311,10 @@ function App() {
         <Route 
           path="/ForgotPassword" 
           element={<AuthLayout><ForgotPassword /></AuthLayout>} 
+        />
+        <Route 
+          path="/ResetPassword" 
+          element={<AuthLayout><ResetPassword /></AuthLayout>} 
         />
       </Routes>
 

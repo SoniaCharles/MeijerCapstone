@@ -2,7 +2,7 @@ import './ForgotPassword.css';
 import React from 'react';
 import meijer_logo from './assets/meijer_logo.png'
 
-function ForgotPassord () {
+function ForgotPassword () {
     return (
         <div className="forgot-password-container">
             <img src={meijer_logo} alt="meijer logo" /> 
@@ -24,4 +24,4 @@ function ForgotPassord () {
     );
 }
 
-export default ForgotPassord;
+export default ForgotPassword;

@@ -123,7 +123,7 @@ namespace Cart.Core
         {
             // Calculates the cart value. Retail price * quantity. 
             decimal price = cart.Sum(x => x.RetailPrice * x.ProductQuantity);
-            return price;
+            return Math.Round(price,2);
 
         }
 

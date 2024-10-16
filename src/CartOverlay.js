@@ -17,6 +17,7 @@ import donation_champ from "./assets/badge-donation-champ.png"
 
 function CartOverlay({ cartItems, onClose }) {
     const [mPerkPoints, setmPerksPoints] = useState(0);
+    const [TotalPrice, setTotalPrice] = useState(0.0);
     const [Badges, setBadges] = useState([]);
     const [error, setError] = useState('');
 
@@ -100,6 +101,32 @@ function CartOverlay({ cartItems, onClose }) {
     useEffect(() => {
         GetBadges();
     }, [cartItems]);
+
+    const GetTotalPrice = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/CartValue', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log('Total Price ', data);
+            if (response.ok) 
+            {
+                setTotalPrice(data);
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending total price data', err);
+            setError('An error occurred.');
+        }
+    }
+    useEffect(() => {
+        GetTotalPrice();
+    }, [cartItems]);
     
     return (
         <div className="cart-overlay">
@@ -117,7 +144,7 @@ function CartOverlay({ cartItems, onClose }) {
                                         .map(word => word[0].toUpperCase() + word.slice(1).toLowerCase())
                                         .join(' ')}
                                 </h3>
-                                <p className='cart-item-price'>Price: ${item.productQuantity * item.retailPrice}</p>
+                                <p className='cart-item-price'>Price: ${TotalPrice}</p>
                                 <div className='cart-item-quantity'>
                                     <DecreaseQuantityButton product = {item}/>
                                     <span>{item.productQuantity}</span>

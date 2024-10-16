@@ -8,6 +8,9 @@ import EmptyCartButton from './components/EmptyCartButton';
 import CartPage from './CartPage'
 
 function CartOverlay({ cartItems, onClose }) {
+    const [mPerkPoints, setmPerksPoints] = useState(0);
+    const [error, setError] = useState('');
+
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -21,6 +24,35 @@ function CartOverlay({ cartItems, onClose }) {
         navigate(path, { state: { cartItems } });
         onClose(); // Close the overlay when navigating
     };
+
+    const GetmPerkPoints = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/mPerksPoints', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log('mPerk points: ', data);
+            if (response.ok) 
+            {
+                setmPerksPoints(data);
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending mPerk points data', err);
+            setError('An error occurred.');
+        }
+    }
+
+    useEffect(() => {
+        GetmPerkPoints();
+        const interval = setInterval(GetmPerkPoints, 900);
+        return() => clearInterval(interval);
+    }, []);
     
     
     return (
@@ -58,6 +90,7 @@ function CartOverlay({ cartItems, onClose }) {
                             <p>Search or browse items to start shopping!</p>
                         </div>
                 )}
+                {cartItems.length > 0 && (<div className='mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
                 {cartItems.length > 0 && (
                     <div className="view-cart">
                         <button className="view-cart-button"onClick={() => handleNavigation('/CartPage')}>
@@ -66,6 +99,7 @@ function CartOverlay({ cartItems, onClose }) {
                         <EmptyCartButton/>
                     </div>
                 )}
+               
             </div>
         </div>
     );

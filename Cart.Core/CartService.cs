@@ -111,12 +111,10 @@ namespace Cart.Core
             var item = cart.FirstOrDefault(y => y.ProductIndex == id);
             if (item != null)
             {
-                 item.ProductQuantity += 1;
+                item.ProductQuantity += 1;
                 _context.Cart.Update(item);
                 _context.SaveChanges();
             }
-
-
         }
 
 
@@ -159,6 +157,13 @@ namespace Cart.Core
             return product_quantity;
         }
         
+        public int mPerksPoints()
+        {
+            int price = (int)Math.Floor(CartValue());
+            return price * 10;
+
+
+        }
 
     }
 }

@@ -83,6 +83,12 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(_cartServices.ProductsQuantity());
         }
 
+        [HttpGet("mPerksPoints")]
+        public IActionResult mPerksPoints()
+        {
+            return Ok(_cartServices.mPerksPoints());
+        }
+
     }
 }
 

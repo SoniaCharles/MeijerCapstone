@@ -72,6 +72,16 @@ function CreateAccount() {
                     />
                 </div>
                 <div className="create-account-input-group">
+                    <label>Date of Birth</label>
+                    <input
+                        type="text"
+                        placeholder="Enter your birthday"
+                        //value={DOB}
+                        // onChange={(e) => setLastName(e.target.value)}
+                        required
+                    />
+                </div>
+                <div className="create-account-input-group">
                     <label>Email</label>
                     <input
                         type="email"

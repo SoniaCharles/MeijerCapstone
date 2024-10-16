@@ -25,6 +25,8 @@
     <ProjectReference Include="..\Products.DB\Products.DB.csproj" />
     <ProjectReference Include="..\Cart.Core\Cart.Core.csproj" />
     <ProjectReference Include="..\Cart.DB\Cart.DB.csproj" />
+    <ProjectReference Include="..\Transactions_Test.core\Transactions_Test.core.csproj" />
+    <ProjectReference Include="..\Transactions_Test.DB\Transactions_Test.DB.csproj" />
   </ItemGroup>
 
 </Project>

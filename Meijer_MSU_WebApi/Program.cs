@@ -4,6 +4,8 @@ using Products.Core;
 using Products.DB;
 using Cart.Core;
 using Cart.DB;
+using Transactions_Test.DB;
+using Transactions_Test.core;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,10 +19,12 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<ProductDbContext>();
 builder.Services.AddDbContext<BrandDbContext>();
 builder.Services.AddDbContext<CartDbContext>();
+builder.Services.AddDbContext<Transactions_TestDbContext>();
 
 builder.Services.AddTransient<IProductsServices, ProductsServices>();
 builder.Services.AddTransient<IBrandsServices, BrandsServices>();
 builder.Services.AddTransient<ICartServices, CartServices>();
+builder.Services.AddTransient<ITransactions_TestServices, Transactions_TestServices>();
 
 builder.Services.AddCors(options =>
 {

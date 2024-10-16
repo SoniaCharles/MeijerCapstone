@@ -1,0 +1,31 @@
+﻿using Transactions_Test.DB;
+
+namespace Transactions_Test.core
+{
+    public class Transactions_TestServices : ITransactions_TestServices
+    {
+        private Transactions_TestDbContext _context;
+        public Transactions_TestServices(Transactions_TestDbContext context) 
+        {
+            _context = context; 
+        }
+
+        public Transaction_Test CreateTransaction(Transaction_Test transaction)
+        {
+            _context.Add(transaction);
+            _context.SaveChanges();
+
+            return transaction;
+        }
+
+        public Transaction_Test GetTransaction(int transaction_number)
+        {
+            return _context.Transactions_Test.First(e => e.Transaction_Number == transaction_number);
+        }
+
+        public List<Transaction_Test> GetTransactions()
+        {
+            return _context.Transactions_Test.ToList();
+        }
+    }
+}

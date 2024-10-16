@@ -19,7 +19,9 @@
           "Products.Core": "1.0.0",
           "Products.DB": "1.0.0",
           "Swashbuckle.AspNetCore": "6.8.1",
-          "Swashbuckle.AspNetCore.Annotations": "6.8.1"
+          "Swashbuckle.AspNetCore.Annotations": "6.8.1",
+          "Transactions_Test.DB": "1.0.0",
+          "Transactions_Test.core": "1.0.0"
         },
         "runtime": {
           "Meijer_MSU.WebApi.dll": {}
@@ -1017,6 +1019,29 @@
             "fileVersion": "1.0.0.0"
           }
         }
+      },
+      "Transactions_Test.core/1.0.0": {
+        "dependencies": {
+          "Transactions_Test.DB": "1.0.0"
+        },
+        "runtime": {
+          "Transactions_Test.core.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Transactions_Test.DB/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "8.0.8",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.8"
+        },
+        "runtime": {
+          "Transactions_Test.DB.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
       }
     }
   },
@@ -1638,6 +1663,16 @@
       "sha512": ""
     },
     "PurpleCow.DB/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Transactions_Test.core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Transactions_Test.DB/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

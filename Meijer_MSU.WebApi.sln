@@ -13,6 +13,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Products.DB", "Products.DB\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Products.Core", "Products.Core\Products.Core.csproj", "{CF86EDBE-19C6-4F53-9289-7BA174505921}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Transactions_Test.DB", "Transactions_Test.DB\Transactions_Test.DB.csproj", "{8321464B-CF48-4053-8BE2-522AE693AA36}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Transactions_Test.core", "Transactions_Test.core\Transactions_Test.core.csproj", "{11E18C49-3317-4103-ADB1-AE25598FBB47}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +43,14 @@ Global
 		{CF86EDBE-19C6-4F53-9289-7BA174505921}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CF86EDBE-19C6-4F53-9289-7BA174505921}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CF86EDBE-19C6-4F53-9289-7BA174505921}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8321464B-CF48-4053-8BE2-522AE693AA36}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8321464B-CF48-4053-8BE2-522AE693AA36}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8321464B-CF48-4053-8BE2-522AE693AA36}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8321464B-CF48-4053-8BE2-522AE693AA36}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11E18C49-3317-4103-ADB1-AE25598FBB47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11E18C49-3317-4103-ADB1-AE25598FBB47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11E18C49-3317-4103-ADB1-AE25598FBB47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11E18C49-3317-4103-ADB1-AE25598FBB47}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

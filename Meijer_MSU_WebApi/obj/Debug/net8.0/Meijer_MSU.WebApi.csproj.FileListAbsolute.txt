@@ -1041,3 +1041,7 @@ C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24
 C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.pdb
 C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.genruntimeconfig.cache
 C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\ref\Meijer_MSU.WebApi.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\bin\Debug\net8.0\Transactions_Test.core.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\bin\Debug\net8.0\Transactions_Test.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\bin\Debug\net8.0\Transactions_Test.core.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\bin\Debug\net8.0\Transactions_Test.DB.pdb

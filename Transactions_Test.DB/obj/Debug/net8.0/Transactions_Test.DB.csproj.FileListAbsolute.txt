@@ -1,0 +1,14 @@
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\bin\Debug\net8.0\Transactions_Test.DB.deps.json
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\bin\Debug\net8.0\Transactions_Test.DB.runtimeconfig.json
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\bin\Debug\net8.0\Transactions_Test.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\bin\Debug\net8.0\Transactions_Test.DB.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\Transactions_Test.DB.csproj.AssemblyReference.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\Transactions_Test.DB.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\Transactions_Test.DB.AssemblyInfoInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\Transactions_Test.DB.AssemblyInfo.cs
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\Transactions_Test.DB.csproj.CoreCompileInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\Transactions_Test.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\refint\Transactions_Test.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\Transactions_Test.DB.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\Transactions_Test.DB.genruntimeconfig.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.DB\obj\Debug\net8.0\ref\Transactions_Test.DB.dll

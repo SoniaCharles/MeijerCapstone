@@ -1,4 +1,6 @@
-﻿using Transactions_Test.DB;
+﻿using System.Linq;
+using System.Collections.Generic;
+using Transactions_Test.DB;
 
 namespace Transactions_Test.core
 {

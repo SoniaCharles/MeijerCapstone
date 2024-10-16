@@ -3,10 +3,6 @@
   "WorkspaceRootPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{44EE5248-A560-4AD2-AA16-7DA01861B603}|Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\meijer_msu_webapi\\controllers\\transactions_testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{44EE5248-A560-4AD2-AA16-7DA01861B603}|Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj|solutionrelative:meijer_msu_webapi\\controllers\\transactions_testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{11E18C49-3317-4103-ADB1-AE25598FBB47}|Transactions_Test.core\\Transactions_Test.core.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\transactions_test.core\\transactions_testservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11E18C49-3317-4103-ADB1-AE25598FBB47}|Transactions_Test.core\\Transactions_Test.core.csproj|solutionrelative:transactions_test.core\\transactions_testservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -15,12 +11,16 @@
       "RelativeMoniker": "D:0:0:{11E18C49-3317-4103-ADB1-AE25598FBB47}|Transactions_Test.core\\Transactions_Test.core.csproj|solutionrelative:transactions_test.core\\itransactions_testservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\transactions_test.db\\transaction_test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|solutionrelative:transactions_test.db\\transaction_test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CF86EDBE-19C6-4F53-9289-7BA174505921}|Products.Core\\Products.Core.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\products.core\\iproductsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF86EDBE-19C6-4F53-9289-7BA174505921}|Products.Core\\Products.Core.csproj|solutionrelative:products.core\\iproductsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\transactions_test.db\\transactions_testdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|solutionrelative:transactions_test.db\\transactions_testdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{92E64421-FDF1-413A-8F09-763C3C005154}|Products.DB\\Products.DB.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\products.db\\productdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{92E64421-FDF1-413A-8F09-763C3C005154}|Products.DB\\Products.DB.csproj|solutionrelative:products.db\\productdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{CF86EDBE-19C6-4F53-9289-7BA174505921}|Products.Core\\Products.Core.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\products.core\\productsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -31,12 +31,20 @@
       "RelativeMoniker": "D:0:0:{44EE5248-A560-4AD2-AA16-7DA01861B603}|Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj|solutionrelative:meijer_msu_webapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\transactions_test.db\\transactions_test.db.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|solutionrelative:transactions_test.db\\transactions_test.db.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{44EE5248-A560-4AD2-AA16-7DA01861B603}|Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\meijer_msu_webapi\\meijer_msu.webapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{44EE5248-A560-4AD2-AA16-7DA01861B603}|Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj|solutionrelative:meijer_msu_webapi\\meijer_msu.webapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\transactions_test.db\\transactions_test.db.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|solutionrelative:transactions_test.db\\transactions_test.db.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{44EE5248-A560-4AD2-AA16-7DA01861B603}|Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\meijer_msu_webapi\\controllers\\transactions_testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{44EE5248-A560-4AD2-AA16-7DA01861B603}|Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj|solutionrelative:meijer_msu_webapi\\controllers\\transactions_testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\transactions_test.db\\transaction_test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8321464B-CF48-4053-8BE2-522AE693AA36}|Transactions_Test.DB\\Transactions_Test.DB.csproj|solutionrelative:transactions_test.db\\transaction_test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{44EE5248-A560-4AD2-AA16-7DA01861B603}|Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\meijer_msu_webapi\\controllers\\brandscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -51,16 +59,8 @@
       "RelativeMoniker": "D:0:0:{44EE5248-A560-4AD2-AA16-7DA01861B603}|Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj|solutionrelative:meijer_msu_webapi\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{92E64421-FDF1-413A-8F09-763C3C005154}|Products.DB\\Products.DB.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\products.db\\productdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{92E64421-FDF1-413A-8F09-763C3C005154}|Products.DB\\Products.DB.csproj|solutionrelative:products.db\\productdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{63DDFF02-061B-472B-ABDB-AD3EE0D14711}|Brands.Core\\Brands.Core.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\brands.core\\brandsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{63DDFF02-061B-472B-ABDB-AD3EE0D14711}|Brands.Core\\Brands.Core.csproj|solutionrelative:brands.core\\brandsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF86EDBE-19C6-4F53-9289-7BA174505921}|Products.Core\\Products.Core.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\products.core\\iproductsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF86EDBE-19C6-4F53-9289-7BA174505921}|Products.Core\\Products.Core.csproj|solutionrelative:products.core\\iproductsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{92E64421-FDF1-413A-8F09-763C3C005154}|Products.DB\\Products.DB.csproj|c:\\users\\cse498\\desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\products.db\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -86,11 +86,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 7,
               "Title": "Transactions_Test.DB.csproj",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj",
               "RelativeDocumentMoniker": "Transactions_Test.DB\\Transactions_Test.DB.csproj",
@@ -98,49 +98,51 @@
               "RelativeToolTip": "Transactions_Test.DB\\Transactions_Test.DB.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABSAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2024-10-16T16:46:27.559Z"
+              "WhenOpened": "2024-10-16T16:46:27.559Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "Transactions_Test.core.csproj",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.core\\Transactions_Test.core.csproj",
               "RelativeDocumentMoniker": "Transactions_Test.core\\Transactions_Test.core.csproj",
               "ToolTip": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.core\\Transactions_Test.core.csproj",
               "RelativeToolTip": "Transactions_Test.core\\Transactions_Test.core.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2024-10-16T16:40:59.551Z"
+              "WhenOpened": "2024-10-16T16:40:59.551Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "ITransactions_TestServices.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.core\\ITransactions_TestServices.cs",
               "RelativeDocumentMoniker": "Transactions_Test.core\\ITransactions_TestServices.cs",
               "ToolTip": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.core\\ITransactions_TestServices.cs",
               "RelativeToolTip": "Transactions_Test.core\\ITransactions_TestServices.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA2AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-10-16T16:41:35.267Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Transactions_TestServices.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.core\\Transactions_TestServices.cs",
               "RelativeDocumentMoniker": "Transactions_Test.core\\Transactions_TestServices.cs",
               "ToolTip": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.core\\Transactions_TestServices.cs",
               "RelativeToolTip": "Transactions_Test.core\\Transactions_TestServices.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-10-16T16:39:57.966Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 9,
               "Title": "Transactions_TestController.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Meijer_MSU_WebApi\\Controllers\\Transactions_TestController.cs",
               "RelativeDocumentMoniker": "Meijer_MSU_WebApi\\Controllers\\Transactions_TestController.cs",
@@ -153,7 +155,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "Transactions_TestDbContext.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_TestDbContext.cs",
               "RelativeDocumentMoniker": "Transactions_Test.DB\\Transactions_TestDbContext.cs",
@@ -166,7 +168,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 10,
               "Title": "Transaction_Test.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.DB\\Transaction_Test.cs",
               "RelativeDocumentMoniker": "Transactions_Test.DB\\Transaction_Test.cs",
@@ -179,7 +181,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "BrandsServices.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.Core\\BrandsServices.cs",
               "RelativeDocumentMoniker": "Brands.Core\\BrandsServices.cs",
@@ -187,7 +189,8 @@
               "RelativeToolTip": "Brands.Core\\BrandsServices.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T17:00:33.04Z"
+              "WhenOpened": "2024-09-25T17:00:33.04Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -197,14 +200,14 @@
               "RelativeDocumentMoniker": "Products.Core\\ProductsServices.cs",
               "ToolTip": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.Core\\ProductsServices.cs",
               "RelativeToolTip": "Products.Core\\ProductsServices.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAzwDgAAAA5AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-09-25T16:51:22.66Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "Meijer_MSU.WebApi.csproj",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
               "RelativeDocumentMoniker": "Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
@@ -212,11 +215,12 @@
               "RelativeToolTip": "Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2024-09-25T16:32:16.482Z"
+              "WhenOpened": "2024-09-25T16:32:16.482Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 2,
               "Title": "IProductsServices.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.Core\\IProductsServices.cs",
               "RelativeDocumentMoniker": "Products.Core\\IProductsServices.cs",
@@ -224,11 +228,12 @@
               "RelativeToolTip": "Products.Core\\IProductsServices.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:52:35.092Z"
+              "WhenOpened": "2024-09-25T16:52:35.092Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "BrandsController.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Meijer_MSU_WebApi\\Controllers\\BrandsController.cs",
               "RelativeDocumentMoniker": "Meijer_MSU_WebApi\\Controllers\\BrandsController.cs",
@@ -236,11 +241,12 @@
               "RelativeToolTip": "Meijer_MSU_WebApi\\Controllers\\BrandsController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:47:57.352Z"
+              "WhenOpened": "2024-09-25T16:47:57.352Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "ProductsController.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Meijer_MSU_WebApi\\Controllers\\ProductsController.cs",
               "RelativeDocumentMoniker": "Meijer_MSU_WebApi\\Controllers\\ProductsController.cs",
@@ -248,7 +254,8 @@
               "RelativeToolTip": "Meijer_MSU_WebApi\\Controllers\\ProductsController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:47:43.48Z"
+              "WhenOpened": "2024-09-25T16:47:43.48Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -258,7 +265,7 @@
               "RelativeDocumentMoniker": "Meijer_MSU_WebApi\\Program.cs",
               "ToolTip": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Meijer_MSU_WebApi\\Program.cs",
               "RelativeToolTip": "Meijer_MSU_WebApi\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAABXAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABoAAABXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-09-25T16:43:40.256Z",
               "EditorCaption": ""
@@ -273,7 +280,8 @@
               "RelativeToolTip": "Brands.DB\\BrandDbContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA/AQAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:42:25.483Z"
+              "WhenOpened": "2024-09-25T16:42:25.483Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -285,11 +293,12 @@
               "RelativeToolTip": "Brands.DB\\Brands.DB.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2024-09-25T16:42:21.904Z"
+              "WhenOpened": "2024-09-25T16:42:21.904Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 4,
               "Title": "ProductDbContext.cs",
               "DocumentMoniker": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.DB\\ProductDbContext.cs",
               "RelativeDocumentMoniker": "Products.DB\\ProductDbContext.cs",
@@ -297,7 +306,8 @@
               "RelativeToolTip": "Products.DB\\ProductDbContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABBAQAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:41:49.981Z"
+              "WhenOpened": "2024-09-25T16:41:49.981Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -309,7 +319,8 @@
               "RelativeToolTip": "Products.DB\\Product.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:35:20.809Z"
+              "WhenOpened": "2024-09-25T16:35:20.809Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -321,7 +332,8 @@
               "RelativeToolTip": "Customer.DB\\Customer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:27:35.238Z"
+              "WhenOpened": "2024-09-25T16:27:35.238Z",
+              "EditorCaption": ""
             }
           ]
         }

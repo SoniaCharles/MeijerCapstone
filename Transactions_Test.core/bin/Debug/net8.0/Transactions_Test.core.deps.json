@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v8.0": {
       "Transactions_Test.core/1.0.0": {
         "dependencies": {
+          "Microsoft.EntityFrameworkCore": "8.0.8",
           "Transactions_Test.DB": "1.0.0"
         },
         "runtime": {

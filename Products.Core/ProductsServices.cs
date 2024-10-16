@@ -1,4 +1,7 @@
-﻿using System.Linq.Expressions;
+﻿using System.Linq;
+using System.Collections.Generic;
+using System;
+using System.Linq.Expressions;
 using Products.DB;
 
 
@@ -69,10 +72,9 @@ namespace Products.Core
 
 
             return _context.Products
-                            .AsNoTracking()                            
+                                            
                             .Where(b => b.Brand == brand)
-                            .Where(sqlWhereCategory)
-                            .OrderBy(orderBy)
+                            .Where(sqlWhereCategory)                       
                             .Select(b => new Product
                             {
                                 Product_Index = Convert.ToInt32(b.Product_Index),
@@ -96,8 +98,7 @@ namespace Products.Core
                 orderBy = b => b.Item;
             }
 
-            return _context.Products
-                            .AsNoTracking()                            
+            return _context.Products                            
                             .Where(b => b.Brand == brand)
                             .OrderBy(orderBy)
                             .Select(b => new Product

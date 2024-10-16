@@ -57,6 +57,7 @@ import AuthLayout from './AuthLayout';
 import CartOverlay from './CartOverlay';
 import CartPage from './CartPage'
 import ForgotPassword from './ForgotPassword'
+import OrderConfirmation from './OrderConfirmation';
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
@@ -281,6 +282,12 @@ function App() {
           element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay}><SimplyGive /></DefaultLayout>} 
         />
 
+        { /* Order Confirmation Page */ }
+        <Route 
+          path="/OrderConfirmation" 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderConfirmation /></DefaultLayout>} 
+        />  
+
         { /* Cart Page */ }
         <Route 
           path="/CartPage" 
@@ -292,6 +299,8 @@ function App() {
           path="/CartPage" 
           element={<DefaultLayout ><CartPage /></DefaultLayout>} 
         />
+
+        
 
         {/* AuthLayout for login-related pages */}
         <Route 

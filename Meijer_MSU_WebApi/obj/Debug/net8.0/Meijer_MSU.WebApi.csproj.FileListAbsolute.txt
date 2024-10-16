@@ -883,3 +883,9 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repository_9_28/teammeijercapst
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/obj/Debug/net8.0/ref/Meijer_MSU.WebApi.dll
 >>>>>>> main
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Swashbuckle.AspNetCore.Annotations.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.AspNetCore.OpenApi.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Swashbuckle.AspNetCore.Annotations.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Cart.Core.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Cart.DB.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Cart.Core.pdb
+/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Cart.DB.pdb

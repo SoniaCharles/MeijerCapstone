@@ -8,6 +8,6 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = PurpleCow.DB
-build_property.ProjectDir = /Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/
+build_property.ProjectDir = /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/PurpleCow.DB/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 

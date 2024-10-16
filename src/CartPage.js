@@ -1,11 +1,19 @@
 import './CartPage.css';
 import React from 'react';
-import { useLocation } from 'react-router-dom'; // Import useLocation to access the state
+import { useLocation, useNavigate } from 'react-router-dom'; // Import useLocation to access the state
 import meijer_logo from './assets/meijer_logo.png';
+import CheckoutButton from './components/CheckoutButton';
 
 function CartPage() {
     const location = useLocation(); // Access the location object
     const cartItems = location.state?.cartItems || []; // Get cartItems from state
+
+    const navigate = useNavigate();
+
+    const handleNavigate = () => {
+        navigate('/OrderCOnfirmation'); // Navigates to the /about page
+    };
+    
 
     return (
         <div className="cart-page">
@@ -36,6 +44,10 @@ function CartPage() {
                         <p>Search or browse items to start shopping!</p>
                     </div>
                 )}
+                <div className="checkout">
+                    <CheckoutButton />      
+                        
+                </div>
             </div>
         </div>
     );

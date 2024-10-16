@@ -71,7 +71,7 @@
               "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
               "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
               "RelativeToolTip": "..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
-              "ViewState": "AgIAAGYAAAAAAAAAAADgv4sAAABXAAAAAAAAAA==",
+              "ViewState": "AgIAAMQVAAAAAAAAAAAiwN4VAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
               "WhenOpened": "2024-10-16T15:27:30.839Z",
               "EditorCaption": ""
@@ -86,8 +86,7 @@
               "RelativeToolTip": "Brands.Core\\BrandsServices.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T17:00:33.04Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T17:00:33.04Z"
             },
             {
               "$type": "Document",
@@ -99,8 +98,7 @@
               "RelativeToolTip": "Products.Core\\ProductsServices.cs",
               "ViewState": "AgIAACgAAAAAAAAAAAAkwDgAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:51:22.66Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T16:51:22.66Z"
             },
             {
               "$type": "Document",
@@ -125,8 +123,7 @@
               "RelativeToolTip": "Products.Core\\IProductsServices.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:52:35.092Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T16:52:35.092Z"
             },
             {
               "$type": "Document",
@@ -138,8 +135,7 @@
               "RelativeToolTip": "Meijer_MSU_WebApi\\Controllers\\BrandsController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:47:57.352Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T16:47:57.352Z"
             },
             {
               "$type": "Document",
@@ -151,8 +147,7 @@
               "RelativeToolTip": "Meijer_MSU_WebApi\\Controllers\\ProductsController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAABHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:47:43.48Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T16:47:43.48Z"
             },
             {
               "$type": "Document",
@@ -164,8 +159,7 @@
               "RelativeToolTip": "Meijer_MSU_WebApi\\Program.cs",
               "ViewState": "AgIAAAwAAAAAAAAAAAAAAB0AAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:43:40.256Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T16:43:40.256Z"
             },
             {
               "$type": "Document",
@@ -177,8 +171,7 @@
               "RelativeToolTip": "Brands.DB\\BrandDbContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA/AQAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:42:25.483Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T16:42:25.483Z"
             },
             {
               "$type": "Document",
@@ -203,8 +196,7 @@
               "RelativeToolTip": "Products.DB\\ProductDbContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:41:49.981Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T16:41:49.981Z"
             },
             {
               "$type": "Document",
@@ -216,8 +208,7 @@
               "RelativeToolTip": "Products.DB\\Product.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:35:20.809Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T16:35:20.809Z"
             },
             {
               "$type": "Document",
@@ -229,8 +220,7 @@
               "RelativeToolTip": "Customer.DB\\Customer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-25T16:27:35.238Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-25T16:27:35.238Z"
             }
           ]
         }

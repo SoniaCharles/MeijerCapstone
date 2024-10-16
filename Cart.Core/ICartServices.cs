@@ -13,6 +13,7 @@ namespace Cart.Core
         void ClearCart();
         int ProductsQuantity();
         int mPerksPoints();
-        
+        List<string> TireOneBadges();
+
     }
 }

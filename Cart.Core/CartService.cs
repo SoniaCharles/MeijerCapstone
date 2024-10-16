@@ -14,6 +14,7 @@ namespace Cart.Core
         // list of items in the cart. 
         public static List<ShoppingCart> cart = [];
 
+
         public CartServices(CartDbContext context, ProductDbContext product_context)
         {
             _context = context;
@@ -161,8 +162,49 @@ namespace Cart.Core
         {
             int price = (int)Math.Floor(CartValue());
             return price * 10;
+        }
 
+        public List<string> TireOneBadges()
+        {
+            List<string> badges_triggered = [];
+            int Frederiks = cart.Count(x => x.BrandID == 1);
+            int Fresh = cart.Count(x => x.BrandID == 2);
+            int Purple_Cow = cart.Count(x => x.BrandID == 4);
+            int True_Goodness = cart.Count(x => x.BrandID == 5);
+            string badge = "";
 
+            // $100 dollars spent DONE
+            if (CartValue() >= 100)
+            {
+                badges_triggered.Add("Century");   
+            }
+            //  5 Frederik’s products purchased DONE
+            if (Frederiks >= 5 )
+            {
+                badges_triggered.Add("Frederiks Champion");   
+            }
+            // 5 Fresh products purchased DONE
+            if (Fresh >= 5)
+            {
+                badges_triggered.Add("Fresh Champion");   
+            }
+            // 5 purple cow products purchases DONE
+            if (Purple_Cow >= 5)
+            {
+                badges_triggered.Add("Purple Cow Champion");   
+            }
+            // 5 True Goodness products purchased DONE
+            if (True_Goodness >= 5)
+            {
+                badges_triggered.Add("True Goodness Champion");   
+            }
+            // $50 in donations DONE
+            if (DonationValue() >= 50)
+            {
+                badges_triggered.Add("Donation Champion");   
+            }
+            return badges_triggered;
+            
         }
 
     }

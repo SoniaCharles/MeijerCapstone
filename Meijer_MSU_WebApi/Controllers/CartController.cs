@@ -89,6 +89,11 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(_cartServices.mPerksPoints());
         }
 
+        [HttpGet("BadgesTriggered")]
+        public IActionResult TireOneBadges()
+        {
+            return Ok(_cartServices.TireOneBadges());
+        }
     }
 }
 

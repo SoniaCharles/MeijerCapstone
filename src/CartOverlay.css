@@ -183,3 +183,21 @@ body.no-scroll {
 .cart-item-quantity button:hover {
     background-color: #0f4069;
 }
+
+.Badges
+{
+    position: absolute;
+    bottom: 290px;
+    left: 25px;
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100px;
+}
+.badge-image
+{
+    width: 100px;
+    height: auto;
+
+}

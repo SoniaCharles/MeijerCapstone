@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "Hash": "Hlylwwb9cLMbz8vP0h99r9m4wkOx0TBWWfY8d3Uh718=",
+  "Hash": "RqKL8mnRmPnLKJoSr8gaFLkFzblSBAh+46t6MJNd3ME=",
   "Source": "Cart.Core",
   "BasePath": "_content/Cart.Core",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-      "Identity": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj",
+      "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
       "Version": 2,
       "Source": "Cart.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",

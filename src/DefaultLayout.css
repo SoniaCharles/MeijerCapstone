@@ -184,3 +184,76 @@ footer {
   height: 3vh;
   font-size: 2vh;
 }
+
+@media screen and (max-width: 650px) {
+  .App-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start; /* Align items to the left */
+    align-items: center;
+    padding: 10px;
+    gap: 10px; /* Add some gap between the elements */
+  }
+
+  .menu-icon {
+    display: block;
+    cursor: pointer;
+    font-size: 24px;
+    color: #0a54a3;
+    padding: 10px;
+    margin-right: 10px; /* Add a small margin */
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1d1d1;
+    border-radius: 30px;
+    background-color: #edf2f2;
+    padding: 4px 15px;
+    width: 250px;
+    height: 30px;
+  }
+  
+  .search-bar input {
+    border: none;
+    background-color: transparent;
+    font-size: 15px;
+    padding: 2px;
+    width: 100%;
+    outline: none;
+    color: #7a7a7a;
+  }
+  
+  .search-bar .search-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: right;
+  }
+  
+  .search-bar .search-btn i {
+    color: #0a54a3;
+    font-size: 18px;
+  }
+  
+  .search-bar input::placeholder {
+    color: #7a7a7a;
+  }
+  
+  .search-bar:focus-within {
+    border: 1px solid #007bff;
+  }
+
+  .dropdowns {
+    display: none;
+  }
+
+  .App-header.mobile-open .search-bar,
+  .App-header.mobile-open .dropdowns {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+  }
+}
+

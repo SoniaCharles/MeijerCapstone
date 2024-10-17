@@ -27,18 +27,24 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(_transactions_testServices.GetTransactions());
         }
 
-        [HttpGet("{transaction_number}", Name = "GetTransaction")]
-        public IActionResult GetTransaction(int transaction_number)
+        [HttpGet("transactions/count")]
+        public IActionResult GetNumberOfTransactions() 
         {
-            return Ok(_transactions_testServices.GetTransaction(transaction_number));
-            
+            return Ok(_transactions_testServices.GetNumberOfTransactions());
         }
+
+        [HttpGet("{id}", Name = "GetTransaction")]
+        public IActionResult GetTransaction(int id)
+        {
+            return Ok(_transactions_testServices.GetTransaction(id));
+        }
+
 
         [HttpPost]
         public IActionResult CreateTransaction(Transaction_Test transaction)
         {
             var newTransaction = _transactions_testServices.CreateTransaction(transaction);
-            return CreatedAtRoute("GetTransaction", new { newTransaction.Transaction_Number }, newTransaction);
+            return CreatedAtRoute("GetTransaction", new { newTransaction.Id }, newTransaction);
         }
 
 

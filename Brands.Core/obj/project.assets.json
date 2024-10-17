@@ -2768,35 +2768,32 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\CSE498\\.nuget\\packages\\": {}
+    "/Users/robbydewar/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
+      "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
       "projectName": "Brands.Core",
-      "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
-      "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.Core\\obj\\",
+      "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
+      "packagesPath": "/Users/robbydewar/.nuget/packages/",
+      "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.Core/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
-              "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj"
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
             }
           }
         }
@@ -2837,7 +2834,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

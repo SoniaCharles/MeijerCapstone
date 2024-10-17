@@ -1,19 +1,30 @@
+import { GetNumberOfTransactions, GetTransactions } from "../services/transactions";
+
 const initialState = {
     transactions: [],
+    number_of_transactions: 0,
 }
 
 export const ActionTypes = {
-    SET_TRANSACTIONS: 'SET_TRANSACTIONS',
+    NEW_TRANSACTION: 'NEW_TRANSACTION',
+    GET_TRANSACTIONS: 'GET_TRANSACTIONS',
+    GETNUMBEROF_TRANSACTIONS: 'GETNUMBEROF_TRANSACTIONS',
 }
 
 export const ActionCreators = {
-    setTransactions: payload => ({ type : ActionTypes.SET_PRODUCTS, payload}),
+    newTransaction: payload => ({ type : ActionTypes.NEW_TRANSACTION, payload}),
+    GetTransactions: payload => ({ type : ActionTypes.GET_TRANSACTIONS, payload}),
+    GetNumberOfTransactions: payload => ({ type : ActionTypes.GETNUMBEROF_TRANSACTIONS, payload}),
 }
 
 export default (state = initialState, action) => {
     switch(action.type) {
-        case ActionTypes.SET_PRODUCTS:
-            return { ...state, products: [...action.payload] };
+        case ActionTypes.NEW_TRANSACTION:
+            return { ...state, transactions: [action.payload, ...state.transactions] };
+        case ActionTypes.GET_TRANSACTIONS:
+            return { ...state, transactions: [...action.payload] };
+        case ActionTypes.GETNUMBEROF_TRANSACTIONS:
+            return { ...state, number_of_transactions: [...action.payload] };        
         default:
             return state;     
     }

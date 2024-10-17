@@ -20,9 +20,19 @@ namespace Transactions_Test.core
             return transaction;
         }
 
-        public Transaction_Test GetTransaction(int transaction_number)
+        public int GetNumberOfTransactions()
         {
-            return _context.Transactions_Test.First(e => e.Transaction_Number == transaction_number);
+            int i = 0;
+            foreach(Transaction_Test transaction in _context.Transactions_Test.ToList() )
+            {
+                i++;
+            }
+            return i;
+        }
+
+        public Transaction_Test GetTransaction(int id)
+        {
+            return _context.Transactions_Test.First(e => e.Id == id );
         }
 
         public List<Transaction_Test> GetTransactions()

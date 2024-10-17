@@ -6,8 +6,10 @@ namespace Transactions_Test.core
     {
         List<Transaction_Test> GetTransactions();
 
-        Transaction_Test GetTransaction(int transaction_number);
-
         Transaction_Test CreateTransaction(Transaction_Test transaction);
+
+        Transaction_Test GetTransaction(int id);
+
+        int GetNumberOfTransactions();
     }
 }

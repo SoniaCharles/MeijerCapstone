@@ -3,6 +3,8 @@ import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom'; // Import useLocation to access the state
 import meijer_logo from './assets/meijer_logo.png';
 import CheckoutButton from './components/CheckoutButton';
+import store from './app/store';
+import { Provider } from 'react-redux';
 
 function CartPage() {
     const location = useLocation(); // Access the location object
@@ -11,7 +13,7 @@ function CartPage() {
     const navigate = useNavigate();
 
     const handleNavigate = () => {
-        navigate('/OrderCOnfirmation'); // Navigates to the /about page
+        navigate('/OrderConfirmation'); // Navigates to the /about page
     };
     
 
@@ -45,7 +47,10 @@ function CartPage() {
                     </div>
                 )}
                 <div className="checkout">
-                    <CheckoutButton />      
+                    <Provider store={store}>
+                        <CheckoutButton /> 
+                    </Provider>
+                         
                         
                 </div>
             </div>

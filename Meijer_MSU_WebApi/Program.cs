@@ -33,6 +33,13 @@ builder.Services.AddCors(options =>
         {
             builder.WithOrigins("*").AllowAnyHeader().AllowAnyMethod();
         });
+    options.AddPolicy("TransactionsPolicy",
+        builder =>
+        {
+            builder.WithOrigins("*").AllowAnyHeader().AllowAnyMethod();
+        });    
+
+
 });
 
 var app = builder.Build();
@@ -44,6 +51,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 app.UseCors("ProductsPolicy");
+app.UseCors("TransactionsPolicy");
 
 app.UseHttpsRedirection();
 

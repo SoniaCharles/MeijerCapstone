@@ -12,7 +12,7 @@ export const ActionTypes = {
 }
 
 export const ActionCreators = {
-    newTransaction: payload => ({ type : ActionTypes.NEW_TRANSACTION, payload}),
+    NewTransaction: payload => ({ type : ActionTypes.NEW_TRANSACTION, payload}),
     GetTransactions: payload => ({ type : ActionTypes.GET_TRANSACTIONS, payload}),
     GetNumberOfTransactions: payload => ({ type : ActionTypes.GETNUMBEROF_TRANSACTIONS, payload}),
 }

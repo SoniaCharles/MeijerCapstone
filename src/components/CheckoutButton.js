@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from "react-redux";
 import './CheckoutButton.css'
 import { GetCartItems } from '../services/cart';
-import { CreateTransaction, GetNumberOfTransactions } from '../services/transactions';
+import { NewTransaction, GetNumberOfTransactions } from '../services/transactions';
 
 
 export default () => {
         const dispatch = useDispatch();
         const cart = useSelector(state => state.cartReducer.cart);
         const transactions = useSelector(state => state.transactionsReducer.transactions);
-        const number_of_transactions =(state => state.transactionsReducer.number_of_transactions); 
+        const number_of_transactions = useSelector(state => state.transactionsReducer.number_of_transactions); 
         const [loading, setLoading] = useState(true);
     
         // useEffect(() => {
@@ -28,7 +28,9 @@ export default () => {
             };
         
             fetchData();
-        }, [dispatch]); 
+        }, []);
+        
+    
 
       
 
@@ -38,6 +40,7 @@ export default () => {
             const brand_list = [];
             let number_of_items = 0;
             let total = 0;
+            let discount = 0.99;
             
             cart.map(e => {
                 let i = 0;
@@ -50,13 +53,13 @@ export default () => {
                     i++;
                 }
 
-                console.log('product list:', product_list, 'brand_list:', brand_list.join(', '), 'total:', total )
+                console.log('product list:', product_list, 'brand_list:', brand_list.join(', '), 'total:', total );
                 
             });
-
+            
             var currentdate = new Date(); 
-            var datetime = "Last Sync: " + currentdate.getDate() + "/"
-                + (currentdate.getMonth()+1)  + "/" 
+            var datetime = currentdate.getMonth()+1 + "/"
+                + (currentdate.getDate())  + "/" 
                 + currentdate.getFullYear() + " @ "  
                 + currentdate.getHours() + ":"  
                 + currentdate.getMinutes() + ":" 
@@ -65,23 +68,34 @@ export default () => {
             
 
             console.log("right before payload:", brand_list.join(', ') );
-            
-            const transactionPayload = {
-                transaction: {
-                    id: number_of_transactions + 1,
-                    products_Purchased: product_list.join(', '),
-                    brands_Purchased: brand_list.join(', '),
-                    date_Time: "12:00",
-                    customer_ID: 2,
-                    coupons_Used: "None", 
-                    discount: 0.99, 
-                    amount_Donated: 0.99, 
-                    total: total
-                }
 
+            let k = 0;
+            let transaction;
+
+            for (transaction in number_of_transactions) {
+                k++;
             }
+
+            const transactions_in_db = k;
+
+            console.log("number of transactions:",transactions_in_db);
+
             
-            await CreateTransaction(dispatch,  transactionPayload);
+            const transactionPayload = {  
+                "Id": transactions_in_db + 1,
+                "products_Purchased": product_list.join(', '),
+                "brands_Purchased": brand_list.join(', '),
+                "date_Time": datetime,
+                "customer_ID": 2,
+                "coupons_Used": "1/2 off", 
+                "discount": discount, 
+                "amount_Donated": 0.99, 
+                "total": total - discount
+                
+            }
+            console.log("right before transaction:", transactionPayload );
+            
+            NewTransaction(dispatch,  transactionPayload);
 
         
 

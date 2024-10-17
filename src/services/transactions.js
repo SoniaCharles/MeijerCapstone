@@ -5,12 +5,14 @@ const axiosInstance = axios.create({
     baseURL: 'http://localhost:5293/Transactions_Test'
 })
 
-export const CreateTransaction = async (dispatch, transaction) => {
+export const NewTransaction = async (dispatch, transaction) => {
     try {
-        const { data } = await axiosInstance.post('', transaction);
+        console.log('services/transactions.js:', transaction);
+
+        const { data } = await axiosInstance.post('/', transaction);
         
 
-        dispatch(ActionCreators.createTransaction(transaction));
+        dispatch(ActionCreators.NewTransaction(data));
 
     } catch (error) {
         console.error('Error!', error);
@@ -38,7 +40,7 @@ export const GetNumberOfTransactions = async (dispatch) => {
         });
         
 
-        dispatch(ActionCreators.GetTransactions(data));
+        dispatch(ActionCreators.GetNumberOfTransactions(data));
 
     } catch (error) {
         console.error('Error!', error);

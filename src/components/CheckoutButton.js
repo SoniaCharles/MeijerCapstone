@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from "react-redux";
 import './CheckoutButton.css'
-import { GetCartItems } from '../services/cart';
+import { ClearCart, GetCartItems } from '../services/cart';
 import { NewTransaction, GetNumberOfTransactions } from '../services/transactions';
+import { useNavigate } from 'react-router-dom';
 
 
 export default () => {
@@ -11,6 +12,7 @@ export default () => {
         const transactions = useSelector(state => state.transactionsReducer.transactions);
         const number_of_transactions = useSelector(state => state.transactionsReducer.number_of_transactions); 
         const [loading, setLoading] = useState(true);
+        const navigate = useNavigate();
     
         // useEffect(() => {
         //     const fetchData = async () => {
@@ -96,6 +98,12 @@ export default () => {
             console.log("right before transaction:", transactionPayload );
             
             NewTransaction(dispatch,  transactionPayload);
+
+            ClearCart(dispatch);
+
+            navigate('../OrderConfirmation')
+
+            
 
         
 

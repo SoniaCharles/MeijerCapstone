@@ -144,7 +144,7 @@ function CartOverlay({ cartItems, onClose }) {
                                         .map(word => word[0].toUpperCase() + word.slice(1).toLowerCase())
                                         .join(' ')}
                                 </h3>
-                                <p className='cart-item-price'>Price: ${TotalPrice}</p>
+                                <p className='cart-item-price'>Price: ${item.productQuantity * item.retailPrice}</p>
                                 <div className='cart-item-quantity'>
                                     <DecreaseQuantityButton product = {item}/>
                                     <span>{item.productQuantity}</span>

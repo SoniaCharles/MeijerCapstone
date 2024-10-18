@@ -12,5 +12,8 @@ namespace Cart.Core
         decimal DonationValue();
         void ClearCart();
         int ProductsQuantity();
+        int mPerksPoints();
+        List<string> TireOneBadges();
+
     }
 }

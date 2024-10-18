@@ -1,6 +1,6 @@
 .create-account-container {
     width: 450px !important;
-    height: 660px;
+    height: auto; 
     margin: 100px auto;
     padding: 20px;
     border: 2px solid #1d1d1d;

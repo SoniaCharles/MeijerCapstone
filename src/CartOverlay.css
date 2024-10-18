@@ -98,7 +98,15 @@ body.no-scroll {
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); 
     background-color: #fff;
 }
-
+.mPerks-Points-view
+{
+    position: absolute;
+    bottom: 60px;
+    left: 25px;
+    font-size: 20px;
+    color: red;
+    font-weight: bold;
+}
 .view-cart {
     display: flex;
     flex-direction: row; /* Stack the buttons vertically */
@@ -174,4 +182,22 @@ body.no-scroll {
 
 .cart-item-quantity button:hover {
     background-color: #0f4069;
+}
+
+.Badges
+{
+    position: absolute;
+    bottom: 290px;
+    left: 25px;
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100px;
+}
+.badge-image
+{
+    width: 100px;
+    height: auto;
+
 }

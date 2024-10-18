@@ -37,6 +37,9 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
             <i className="fas fa-search"></i>
           </button>
         </div>
+        <div className="menu-icon">
+          <i className="fas fa-bars"></i>
+        </div>
         <div className="dropdowns">
           {userName ? (
             <div

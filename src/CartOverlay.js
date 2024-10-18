@@ -6,8 +6,32 @@ import DecreaseQuantityButton from './components/DecreaseQuantityButton';
 import IncreaseQuantityButton from './components/IncreaseQuantityButton';
 import EmptyCartButton from './components/EmptyCartButton';
 import CartPage from './CartPage'
+import pc_champ from "./assets/badge-pc-champ.png"
+import fresh_champ from "./assets/badge-fresh-champ.png"
+import freds_champ from "./assets/badge-freds-champ.png"
+import tg_champ from "./assets/badge-tg-champ.png"
+import century from "./assets/badge-century.png"
+import donation_champ from "./assets/badge-donation-champ.png"
+
+
 
 function CartOverlay({ cartItems, onClose }) {
+    const [mPerkPoints, setmPerksPoints] = useState(0);
+    const [TotalPrice, setTotalPrice] = useState(0.0);
+    const [Badges, setBadges] = useState([]);
+    const [error, setError] = useState('');
+
+    const badge_to_image = 
+    {
+        "Century" : century,
+        "Frederiks Champion" : freds_champ,
+        "Fresh Champion" : fresh_champ,
+        "Purple Cow Champion" : pc_champ,
+        "True Goodness Champion" : tg_champ,
+        "Donation Champion" : donation_champ,
+
+    }
+
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -21,7 +45,88 @@ function CartOverlay({ cartItems, onClose }) {
         navigate(path, { state: { cartItems } });
         onClose(); // Close the overlay when navigating
     };
+
+    const GetmPerkPoints = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/mPerksPoints', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log('mPerk points: ', data);
+            if (response.ok) 
+            {
+                setmPerksPoints(data);
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending mPerk points data', err);
+            setError('An error occurred.');
+        }
+    }
+
+    useEffect(() => {
+        GetmPerkPoints();
+        const interval = setInterval(GetmPerkPoints, 900);
+        return() => clearInterval(interval);
+    }, []);
     
+    const GetBadges = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/BadgesTriggered', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log('Badges Triggered ', data);
+            if (response.ok) 
+            {
+                setBadges(data);
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending badges data', err);
+            setError('An error occurred.');
+        }
+    }
+
+    useEffect(() => {
+        GetBadges();
+    }, [cartItems]);
+
+    const GetTotalPrice = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/CartValue', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log('Total Price ', data);
+            if (response.ok) 
+            {
+                setTotalPrice(data);
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending total price data', err);
+            setError('An error occurred.');
+        }
+    }
+    useEffect(() => {
+        GetTotalPrice();
+    }, [cartItems]);
     
     return (
         <div className="cart-overlay">
@@ -39,7 +144,7 @@ function CartOverlay({ cartItems, onClose }) {
                                         .map(word => word[0].toUpperCase() + word.slice(1).toLowerCase())
                                         .join(' ')}
                                 </h3>
-                                <p className='cart-item-price'>Price: ${item.productQuantity * item.retailPrice}</p>
+                                <p className='cart-item-price'>Price: ${TotalPrice}</p>
                                 <div className='cart-item-quantity'>
                                     <DecreaseQuantityButton product = {item}/>
                                     <span>{item.productQuantity}</span>
@@ -59,6 +164,15 @@ function CartOverlay({ cartItems, onClose }) {
                         </div>
                 )}
                 {cartItems.length > 0 && (
+                    <div className='Badges'>
+                        {Badges.map((item, index) => (
+                            <img key = {index} src={badge_to_image[item]} alt={item} className="badge-image" />
+
+                        ))}
+                    </div>
+                )}
+                {cartItems.length > 0 && (<div className='mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
+                {cartItems.length > 0 && (
                     <div className="view-cart">
                         <button className="view-cart-button"onClick={() => handleNavigation('/CartPage')}>
                             View Cart
@@ -66,6 +180,7 @@ function CartOverlay({ cartItems, onClose }) {
                         <EmptyCartButton/>
                     </div>
                 )}
+               
             </div>
         </div>
     );

@@ -7,17 +7,45 @@
 }
 
 .cart-page-content {
-    width: 70%; /* Main content takes up 70% of the page */
+    width: 35%; /* Main content takes up 70% of the page */
     background-color: #fff;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.rewards-page {
+    width: 35%; /* Main content takes up 70% of the page */
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    margin-left: 5px;
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: flex-start;
+}
+
+.rewards-page-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-left: 12px; 
+    color: #0C60A5; 
+}
+
+.rewards-page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Align items to the start of the column */
+    gap: 20px; /* Space between elements in rewards */
+    padding: 10px;
+}
+
 .cart-page-title {
     font-size: 28px;
     font-weight: bold;
-    margin-top: 35px;
+    margin-top: 30px;
     margin-left: 12px; 
     color: #0C60A5; 
 }
@@ -36,9 +64,9 @@
     display: flex;
     align-items: center; 
     justify-content: space-between;
-    width: 43%; /* Make the item card take up half width */
+    width: 90%; /* Make the item card take up half width */
     margin-bottom: 15px;
-    padding: 15px;
+    padding: 10px;
     border: 1px solid #ddd; /* Add border to define the card */
     border-radius: 10px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); 
@@ -68,25 +96,59 @@
     color: #333;
 }
 
-.checkout {
-    display: flex;
-    flex-direction: row; /* Stack the buttons vertically */
-    width: 100%; /* Make the button section take up full width */
-    gap: 15px; /* Add space between buttons */
-    margin-top: auto; /* Push buttons to the bottom */
+.cart-page-item-quantity {
+    font-size: 16px;
+    color: #333;
 }
 
-.checkout-button{
-    width: 50%; /* Full width for each button */
-    padding: 8px; /* Increase padding for a larger, more prominent button */
-    border-radius: 15px;
-    background-color: #0C60A5; /* Meijer brand blue */
+.checkout {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensure content is spaced evenly */
+    width: 25%; /* Set the checkout section to take 25% of the page */
+    margin-left: 5px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); 
+}
+
+.checkout-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px; /* Space between the title and the button */
+    margin-top: 10px;
+    color: #0C60A5; 
+}
+
+.checkout-button {
+    width: 100%; /* Full width of the checkout section */
+    padding: 18px;
+    border-radius: 20px;
+    background-color: #0C60A5;
     color: white;
-    font-size: 18px; /* Slightly larger font size for readability */
-    margin-top: 5px;
+    font-size: 18px;
+    margin-top: auto; /* Push the button to the bottom */
     text-align: center;
     border: none;
     cursor: pointer;
 }
 
+.Badges
+{
+    position: absolute;
+    bottom: 290px;
+    left: 25px;
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100px;
+}
 
+.badge-image
+{
+    width: 100px;
+    height: auto;
+
+}

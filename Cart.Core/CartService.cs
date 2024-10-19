@@ -126,7 +126,6 @@ namespace Cart.Core
             return Math.Round(price,2);
 
         }
-
         public decimal DonationValue()
         {
             // Calculates the donation value( if 3 brand items then, donation = highest_value + 50% of the others)
@@ -137,7 +136,7 @@ namespace Cart.Core
                 decimal high_value = Prices_List.Select(y => y.RetailPrice).ToList().Max();
                 var other_value_List = Prices_List.Where(z => z.RetailPrice != high_value).ToList();
                 decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice * 0.5M);
-                return high_value + other_donation_value;
+                return Math.Round(high_value + other_donation_value,2);
             }
             else {return 0;}
 

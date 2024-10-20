@@ -163,7 +163,7 @@ namespace Cart.Core
             List<string> badges = TireOneBadges();
             if (badges.Count > 0)
             {
-                price += 30 * badges.Count;
+                price += 150 * badges.Count;
             }
             return price * 10;
         }

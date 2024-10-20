@@ -161,11 +161,12 @@ namespace Cart.Core
         {
             int price = (int)Math.Floor(CartValue());
             List<string> badges = TireOneBadges();
+            int mPerks = price * 10;
             if (badges.Count > 0)
             {
-                price += 150 * badges.Count;
+                mPerks += 150 * badges.Count;
             }
-            return price * 10;
+            return mPerks;
         }
 
         public List<string> TireOneBadges()

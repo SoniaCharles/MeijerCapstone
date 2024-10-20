@@ -100,6 +100,12 @@ namespace Meijer_MSU_WebApi.Controllers
         {
             return Ok(_cartServices.SubTotal());
         }
+
+        [HttpGet("EstimatedTotal")]
+        public IActionResult EstimatedTotal()
+        {
+            return Ok(_cartServices.EstimatedTotal());
+        }
     }
 }
 

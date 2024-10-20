@@ -15,6 +15,8 @@ import RemoveProduct from './components/RemoveProduct'
 function CartPage() {
     const [error, setError] = useState('');
     const [subTotal, setSubTotal] = useState(0.00);
+    const [estimatedTotal, setEstimatedTotal] = useState(0.00);
+
 
     const badge_to_image = 
     {
@@ -54,12 +56,38 @@ function CartPage() {
                setError(data.messsage); 
             }
         } catch (err) {
-            console.error('Error sending total price data', err);
+            console.error('Error sending subtotal price data', err);
             setError('An error occurred.');
         }
     }
     useEffect(() => {
         GetSubTotal();
+    }, []);
+
+    const GetEstimatedTotal = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/EstimatedTotal', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log(data);
+            if (response.ok) 
+            {
+                setEstimatedTotal(data);
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending estiamted price data', err);
+            setError('An error occurred.');
+        }
+    }
+    useEffect(() => {
+        GetEstimatedTotal();
     }, []);
 
 
@@ -129,7 +157,7 @@ function CartPage() {
                 </p>
                 <hr></hr>
                 <p className="cart-page-estimated-total">
-                    Estimated Total $0.00
+                    Estimated Total ${estimatedTotal}
                 </p>
                 <Provider store={store}>
                     <CheckoutButton /> 

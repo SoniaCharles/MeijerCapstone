@@ -14,6 +14,8 @@ namespace Cart.Core
         int ProductsQuantity();
         int mPerksPoints();
         List<string> TireOneBadges();
+        decimal SubTotal();
+        decimal EstimatedTotal();
 
     }
 }

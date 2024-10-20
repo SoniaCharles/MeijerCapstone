@@ -94,8 +94,16 @@
 .cart-page-item-price {
     font-size: 16px;
     color: #333;
+    line-height: 18px;
+    font-weight: 600;
 }
 
+.cart-page-item-tax
+{
+    font-size: 16px;
+    color: #333;
+    line-height: 18px;
+}
 .cart-page-item-quantity {
     font-size: 16px;
     color: #333;
@@ -133,12 +141,24 @@
     border: none;
     cursor: pointer;
 }
+.checkout hr
+{
+    margin: 16px 0;
+}
 
-.Badges
+.cart-page-estimated-total
+{
+    font-size: 20px;
+    color: #333;
+    line-height: 18px;
+    font-weight: 600;
+}
+
+.cart-page-Badges
 {
     position: absolute;
-    bottom: 290px;
-    left: 25px;
+    bottom: 410px;
+    left: 550px;
     display:flex;
     flex-direction: row;
     align-items: center;
@@ -146,9 +166,19 @@
     width: 100px;
 }
 
-.badge-image
+.cart-page-badge-image
 {
     width: 100px;
     height: auto;
 
+}
+
+
+.cart-page-mPerks-Points-view
+{
+    bottom: 50px;
+    left: 550px;
+    font-weight: bold;
+    color: red;
+    font-size: 20px;
 }

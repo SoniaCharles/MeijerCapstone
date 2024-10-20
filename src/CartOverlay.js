@@ -17,8 +17,8 @@ import donation_champ from "./assets/badge-donation-champ.png"
 
 function CartOverlay({ cartItems, onClose }) {
     const [mPerkPoints, setmPerksPoints] = useState(0);
-    const [TotalPrice, setTotalPrice] = useState(0.0);
-    const [DonationPrice, setDonationPrice] = useState(0.0);
+    const [TotalPrice, setTotalPrice] = useState(0.00);
+    const [DonationPrice, setDonationPrice] = useState(0.00);
     const [Badges, setBadges] = useState([]);
     const [error, setError] = useState('');
 
@@ -43,7 +43,7 @@ function CartOverlay({ cartItems, onClose }) {
     }, []);
 
     const handleNavigation = (path) => {
-        navigate(path, { state: { cartItems } });
+        navigate(path, { state: { cartItems, mPerkPoints, TotalPrice ,Badges  } });
         onClose(); // Close the overlay when navigating
     };
 
@@ -113,7 +113,6 @@ function CartOverlay({ cartItems, onClose }) {
                 },
             });
             const data = await response.json();
-            console.log('Total Price ', data);
             if (response.ok) 
             {
                 setTotalPrice(data);
@@ -139,7 +138,6 @@ function CartOverlay({ cartItems, onClose }) {
                 },
             });
             const data = await response.json();
-            console.log('Total Price ', data);
             if (response.ok) 
             {
                 setDonationPrice(data);
@@ -173,7 +171,7 @@ function CartOverlay({ cartItems, onClose }) {
                                         .map(word => word[0].toUpperCase() + word.slice(1).toLowerCase())
                                         .join(' ')}
                                 </h3>
-                                <p className='cart-item-price'>Price: ${item.productQuantity * item.retailPrice}</p>
+                                <p className='cart-item-price'>Price: $ {(item.productQuantity * item.retailPrice).toFixed(2)}</p>
                                 <div className='cart-item-quantity'>
                                     <DecreaseQuantityButton product = {item}/>
                                     <span>{item.productQuantity}</span>
@@ -194,7 +192,7 @@ function CartOverlay({ cartItems, onClose }) {
                 )}
                 {cartItems.length > 0 && (
                     <div className='Donation-value'>
-                        Donation Value: {DonationPrice}
+                        Donation Value: ${DonationPrice}
                     </div>
                 )}
                 {cartItems.length > 0 && (

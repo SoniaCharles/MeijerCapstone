@@ -1,9 +1,8 @@
 import './CartPage.css';
 import React, {  useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom'; // Import useLocation to access the state
+import { Link, useLocation, useNavigate } from 'react-router-dom'; // Import useLocation to access the state
 import meijer_logo from './assets/meijer_logo.png';
 import CheckoutButton from './components/CheckoutButton';
-import EmptyCartButton from './components/EmptyCartButton';
 import store from './app/store';
 import { Provider } from 'react-redux';
 import pc_champ from "./assets/badge-pc-champ.png"
@@ -12,12 +11,10 @@ import freds_champ from "./assets/badge-freds-champ.png"
 import tg_champ from "./assets/badge-tg-champ.png"
 import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
-
+import RemoveProduct from './components/RemoveProduct'
 function CartPage() {
-    const [mPerkPoints, setmPerksPoints] = useState(0);
-    const [TotalPrice, setTotalPrice] = useState(0.0);
-    const [Badges, setBadges] = useState([]);
     const [error, setError] = useState('');
+    const [subTotal, setSubTotal] = useState(0.00);
 
     const badge_to_image = 
     {
@@ -31,95 +28,40 @@ function CartPage() {
     }
 
     const location = useLocation(); // Access the location object
-    const cartItems = location.state?.cartItems || []; // Get cartItems from state
+    const {cartItems, mPerkPoints, TotalPrice, Badges} = location.state || {}; // Get cartItems from state
 
     const navigate = useNavigate();
 
     const handleNavigate = () => {
         navigate('/OrderConfirmation'); // Navigates to the /about page
     };
-    
-    const GetmPerkPoints = async () =>
-        {
-            try {
-                const response = await fetch('http://localhost:5293/cart/mPerksPoints', {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                });
-                const data = await response.json();
-                console.log('mPerk points: ', data);
-                if (response.ok) 
-                {
-                    setmPerksPoints(data);
-                } else {
-                   setError(data.messsage); 
-                }
-            } catch (err) {
-                console.error('Error sending mPerk points data', err);
-                setError('An error occurred.');
+
+    const GetSubTotal = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/SubTotal', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log(data);
+            if (response.ok) 
+            {
+                setSubTotal(data);
+            } else {
+               setError(data.messsage); 
             }
+        } catch (err) {
+            console.error('Error sending total price data', err);
+            setError('An error occurred.');
         }
-    
-        useEffect(() => {
-            GetmPerkPoints();
-            const interval = setInterval(GetmPerkPoints, 900);
-            return() => clearInterval(interval);
-        }, []);
-        
-        const GetBadges = async () =>
-        {
-            try {
-                const response = await fetch('http://localhost:5293/cart/BadgesTriggered', {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                });
-                const data = await response.json();
-                console.log('Badges Triggered ', data);
-                if (response.ok) 
-                {
-                    setBadges(data);
-                } else {
-                   setError(data.messsage); 
-                }
-            } catch (err) {
-                console.error('Error sending badges data', err);
-                setError('An error occurred.');
-            }
-        }
-    
-        useEffect(() => {
-            GetBadges();
-        }, [cartItems]);
-    
-        const GetTotalPrice = async () =>
-        {
-            try {
-                const response = await fetch('http://localhost:5293/cart/CartValue', {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                });
-                const data = await response.json();
-                console.log('Total Price ', data);
-                if (response.ok) 
-                {
-                    setTotalPrice(data);
-                } else {
-                   setError(data.messsage); 
-                }
-            } catch (err) {
-                console.error('Error sending total price data', err);
-                setError('An error occurred.');
-            }
-        }
-        useEffect(() => {
-            GetTotalPrice();
-        }, [cartItems]);
+    }
+    useEffect(() => {
+        GetSubTotal();
+    }, []);
+
 
     return (
         <div className="cart-page">
@@ -142,6 +84,7 @@ function CartPage() {
                                     <p className='cart-item-quantity'>
                                         Quantity: {item.productQuantity}
                                     </p>
+                                    {/* <RemoveProduct productID = {item.productIndex}/> */}
                                 </div>
                             </div>
                         ))}
@@ -158,14 +101,14 @@ function CartPage() {
                 <div className="rewards-page-title">Rewards</div>
                 <div className='rewards-page-content'>
                     {cartItems.length > 0 && (
-                        <div className='Badges'>
+                        <div className='cart-page-Badges'>
                             {Badges.map((item, index) => (
-                                <img key = {index} src={badge_to_image[item]} alt={item} className="badge-image" />
+                                <img key = {index} src={badge_to_image[item]} alt={item} className="cart-page-badge-image" />
 
                             ))}
                         </div>
                     )}
-                    {cartItems.length > 0 && (<div className='mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
+                    {cartItems.length > 0 && (<div className='cart-page-mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
                 </div>  
             </div>
             <div className="checkout">
@@ -173,9 +116,20 @@ function CartPage() {
                     <h3>Order Summary</h3>
                 </div>
                 <p className="cart-page-item-price">
-                    Item Total: ${TotalPrice}
-                    Tax: ${TotalPrice * 1.06}
-
+                    Item Total ${TotalPrice}
+                    <p className='cart-page-item-tax'> Tax $1.06 </p>
+                </p>
+                <hr></hr>
+                <p className="cart-page-item-price">
+                    SubTotal $ {(subTotal).toFixed(2)}
+                </p>
+                <hr></hr>
+                <p className="cart-page-item-price">
+                    Total Savings -$0.00
+                </p>
+                <hr></hr>
+                <p className="cart-page-estimated-total">
+                    Estimated Total $0.00
                 </p>
                 <Provider store={store}>
                     <CheckoutButton /> 

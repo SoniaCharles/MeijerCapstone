@@ -94,6 +94,12 @@ namespace Meijer_MSU_WebApi.Controllers
         {
             return Ok(_cartServices.TireOneBadges());
         }
+
+        [HttpGet("SubTotal")]
+        public IActionResult SubTotal()
+        {
+            return Ok(_cartServices.SubTotal());
+        }
     }
 }
 

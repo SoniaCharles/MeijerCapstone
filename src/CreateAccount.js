@@ -27,7 +27,7 @@ function CreateAccount() {
         };
 
         try {
-            const response = await fetch('/api/CreateAccount', {
+            const response = await fetch('http://localhost:5293/api/CreateAccount', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -37,7 +37,7 @@ function CreateAccount() {
 
             const data = await response.json();
             if (response.ok) { // Check if response is OK (status code 200-299)
-                alert('Account created successfully!');
+                // alert('Account created successfully!');
                 navigate('/mPerks');  // Redirect to mPerks page on successful account creation
             } else {
                 alert('Error creating account: ' + data.message);

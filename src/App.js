@@ -101,9 +101,7 @@ function App() {
     }
   };
 
-  useEffect(() => {GetCartItems();
-  const interval = setInterval(GetCartItems, 900);
-  return() => clearInterval(interval);},[]);
+  useEffect(() => {GetCartItems();},[cartOverlayVisible]);
   
 
   // Function to toggle cart overlay visibility

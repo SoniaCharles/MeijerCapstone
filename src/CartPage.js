@@ -11,7 +11,7 @@ import freds_champ from "./assets/badge-freds-champ.png"
 import tg_champ from "./assets/badge-tg-champ.png"
 import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
-import RemoveProduct from './components/RemoveProduct'
+
 function CartPage() {
     const [error, setError] = useState('');
     const [subTotal, setSubTotal] = useState(0.00);
@@ -90,7 +90,6 @@ function CartPage() {
         GetEstimatedTotal();
     }, []);
 
-
     return (
         <div className="cart-page">
             <div className="cart-page-content">
@@ -112,7 +111,6 @@ function CartPage() {
                                     <p className='cart-item-quantity'>
                                         Quantity: {item.productQuantity}
                                     </p>
-                                    {/* <RemoveProduct productID = {item.productIndex}/> */}
                                 </div>
                             </div>
                         ))}

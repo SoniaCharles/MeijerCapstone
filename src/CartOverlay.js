@@ -72,9 +72,7 @@ function CartOverlay({ cartItems, onClose }) {
 
     useEffect(() => {
         GetmPerkPoints();
-        const interval = setInterval(GetmPerkPoints, 900);
-        return() => clearInterval(interval);
-    }, []);
+    }, [cartItems]);
     
     const GetBadges = async () =>
     {

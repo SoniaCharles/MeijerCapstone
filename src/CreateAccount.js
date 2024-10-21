@@ -27,7 +27,7 @@ function CreateAccount() {
         };
 
         try {
-            const response = await fetch('/api/CreateAccount', {
+            const response = await fetch('http://localhost:5293/api/CreateAccount', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

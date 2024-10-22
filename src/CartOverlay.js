@@ -152,7 +152,6 @@ function CartOverlay({ cartItems, onClose }) {
     }, [cartItems]);
 
 
-    
     return (
         <div className="cart-overlay">
             <div className="cart-overlay-content">
@@ -190,7 +189,8 @@ function CartOverlay({ cartItems, onClose }) {
                 )}
                 {cartItems.length > 0 && (
                     <div className='Donation-value'>
-                        Donation Value: ${DonationPrice}
+                        <p>Donation Value: </p>
+                        <p className="highlight">${DonationPrice}</p>
                     </div>
                 )}
                 {cartItems.length > 0 && (

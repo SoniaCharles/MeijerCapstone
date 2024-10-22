@@ -16,6 +16,7 @@ function CartPage() {
     const [error, setError] = useState('');
     const [subTotal, setSubTotal] = useState(0.00);
     const [estimatedTotal, setEstimatedTotal] = useState(0.00);
+    const [DonationPrice, setDonationPrice] = useState(0.00);
 
 
     const badge_to_image = 
@@ -90,6 +91,31 @@ function CartPage() {
         GetEstimatedTotal();
     }, []);
 
+    const GetDonationPrice = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/DonationValue', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            if (response.ok) 
+            {
+                setDonationPrice(data);
+            } else {
+                setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending total price data', err);
+            setError('An error occurred.');
+        }
+    }
+    useEffect(() => {
+        GetDonationPrice();
+    }, [cartItems]);
+
     return (
         <div className="cart-page">
             <div className="cart-page-content">
@@ -135,6 +161,12 @@ function CartPage() {
                         </div>
                     )}
                     {cartItems.length > 0 && (<div className='cart-page-mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
+                    {cartItems.length > 0 && (
+                    <div className='cart-page-Donation-value'>
+                        <p>Donation Value: </p>
+                        <p className="highlight">${DonationPrice}</p>
+                    </div>
+                )}
                 </div>  
             </div>
             <div className="checkout">
@@ -142,20 +174,20 @@ function CartPage() {
                     <h3>Order Summary</h3>
                 </div>
                 <p className="cart-page-item-price">
-                    Item Total ${TotalPrice}
-                    <p className='cart-page-item-tax'> Tax $1.06 </p>
+                    Item Total: ${TotalPrice}
+                    <p className='cart-page-item-tax'> Tax: ${(TotalPrice * 0.06).toFixed(2)}</p>
                 </p>
                 <hr></hr>
                 <p className="cart-page-item-price">
-                    SubTotal $ {(subTotal).toFixed(2)}
+                    Subtotal $ {(subTotal).toFixed(2)}
                 </p>
                 <hr></hr>
                 <p className="cart-page-item-price">
-                    Total Savings -$0.00
+                    Total Savings: $0.00
                 </p>
                 <hr></hr>
                 <p className="cart-page-estimated-total">
-                    Estimated Total ${estimatedTotal}
+                    Estimated Total: ${estimatedTotal}
                 </p>
                 <Provider store={store}>
                     <CheckoutButton /> 

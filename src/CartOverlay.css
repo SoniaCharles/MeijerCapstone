@@ -101,20 +101,26 @@ body.no-scroll {
 .Donation-value
 {
     position: absolute;
-    bottom: 90px;
+    bottom: 110px;
     left: 25px;
-    font-size: 20px;
-    color:black;
+    font-size: 35px;
+    color:#0C60A5;
     font-weight: bold;
+    p {
+        margin: 0; /* Remove default margin from paragraphs */
+    }
 
+}
+.highlight {
+    background-color: yellow; /* Set the background color for the highlight */
 }
 .mPerks-Points-view
 {
     position: absolute;
     bottom: 60px;
     left: 25px;
-    font-size: 16px;
-    color: red;
+    font-size: 20px;
+    color: #0C60A5;
     font-weight: bold;
 }
 .view-cart {
@@ -197,17 +203,20 @@ body.no-scroll {
 .Badges
 {
     position: absolute;
-    bottom: 290px;
+    bottom: 240px;
     left: 25px;
     display:flex;
     flex-direction: row;
     align-items: center;
-    gap: 10px;
-    width: 100px;
+    width: calc((60px * 5) + (10px * 4));
+
+    justify-content: flex-start;
+    flex-wrap: wrap; /* Allows badges to wrap to the next row */
 }
+
 .badge-image
 {
-    width: 100px;
+    width: 60px;
     height: auto;
 
 }

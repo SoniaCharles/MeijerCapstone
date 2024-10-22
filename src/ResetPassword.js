@@ -10,22 +10,25 @@ function ResetPassword() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const response = await fetch('http://localhost:5000/api/ResetPassword', { // Change the port if necessary
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                email: email,
-                newPassword: newPassword,
-            }),
-        });
+        const resetPasswordRequest = { email, newPassword };
 
-        if (response.ok) {
-            setMessage('Password has been successfully reset.');
-        } else {
-            const errorMessage = await response.text();
-            setMessage(`Error: ${errorMessage}`);
+        try {
+            const response = await fetch('http://localhost:5293/api/ResetPassword', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(resetPasswordRequest),
+            });
+
+            if (response.ok) {
+                setMessage('Password has been successfully reset.');
+            } else {
+                const errorMessage = await response.text();
+                setMessage(`Error: ${errorMessage}`);
+            }
+        } catch (error) {
+            setMessage('Failed to reset password. Please try again later.');
         }
     };
 

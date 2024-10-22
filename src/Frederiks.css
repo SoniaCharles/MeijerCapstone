@@ -26,7 +26,8 @@
     img {
         width: 100%;  /* Makes the image fill the container's width */
         height: auto;  /* Keeps the aspect ratio intact */
-        border-radius: 15px;  /* Matches the header's border radius */
+        border-top-left-radius: 15px;
+        border-bottom-left-radius: 15px;  /* Matches the header's border radius */
         object-fit: cover;  /* Ensures the image covers the container */
     }
 }

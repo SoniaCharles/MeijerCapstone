@@ -11,23 +11,32 @@
 }
 
 .meijer-banner {
+    background-color: #ffffff;
     width: 85%;
     margin: 0 auto;
-    padding-top: 70px;
-    padding-bottom: 70px;
+    margin-top: 30px;
     border-radius: 20px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 40px;
     justify-content: center;
+    text-align: center;
+
+    img {
+        width: 100%;  /* Makes the image fill the container's width */
+        height: auto;  /* Keeps the aspect ratio intact */
+        border-top-left-radius: 15px;
+        border-bottom-left-radius: 15px;  /* Matches the header's border radius */
+        object-fit: cover;  /* Ensures the image covers the container */
+    }
 }
 
 .meijer-title {
-    font-size: 40px;
+    font-size: 30px;
     padding: 0;
     margin: 0;
     color: #084f8C;
+    text-align: center;
 }
 
 .meijer-info {
@@ -35,14 +44,27 @@
     color: white;
     width: 85%;
     margin: 0 auto;
-    padding: 30px 30px;
+    padding: 50px 30px;
     box-sizing: border-box;
     border-radius: 20px;
     margin-top: 30px;
     display: flex;
     align-items: center;
     gap: 40px;
-    justify-content: center;
+    justify-content: space-between; /* Ensures space between text and image */
+}
+
+.meijer-info > div {
+    flex-basis: 50%; /* Make each div take up half the space */
+}
+
+.meijer-info img {
+    width: 100%; /* Image takes up full width of its parent div */
+    border-radius: 10px; /* Optional: rounds the corners of the image */
+}
+
+.meijer-text {
+    margin: 0;
 }
 
 .meijer-all-categories {

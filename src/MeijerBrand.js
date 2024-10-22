@@ -7,6 +7,8 @@ import dairy from "./assets/meijer-dairy-icon.jpg";
 import snacks from "./assets/meijer-snacks-icon.jpg";
 import frozen from "./assets/meijer-frozen-icon.jpg";
 import beverages from "./assets/meijer-beverage-icon.png";
+import banner from "./assets/meijer_banner.png"
+import guarantee from "./assets/meijer_guarantee.jpg"
 import ResultsPage from './components/ResultsPage';
 
 function MeijerBrand() {
@@ -21,19 +23,27 @@ function MeijerBrand() {
             </div>
             <div class="meijer-banner">
                 <div>
-                    <img src={image_placeholder} class="image-placeholder" alt="placeholder"/>
+                    <img src={banner} class="image-placeholder" alt="placeholder"/>
                 </div>
                 <div>
-                    <h2 class="meijer-title">meijer brand</h2>
-                    <p class="meijer-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel scelerisque ante.</p>
+                    <h2 class="meijer-title">
+                        High quality. Low prices. 
+                    </h2>
+                    <p class="meijer-text">
+                        Feed your family for a great price. Serve up tasty chili with our high quality,
+                        low price Meijer brand products
+                    </p>
                 </div>
             </div>
             <div class="meijer-info">
                 <div>
-                    <p class="meijer-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel scelerisque ante. Aliquam vitae quam id magna pulvinar congue eu ac turpis. Suspendisse congue at est nec ornare. Fusce volutpat gravida felis, fringilla scelerisque mauris. Maecenas laoreet libero urna, quis tristique enim vulputate ac.</p>
+                    <p class="meijer-text">
+                        Meijer brand promises the great value you expect with a quality guarantee 
+                        in every bite. Shop thousands of everyday essentials at everyday low prices.
+                    </p>
                 </div>
                 <div>
-                    <img src={image_placeholder} class="image-placeholder" alt="placeholder"/>
+                    <img src={guarantee} alt="placeholder"/>
                 </div>
             </div>
             <p class="shop">Shop By Category</p>

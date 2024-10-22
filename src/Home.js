@@ -7,6 +7,7 @@ import frederiks from "./assets/frederiks.png";
 import meijer from "./assets/meijer.png";
 import mgraphic from "./assets/m-graphic.png"
 import ProductList from './components/ProductList';
+import SimplyGive from './assets/simplygivelogo.png'
 import store from './app/store';
 import { Provider } from 'react-redux';
 
@@ -15,10 +16,16 @@ import React from 'react';
 function Home() {
   return (
     <div>
-      <div className="brand-promo">
-        <h3 className="brand-promo-title">Shop Meijer Brands</h3>
-        <p className="brand-promo-about">Shop our brands and we’ll match part of your purchase as a donation to a nonprofit that we support. Level up and earn exclusive rewards to save more money!</p>
-      </div>
+        <div className="brand-promo">
+          <div className="simply-give-graphic">
+            <img src={SimplyGive} alt="simply give imgage" />
+          </div>
+          <Link to="/SimplyGive" className="simply-give-link">
+            <h3 className="brand-promo-title">Support Simply Give</h3>
+            <p className="brand-promo-about">Shop our brands and we’ll match part of your purchase as a donation to a nonprofit that we support through our Simply Give donation program.</p>
+            <p className="sg-learn-more">Learn more</p>
+          </Link>
+        </div>
       <p className="shop">Our Brands</p>
       <div className="brand-all-categories">
         <div className="brand-category">
@@ -59,8 +66,8 @@ function Home() {
         <Link to="/mPerks" className="rewards-link">
         <div className="rewards-about">
           <h3 className="rewards-promo-title">Join Our New Rewards Program!</h3>
-          <p className="rewards-promo-about">donate to a good cause and save money through exclusive rewards</p>
-          <p className="learn-more">learn more</p>
+          <p className="rewards-promo-about">Donate to a good cause and save money through exclusive rewards!</p>
+          <p className="learn-more">Learn more</p>
         </div>
         </Link>
       </div>

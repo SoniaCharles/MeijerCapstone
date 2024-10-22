@@ -84,8 +84,7 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay, toggl
           <ul>
             <li>
               <Link to="/AllDepartments">
-                <i className="fa-solid fa-list"></i>
-                All Departments
+                All Brands
               </Link>
             </li>
             <li><Link to="/PurpleCow">Purple Cow</Link></li>

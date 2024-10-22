@@ -18,16 +18,18 @@
 }
 
 .purple-cow-header {
-    background-color: #A266DF;
+    background-color: #ffffff;
     border-radius: 15px;
     color: white;
-    padding: 20px;
+    padding: 0px;
     font-family: Arial, Helvetica, sans-serif;
-}
-
-.purple-cow-header h1 {
-    color: white;
-    font-weight: bold;
+    
+    img {
+        width: 100%;  /* Makes the image fill the container's width */
+        height: auto;  /* Keeps the aspect ratio intact */
+        border-radius: 15px;  /* Matches the header's border radius */
+        object-fit: cover;  /* Ensures the image covers the container */
+    }
 }
 
 .purple-cow-info {

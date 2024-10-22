@@ -1,25 +1,28 @@
 {
   "format": 1,
   "restore": {
-    "/Users/virajshah/Downloads/teammeijercapstone24/Products.Core/Products.Core.csproj": {}
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.Core\\Products.Core.csproj": {}
   },
   "projects": {
-    "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj",
         "projectName": "Brands.DB",
-        "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -80,34 +83,37 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Downloads/teammeijercapstone24/Products.Core/Products.Core.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.Core\\Products.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Downloads/teammeijercapstone24/Products.Core/Products.Core.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.Core\\Products.Core.csproj",
         "projectName": "Products.Core",
-        "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Products.Core/Products.Core.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Downloads/teammeijercapstone24/Products.Core/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.Core\\Products.Core.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-                "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.DB\\Products.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.DB\\Products.DB.csproj"
               }
             }
           }
@@ -142,37 +148,40 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.DB\\Products.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.DB\\Products.DB.csproj",
         "projectName": "Products.DB",
-        "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.DB\\Products.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Products.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
-                "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj"
               },
-              "/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj": {
-                "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj"
               }
             }
           }
@@ -223,26 +232,29 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj",
         "projectName": "PurpleCow.DB",
-        "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Downloads/teammeijercapstone24/PurpleCow.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\PurpleCow.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -297,7 +309,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

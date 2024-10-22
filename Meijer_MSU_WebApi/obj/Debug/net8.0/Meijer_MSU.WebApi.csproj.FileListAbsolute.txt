@@ -1217,3 +1217,13 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Transactions_Test.DB.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.csproj.AssemblyReference.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.AssemblyInfoInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.AssemblyInfo.cs
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.csproj.CoreCompileInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\refint\Meijer_MSU.WebApi.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Meijer_MSU_WebApi\obj\Debug\net8.0\Meijer_MSU.WebApi.pdb

@@ -65,3 +65,6 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/refint/Transactions_Test.core.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/ref/Transactions_Test.core.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.core\obj\Debug\net8.0\Transactions_Test.core.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.core\obj\Debug\net8.0\refint\Transactions_Test.core.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.core\obj\Debug\net8.0\Transactions_Test.core.pdb

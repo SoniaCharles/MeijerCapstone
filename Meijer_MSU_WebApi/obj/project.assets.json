@@ -4775,19 +4775,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/apbudget/.nuget/packages/": {}
+    "/Users/virajshah/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/Meijer_MSU.WebApi.csproj",
+      "projectUniqueName": "/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/Meijer_MSU.WebApi.csproj",
       "projectName": "Meijer_MSU.WebApi",
-      "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/Meijer_MSU.WebApi.csproj",
-      "packagesPath": "/Users/apbudget/.nuget/packages/",
-      "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/obj/",
+      "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/Meijer_MSU.WebApi.csproj",
+      "packagesPath": "/Users/virajshah/.nuget/packages/",
+      "outputPath": "/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/apbudget/.nuget/NuGet/NuGet.Config"
+        "/Users/virajshah/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -4799,29 +4799,29 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj": {
-              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj"
+            "/Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/Brands.Core.csproj": {
+              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/Brands.Core.csproj"
             },
-            "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
-              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+            "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
             },
-            "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj": {
-              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj"
+            "/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/Cart.Core.csproj": {
+              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/Cart.Core.csproj"
             },
-            "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
-              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+            "/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
+              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
             },
-            "/Users/apbudget/Desktop/teammeijercapstone24/Products.Core/Products.Core.csproj": {
-              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.Core/Products.Core.csproj"
+            "/Users/virajshah/Downloads/teammeijercapstone24/Products.Core/Products.Core.csproj": {
+              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Products.Core/Products.Core.csproj"
             },
-            "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+            "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj"
             },
-            "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj": {
-              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj"
+            "/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj": {
+              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj"
             },
-            "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
-              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+            "/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
             }
           }
         }

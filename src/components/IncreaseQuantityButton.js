@@ -6,7 +6,7 @@ function IncreaseQuantityButton  ({product})  {
     {
         console.log("the product: ", product);
         try {
-            const response = await fetch('http://localhost:5293/cart/IncreaseQuantity/' + product.productIndex, {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/IncreaseQuantity/' + product.productIndex, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

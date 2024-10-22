@@ -50,7 +50,7 @@ function CartOverlay({ cartItems, onClose }) {
     const GetmPerkPoints = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/mPerksPoints', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/mPerksPoints', {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -77,7 +77,7 @@ function CartOverlay({ cartItems, onClose }) {
     const GetBadges = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/BadgesTriggered', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/BadgesTriggered', {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -104,7 +104,7 @@ function CartOverlay({ cartItems, onClose }) {
     const GetTotalPrice = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/CartValue', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/CartValue', {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -129,7 +129,7 @@ function CartOverlay({ cartItems, onClose }) {
     const GetDonationPrice = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/DonationValue', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/DonationValue', {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',

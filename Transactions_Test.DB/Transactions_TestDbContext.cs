@@ -5,6 +5,8 @@ namespace Transactions_Test.DB
 
     public class Transactions_TestDbContext : DbContext
     {
+
+        public Transactions_TestDbContext(DbContextOptions<Transactions_TestDbContext> options) : base(options) { }
         public DbSet<Transaction_Test> Transactions_Test { get; set; }
        
 

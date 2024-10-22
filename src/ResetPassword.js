@@ -13,7 +13,7 @@ function ResetPassword() {
         const resetPasswordRequest = { email, newPassword };
 
         try {
-            const response = await fetch('http://localhost:5293/api/ResetPassword', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/api/ResetPassword', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

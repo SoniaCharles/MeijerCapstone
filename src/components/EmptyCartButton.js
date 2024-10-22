@@ -5,7 +5,7 @@ function EmptyCartButton  ()  {
     const EmptyCart = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/ClearCart', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/ClearCart', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

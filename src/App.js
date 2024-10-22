@@ -77,7 +77,7 @@ function App() {
   const GetCartItems = async() =>
   {
     try {
-      const response = await fetch('http://localhost:5293/cart/GetCartItems', {
+      const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/GetCartItems', {
           method: 'GET',
           headers: {
               'Content-Type': 'application/json',

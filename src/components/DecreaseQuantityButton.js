@@ -6,7 +6,7 @@ function DecreaseQuantityButton  ({product})  {
     {
         console.log("the product: ", product);
         try {
-            const response = await fetch('http://localhost:5293/cart/ReduceQuantity/' + product.productIndex, {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/ReduceQuantity/' + product.productIndex, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',

@@ -21,7 +21,7 @@ function Login() {
 
         try {
             // Use the correct backend URL with the appropriate port
-            const response = await fetch('http://localhost:5293/api/login', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/api/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

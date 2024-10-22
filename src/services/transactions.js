@@ -2,7 +2,7 @@ import { ActionCreators } from '../app/transactionsReducer';
 import axios from 'axios'
 
 const axiosInstance = axios.create({
-    baseURL: 'http://localhost:5293/Transactions_Test'
+    baseURL: 'https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/Transactions_Test'
 })
 
 export const NewTransaction = async (dispatch, transaction) => {

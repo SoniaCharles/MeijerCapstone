@@ -2,7 +2,7 @@ import { ActionCreators } from '../app/cartReducer';
 import axios from 'axios'
 
 const axiosInstance = axios.create({
-    baseURL: 'http://localhost:5293/cart'
+    baseURL: 'https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart'
 })
 
 export const GetCartItems = async (dispatch) => {

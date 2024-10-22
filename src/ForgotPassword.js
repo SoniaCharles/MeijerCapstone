@@ -12,7 +12,7 @@ function ForgotPassword() {
         const forgotPasswordRequest = { email };
 
         try {
-            const response = await fetch('http://localhost:5293/api/ForgotPassword', {  // Adjust the URL as needed
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/api/ForgotPassword', {  // Adjust the URL as needed
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

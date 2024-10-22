@@ -1,0 +1,14 @@
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\bin\Release\net8.0\Brands.DB.deps.json
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\bin\Release\net8.0\Brands.DB.runtimeconfig.json
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\bin\Release\net8.0\Brands.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\bin\Release\net8.0\Brands.DB.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\Brands.DB.csproj.AssemblyReference.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\Brands.DB.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\Brands.DB.AssemblyInfoInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\Brands.DB.AssemblyInfo.cs
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\Brands.DB.csproj.CoreCompileInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\Brands.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\refint\Brands.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\Brands.DB.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\Brands.DB.genruntimeconfig.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Brands.DB\obj\Release\net8.0\ref\Brands.DB.dll

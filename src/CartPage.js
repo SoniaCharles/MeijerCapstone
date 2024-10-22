@@ -41,7 +41,7 @@ function CartPage() {
     const GetSubTotal = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/SubTotal', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/SubTotal', {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -67,7 +67,7 @@ function CartPage() {
     const GetEstimatedTotal = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/EstimatedTotal', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/EstimatedTotal', {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',

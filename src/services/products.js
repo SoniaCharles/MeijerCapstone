@@ -2,7 +2,7 @@ import { ActionCreators } from '../app/productsReducer';
 import axios from 'axios'
 
 const axiosInstance = axios.create({
-    baseURL: 'http://localhost:5293/Products'
+    baseURL: 'https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/Products'
 })
 
 export const GetProducts = async (dispatch, brand, category = undefined, sort) => {

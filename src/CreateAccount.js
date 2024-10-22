@@ -27,7 +27,7 @@ function CreateAccount() {
         };
 
         try {
-            const response = await fetch('http://localhost:5293/api/CreateAccount', {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/api/CreateAccount', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

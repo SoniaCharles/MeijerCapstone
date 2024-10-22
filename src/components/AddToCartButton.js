@@ -6,7 +6,7 @@ function AddToCartButton  ({item})  {
     const AddProductToCart = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/AddProduct/' + item, {
+            const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/AddProduct/' + item, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

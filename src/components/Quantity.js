@@ -11,7 +11,7 @@ function Quantity  ()
     const ProductQuantity = async () =>
         {
             try {
-                const response = await fetch('http://localhost:5293/cart/ProductsQuantity', {
+                const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/ProductsQuantity', {
                     method: 'GET',
                     headers: {
                         'Content-Type': 'application/json',

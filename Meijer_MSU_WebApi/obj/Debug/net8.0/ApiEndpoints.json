@@ -1,5 +1,69 @@
 [
   {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CreateAccountController",
+    "Method": "CreateAccount",
+    "RelativePath": "api/CreateAccount",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "createAccountRequest",
+        "Type": "Meijer_MSU_WebApi.Models.CreateAccountRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.ForgotPasswordController",
+    "Method": "ForgotPassword",
+    "RelativePath": "api/ForgotPassword",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "forgotPasswordRequest",
+        "Type": "Meijer_MSU_WebApi.Models.ForgotPasswordRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.LoginController",
+    "Method": "Login",
+    "RelativePath": "api/Login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginRequest",
+        "Type": "Meijer_MSU_WebApi.Models.LoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.ResetPasswordController",
+    "Method": "ResetPassword",
+    "RelativePath": "api/ResetPassword",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "resetPasswordRequest",
+        "Type": "Meijer_MSU_WebApi.Models.ResetPasswordRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Meijer_MSU_WebApi.Controllers.BrandsController",
     "Method": "GetBrands",
     "RelativePath": "Brands",
@@ -27,6 +91,160 @@
     "EndpointName": "GetBrand"
   },
   {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "AddProducts",
+    "RelativePath": "cart/AddProduct/{id}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "TireOneBadges",
+    "RelativePath": "cart/BadgesTriggered",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "CartValue",
+    "RelativePath": "cart/CartValue",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "ClearCart",
+    "RelativePath": "cart/ClearCart",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "DonationValue",
+    "RelativePath": "cart/DonationValue",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "EstimatedTotal",
+    "RelativePath": "cart/EstimatedTotal",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "GetCartItems",
+    "RelativePath": "cart/GetCartItems",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "IncreaseQuantity",
+    "RelativePath": "cart/IncreaseQuantity/{id}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "mPerksPoints",
+    "RelativePath": "cart/mPerksPoints",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "ProductsQuantity",
+    "RelativePath": "cart/ProductsQuantity",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "ReduceQuantity",
+    "RelativePath": "cart/ReduceQuantity/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "RevomeProducts",
+    "RelativePath": "cart/RemoveProduct/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.CartController",
+    "Method": "SubTotal",
+    "RelativePath": "cart/SubTotal",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Meijer_MSU_WebApi.Controllers.ProductsController",
     "Method": "GetProducts",
     "RelativePath": "Products",
@@ -43,8 +261,66 @@
         "Name": "category",
         "Type": "System.String",
         "IsRequired": false
+      },
+      {
+        "Name": "sort",
+        "Type": "System.String",
+        "IsRequired": false
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.Transactions_TestController",
+    "Method": "GetTransactions",
+    "RelativePath": "Transactions_Test",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.Transactions_TestController",
+    "Method": "CreateTransaction",
+    "RelativePath": "Transactions_Test",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "transaction",
+        "Type": "Transactions_Test.DB.Transaction_Test",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.Transactions_TestController",
+    "Method": "GetTransaction",
+    "RelativePath": "Transactions_Test/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "EndpointName": "GetTransaction"
+  },
+  {
+    "ContainingType": "Meijer_MSU_WebApi.Controllers.Transactions_TestController",
+    "Method": "GetNumberOfTransactions",
+    "RelativePath": "Transactions_Test/transactions/count",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   }
 ]

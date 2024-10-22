@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\buildMultiTargeting\Meijer_MSU_WebApi.props" />
-</Project>

@@ -7,11 +7,20 @@ using Cart.DB;
 using Customers.DB;
 using Transactions_Test.DB;
 using Transactions_Test.core;
+using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddDbContext<ProductDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<CartDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<CustomersDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<Transactions_TestDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

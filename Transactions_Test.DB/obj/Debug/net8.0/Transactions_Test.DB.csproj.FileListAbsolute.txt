@@ -40,3 +40,17 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.genruntimeconfig.cache
 /Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/ref/Transactions_Test.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/bin/Debug/net8.0/Transactions_Test.DB.deps.json
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/bin/Debug/net8.0/Transactions_Test.DB.runtimeconfig.json
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/bin/Debug/net8.0/Transactions_Test.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/bin/Debug/net8.0/Transactions_Test.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.csproj.AssemblyReference.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.GeneratedMSBuildEditorConfig.editorconfig
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.AssemblyInfoInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.AssemblyInfo.cs
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.csproj.CoreCompileInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/refint/Transactions_Test.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.genruntimeconfig.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/ref/Transactions_Test.DB.dll

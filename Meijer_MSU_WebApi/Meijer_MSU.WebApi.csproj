@@ -23,6 +23,7 @@
     <ProjectReference Include="..\Brands.DB\Brands.DB.csproj" />
     <ProjectReference Include="..\Products.Core\Products.Core.csproj" />
     <ProjectReference Include="..\Products.DB\Products.DB.csproj" />
+    <ProjectReference Include="..\Customers.DB\Customers.DB.csproj" />
     <ProjectReference Include="..\Cart.Core\Cart.Core.csproj" />
     <ProjectReference Include="..\Cart.DB\Cart.DB.csproj" />
     <ProjectReference Include="..\Transactions_Test.core\Transactions_Test.core.csproj" />

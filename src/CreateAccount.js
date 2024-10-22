@@ -10,6 +10,7 @@ function CreateAccount() {
     const [email, setEmail] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('');
     const [password, setPassword] = useState('');
+    const [birthdate, setBirthdate] = useState(''); // Add state for birthdate
 
     const navigate = useNavigate();  // Initialize navigate for redirection
 
@@ -20,12 +21,13 @@ function CreateAccount() {
             firstName,
             lastName,
             email,
-            phoneNumber,
+            phone1: phoneNumber, // Update to match backend property
             password,
+            birthdate, // Add birthdate to the request
         };
 
         try {
-            const response = await fetch('/create-account', {
+            const response = await fetch('http://localhost:5293/api/CreateAccount', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -34,7 +36,7 @@ function CreateAccount() {
             });
 
             const data = await response.json();
-            if (data.success) {
+            if (response.ok) { // Check if response is OK (status code 200-299)
                 alert('Account created successfully!');
                 navigate('/mPerks');  // Redirect to mPerks page on successful account creation
             } else {
@@ -74,10 +76,9 @@ function CreateAccount() {
                 <div className="create-account-input-group">
                     <label>Date of Birth</label>
                     <input
-                        type="text"
-                        placeholder="Enter your birthday"
-                        //value={DOB}
-                        // onChange={(e) => setLastName(e.target.value)}
+                        type="date" // Use type="date" for better date input
+                        value={birthdate}
+                        onChange={(e) => setBirthdate(e.target.value)}
                         required
                     />
                 </div>

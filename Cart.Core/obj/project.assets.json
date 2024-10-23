@@ -3300,19 +3300,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/virajshah/.nuget/packages/": {}
+    "/Users/robbydewar/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
+      "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
       "projectName": "Cart.Core",
-      "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
-      "packagesPath": "/Users/virajshah/.nuget/packages/",
-      "outputPath": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/obj/",
+      "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
+      "packagesPath": "/Users/robbydewar/.nuget/packages/",
+      "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+        "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -3324,11 +3324,11 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
-              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
             },
-            "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj"
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj"
             }
           }
         }

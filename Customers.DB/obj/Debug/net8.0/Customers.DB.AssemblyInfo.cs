@@ -13,7 +13,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Customers.DB")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f101a9314db815812693c18668c8e8310b20f6a")]
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f12bc18174b7097d01618d05106e20293810d4b6")]
+>>>>>>> c1770ef4 (added sorting functionality for products)
 [assembly: System.Reflection.AssemblyProductAttribute("Customers.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Customers.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

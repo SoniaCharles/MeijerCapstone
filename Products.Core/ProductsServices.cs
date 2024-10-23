@@ -56,23 +56,49 @@ namespace Products.Core
 
         public List<Product> GetProducts(string brand, string category, string sort)
         {
-            Expression<Func<Product, object>> orderBy = b => b.Img_URL;
+            Expression<Func<Product, object>> orderBy = b => b.Product_Index;
 
             Expression<Func<Product, bool>> sqlWhereCategory = b => b.Product_Category == category;
+            
+            var products = _context.Products.Where(b => b.Brand == "robby").ToList();
 
-            if (sort == "alpha")
-            {
+            if (sort == "alpha" || sort == "z_a"){
                 orderBy = b => b.Item;
-            }
+            } else if (sort == "pricel_h" || sort == "priceh_l"){
+                orderBy = b => b.Retail_Price;
+            } 
 
-            if (category is null)
-            {
+            if (category is null){
                 sqlWhereCategory = b => b == b;
             }
 
 
-            return _context.Products
-                                            
+            
+            
+
+            if (sort == "alpha" || sort == "pricel_h" || sort == "normal"){
+
+            
+                products = _context.Products
+                                                
+                                .Where(b => b.Brand == brand)
+                                .Where(sqlWhereCategory)                       
+                                .Select(b => new Product
+                                {
+                                    Product_Index = Convert.ToInt32(b.Product_Index),
+                                    //Brand = b.Brand,
+                                    Item = b.Item,
+                                    //UPC = Convert.ToInt64(b.UPC),
+                                    Retail_Price = b.Retail_Price,
+                                    //Description = b.Description,
+                                    Img_URL = b.Img_URL,
+                                    //Product_Category = b.Product_Category,
+                                    //BrandID = Convert.ToInt32(b.BrandID),
+                                }).OrderBy(orderBy).Take(40).ToList();
+            }
+            if (sort == "z_a" || sort == "priceh_l"){
+                
+                products = _context.Products                 
                             .Where(b => b.Brand == brand)
                             .Where(sqlWhereCategory)                       
                             .Select(b => new Product
@@ -86,35 +112,46 @@ namespace Products.Core
                                 Img_URL = b.Img_URL,
                                 //Product_Category = b.Product_Category,
                                 //BrandID = Convert.ToInt32(b.BrandID),
-                            }).Take(40).ToList();
+                            }).OrderByDescending(orderBy).Take(40).ToList(); 
+
+            }                    
+                           
+
+            
+            return products;                
         }
 
         public List<Product> GetProducts(string brand, string sort)
         {
-            Expression<Func<Product, object>> orderBy = b => b.Img_URL;
-
-            if (sort == "alpha")
-            {
-                orderBy = b => b.Item;
-            }
-
-            return _context.Products                            
-                            .Where(b => b.Brand == brand)
-                            .OrderBy(orderBy)
-                            .Select(b => new Product
-                            {
-                                Product_Index = b.Product_Index,
-                                Brand = b.Brand,
-                                Item = b.Item,
-                                UPC = b.UPC,
-                                Retail_Price = b.Retail_Price,
-                                Description = b.Description,
-                                Img_URL = b.Img_URL,
-                                Product_Category = b.Product_Category,
-                                BrandID = b.BrandID,
-                            }).Take(40).ToList();
+            throw new NotImplementedException();
         }
 
-        
+        // public List<Product> GetProducts(string brand, string sort)
+        // {
+        //     Expression<Func<Product, object>> orderBy = b => b.Img_URL;
+
+        //     if (sort == "alpha")
+        //     {
+        //         orderBy = b => b.Item;
+        //     }
+
+        //     return _context.Products                            
+        //                     .Where(b => b.Brand == brand)
+        //                     .OrderBy(orderBy)
+        //                     .Select(b => new Product
+        //                     {
+        //                         Product_Index = b.Product_Index,
+        //                         Brand = b.Brand,
+        //                         Item = b.Item,
+        //                         UPC = b.UPC,
+        //                         Retail_Price = b.Retail_Price,
+        //                         Description = b.Description,
+        //                         Img_URL = b.Img_URL,
+        //                         Product_Category = b.Product_Category,
+        //                         BrandID = b.BrandID,
+        //                     }).Take(40).ToList();
+        // }
+
+
     }
 }

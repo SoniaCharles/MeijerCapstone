@@ -1,6 +1,7 @@
 {
   "format": 1,
   "restore": {
+<<<<<<< HEAD
     "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj": {}
   },
   "projects": {
@@ -15,6 +16,22 @@
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/apbudget/.nuget/NuGet/NuGet.Config"
+=======
+    "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj": {}
+  },
+  "projects": {
+    "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj",
+        "projectName": "Transactions_Test.core",
+        "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj",
+        "packagesPath": "/Users/robbydewar/.nuget/packages/",
+        "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+>>>>>>> c1770ef4 (added sorting functionality for products)
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -26,8 +43,13 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
+<<<<<<< HEAD
               "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
                 "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+=======
+              "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+                "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+>>>>>>> c1770ef4 (added sorting functionality for products)
               }
             }
           }
@@ -72,6 +94,7 @@
         }
       }
     },
+<<<<<<< HEAD
     "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
       "version": "1.0.0",
       "restore": {
@@ -83,6 +106,19 @@
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/apbudget/.nuget/NuGet/NuGet.Config"
+=======
+    "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+        "projectName": "Transactions_Test.DB",
+        "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+        "packagesPath": "/Users/robbydewar/.nuget/packages/",
+        "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+>>>>>>> c1770ef4 (added sorting functionality for products)
         ],
         "originalTargetFrameworks": [
           "net8.0"

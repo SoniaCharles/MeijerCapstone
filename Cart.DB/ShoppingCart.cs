@@ -5,9 +5,10 @@ namespace Cart.DB
     public class ShoppingCart
     {
         [Key]
-        public int ProductIndex {get; set;}
         public int BrandID {get; set;}
 
+        public int ProductIndex {get; set;}
+        public int CustomerID {get; set;}
         public string Brand {get; set;}
         public string ProductName {get; set;}
         public decimal RetailPrice {get; set;}

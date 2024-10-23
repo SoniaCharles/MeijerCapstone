@@ -4,8 +4,9 @@ function EmptyCartButton  ()  {
     const [error, setError] = useState('');
     const EmptyCart = async () =>
     {
+        const user = localStorage.getItem('customerID');
         try {
-            const response = await fetch('http://localhost:5293/cart/ClearCart', {
+            const response = await fetch('http://localhost:5293/cart/ClearCart/' + user, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -66,18 +66,32 @@ function App() {
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
   const [error, setError] = useState('');
 
+  const [userID, setUserID] = useState(null);
+
+
   const [signInOverlayVisible, setSignInOverlayVisible] = useState(false); // State for sign in overlay visibility
 
+  
   // Function to toggle cart overlay visibility
   const toggleCartOverlay = () => {
     setCartOverlayVisible(!cartOverlayVisible);
   };
   
+  useEffect(() =>
+  {
+    const storedUser = localStorage.getItem('customerID');
+    setUserID(storedUser);
+
+  })
+ 
 
   const GetCartItems = async() =>
   {
+    const user = localStorage.getItem('customerID');
+    console.log("user: ", user);
+    
     try {
-      const response = await fetch('http://localhost:5293/cart/GetCartItems', {
+      const response = await fetch('http://localhost:5293/cart/GetCartItems/' + user, {
           method: 'GET',
           headers: {
               'Content-Type': 'application/json',
@@ -85,6 +99,7 @@ function App() {
       });
       
       const data = await response.json();
+      console.log("cart items: ", data);
       if (response.ok) 
       {
         setCartItems(data);
@@ -101,9 +116,11 @@ function App() {
     }
   };
 
-  useEffect(() => {GetCartItems();
-  const interval = setInterval(GetCartItems, 900);
-  return() => clearInterval(interval);},[]);
+  useEffect(() => {
+  GetCartItems();
+  const interval = setInterval(GetCartItems, 500);
+  return() => clearInterval(interval);
+  },[]);
   
 
   // Function to toggle cart overlay visibility
@@ -331,6 +348,7 @@ function App() {
       {cartOverlayVisible && (
         <CartOverlay 
           cartItems={cartItems} 
+          userID = {userID}
           onClose={toggleCartOverlay} 
         />
       )}

@@ -34,6 +34,8 @@ function Login() {
             if (response.ok) { // Check if the response was successful
                 setUserName(data.firstName); // Capture the user's first name
                 localStorage.setItem('userName', data.firstName); // Save username to localStorage
+                localStorage.setItem('customerID', data.customerID);
+                console.log("here is the cutomer details: ", data.customerID);
                 alert(`Login successful! Welcome, ${data.firstName}`); // Greet the user
                 navigate('/mPerks'); // Redirect to mPerks page on successful login
             } else {

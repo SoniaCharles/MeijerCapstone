@@ -21,15 +21,14 @@ namespace Cart.Core
             _product_context = product_context;
         }
 
-        public List<ShoppingCart> GetCartItems()
+        public List<ShoppingCart> GetCartItems(int userID)
         {
-            // Gets the items in the cart. 
-            return cart;
+            return cart.Where(x => x.CustomerID == userID).ToList();
 
         }
 
         //changed it to interact with the products database. 
-        public List<ShoppingCart> AddProducts(int id)
+        public List<ShoppingCart> AddProducts(int id, int userID)
         {
             // Finds the shopping cart item in the products database by matchignit with the product index. 
             var product = _product_context.Products.FirstOrDefault(x => x.Product_Index == id);
@@ -38,14 +37,15 @@ namespace Cart.Core
             if (product != null)
             {
                 // Finds the item in the cart. 
-                var item = cart.FirstOrDefault(x => x.ProductIndex == product.Product_Index);
-                var occurance = cart.Select(x => x.ProductIndex == id).ToList();
+                var item = cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == product.Product_Index);
+                var occurance = cart.Select(x => x.CustomerID == userID && x.ProductIndex == id).ToList();
                 // No trace of the item in the list then add the product to cart.
                 if (occurance.Count == 0 || item == null)
                 {
                     // Addgng new shoppign cart item to the cart. 
                     var cartItem = new ShoppingCart
                     {
+                        CustomerID = userID,
                         ProductIndex = product.Product_Index,
                         BrandID = product.BrandID,
                         Brand = product.Brand,
@@ -72,12 +72,12 @@ namespace Cart.Core
 
             
         }
-        public void RevomeProducts(int id)
+        public void RevomeProducts(int id, int userID)
         {
             // Finds if the item in the cart or not. if yes makes alist with out the product by matching the product index. 
-            var item = cart.Where(x => x.ProductIndex != id).ToList();
+            var item = cart.Where(x => x.CustomerID == userID && x.ProductIndex != id).ToList();
 
-            var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == id);
+            var db_item = _context.Cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == id);
 
             if(item != null)
             {
@@ -87,10 +87,10 @@ namespace Cart.Core
             }
         }
 
-        public void ReduceQuantity(int id)
+        public void ReduceQuantity(int id, int userID)
         {
-            var item = cart.FirstOrDefault(y => y.ProductIndex == id);
-            var db_item = _context.Cart.FirstOrDefault(x => x.ProductIndex == id);
+            var item = cart.FirstOrDefault(y => y.CustomerID == userID && y.ProductIndex == id);
+            var db_item = _context.Cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == id);
             if (db_item != null)
             {
                 item.ProductQuantity -= 1;
@@ -107,9 +107,9 @@ namespace Cart.Core
 
         }
 
-        public void IncreaseQuantity(int id)
+        public void IncreaseQuantity(int id, int userID)
         {
-            var item = cart.FirstOrDefault(y => y.ProductIndex == id);
+            var item = cart.FirstOrDefault(y =>  y.CustomerID == userID && y.ProductIndex == id);
             if (item != null)
             {
                 item.ProductQuantity += 1;
@@ -119,20 +119,22 @@ namespace Cart.Core
         }
 
 
-        public decimal CartValue()
+        public decimal CartValue(int userID)
         {
             // Calculates the cart value. Retail price * quantity. 
-            decimal price = cart.Sum(x => x.RetailPrice * x.ProductQuantity);
+            var items = cart.Where(x => x.CustomerID == userID).ToList();
+            decimal price = items.Sum(x => x.RetailPrice * x.ProductQuantity);
             return Math.Round(price,2);
 
         }
-        public decimal DonationValue()
+        public decimal DonationValue(int userID)
         {
             // Calculates the donation value( if 3 brand items then, donation = highest_value + 50% of the others)
-            var brands = cart.Select(x => x.BrandID).Distinct().ToList();
+            var items = cart.Where(x => x.CustomerID == userID).ToList();
+            var brands = items.Select(x => x.BrandID).Distinct().ToList();
             if (brands.Count >= 3)
             {
-                var Prices_List = cart.OrderBy((x => x.RetailPrice)).ToList();
+                var Prices_List = items.OrderBy((x => x.RetailPrice)).ToList();
                 decimal high_value = Prices_List.Select(y => y.RetailPrice).ToList().Max();
                 var other_value_List = Prices_List.Where(z => z.RetailPrice != high_value).ToList();
                 decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice * 0.5M);
@@ -142,25 +144,26 @@ namespace Cart.Core
 
         }
 
-        public void ClearCart()
+        public void ClearCart(int userID)
         {
             // clears the cart if needed. 
             cart = [];
-            var items = _context.Cart.ToList();
+            var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
             _context.Cart.RemoveRange(items);
             _context.SaveChanges();
         }
 
-        public int ProductsQuantity()
+        public int ProductsQuantity(int userID)
         {
-            int product_quantity = cart.Sum(x => x.ProductQuantity);
+            var items = cart.Where(x => x.CustomerID == userID).ToList();
+            int product_quantity = items.Sum(x => x.ProductQuantity);
             return product_quantity;
         }
         
-        public int mPerksPoints()
+        public int mPerksPoints(int userID)
         {
-            int price = (int)Math.Floor(CartValue());
-            List<string> badges = TireOneBadges();
+            int price = (int)Math.Floor(CartValue(userID));
+            List<string> badges = TireOneBadges(userID);
             int mPerks = price * 10;
             if (badges.Count > 0)
             {
@@ -169,21 +172,21 @@ namespace Cart.Core
             return mPerks;
         }
 
-        public List<string> TireOneBadges()
+        public List<string> TireOneBadges(int userID)
         {
             List<string> badges_triggered = [];
-            int Frederiks = cart.Count(x => x.BrandID == 1);
-            bool Frederiks_product_qunatity = cart.Any(x => x.BrandID == 1 && x.ProductQuantity >= 5 );
-            int Fresh = cart.Count(x => x.BrandID == 2);
-            bool Fresh_product_quantity = cart.Any(x => x.BrandID == 2 && x.ProductQuantity >= 5);
-            int Purple_Cow = cart.Count(x => x.BrandID == 4);
-            bool Purple_cow_product_quantity = cart.Any(x => x.BrandID == 4 && x.ProductQuantity >= 5);
-            int True_Goodness = cart.Count(x => x.BrandID == 5);
-            bool True_Goodness_product_quantity = cart.Any(x => x.BrandID == 5 && x.ProductQuantity >= 5);
+            int Frederiks = cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
+            bool Frederiks_product_qunatity = cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 5 );
+            int Fresh = cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
+            bool Fresh_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 5);
+            int Purple_Cow = cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
+            bool Purple_cow_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 5);
+            int True_Goodness = cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
+            bool True_Goodness_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 5);
             string badge = "";
 
             // $100 dollars spent DONE
-            if (CartValue() >= 100)
+            if (CartValue(userID) >= 100)
             {
                 badges_triggered.Add("Century");   
             }
@@ -208,7 +211,7 @@ namespace Cart.Core
                 badges_triggered.Add("True Goodness Champion");   
             }
             // $50 in donations DONE
-            if (DonationValue() >= 50)
+            if (DonationValue(userID) >= 50)
             {
                 badges_triggered.Add("Donation Champion");   
             }
@@ -216,23 +219,23 @@ namespace Cart.Core
             
         }
 
-        public decimal SubTotal()
+        public decimal SubTotal( int userID)
         {
             decimal total = 0.00M;
-            if (CartValue() > 0)
+            if (CartValue(userID) > 0)
             {
-                total += CartValue() + 1.60M;
+                total += CartValue(userID) + 1.60M;
             }
             return total;
 
         }
 
-        public decimal EstimatedTotal()
+        public decimal EstimatedTotal(int userID)
         {
             decimal total = 0.00M;
-            if (CartValue() > 0)
+            if (CartValue(userID) > 0)
             {
-                total += SubTotal();
+                total += SubTotal(userID);
             }
             return total;
 

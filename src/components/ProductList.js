@@ -25,7 +25,7 @@ export default (props, { route }) => {
 
         console.log('category is:', props.category);
         
-    }, [dispatch, props.brand, props.category]);
+    }, [dispatch, props.brand, props.category, props.sort]);
 
 
     return (

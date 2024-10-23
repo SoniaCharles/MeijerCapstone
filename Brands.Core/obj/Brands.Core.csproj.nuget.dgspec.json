@@ -1,6 +1,7 @@
 {
   "format": 1,
   "restore": {
+<<<<<<< HEAD
     "/Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj": {}
   },
   "projects": {
@@ -15,6 +16,22 @@
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/apbudget/.nuget/NuGet/NuGet.Config"
+=======
+    "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.Core/Brands.Core.csproj": {}
+  },
+  "projects": {
+    "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.Core/Brands.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
+        "projectName": "Brands.Core",
+        "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
+        "packagesPath": "/Users/robbydewar/.nuget/packages/",
+        "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.Core/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+>>>>>>> f12bc181 (merging main into robby)
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -26,8 +43,13 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
+<<<<<<< HEAD
               "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
                 "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+=======
+              "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+                "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+>>>>>>> f12bc181 (merging main into robby)
               }
             }
           }
@@ -72,6 +94,7 @@
         }
       }
     },
+<<<<<<< HEAD
     "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
       "version": "1.0.0",
       "restore": {
@@ -83,6 +106,19 @@
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/apbudget/.nuget/NuGet/NuGet.Config"
+=======
+    "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
+        "projectName": "Brands.DB",
+        "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
+        "packagesPath": "/Users/robbydewar/.nuget/packages/",
+        "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Brands.DB/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+>>>>>>> f12bc181 (merging main into robby)
         ],
         "originalTargetFrameworks": [
           "net8.0"

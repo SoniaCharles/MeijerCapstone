@@ -5,7 +5,7 @@ import meijer_logo from './assets/meijer_logo.png';
 import Quantity from './components/Quantity';
 
 
-function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
+function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay, togglePickUpOverlay }) {
   const [userName, setUserName] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const navigate = useNavigate();
@@ -64,7 +64,7 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
               <i className="fas fa-chevron-down"></i>
             </div>
           )}
-          <div className="dropdown">
+          <div className="dropdown" onClick={togglePickUpOverlay}>
             <i className="fas fa-shopping-bag"></i>
             <span>Pickup</span>
             <i className="fas fa-chevron-down"></i>
@@ -84,8 +84,7 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
           <ul>
             <li>
               <Link to="/AllDepartments">
-                <i className="fa-solid fa-list"></i>
-                All Departments
+                All Brands
               </Link>
             </li>
             <li><Link to="/PurpleCow">Purple Cow</Link></li>

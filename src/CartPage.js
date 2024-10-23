@@ -1,21 +1,120 @@
 import './CartPage.css';
-import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom'; // Import useLocation to access the state
+import React, {  useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom'; // Import useLocation to access the state
 import meijer_logo from './assets/meijer_logo.png';
 import CheckoutButton from './components/CheckoutButton';
 import store from './app/store';
 import { Provider } from 'react-redux';
+import pc_champ from "./assets/badge-pc-champ.png"
+import fresh_champ from "./assets/badge-fresh-champ.png"
+import freds_champ from "./assets/badge-freds-champ.png"
+import tg_champ from "./assets/badge-tg-champ.png"
+import century from "./assets/badge-century.png"
+import donation_champ from "./assets/badge-donation-champ.png"
 
 function CartPage() {
+    const [error, setError] = useState('');
+    const [subTotal, setSubTotal] = useState(0.00);
+    const [estimatedTotal, setEstimatedTotal] = useState(0.00);
+    const [DonationPrice, setDonationPrice] = useState(0.00);
+
+
+    const badge_to_image = 
+    {
+        "Century" : century,
+        "Frederiks Champion" : freds_champ,
+        "Fresh Champion" : fresh_champ,
+        "Purple Cow Champion" : pc_champ,
+        "True Goodness Champion" : tg_champ,
+        "Donation Champion" : donation_champ,
+
+    }
+
     const location = useLocation(); // Access the location object
-    const cartItems = location.state?.cartItems || []; // Get cartItems from state
+    const {cartItems, mPerkPoints, TotalPrice, Badges} = location.state || {}; // Get cartItems from state
 
     const navigate = useNavigate();
 
     const handleNavigate = () => {
         navigate('/OrderConfirmation'); // Navigates to the /about page
     };
-    
+
+    const GetSubTotal = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/SubTotal', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log(data);
+            if (response.ok) 
+            {
+                setSubTotal(data);
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending subtotal price data', err);
+            setError('An error occurred.');
+        }
+    }
+    useEffect(() => {
+        GetSubTotal();
+    }, []);
+
+    const GetEstimatedTotal = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/EstimatedTotal', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log(data);
+            if (response.ok) 
+            {
+                setEstimatedTotal(data);
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending estiamted price data', err);
+            setError('An error occurred.');
+        }
+    }
+    useEffect(() => {
+        GetEstimatedTotal();
+    }, []);
+
+    const GetDonationPrice = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/DonationValue', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            if (response.ok) 
+            {
+                setDonationPrice(data);
+            } else {
+                setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending total price data', err);
+            setError('An error occurred.');
+        }
+    }
+    useEffect(() => {
+        GetDonationPrice();
+    }, [cartItems]);
 
     return (
         <div className="cart-page">
@@ -35,6 +134,9 @@ function CartPage() {
                                     <p className="cart-page-item-price">
                                         Price: ${item.productQuantity * item.retailPrice}
                                     </p>
+                                    <p className='cart-item-quantity'>
+                                        Quantity: {item.productQuantity}
+                                    </p>
                                 </div>
                             </div>
                         ))}
@@ -46,13 +148,50 @@ function CartPage() {
                         <p>Search or browse items to start shopping!</p>
                     </div>
                 )}
-                <div className="checkout">
-                    <Provider store={store}>
-                        <CheckoutButton /> 
-                    </Provider>
-                         
-                        
+            </div>
+            <div className="rewards-page">
+                <div className="rewards-page-title">Rewards</div>
+                <div className='rewards-page-content'>
+                    {cartItems.length > 0 && (
+                        <div className='cart-page-Badges'>
+                            {Badges.map((item, index) => (
+                                <img key = {index} src={badge_to_image[item]} alt={item} className="cart-page-badge-image" />
+
+                            ))}
+                        </div>
+                    )}
+                    {cartItems.length > 0 && (<div className='cart-page-mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
+                    {cartItems.length > 0 && (
+                    <div className='cart-page-Donation-value'>
+                        <p>Donation Value: </p>
+                        <p className="highlight">${DonationPrice}</p>
+                    </div>
+                )}
+                </div>  
+            </div>
+            <div className="checkout">
+                <div className="checkout-title">
+                    <h3>Order Summary</h3>
                 </div>
+                <p className="cart-page-item-price">
+                    Item Total: ${TotalPrice}
+                    <p className='cart-page-item-tax'> Tax: ${(TotalPrice * 0.06).toFixed(2)}</p>
+                </p>
+                <hr></hr>
+                <p className="cart-page-item-price">
+                    Subtotal $ {(subTotal).toFixed(2)}
+                </p>
+                <hr></hr>
+                <p className="cart-page-item-price">
+                    Total Savings: $0.00
+                </p>
+                <hr></hr>
+                <p className="cart-page-estimated-total">
+                    Estimated Total: ${estimatedTotal}
+                </p>
+                <Provider store={store}>
+                    <CheckoutButton /> 
+                </Provider>
             </div>
         </div>
     );

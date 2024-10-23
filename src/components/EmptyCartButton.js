@@ -21,10 +21,6 @@ function EmptyCartButton  ()  {
             setError('An error occurred.');
         }
     };
-   
-
-   
-
     return (
         <button className="empty-cart-button" onClick={EmptyCart}>
         Empty Cart

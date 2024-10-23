@@ -1,50 +1,50 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom'; 
 import './Login.css'; 
-import meijer_logo from './assets/meijer_logo.png'
+import meijer_logo from './assets/meijer_logo.png';
 
 function Login() {
-    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState(''); // Changed username to email for consistency
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [userName, setUserName] = useState(''); // State to hold the user's name
-    
+
     const navigate = useNavigate(); 
 
-const handleLogin = async (e) => {
-    e.preventDefault();
+    const handleLogin = async (e) => {
+        e.preventDefault();
 
-    if (!username || !password) {
-        setError('Please enter both username and password.');
-        return;
-    }
-
-    try {
-        const response = await fetch('/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ username, password }),
-        });
-
-        const data = await response.json();
-
-        if (data.success) {
-            setUserName(data.firstName); // Capture the user's full name
-            localStorage.setItem('userName', data.firstName); // Save username to localStorage
-            alert(`Login successful! Welcome, ${data.firstName}`); // Greet the user
-            navigate('/mPerks'); // Redirect to mPerks page on successful login
-        } else {
-            setError(data.message); // Show the error message returned from the server
+        if (!email || !password) {
+            setError('Please enter both email and password.');
+            return;
         }
-    } catch (err) {
-        console.error('Error during login:', err);
-        setError('An error occurred during login.');
-    }
-};
 
-    
+        try {
+            // Use the correct backend URL with the appropriate port
+            const response = await fetch('http://localhost:5293/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, password }), // Send email instead of username
+            });
+
+            const data = await response.json();
+
+            if (response.ok) { // Check if the response was successful
+                setUserName(data.firstName); // Capture the user's first name
+                localStorage.setItem('userName', data.firstName); // Save username to localStorage
+                alert(`Login successful! Welcome, ${data.firstName}`); // Greet the user
+                navigate('/mPerks'); // Redirect to mPerks page on successful login
+            } else {
+                setError(data.message || 'Invalid credentials. Please try again.'); // Show the error message
+            }
+        } catch (err) {
+            console.error('Error during login:', err);
+            setError('An error occurred during login.');
+        }
+    };
+
     return (
         <div className="login-container">
             <img src={meijer_logo} alt="meijer logo" /> 
@@ -54,8 +54,8 @@ const handleLogin = async (e) => {
                     <label>Email Address</label>
                     <input
                         type="text"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
+                        value={email} // Updated field name to email
+                        onChange={(e) => setEmail(e.target.value)} // Update email state
                         placeholder="Enter your email address"
                         required
                     />
@@ -73,15 +73,14 @@ const handleLogin = async (e) => {
                 {error && <p className="error-message">{error}</p>}
                 <button type="submit">Login</button>
             </form>
-            <div className="error-checking" >
+            <div className="error-checking">
                 <p>
-                   <Link to="/ForgotPassword" class="forgot-page-nav">
-                        <p>Forgot password?</p>
+                   <Link to="/ForgotPassword" className="forgot-page-nav">
+                        Forgot password?
                    </Link> 
                 </p>
             </div>
         </div>
-
     );
 }
 

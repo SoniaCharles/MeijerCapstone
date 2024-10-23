@@ -126,18 +126,17 @@ namespace Cart.Core
             return Math.Round(price,2);
 
         }
-
         public decimal DonationValue()
         {
             // Calculates the donation value( if 3 brand items then, donation = highest_value + 50% of the others)
             var brands = cart.Select(x => x.BrandID).Distinct().ToList();
-            if (brands.Count > 3)
+            if (brands.Count >= 3)
             {
                 var Prices_List = cart.OrderBy((x => x.RetailPrice)).ToList();
                 decimal high_value = Prices_List.Select(y => y.RetailPrice).ToList().Max();
                 var other_value_List = Prices_List.Where(z => z.RetailPrice != high_value).ToList();
                 decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice * 0.5M);
-                return high_value + other_donation_value;
+                return Math.Round(high_value + other_donation_value,2);
             }
             else {return 0;}
 
@@ -161,16 +160,26 @@ namespace Cart.Core
         public int mPerksPoints()
         {
             int price = (int)Math.Floor(CartValue());
-            return price * 10;
+            List<string> badges = TireOneBadges();
+            int mPerks = price * 10;
+            if (badges.Count > 0)
+            {
+                mPerks += 150 * badges.Count;
+            }
+            return mPerks;
         }
 
         public List<string> TireOneBadges()
         {
             List<string> badges_triggered = [];
             int Frederiks = cart.Count(x => x.BrandID == 1);
+            bool Frederiks_product_qunatity = cart.Any(x => x.BrandID == 1 && x.ProductQuantity >= 5 );
             int Fresh = cart.Count(x => x.BrandID == 2);
+            bool Fresh_product_quantity = cart.Any(x => x.BrandID == 2 && x.ProductQuantity >= 5);
             int Purple_Cow = cart.Count(x => x.BrandID == 4);
+            bool Purple_cow_product_quantity = cart.Any(x => x.BrandID == 4 && x.ProductQuantity >= 5);
             int True_Goodness = cart.Count(x => x.BrandID == 5);
+            bool True_Goodness_product_quantity = cart.Any(x => x.BrandID == 5 && x.ProductQuantity >= 5);
             string badge = "";
 
             // $100 dollars spent DONE
@@ -179,22 +188,22 @@ namespace Cart.Core
                 badges_triggered.Add("Century");   
             }
             //  5 Frederik’s products purchased DONE
-            if (Frederiks >= 5 )
+            if (Frederiks >= 5 || Frederiks_product_qunatity)
             {
                 badges_triggered.Add("Frederiks Champion");   
             }
             // 5 Fresh products purchased DONE
-            if (Fresh >= 5)
+            if (Fresh >= 5 || Fresh_product_quantity)
             {
                 badges_triggered.Add("Fresh Champion");   
             }
             // 5 purple cow products purchases DONE
-            if (Purple_Cow >= 5)
+            if (Purple_Cow >= 5 || Purple_cow_product_quantity)
             {
                 badges_triggered.Add("Purple Cow Champion");   
             }
             // 5 True Goodness products purchased DONE
-            if (True_Goodness >= 5)
+            if (True_Goodness >= 5 || True_Goodness_product_quantity)
             {
                 badges_triggered.Add("True Goodness Champion");   
             }
@@ -205,6 +214,28 @@ namespace Cart.Core
             }
             return badges_triggered;
             
+        }
+
+        public decimal SubTotal()
+        {
+            decimal total = 0.00M;
+            if (CartValue() > 0)
+            {
+                total += CartValue() + 1.60M;
+            }
+            return total;
+
+        }
+
+        public decimal EstimatedTotal()
+        {
+            decimal total = 0.00M;
+            if (CartValue() > 0)
+            {
+                total += SubTotal();
+            }
+            return total;
+
         }
 
     }

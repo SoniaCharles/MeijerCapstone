@@ -25,14 +25,18 @@
     color: white;
     width: 85%;
     margin: 0 auto;
-    padding-top: 70px;
-    padding-bottom: 70px;
     border-radius: 20px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 40px;
     justify-content: center;
+
+    img {
+        width: 100%;  /* Makes the image fill the container's width */
+        height: auto;  /* Keeps the aspect ratio intact */
+        border-radius: 15px;  /* Matches the header's border radius */
+        object-fit: cover;  /* Ensures the image covers the container */
+    }
 }
 
 .fresh-info {
@@ -47,7 +51,16 @@
     display: flex;
     align-items: center;
     gap: 40px;
-    justify-content: center;
+    justify-content: space-between; /* Ensures space between text and image */
+}
+
+.fresh-info > div {
+    flex-basis: 50%; /* Make each div take up half the space */
+}
+
+.fresh-info img {
+    width: 100%; /* Image takes up full width of its parent div */
+    border-radius: 10px; /* Optional: rounds the corners of the image */
 }
 
 .fresh-text {

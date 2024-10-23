@@ -3280,19 +3280,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/robbydewar/.nuget/packages/": {}
+    "/Users/virajshah/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
+      "projectUniqueName": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
       "projectName": "Cart.DB",
-      "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
-      "packagesPath": "/Users/robbydewar/.nuget/packages/",
-      "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/obj/",
+      "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
+      "packagesPath": "/Users/virajshah/.nuget/packages/",
+      "outputPath": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+        "/Users/virajshah/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -3304,8 +3304,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj"
+            "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Products.DB/Products.DB.csproj"
             }
           }
         }
@@ -3364,13 +3364,5 @@
         "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
       }
     }
-  },
-  "logs": [
-    {
-      "code": "Undefined",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Problem reading the cache file /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/obj/project.nuget.cache : Invalid property identifier character: <. Path 'version', line 3, position 0."
-    }
-  ]
+  }
 }

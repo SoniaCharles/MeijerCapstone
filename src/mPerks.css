@@ -43,19 +43,35 @@
 }
 
 .order-history-button {
-    background-color: white;
-    color:#0C60A5;
     display: inline-block;
-    border-radius: 20px;
     margin-top: 10px;
 }
 
+.order-history-button button {
+    background-color: white;
+    color:#0C60A5;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.order-history-button button:hover {
+    background-color: white;
+}
+
 .coupons-button {
+    display: inline-block;
+}
+
+.coupons-button button {
     background-color: white;
     color: #0C60A5;
-    display: inline-block;
     border-radius: 20px;
-    margin-left: 40px;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+.coupons-button button:hover {
+    background-color: white;
 }
 
 .shopping-status {
@@ -64,12 +80,6 @@
     margin-bottom: 20px;
     font-size: 32px;
     font-style: italic;
-}
-
-.oh-text {
-    margin: 0;
-    padding: 10px;
-    font-weight: bold;
 }
 
 .coupon-text {
@@ -211,4 +221,95 @@
     margin-bottom: 200px;
     text-align: center;
     font-size: 32px;
+}
+
+.overlay-mperks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay-mperks-content {
+    width: 30%;
+    height: 70%;
+    border-radius: 20px;
+    background: white;
+    position: relative;
+}
+
+.overlay-close {
+    width: 10%;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: white;
+    color:#0C60A5;
+    font-size: 20px;
+}
+
+.overlay-close:hover {
+    background-color:white;
+}
+
+.mperks-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.mperks-graphic {
+    width: 40%;
+    margin: 0 auto;
+}
+
+.point-total {
+    font-size: 60px;
+    font-weight: bold;
+    color:#0C60A5;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.mperks-points {
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color:#2A2E30;
+    font-weight: bold;
+}
+
+.info-cols {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-sizing: border-box;
+    padding: 20px;
+    gap: 10px;
+}
+
+.date-col {
+    flex: 1;
+}
+
+.points-col {
+    flex: 1;
+}
+
+.description-col {
+    flex: 3;
+}
+
+.coupon-title {
+    font-weight: bold;
+    color:#0C60A5;
+    font-size: 32px;
+    text-align: center;
 }

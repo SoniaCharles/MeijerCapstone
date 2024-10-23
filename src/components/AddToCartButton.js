@@ -14,10 +14,8 @@ function AddToCartButton  ({item})  {
             });
             const data = await response.json();
             console.log('Adding product response: ', data);
-            if (response.ok) 
+            if (!response.ok) 
             {
-                alert('Product Successfully Added to the Cart!'); 
-            } else {
                setError(data.messsage); 
             }
         } catch (err) {

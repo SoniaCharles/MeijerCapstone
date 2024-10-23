@@ -17,7 +17,8 @@ import donation_champ from "./assets/badge-donation-champ.png"
 
 function CartOverlay({ cartItems, onClose }) {
     const [mPerkPoints, setmPerksPoints] = useState(0);
-    const [TotalPrice, setTotalPrice] = useState(0.0);
+    const [TotalPrice, setTotalPrice] = useState(0.00);
+    const [DonationPrice, setDonationPrice] = useState(0.00);
     const [Badges, setBadges] = useState([]);
     const [error, setError] = useState('');
 
@@ -42,7 +43,7 @@ function CartOverlay({ cartItems, onClose }) {
     }, []);
 
     const handleNavigation = (path) => {
-        navigate(path, { state: { cartItems } });
+        navigate(path, { state: { cartItems, mPerkPoints, TotalPrice ,Badges  } });
         onClose(); // Close the overlay when navigating
     };
 
@@ -71,9 +72,7 @@ function CartOverlay({ cartItems, onClose }) {
 
     useEffect(() => {
         GetmPerkPoints();
-        const interval = setInterval(GetmPerkPoints, 900);
-        return() => clearInterval(interval);
-    }, []);
+    }, [cartItems]);
     
     const GetBadges = async () =>
     {
@@ -112,7 +111,6 @@ function CartOverlay({ cartItems, onClose }) {
                 },
             });
             const data = await response.json();
-            console.log('Total Price ', data);
             if (response.ok) 
             {
                 setTotalPrice(data);
@@ -127,7 +125,33 @@ function CartOverlay({ cartItems, onClose }) {
     useEffect(() => {
         GetTotalPrice();
     }, [cartItems]);
-    
+
+    const GetDonationPrice = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/DonationValue', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            if (response.ok) 
+            {
+                setDonationPrice(data);
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending total price data', err);
+            setError('An error occurred.');
+        }
+    }
+    useEffect(() => {
+        GetDonationPrice();
+    }, [cartItems]);
+
+
     return (
         <div className="cart-overlay">
             <div className="cart-overlay-content">
@@ -144,7 +168,7 @@ function CartOverlay({ cartItems, onClose }) {
                                         .map(word => word[0].toUpperCase() + word.slice(1).toLowerCase())
                                         .join(' ')}
                                 </h3>
-                                <p className='cart-item-price'>Price: ${TotalPrice}</p>
+                                <p className='cart-item-price'>Price: $ {(item.productQuantity * item.retailPrice).toFixed(2)}</p>
                                 <div className='cart-item-quantity'>
                                     <DecreaseQuantityButton product = {item}/>
                                     <span>{item.productQuantity}</span>
@@ -162,6 +186,12 @@ function CartOverlay({ cartItems, onClose }) {
                             <p>Your cart is currently empty.</p>
                             <p>Search or browse items to start shopping!</p>
                         </div>
+                )}
+                {cartItems.length > 0 && (
+                    <div className='Donation-value'>
+                        <p>Donation Value: </p>
+                        <p className="highlight">${DonationPrice}</p>
+                    </div>
                 )}
                 {cartItems.length > 0 && (
                     <div className='Badges'>

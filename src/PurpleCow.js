@@ -12,6 +12,7 @@ import bars from './assets/purplecow-bars.png'
 import cones from './assets/purplecow-cones.png'
 import limited_edition from './assets/purplecow-limited-edition.png'
 import ResultsPage from './components/ResultsPage';
+import PurpleCowBanner from './assets/purple_cow_banner.jpg'
 
 function PurpleCow() {
     return ( 
@@ -24,8 +25,7 @@ function PurpleCow() {
                 <p>Purple Cow</p>
             </div>
             <div className="purple-cow-header">
-                <h1>Purple Cow</h1>
-                <p>The phrase "purple cow" refers to something remarkable, amazing, unique, stand-out, eye-catching, or unusual. That's how you'll feel after trying our ice cream.</p>
+                <img src={PurpleCowBanner} alt="banner" />
             </div>
             <br></br>
             <div className="purple-cow-info">

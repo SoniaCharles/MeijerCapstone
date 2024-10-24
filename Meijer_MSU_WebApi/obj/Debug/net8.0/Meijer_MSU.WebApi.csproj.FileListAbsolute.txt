@@ -1217,5 +1217,26 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Transactions_Test.DB.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.pdb
+<<<<<<< HEAD
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.pdb
+=======
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Stores.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Stores.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Stores.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Stores.DB.pdb
+>>>>>>> main

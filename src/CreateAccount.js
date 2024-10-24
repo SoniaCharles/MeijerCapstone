@@ -11,10 +11,10 @@ function CreateAccount() {
     const [phoneNumber, setPhoneNumber] = useState('');
     const [password, setPassword] = useState('');
     const [birthdate, setBirthdate] = useState('');
-    const [streetAddress, setStreetAddress] = useState('');
-    const [city, setCity] = useState('');
-    const [zipCode, setZipCode] = useState('');
-    const [state, setState] = useState('');
+    const [streetName, setStreetName] = useState(''); // Updated to Street_Name
+    const [city, setCity] = useState('');             // No change needed
+    const [zipCode, setZipCode] = useState('');       // Updated to Zip_Code
+    const [state, setState] = useState('');           // No change needed
     const [currentStep, setCurrentStep] = useState(1); // State to track current form step
 
     const navigate = useNavigate();  // Initialize navigate for redirection
@@ -26,13 +26,13 @@ function CreateAccount() {
             firstName,
             lastName,
             email,
-            phone1: phoneNumber, // Update to match backend property
+            phone1: phoneNumber, // Updated to match backend's property name
             password,
-            birthdate, // Add birthdate to the request
-            streetAddress,
-            city,
-            zipCode,
-            state
+            birthdate,            // Correct property to match backend API
+            Street_Name: streetName,  // Updated to match backend field
+            City: city,               // Updated to match backend field
+            Zip_Code: zipCode,         // Updated to match backend field
+            State: state               // Updated to match backend field
         };
 
         try {
@@ -45,11 +45,17 @@ function CreateAccount() {
             });
 
             const data = await response.json();
+
             if (response.ok) { // Check if response is OK (status code 200-299)
                 alert('Account created successfully!');
                 navigate('/mPerks');  // Redirect to mPerks page on successful account creation
             } else {
-                alert('Error creating account: ' + data.message);
+                // Handle error based on the response status and error message
+                if (response.status === 409) { // Email conflict error
+                    alert('Error: Email is already in use.');
+                } else {
+                    alert('Error creating account: ' + data.message);
+                }
             }
         } catch (error) {
             console.error('Error:', error);
@@ -61,11 +67,6 @@ function CreateAccount() {
     const nextStep = () => {
         setCurrentStep(currentStep + 1);
     };
-
-    // // Function to move back to the previous step
-    // const previousStep = () => {
-    //     setCurrentStep(currentStep - 1);
-    // };
 
     return (
         <div className="create-account-container">
@@ -144,8 +145,8 @@ function CreateAccount() {
                             <input
                                 type="text"
                                 placeholder="Street Address"
-                                value={streetAddress}
-                                onChange={(e) => setStreetAddress(e.target.value)}
+                                value={streetName} // Updated to match backend's Street_Name
+                                onChange={(e) => setStreetName(e.target.value)}
                                 required
                             />
                         </div>
@@ -164,7 +165,7 @@ function CreateAccount() {
                             <input
                                 type="text"
                                 placeholder="Zip Code"
-                                value={zipCode}
+                                value={zipCode} // Updated to match backend's Zip_Code
                                 onChange={(e) => setZipCode(e.target.value)}
                                 required
                             />
@@ -174,12 +175,11 @@ function CreateAccount() {
                             <input
                                 type="text"
                                 placeholder="State"
-                                value={state}
+                                value={state} // Updated to match backend's State
                                 onChange={(e) => setState(e.target.value)}
                                 required
                             />
                         </div>
-                        
                         <button type="submit">Submit</button>
                     </div>
                 )}

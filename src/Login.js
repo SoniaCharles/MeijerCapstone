@@ -30,10 +30,20 @@ function Login() {
             });
 
             const data = await response.json();
-
+            console.log("Data: ", data);
             if (response.ok) { // Check if the response was successful
                 setUserName(data.firstName); // Capture the user's first name
                 localStorage.setItem('userName', data.firstName); // Save username to localStorage
+                // var store = data.nearestStore; 
+                // localStorage.setItem('address_Store', data.);
+                localStorage.setItem("city", data.nearestStore.city);
+                localStorage.setItem("state", data.nearestStore.state);
+                localStorage.setItem("store_Address", data.nearestStore.store_Address);
+                localStorage.setItem("zipcode", data.nearestStore.zipcode);
+
+                localStorage.setItem("customerID", data.customerID);
+
+                console.log("zipcode: ", data.nearestStore.zipcode);
                 alert(`Login successful! Welcome, ${data.firstName}`); // Greet the user
                 navigate('/mPerks'); // Redirect to mPerks page on successful login
             } else {

@@ -4106,11 +4106,16 @@
     ]
   },
   "packageFolders": {
+<<<<<<< HEAD
     "/Users/robbydewar/.nuget/packages/": {}
+=======
+    "/Users/apbudget/.nuget/packages/": {}
+>>>>>>> main
   },
   "project": {
     "version": "1.0.0",
     "restore": {
+<<<<<<< HEAD
       "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
       "projectName": "Transactions_Test.DB",
       "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
@@ -4119,6 +4124,16 @@
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+=======
+      "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+      "projectName": "Transactions_Test.DB",
+      "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+      "packagesPath": "/Users/apbudget/.nuget/packages/",
+      "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/obj/",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "/Users/apbudget/.nuget/NuGet/NuGet.Config"
+>>>>>>> main
       ],
       "originalTargetFrameworks": [
         "net8.0"

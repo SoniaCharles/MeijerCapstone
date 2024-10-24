@@ -9,11 +9,19 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = Cart.DB
 build_property.RootNamespace = Cart.DB
+<<<<<<< HEAD
 build_property.ProjectDir = /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/
+=======
+build_property.ProjectDir = /Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/
+>>>>>>> main
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+<<<<<<< HEAD
 build_property.MSBuildProjectDirectory = /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB
+=======
+build_property.MSBuildProjectDirectory = /Users/apbudget/Desktop/teammeijercapstone24/Cart.DB
+>>>>>>> main
 build_property._RazorSourceGeneratorDebug = 

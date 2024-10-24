@@ -68,6 +68,10 @@ function App() {
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
   const [error, setError] = useState('');
 
+  const [userID, setUserID] = useState(null);
+
+
+
   const [signInOverlayVisible, setSignInOverlayVisible] = useState(false); // State for sign in overlay visibility
   const [pickUpOverlayVisible, setPickUpOverlayVisible] = useState(false); // State for pick up overlay visibility
 
@@ -82,10 +86,21 @@ function App() {
   };
   
 
+  useEffect(() =>
+  {
+    const storedUser = localStorage.getItem('customerID');
+    setUserID(storedUser);
+
+  })
+
+
   const GetCartItems = async() =>
   {
+    const user = localStorage.getItem('customerID');
+    console.log("user: ", user);
+
     try {
-      const response = await fetch('http://localhost:5293/cart/GetCartItems', {
+      const response = await fetch('http://localhost:5293/cart/GetCartItems/' + user, {
           method: 'GET',
           headers: {
               'Content-Type': 'application/json',
@@ -331,6 +346,7 @@ function App() {
       {cartOverlayVisible && (
         <CartOverlay 
           cartItems={cartItems} 
+          userID = {userID}
           onClose={toggleCartOverlay} 
         />
       )}

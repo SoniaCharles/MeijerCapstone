@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 
-function DecreaseQuantityButton  ({product})  {
+function DecreaseQuantityButton  ({product, userID})  {
     const [error, setError] = useState('');
     const DecreaseQuanity = async () =>
     {
         console.log("the product: ", product);
         try {
-            const response = await fetch('http://localhost:5293/cart/ReduceQuantity/' + product.productIndex, {
+            const response = await fetch('http://localhost:5293/cart/ReduceQuantity/' + product.productIndex + '/' + userID, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',

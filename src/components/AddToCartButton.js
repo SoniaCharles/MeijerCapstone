@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import './AddtoCartButton.css'
 
-function AddToCartButton  ({item})  {
+function AddToCartButton  ({item, UserId})  {
     const [error, setError] = useState('');
     const AddProductToCart = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/AddProduct/' + item, {
+            const response = await fetch('http://localhost:5293/cart/AddProduct/' + item + '/' + UserId, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
+                body: JSON.stringify({ item, UserId }), 
             });
             const data = await response.json();
             console.log('Adding product response: ', data);

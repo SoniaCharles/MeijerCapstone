@@ -4106,19 +4106,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/virajshah/.nuget/packages/": {}
+    "/Users/apbudget/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+      "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
       "projectName": "Transactions_Test.DB",
-      "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
-      "packagesPath": "/Users/virajshah/.nuget/packages/",
-      "outputPath": "/Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/obj/",
+      "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+      "packagesPath": "/Users/apbudget/.nuget/packages/",
+      "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+        "/Users/apbudget/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"

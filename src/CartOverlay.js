@@ -15,7 +15,7 @@ import donation_champ from "./assets/badge-donation-champ.png"
 
 
 
-function CartOverlay({ cartItems, onClose }) {
+function CartOverlay({ cartItems, userID, onClose }) {
     const [mPerkPoints, setmPerksPoints] = useState(0);
     const [TotalPrice, setTotalPrice] = useState(0.00);
     const [DonationPrice, setDonationPrice] = useState(0.00);
@@ -43,14 +43,14 @@ function CartOverlay({ cartItems, onClose }) {
     }, []);
 
     const handleNavigation = (path) => {
-        navigate(path, { state: { cartItems, mPerkPoints, TotalPrice ,Badges  } });
+        navigate(path, { state: { cartItems, mPerkPoints, TotalPrice, DonationPrice ,Badges , userID } });
         onClose(); // Close the overlay when navigating
     };
 
     const GetmPerkPoints = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/mPerksPoints', {
+            const response = await fetch('http://localhost:5293/cart/mPerksPoints/' + userID, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -77,7 +77,7 @@ function CartOverlay({ cartItems, onClose }) {
     const GetBadges = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/BadgesTriggered', {
+            const response = await fetch('http://localhost:5293/cart/BadgesTriggered/' + userID, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -104,7 +104,7 @@ function CartOverlay({ cartItems, onClose }) {
     const GetTotalPrice = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/CartValue', {
+            const response = await fetch('http://localhost:5293/cart/CartValue/' + userID, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -129,7 +129,7 @@ function CartOverlay({ cartItems, onClose }) {
     const GetDonationPrice = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/DonationValue', {
+            const response = await fetch('http://localhost:5293/cart/DonationValue/' + userID, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -170,9 +170,9 @@ function CartOverlay({ cartItems, onClose }) {
                                 </h3>
                                 <p className='cart-item-price'>Price: $ {(item.productQuantity * item.retailPrice).toFixed(2)}</p>
                                 <div className='cart-item-quantity'>
-                                    <DecreaseQuantityButton product = {item}/>
+                                    <DecreaseQuantityButton product = {item} userID = {item.customerID}/>
                                     <span>{item.productQuantity}</span>
-                                    <IncreaseQuantityButton product = {item}/>
+                                    <IncreaseQuantityButton product = {item} userID = {item.customerID}/>
                                 </div> 
                             </div>
                         </div>

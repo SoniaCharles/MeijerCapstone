@@ -46,6 +46,7 @@ namespace Meijer_MSU_WebApi.Controllers
             var loginResponse = new LoginResponse
             {
                 FirstName = customer.FirstName,
+                CustomerID = customer.CustomerID,
                 NearestStore = nearestStore != null ? new StoreInfo
                 {
                     Store_Address = nearestStore.Store_Address,

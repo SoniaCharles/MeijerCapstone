@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 
-function IncreaseQuantityButton  ({product})  {
+function IncreaseQuantityButton  ({product, userID})  {
     const [error, setError] = useState('');
     const IncreaseQuanity = async () =>
     {
         console.log("the product: ", product);
         try {
-            const response = await fetch('http://localhost:5293/cart/IncreaseQuantity/' + product.productIndex, {
+            const response = await fetch('http://localhost:5293/cart/IncreaseQuantity/' + product.productIndex + '/' + userID, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

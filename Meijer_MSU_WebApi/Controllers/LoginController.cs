@@ -2,8 +2,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Threading.Tasks;
-using Customers.DB; // Make sure to use the correct namespace for CustomerDbContext
-using Meijer_MSU_WebApi.Models; // Adjust namespace for LoginRequest
+using Customers.DB;
+using Stores.DB; // Ensure correct namespace for StoresDbContext
+using Meijer_MSU_WebApi.Models;
 
 namespace Meijer_MSU_WebApi.Controllers
 {
@@ -11,33 +12,74 @@ namespace Meijer_MSU_WebApi.Controllers
     [Route("api/[controller]")]
     public class LoginController : ControllerBase
     {
-        private readonly CustomersDbContext _context; // Database context
+        private readonly CustomersDbContext _customerContext; // Database context for customers
+        private readonly StoresDbContext _storeContext; // Database context for stores
 
-        public LoginController(CustomersDbContext context)
+        public LoginController(CustomersDbContext customerContext, StoresDbContext storeContext)
         {
-            _context = context;
+            _customerContext = customerContext;
+            _storeContext = storeContext;
         }
 
         [HttpPost]
         public async Task<IActionResult> Login([FromBody] LoginRequest loginRequest)
         {
-            if (!ModelState.IsValid) // Check if the model state is valid
+            if (!ModelState.IsValid)
             {
-                return BadRequest(ModelState); // Return a 400 Bad Request if not valid
+                return BadRequest(ModelState);
             }
 
-            // Find the customer by email
-            var customer = await _context.Customers
+            // Fetch the customer based on email
+            var customer = await _customerContext.Customers
                 .FirstOrDefaultAsync(c => c.Email == loginRequest.Email);
 
-            // Check if customer exists and password matches (consider hashing passwords in production)
+            // Check if the customer exists and verify the password
             if (customer == null || customer.Password != loginRequest.Password)
             {
-                return Unauthorized(); // Return a 401 Unauthorized if credentials are invalid
+                return Unauthorized(new { message = "Invalid email or password." });
             }
 
-          
-            return Ok(customer); // For now, just return the customer details
+            // Fetch the nearest store based on the customer's address (or Zip Code in this case)
+            var nearestStore = await GetNearestStore(customer);
+
+            // Create the LoginResponse object with customer and store information
+            var loginResponse = new LoginResponse
+            {
+                FirstName = customer.FirstName,
+                NearestStore = nearestStore != null ? new StoreInfo
+                {
+                    Store_Address = nearestStore.Store_Address,
+                    CITY = nearestStore.CITY,
+                    STATE = nearestStore.STATE,
+                    ZIPCODE = nearestStore.ZIPCODE
+                } : null // Handle if no store is found
+            };
+
+            // Return the response with both customer and store details
+            return Ok(loginResponse);
         }
+
+        // Logic to fetch the nearest store based on customer details (simplified here by ZIP code)
+[HttpGet("/{customer}")]
+        private async Task<Store> GetNearestStore(Customer customer)
+{
+    Console.WriteLine(customer);
+    var customerZip = customer.Zip_Code;
+    var nearestStore = await _storeContext.Stores
+        .Where(s => s.ZIPCODE == customerZip)
+        .FirstOrDefaultAsync();
+
+    if (nearestStore == null)
+    {
+        Console.WriteLine($"No store found for ZIP code: {customerZip}");
+    }
+    else
+    {
+        Console.WriteLine($"Store found: {nearestStore.Store_Address}, {nearestStore.CITY}");
+    }
+
+    return nearestStore;
+}
+
     }
 }

@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.8" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.10" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.8">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -24,6 +24,7 @@
     <ProjectReference Include="..\Products.Core\Products.Core.csproj" />
     <ProjectReference Include="..\Products.DB\Products.DB.csproj" />
     <ProjectReference Include="..\Customers.DB\Customers.DB.csproj" />
+    <ProjectReference Include="..\Stores.DB\Stores.DB.csproj" />
     <ProjectReference Include="..\Cart.Core\Cart.Core.csproj" />
     <ProjectReference Include="..\Cart.DB\Cart.DB.csproj" />
     <ProjectReference Include="..\Transactions_Test.core\Transactions_Test.core.csproj" />

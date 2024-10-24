@@ -14,9 +14,12 @@ import smart_saver from "./assets/badge-smart-saver.png"
 import filter_explorer from "./assets/badge-filter-explorer.png"
 import first_timer from "./assets/badge-first-timer.png"
 import welcome_back from "./assets/badge-welcome-back.png"
+import mperks from "./assets/mperks.png"
 
 function MPerks() {
     const [activeTab, setActiveTab] = useState('badges');
+    const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
+    const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
 
     const handleTabClick = (tabName) => {
         setActiveTab(tabName);
@@ -24,6 +27,26 @@ function MPerks() {
         if (element) {
             element.scrollIntoView({ preventScroll: true });
         }
+    };
+
+    const OpenOrderOverlay = () => {
+        setOrderOverlayVisible(true);
+        document.body.style.overflow = 'hidden';
+    };
+
+    const CloseOrderOverlay = () => {
+        setOrderOverlayVisible(false);
+        document.body.style.overflow = '';
+    };
+
+    const OpenCouponOverlay = () => {
+        setCouponOverlayVisible(true);
+        document.body.style.overflow = 'hidden';
+    };
+    
+    const CloseCouponOverlay = () => {
+        setCouponOverlayVisible(false);
+        document.body.style.overflow = '';
     };
 
     return (
@@ -39,17 +62,57 @@ function MPerks() {
                 <div>
                     <h3 className="shopping-status">Bronze Level Shopper</h3>
                     <div className="order-history-button">
-                        <p className="oh-text">View mPerks History</p>
+                        <button onClick={OpenOrderOverlay}>View mPerks History</button>
                     </div>
                     <div className="coupons-button">
-                        <p className="coupon-text">View Coupons</p>
+                        <button onClick={OpenCouponOverlay}>View Coupons</button>
                     </div>
                 </div>
                 <div className="points">
                     <img src={bronze_star} className="star-image" alt="star" />
-                    <p className="point-count">578 mPerk points</p>
+                    <p className="point-count">578 mPerks Points</p>
                 </div>
             </div>
+
+            {/* Order History Overlay */}
+            {orderOverlayVisible && (
+                <div className="overlay-mperks">
+                    <div className="overlay-mperks-content">
+                        <button className="overlay-close" onClick={CloseOrderOverlay}>x</button>
+                        <div className="mperks-info">
+                            <img className="mperks-graphic" src={mperks} />
+                            {/* point total */}
+                            <p className="point-total">578</p>
+                            <p className="mperks-points">Your mPerks Points</p>
+                        </div>
+                        <div className="info-cols">
+                            <div className="date-col">
+                                <p><b>Date</b></p>
+                                <p>10/21/24</p>
+                            </div>
+                            <div className="points-col">
+                                <p><b>Points</b></p>
+                                <p>+320</p>
+                            </div>
+                            <div className="description-col">
+                                <p><b>Description</b></p>
+                                <p>Frederik's, True Goodness, Meijer Brand</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Coupon Overlay */}
+            {couponOverlayVisible && (
+                <div className="overlay-mperks">
+                    <div className="overlay-mperks-content">
+                        <button className="overlay-close" onClick={CloseCouponOverlay}>x</button>
+                        <p className="coupon-title">Coupons</p>
+                    </div>
+                </div>
+            )}
+
             <div className="mPerks-nav">
                 <div className="rewards-nav">
                 <button
@@ -72,7 +135,7 @@ function MPerks() {
                     </button>
                 </div>
 
-                {/* badges tabe */}
+                {/* badges tab */}
                 {activeTab === 'badges' && (
                     <div className="badges tab-content">
                         <div className="badges-earned">
@@ -208,18 +271,18 @@ function MPerks() {
     );
 }
 
-function openTab(event, tab) {
-    var tabContent = document.getElementByClassName('tab-content');
-    for (var i = 0; i < tabContent.length; i++) {
-        tabContent[i].style.display = 'none';
-    }
-    var tabName = document.getElementByClassName('tab-name');
-    for(var i = 0; i <tabName.length; i++) {
-        tabName[i].className = tabName[i].className.replace(' visible', '');
-    }
+// function openTab(event, tab) {
+//     var tabContent = document.getElementByClassName('tab-content');
+//     for (var i = 0; i < tabContent.length; i++) {
+//         tabContent[i].style.display = 'none';
+//     }
+//     var tabName = document.getElementByClassName('tab-name');
+//     for(var i = 0; i <tabName.length; i++) {
+//         tabName[i].className = tabName[i].className.replace(' visible', '');
+//     }
     
-    document.getElementbyId(tab).style.display = 'block';
-    event.currentTarget.className += ' active';
-}
+//     document.getElementbyId(tab).style.display = 'block';
+//     event.currentTarget.className += ' active';
+// }
 
 export default MPerks;

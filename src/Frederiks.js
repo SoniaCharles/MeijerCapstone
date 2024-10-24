@@ -11,6 +11,8 @@ import seafood from "./assets/frederiks-seafood-icon.png";
 import dairy from "./assets/frederiks-dairy-icon.jpg";
 import beverage from "./assets/frederiks-beverage-icon.jpg";
 import candy from "./assets/frederiks-candy-icon.png";
+import guarantee from "./assets/frederiks_guarantee.jpg"
+import banner from "./assets/frederiks_banner.jpg"
 import ResultsPage from './components/ResultsPage';
 
 function Frederiks() {
@@ -29,21 +31,27 @@ function Frederiks() {
                 <p> | </p>
                 <p>Frederik's</p>
             </div>
-            <div class="frederiks-banner">
+            <div className="frederiks-banner"> {/* Change class to className */}
                 <div>
-                    <img src={image_placeholder} class="image-placeholder" alt="placeolder"/>
+                    <img src={banner} className="image-placeholder" alt="frederiks banner" /> {/* Change class to className */}
                 </div>
                 <div>
-                    <h2 class="frederiks-title">Frederik's by Meijer</h2>
-                    <p class="frederiks-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel scelerisque ante.</p>
+                    <h2 class="frederiks-text">Enjoy a taste of Italy at home</h2>
+                    <p class="frederiks-text">Turn Italian night into an elevated dining experience with Frederik's by Meijer.</p>
                 </div>
             </div>
-            <div class="frederiks-info">
+            <div className="frederiks-info"> {/* Change class to className */}
                 <div>
-                    <p class="frederiks-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel scelerisque ante. Aliquam vitae quam id magna pulvinar congue eu ac turpis. Suspendisse congue at est nec ornare. Fusce volutpat gravida felis, fringilla scelerisque mauris. Maecenas laoreet libero urna, quis tristique enim vulputate ac.</p>
+                    <p className="frederiks-text">
+                        Frederik’s by Meijer® reflects the high standards and unique vision 
+                        of its namesake, Fred Meijer. Fred saw greatness in what was real.
+                        He approached life with passion and a zest for innovation. His innovative spirit 
+                        inspires our best recipes, combining the finest ingredients with authentic and appealing flavors to help you 
+                        create your own memorable dining moments.
+                    </p>
                 </div>
                 <div>
-                    <img src={image_placeholder} class="image-placeholder" alt="placeolder"/>
+                    <img src={guarantee} alt="description" /> {/* Change class to className */}
                 </div>
             </div>
             <p class="shop">Shop By Category</p>

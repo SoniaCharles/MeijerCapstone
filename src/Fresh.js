@@ -7,6 +7,8 @@ import bakery from "./assets/fresh-bakery-icon.jpg";
 import snack from "./assets/fresh-snack-icon.jpg";
 import produce from "./assets/fresh-produce-icon.jpg";
 import meat from "./assets/fresh-meat-icon.jpg";
+import fresh_description from "./assets/fresh_description.jpg"
+import fresh_banner from "./assets/fresh_banner.jpg"
 import ResultsPage from './components/ResultsPage';
 
 function Fresh() {    
@@ -21,7 +23,7 @@ function Fresh() {
             </div>
             <div className="fresh-banner"> {/* Change class to className */}
                 <div>
-                    <img src={image_placeholder} className="image-placeholder" alt="placeholder" /> {/* Change class to className */}
+                    <img src={fresh_banner} className="image-placeholder" alt="fresh banner" /> {/* Change class to className */}
                 </div>
                 <div>
                     {/* <h2 className="frederiks-title">Fresh by Meijer</h2>
@@ -30,10 +32,16 @@ function Fresh() {
             </div>
             <div className="fresh-info"> {/* Change class to className */}
                 <div>
-                    <p className="fresh-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel scelerisque ante. Aliquam vitae quam id magna pulvinar congue eu ac turpis. Suspendisse congue at est nec ornare. Fusce volutpat gravida felis, fringilla scelerisque mauris. Maecenas laoreet libero urna, quis tristique enim vulputate ac.</p>
+                    < h3 className="fresh-text" >
+                        The standard in fresh for over 85 years.
+                    </h3>
+                    <p className="fresh-text">
+                        Local produce, baked goods, meat and seafood that’s been 
+                        hand-picked, hand-crafted and hand-cut.
+                    </p>
                 </div>
                 <div>
-                    <img src={image_placeholder} className="image-placeholder" alt="placeholder" /> {/* Change class to className */}
+                    <img src={fresh_description} alt="description" /> {/* Change class to className */}
                 </div>
             </div>
             <p className="shop">Shop By Category</p> {/* Change class to className */}

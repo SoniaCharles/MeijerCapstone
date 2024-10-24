@@ -16,7 +16,6 @@ function CartPage() {
     const [error, setError] = useState('');
     const [subTotal, setSubTotal] = useState(0.00);
     const [estimatedTotal, setEstimatedTotal] = useState(0.00);
-    const [DonationPrice, setDonationPrice] = useState(0.00);
 
 
     const badge_to_image = 
@@ -31,7 +30,7 @@ function CartPage() {
     }
 
     const location = useLocation(); // Access the location object
-    const {cartItems, mPerkPoints, TotalPrice, Badges} = location.state || {}; // Get cartItems from state
+    const {cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID} = location.state || {}; // Get cartItems from state
 
     const navigate = useNavigate();
 
@@ -42,7 +41,7 @@ function CartPage() {
     const GetSubTotal = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/SubTotal', {
+            const response = await fetch('http://localhost:5293/cart/SubTotal/' + userID, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -68,7 +67,7 @@ function CartPage() {
     const GetEstimatedTotal = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/EstimatedTotal', {
+            const response = await fetch('http://localhost:5293/cart/EstimatedTotal/' + userID, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -91,30 +90,7 @@ function CartPage() {
         GetEstimatedTotal();
     }, []);
 
-    const GetDonationPrice = async () =>
-    {
-        try {
-            const response = await fetch('http://localhost:5293/cart/DonationValue', {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            const data = await response.json();
-            if (response.ok) 
-            {
-                setDonationPrice(data);
-            } else {
-                setError(data.messsage); 
-            }
-        } catch (err) {
-            console.error('Error sending total price data', err);
-            setError('An error occurred.');
-        }
-    }
-    useEffect(() => {
-        GetDonationPrice();
-    }, [cartItems]);
+
 
     return (
         <div className="cart-page">

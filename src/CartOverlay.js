@@ -43,7 +43,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
     }, []);
 
     const handleNavigation = (path) => {
-        navigate(path, { state: { cartItems, mPerkPoints, TotalPrice ,Badges  } });
+        navigate(path, { state: { cartItems, mPerkPoints, TotalPrice, DonationPrice ,Badges , userID } });
         onClose(); // Close the overlay when navigating
     };
 

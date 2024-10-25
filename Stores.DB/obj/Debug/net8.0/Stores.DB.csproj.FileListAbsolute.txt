@@ -18,3 +18,5 @@
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/refint/Stores.DB.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json

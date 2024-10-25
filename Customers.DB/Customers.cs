@@ -6,40 +6,45 @@ namespace Customers.DB
     public class Customer
     {
         [Key]
-        public short CustomerID { get; set; } 
+        public byte CustomerID { get; set; } 
 
-        [Required] 
-        [StringLength(100)] 
+        [Required]
+        [StringLength(100)]
         public string FirstName { get; set; } 
 
-        [Required] 
-        [StringLength(100)] 
+        [Required]
+        [StringLength(100)]
         public string LastName { get; set; } 
 
-        [Required] 
-        [EmailAddress] 
+        [Required]
+        [EmailAddress]
         public string Email { get; set; } 
 
-        [Required] 
+        [Required]
         public string Password { get; set; } 
 
-        [Required] 
+        [Required]
         public DateTime Birthdate { get; set; } 
 
-        [Required] 
-        [StringLength(15)] 
+        [Required]
+        [StringLength(15)]
         public long Phone1 { get; set; } 
 
-        
         [StringLength(50)] 
         public string? Street_Name { get; set; } 
 
-        [StringLength(50)] 
+        [StringLength(50)]
         public string? City { get; set; } 
 
         public int? Zip_Code { get; set; } 
 
-        [StringLength(50)] 
+        [StringLength(50)]
         public string? State { get; set; } 
+
+        [Range(-90, 90)]
+        public double Latitude { get; set; } 
+
+        [Range(-180, 180)]
+        public double Longitude { get; set; }
     }
 }

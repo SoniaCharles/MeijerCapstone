@@ -10,9 +10,9 @@ namespace Meijer_MSU_WebApi.Models
 
     public class StoreInfo
     {
-        public string Store_Address { get; set; }
-        public string CITY { get; set; }
-        public string STATE { get; set; }
-        public int ZIPCODE { get; set; }
+        public string Street_Name { get; set; }
+        public string City { get; set; }
+        public string State { get; set; }
+        public int Zip_Code { get; set; }
     }
 }

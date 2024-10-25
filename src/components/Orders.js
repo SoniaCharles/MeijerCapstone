@@ -2,15 +2,19 @@ import React from 'react';
 import {  useEffect, useState } from 'react';
 import { useDispatch, useSelector } from "react-redux";
 import { Row, Col } from 'react-bootstrap';
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import SkeletonLoader from './Skeleton';
-import { GetTransactions } from '../services/transactions';
+import { GetTransactions, GetTransaction } from '../services/transactions';
+
 import './Orders.css'
 
 export default (props, { route }) => {
     const dispatch = useDispatch();
     const transactions = useSelector(state => state.transactionsReducer.transactions);
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
+
+
 
     const [userID, setUserID] = useState(null);
 
@@ -34,6 +38,33 @@ export default (props, { route }) => {
         
     }, [dispatch]);
 
+    const OpenOrderPage = async (id) => {
+        
+        const fetchData = async () => {
+            await GetTransaction(dispatch, id);
+            setLoading(false);
+        };
+
+        fetchData();
+
+
+        const transaction = transactions[0];
+        const data = {id: transaction};
+        navigate('/OrderPage', {state: data});
+
+        
+    };
+
+    const ListRow = ({ transaction, userID }) => {
+        return <div>
+            
+                <button onClick={() => OpenOrderPage(transaction.id)} >
+                    {transaction.date_Time}
+                </button>
+            <br />
+        </div>
+    }
+
     return (
         <Row>
             {loading ? (
@@ -52,16 +83,10 @@ export default (props, { route }) => {
         </Row>
            
     );
+    
 }
 
-const ListRow = ({ transaction, userID }) => {
-    return <div>
-        <Link to="/OrderHistory">
-            <p>{transaction.date_Time}</p>
-        </Link>
-        <br />
-    </div>
-}    
+    
     // const words = product.item.split(/\s+/);
 
     // for (let i = 0; i < words.length; i++) {

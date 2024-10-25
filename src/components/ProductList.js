@@ -23,7 +23,7 @@ export default (props, { route }) => {
         if (storedUserID) {
             setUserID(storedUserID);
         }
-      }, []);
+    }, []);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -36,6 +36,8 @@ export default (props, { route }) => {
         console.log('category is:', props.category);
         
     }, [dispatch, props.brand, props.category, props.sort]);
+
+    
 
 
     return (
@@ -67,6 +69,7 @@ const ListRow = ({ product, userID }) => {
             words[i] = word[0].toUpperCase() + word.slice(1).toLowerCase();
         }
     }
+    
 
     // Join the words back into a single string
     const formatted_item = words.join(' ');

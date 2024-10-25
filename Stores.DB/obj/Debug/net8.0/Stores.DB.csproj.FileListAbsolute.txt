@@ -63,3 +63,5 @@
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
 >>>>>>> main
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json

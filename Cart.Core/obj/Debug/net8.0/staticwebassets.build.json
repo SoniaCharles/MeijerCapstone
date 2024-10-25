@@ -1,10 +1,14 @@
 {
   "Version": 1,
 <<<<<<< HEAD
+<<<<<<< HEAD
   "Hash": "GUoQJA6uaQx0cfs8RmTZbbZH1JKcdYt1NIe0OjYMe8c=",
 =======
   "Hash": "YMcXSX07K0s8w07pHohe0xERf8jQhQruruk7/m4BtqI=",
 >>>>>>> c1770ef4 (added sorting functionality for products)
+=======
+  "Hash": "YMcXSX07K0s8w07pHohe0xERf8jQhQruruk7/m4BtqI=",
+>>>>>>> 3b901014 (added support for all brands page)
   "Source": "Cart.Core",
   "BasePath": "_content/Cart.Core",
   "Mode": "Default",
@@ -12,10 +16,14 @@
   "ReferencedProjectsConfiguration": [
     {
 <<<<<<< HEAD
+<<<<<<< HEAD
       "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
 =======
       "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
 >>>>>>> c1770ef4 (added sorting functionality for products)
+=======
+      "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
+>>>>>>> 3b901014 (added support for all brands page)
       "Version": 2,
       "Source": "Cart.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",

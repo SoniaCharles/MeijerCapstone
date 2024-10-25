@@ -60,6 +60,8 @@ namespace Products.Core
 
             Expression<Func<Product, bool>> sqlWhereCategory = b => b.Product_Category == category;
             
+            Expression<Func<Product, bool>> sqlWhereBrand = b => b.Brand == brand;
+            
             var products = _context.Products.Where(b => b.Brand == "robby").ToList();
 
             if (sort == "alpha" || sort == "z_a"){
@@ -71,6 +73,9 @@ namespace Products.Core
             if (category is null){
                 sqlWhereCategory = b => b == b;
             }
+            if (brand is null){
+                sqlWhereBrand = b => b == b;
+            }
 
 
             
@@ -81,7 +86,7 @@ namespace Products.Core
             
                 products = _context.Products
                                                 
-                                .Where(b => b.Brand == brand)
+                                .Where(sqlWhereBrand)
                                 .Where(sqlWhereCategory)                       
                                 .Select(b => new Product
                                 {
@@ -99,7 +104,7 @@ namespace Products.Core
             if (sort == "z_a" || sort == "priceh_l"){
                 
                 products = _context.Products                 
-                            .Where(b => b.Brand == brand)
+                            .Where(sqlWhereBrand)
                             .Where(sqlWhereCategory)                       
                             .Select(b => new Product
                             {

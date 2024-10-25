@@ -3199,14 +3199,19 @@
   },
   "packageFolders": {
 <<<<<<< HEAD
+<<<<<<< HEAD
     "/Users/apbudget/.nuget/packages/": {}
 =======
     "/Users/robbydewar/.nuget/packages/": {}
 >>>>>>> c1770ef4 (added sorting functionality for products)
+=======
+    "/Users/robbydewar/.nuget/packages/": {}
+>>>>>>> 3b901014 (added support for all brands page)
   },
   "project": {
     "version": "1.0.0",
     "restore": {
+<<<<<<< HEAD
 <<<<<<< HEAD
       "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
       "projectName": "Customers.DB",
@@ -3217,6 +3222,8 @@
       "configFilePaths": [
         "/Users/apbudget/.nuget/NuGet/NuGet.Config"
 =======
+=======
+>>>>>>> 3b901014 (added support for all brands page)
       "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
       "projectName": "Customers.DB",
       "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
@@ -3225,7 +3232,10 @@
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+<<<<<<< HEAD
 >>>>>>> c1770ef4 (added sorting functionality for products)
+=======
+>>>>>>> 3b901014 (added support for all brands page)
       ],
       "originalTargetFrameworks": [
         "net8.0"

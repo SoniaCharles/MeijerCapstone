@@ -14,10 +14,14 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
 <<<<<<< HEAD
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b49b06682b8176f75aa20af28f1f24c02d2d5d9e")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f12bc18174b7097d01618d05106e20293810d4b6")]
 >>>>>>> c1770ef4 (added sorting functionality for products)
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5584166960a36312c6060dbaf217395ee51d5884")]
+>>>>>>> 3b901014 (added support for all brands page)
 [assembly: System.Reflection.AssemblyProductAttribute("Brands.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Brands.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

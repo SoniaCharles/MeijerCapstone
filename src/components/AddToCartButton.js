@@ -5,6 +5,7 @@ function AddToCartButton  ({item, UserId})  {
     const [error, setError] = useState('');
     const AddProductToCart = async () =>
     {
+        
         try {
             const response = await fetch('http://localhost:5293/cart/AddProduct/' + item + '/' + UserId, {
                 method: 'POST',

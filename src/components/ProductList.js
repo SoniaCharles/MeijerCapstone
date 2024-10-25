@@ -73,7 +73,7 @@ const ListRow = ({ product, userID }) => {
         </div>
         
         <div className="button-box">
-            <AddToCartButton item={product.product_Index} UserId = {userID}/>
+            <AddToCartButton id={product.product_Index} userId = {userID}/>
         </div>
          
         <h2 className="name-style">{formatted_item}</h2>

@@ -23,8 +23,8 @@ namespace Cart.Core
 
         public List<ShoppingCart> GetCartItems(int userID)
         {
-            return _context.Cart.Where(x => x.CustomerID == userID).ToList();
-
+            var items =  _context.Cart.Where(x => x.CustomerID == userID).ToList();
+            return items;
         }
 
         //changed it to interact with the products database. 
@@ -38,9 +38,10 @@ namespace Cart.Core
             {
                 // Finds the item in the cart. 
                 var item = cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == product.Product_Index);
+                var db_item = _context.Cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == product.Product_Index);
                 var occurance = cart.Select(x => x.CustomerID == userID && x.ProductIndex == id).ToList();
                 // No trace of the item in the list then add the product to cart.
-                if (occurance.Count == 0 || item == null)
+                if (occurance.Count == 0 || item == null || db_item == null)
                 {
                     // Addgng new shoppign cart item to the cart. 
                     var cartItem = new ShoppingCart
@@ -56,19 +57,19 @@ namespace Cart.Core
                     };
                     //Adding product to the cart and Cart database. 
                     cart.Add(cartItem);
-                    _context.Add(cartItem);
-                    _context.SaveChanges();
+                    _context.Cart.Add(cartItem);
                 }
                 else
                 //Found a trace of the item
                 {
                     // increase the product quantity
                     item.ProductQuantity += 1;
-                    _context.Cart.Update(item);
-                    _context.SaveChanges();
+                    db_item.ProductQuantity += 1;
+                    _context.Cart.Update(db_item);
                 }
+                _context.SaveChanges();
             }
-            return cart;
+            return GetCartItems(userID);
 
             
         }

@@ -14,10 +14,14 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
 <<<<<<< HEAD
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b49b06682b8176f75aa20af28f1f24c02d2d5d9e")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f12bc18174b7097d01618d05106e20293810d4b6")]
 >>>>>>> c1770ef4 (added sorting functionality for products)
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dc4ff381810fcc68a5d4b9c6279902a2c4038514")]
+>>>>>>> 55841669 (fixed some merge errors)
 [assembly: System.Reflection.AssemblyProductAttribute("Meijer_MSU.WebApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Meijer_MSU.WebApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

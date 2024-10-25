@@ -193,5 +193,8 @@
     "/Users/robbydewar/.nuget/packages/system.windows.extensions/6.0.0/system.windows.extensions.6.0.0.nupkg.sha512"
   ],
   "logs": []
+<<<<<<< HEAD
 >>>>>>> f12bc181 (merging main into robby)
+=======
+>>>>>>> 55841669 (fixed some merge errors)
 }

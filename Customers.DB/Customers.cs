@@ -6,6 +6,7 @@ namespace Customers.DB
     public class Customer
     {
         [Key]
+      
         public byte CustomerID { get; set; } 
 
         [Required]
@@ -31,12 +32,12 @@ namespace Customers.DB
         public long Phone1 { get; set; } 
 
         [StringLength(50)] 
-        public string? Street_Name { get; set; } 
+        public string Street_Name { get; set; } 
 
         [StringLength(50)]
-        public string? City { get; set; } 
+        public string City { get; set; } 
 
-        public int? Zip_Code { get; set; } 
+        public int Zip_Code { get; set; } 
 
         [StringLength(50)]
         public string? State { get; set; } 

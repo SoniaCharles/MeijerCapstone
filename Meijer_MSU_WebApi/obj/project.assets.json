@@ -5319,7 +5319,7 @@
       "code": "Undefined",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Problem reading the cache file /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/obj/project.nuget.cache : Invalid property identifier character: <. Path 'version', line 3, position 0."
+      "message": "Problem reading the cache file /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/obj/project.nuget.cache : Invalid property identifier character: <. Path 'version', line 3, position 0."
     }
   ]
 =======

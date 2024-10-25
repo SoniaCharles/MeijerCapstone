@@ -13,7 +13,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Cart.DB")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+927eae17f9e00aa9c00dae22ab8266c272c08f41")]
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+443dc7a94230c3b09524bb65feeecad15cc17435")]
+>>>>>>> 1d5ea9ddb282d939a4231da4f64de1313d2561a5
 [assembly: System.Reflection.AssemblyProductAttribute("Cart.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Cart.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

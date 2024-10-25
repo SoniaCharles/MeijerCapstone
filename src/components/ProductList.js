@@ -15,15 +15,10 @@ export default (props, { route }) => {
     const products = useSelector(state => state.productsReducer.products);
     const [loading, setLoading] = useState(true);
 
-    const [userID, setUserID] = useState(null);
+    // const [userID, setUserID] = useState(null);
 
-    useEffect(() => {
-
-        const storedUserID = localStorage.getItem('CustomerID');
-        if (storedUserID) {
-            setUserID(storedUserID);
-        }
-      }, []);
+    const user = localStorage.getItem('customerID');
+    console.log("user in product list : ", user);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -48,7 +43,7 @@ export default (props, { route }) => {
             ) : (
                 products.map(e => 
                     <Col key={e.id} className='product-grid__product col-xssm-6 col-lg-4 col-xl-3'>
-                        <ListRow product={e} userID= {userID}/>
+                        <ListRow product={e} userID= {user}/>
                     </Col>
                 )
             )}

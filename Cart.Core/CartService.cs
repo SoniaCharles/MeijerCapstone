@@ -23,7 +23,7 @@ namespace Cart.Core
 
         public List<ShoppingCart> GetCartItems(int userID)
         {
-            return cart.Where(x => x.CustomerID == userID).ToList();
+            return _context.Cart.Where(x => x.CustomerID == userID).ToList();
 
         }
 

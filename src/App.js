@@ -58,6 +58,7 @@ import CartOverlay from './CartOverlay';
 import CartPage from './CartPage'
 import ForgotPassword from './ForgotPassword'
 import OrderConfirmation from './OrderConfirmation';
+import OrderHistory from './OrderHistory';
 import ResetPassword from './ResetPassword'
 // pick up pages
 import PickUpOverlay from './PickUpOverlay';
@@ -311,7 +312,13 @@ function App() {
         <Route 
           path="/OrderConfirmation" 
           element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderConfirmation /></DefaultLayout>} 
-        />  
+        />
+
+        { /* Order History Page */ }
+        <Route 
+          path="/OrderHistory" 
+          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderHistory /></DefaultLayout>} 
+        />   
 
         { /* Cart Page */ }
         <Route 

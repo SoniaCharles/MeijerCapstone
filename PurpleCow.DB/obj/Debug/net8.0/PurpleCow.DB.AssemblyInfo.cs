@@ -17,6 +17,7 @@ using System.Reflection;
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f101a9314db815812693c18668c8e8310b20f6a")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0db9095e6870830507db833044ef69f8435b840c")]
@@ -30,6 +31,9 @@ using System.Reflection;
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9646ce06716ffa378c591029d88da8137b34884b")]
 >>>>>>> d4b3b29d (began implementation of order history)
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+79f637ba34b1bed05e0958bd2bce64a6515c65d8")]
+>>>>>>> aa8bc253 (improved orderhistory)
 [assembly: System.Reflection.AssemblyProductAttribute("PurpleCow.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PurpleCow.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

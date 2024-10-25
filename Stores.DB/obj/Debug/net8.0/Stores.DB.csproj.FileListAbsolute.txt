@@ -67,4 +67,13 @@
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/refint/Stores.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
+<<<<<<< HEAD
 >>>>>>> 3b901014 (added support for all brands page)
+=======
+=======
+/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
+>>>>>>> main
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
+>>>>>>> aa8bc253 (improved orderhistory)

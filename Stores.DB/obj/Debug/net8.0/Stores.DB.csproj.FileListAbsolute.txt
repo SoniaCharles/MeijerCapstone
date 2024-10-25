@@ -18,6 +18,7 @@
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/refint/Stores.DB.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
+<<<<<<< HEAD
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.deps.json
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.pdb
@@ -58,3 +59,7 @@
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/refint/Stores.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
+=======
+/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
+>>>>>>> main

@@ -5,11 +5,32 @@ namespace Stores.DB
 {
     public class Store
     {
-        public short StoreId { get; set; } 
-        public string Store_Address { get; set; }
-        public string CITY { get; set; }
-        public string STATE { get; set; }
-        public int ZIPCODE { get; set; }
-        public string PHONE { get; set; }
+        [Key]
+        public byte StoreID { get; set; } 
+
+        [Required]
+        [StringLength(50)]
+        public string Street_Name { get; set; } 
+
+        [Required]
+        [StringLength(50)]
+        public string City { get; set; } 
+
+        [Required]
+        [StringLength(50)]
+        public string State { get; set; } 
+
+        [Required]
+        public int Zip_Code { get; set; } 
+
+        [Required]
+        [StringLength(50)]
+        public string Phone { get; set; } 
+
+        [Range(-90, 90)]
+        public double Latitude { get; set; } 
+
+        [Range(-180, 180)]
+        public double Longitude { get; set; }
     }
 }

@@ -29,11 +29,11 @@ namespace Meijer_MSU_WebApi.Models
         public string? Street_Name { get; set; } // Optional
 
         [StringLength(50, ErrorMessage = "City must not exceed 50 characters.")]
-        public string? City { get; set; } // Optional
+        public string City { get; set; } // Optional
 
-        public int? Zip_Code { get; set; } // Optional
+        public int Zip_Code { get; set; } // Optional
 
         [StringLength(50, ErrorMessage = "State must not exceed 50 characters.")]
-        public string? State { get; set; } // Optional
+        public string State { get; set; } // Optional
     }
 }

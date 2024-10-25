@@ -15,8 +15,9 @@ export default (props, { route }) => {
     const products = useSelector(state => state.productsReducer.products);
     const [loading, setLoading] = useState(true);
 
-    const [userID, setUserID] = useState(null);
+    // const [userID, setUserID] = useState(null);
 
+<<<<<<< HEAD
     useEffect(() => {
 
         const storedUserID = localStorage.getItem('CustomerID');
@@ -24,6 +25,10 @@ export default (props, { route }) => {
             setUserID(storedUserID);
         }
     }, []);
+=======
+    const user = localStorage.getItem('customerID');
+    console.log("user in product list : ", user);
+>>>>>>> main
 
     useEffect(() => {
         const fetchData = async () => {
@@ -50,7 +55,7 @@ export default (props, { route }) => {
             ) : (
                 products.map(e => 
                     <Col key={e.id} className='product-grid__product col-xssm-6 col-lg-4 col-xl-3'>
-                        <ListRow product={e} userID= {userID}/>
+                        <ListRow product={e} userID= {user}/>
                     </Col>
                 )
             )}
@@ -81,7 +86,7 @@ const ListRow = ({ product, userID }) => {
         </div>
         
         <div className="button-box">
-            <AddToCartButton item={product.product_Index} UserId = {userID}/>
+            <AddToCartButton id={product.product_Index} userId = {userID}/>
         </div>
          
         <h2 className="name-style">{formatted_item}</h2>

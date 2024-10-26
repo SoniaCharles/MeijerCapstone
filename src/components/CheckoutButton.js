@@ -81,6 +81,8 @@ export default () => {
             const transactions_in_db = k;
 
             console.log("number of transactions:",transactions_in_db);
+            const user = localStorage.getItem('customerID');
+            const final_total = (total - discount).toFixed(2);
 
             
             const transactionPayload = {  
@@ -88,11 +90,11 @@ export default () => {
                 "products_Purchased": product_list.join(', '),
                 "brands_Purchased": brand_list.join(', '),
                 "date_Time": datetime,
-                "customer_ID": 2,
+                "customer_ID": user,
                 "coupons_Used": "1/2 off", 
                 "discount": discount, 
                 "amount_Donated": 0.99, 
-                "total": total - discount
+                "total": final_total
                 
             }
             console.log("right before transaction:", transactionPayload );
@@ -102,10 +104,6 @@ export default () => {
             ClearCart(dispatch);
 
             navigate('../OrderConfirmation', { replace: true });
-
-            
-
-        
 
             console.log('Number of Items', number_of_items);
                

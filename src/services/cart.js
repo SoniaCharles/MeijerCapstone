@@ -6,9 +6,10 @@ const axiosInstance = axios.create({
 })
 
 export const GetCartItems = async (dispatch) => {
+    const user = localStorage.getItem('customerID');
     try {
 
-        const { data } = await axiosInstance.get('/GetCartItems/', {
+        const { data } = await axiosInstance.get('/GetCartItems/' + user, {
         });
         
 
@@ -20,9 +21,10 @@ export const GetCartItems = async (dispatch) => {
 };
 
 export const ClearCart = async (dispatch) => {
+    const user = localStorage.getItem('customerID');
     try {
 
-        await axiosInstance.post('/ClearCart/', {
+        await axiosInstance.post('/ClearCart/' + user, {
         });
         
 

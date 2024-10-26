@@ -189,8 +189,19 @@ function CartOverlay({ cartItems, userID, onClose }) {
                 )}
                 {cartItems.length > 0 && (
                     <div className='Donation-value'>
-                        <p>Donation Value: </p>
-                        <p className="highlight">${DonationPrice}</p>
+                        <p>
+                            Thanks to you, <strong>${DonationPrice}</strong>
+                        </p>
+                        <p>
+                            has been donated to, <Link to="/SimplyGive">Simply Give.</Link>
+                        </p>
+                        <br></br>
+                        <p>
+                            Your donation: <strong>${(DonationPrice * 0.85).toFixed(2)}</strong>
+                        </p>
+                        <p>
+                            Meijer's Contribution Match: <strong>${(DonationPrice * 0.15).toFixed(2)}</strong>
+                        </p>
                     </div>
                 )}
                 {cartItems.length > 0 && (

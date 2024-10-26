@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Transactions_Test.core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d971d4de912ce33c1be15b2da236d9c80c2fe83b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f101a9314db815812693c18668c8e8310b20f6a")]
 [assembly: System.Reflection.AssemblyProductAttribute("Transactions_Test.core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Transactions_Test.core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

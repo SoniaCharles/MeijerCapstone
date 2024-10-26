@@ -17,6 +17,7 @@ using System.Reflection;
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b49b06682b8176f75aa20af28f1f24c02d2d5d9e")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f12bc18174b7097d01618d05106e20293810d4b6")]
@@ -30,6 +31,9 @@ using System.Reflection;
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+79f637ba34b1bed05e0958bd2bce64a6515c65d8")]
 >>>>>>> aa8bc253 (improved orderhistory)
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f1445db53c84312db7294af53df465535cd49fb")]
+>>>>>>> 12731b34 (improved orderpage)
 [assembly: System.Reflection.AssemblyProductAttribute("Transactions_Test.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Transactions_Test.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

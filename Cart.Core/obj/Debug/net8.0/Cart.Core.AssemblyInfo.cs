@@ -18,6 +18,7 @@ using System.Reflection;
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f101a9314db815812693c18668c8e8310b20f6a")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0db9095e6870830507db833044ef69f8435b840c")]
@@ -34,6 +35,9 @@ using System.Reflection;
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+79f637ba34b1bed05e0958bd2bce64a6515c65d8")]
 >>>>>>> aa8bc253 (improved orderhistory)
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f1445db53c84312db7294af53df465535cd49fb")]
+>>>>>>> 12731b34 (improved orderpage)
 [assembly: System.Reflection.AssemblyProductAttribute("Cart.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Cart.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -63,6 +63,8 @@ import OrderPage from './OrderPage';
 import ResetPassword from './ResetPassword'
 // pick up pages
 import PickUpOverlay from './PickUpOverlay';
+import store from './app/store';
+import { Provider } from 'react-redux';
 
 
 function App() {
@@ -138,247 +140,249 @@ function App() {
   };
 
   return (
-    <Router>
-      <Routes>
-        {/* DefaultLayout for pages with header and navigation */}
-        <Route 
-          path="/" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><Home /></DefaultLayout>} 
-        />
-        <Route 
-          path="/AllDepartments" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><AllDepartments /></DefaultLayout>} 
-        />
-        <Route 
-          path="/mPerks" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MPerks /></DefaultLayout>} 
-        />
+    <Provider store={store}>    
+      <Router>
+        <Routes>
+          {/* DefaultLayout for pages with header and navigation */}
+          <Route 
+            path="/" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><Home /></DefaultLayout>} 
+          />
+          <Route 
+            path="/AllDepartments" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><AllDepartments /></DefaultLayout>} 
+          />
+          <Route 
+            path="/mPerks" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MPerks /></DefaultLayout>} 
+          />
 
-        {/* Purple Cow Routes */}
-        <Route 
-          path="/PurpleCow" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCow /></DefaultLayout>} 
-        />
-        <Route 
-          path="/PurpleCowTubResults" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowTubResults /></DefaultLayout>} 
-        />
-        <Route 
-          path="/PurpleCowCupResults" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowCupResults /></DefaultLayout>} 
-        />
-        <Route 
-          path="/PurpleCowBarResults" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowBarResults /></DefaultLayout>} 
-        />
-        <Route 
-          path="/PurpleCowConesResults" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowConesResults /></DefaultLayout>} 
-        />
-        <Route 
-          path="/PurpleCowLimitedResults" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowLimitedResults /></DefaultLayout>} 
-        />
+          {/* Purple Cow Routes */}
+          <Route 
+            path="/PurpleCow" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCow /></DefaultLayout>} 
+          />
+          <Route 
+            path="/PurpleCowTubResults" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowTubResults /></DefaultLayout>} 
+          />
+          <Route 
+            path="/PurpleCowCupResults" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowCupResults /></DefaultLayout>} 
+          />
+          <Route 
+            path="/PurpleCowBarResults" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowBarResults /></DefaultLayout>} 
+          />
+          <Route 
+            path="/PurpleCowConesResults" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowConesResults /></DefaultLayout>} 
+          />
+          <Route 
+            path="/PurpleCowLimitedResults" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><PurpleCowLimitedResults /></DefaultLayout>} 
+          />
 
-        {/* Fresh Routes */}
-        <Route 
-          path="/Fresh" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><Fresh /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Fresh-Deli" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshDeli /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Fresh-Bakery" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshBakery /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Fresh-Snacks" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshSnacks /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Fresh-Produce" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshProduce /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Fresh-Meat" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshMeat /></DefaultLayout>} 
-        />
+          {/* Fresh Routes */}
+          <Route 
+            path="/Fresh" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><Fresh /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Fresh-Deli" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshDeli /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Fresh-Bakery" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshBakery /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Fresh-Snacks" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshSnacks /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Fresh-Produce" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshProduce /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Fresh-Meat" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FreshMeat /></DefaultLayout>} 
+          />
 
-        {/* True Goodness Routes */}
-        <Route 
-          path="/TrueGoodness" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodness /></DefaultLayout>} 
-        />
-        <Route 
-          path="/TrueGoodnessDairy" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessDairy /></DefaultLayout>} 
-        />
-        <Route 
-          path="/TrueGoodnessFrozen" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessFrozen /></DefaultLayout>} 
-        />
-        <Route 
-          path="/TrueGoodnessPantry" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessPantry /></DefaultLayout>} 
-        />
-        <Route 
-          path="/TrueGoodnessProduce" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessProduce /></DefaultLayout>} 
-        />
-        <Route 
-          path="/TrueGoodnessSnacks" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessSnacks /></DefaultLayout>} 
-        />
-        <Route 
-          path="/TrueGoodnessPet" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessPet /></DefaultLayout>} 
-        />
+          {/* True Goodness Routes */}
+          <Route 
+            path="/TrueGoodness" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodness /></DefaultLayout>} 
+          />
+          <Route 
+            path="/TrueGoodnessDairy" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessDairy /></DefaultLayout>} 
+          />
+          <Route 
+            path="/TrueGoodnessFrozen" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessFrozen /></DefaultLayout>} 
+          />
+          <Route 
+            path="/TrueGoodnessPantry" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessPantry /></DefaultLayout>} 
+          />
+          <Route 
+            path="/TrueGoodnessProduce" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessProduce /></DefaultLayout>} 
+          />
+          <Route 
+            path="/TrueGoodnessSnacks" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessSnacks /></DefaultLayout>} 
+          />
+          <Route 
+            path="/TrueGoodnessPet" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><TrueGoodnessPet /></DefaultLayout>} 
+          />
 
-        {/* Frederik's Routes */}
-        <Route 
-          path="/Frederiks" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><Frederiks /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Frederiks-Deli" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksDeli /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Frederiks-Bakery" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksBakery /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Frederiks-Pantry" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksPantry /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Frederiks-Frozen" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksFrozen /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Frederiks-Meat" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksMeat /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Frederiks-Seafood" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksSeafood /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Frederiks-Dairy" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksDairy /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Frederiks-Beverage" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksBeverage /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Frederiks-Candy" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksCandy /></DefaultLayout>} 
-        />
+          {/* Frederik's Routes */}
+          <Route 
+            path="/Frederiks" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><Frederiks /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Frederiks-Deli" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksDeli /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Frederiks-Bakery" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksBakery /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Frederiks-Pantry" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksPantry /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Frederiks-Frozen" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksFrozen /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Frederiks-Meat" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksMeat /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Frederiks-Seafood" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksSeafood /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Frederiks-Dairy" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksDairy /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Frederiks-Beverage" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksBeverage /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Frederiks-Candy" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><FrederiksCandy /></DefaultLayout>} 
+          />
 
-        {/* Meijer Brand Routes */}
-        <Route 
-          path="/MeijerBrand" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerBrand /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Meijer-Pantry" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerPantry /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Meijer-Dairy" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerDairy /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Meijer-Snacks" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerSnacks /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Meijer-Frozen" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerFrozen /></DefaultLayout>} 
-        />
-        <Route 
-          path="/Meijer-Beverage" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerBeverage /></DefaultLayout>} 
-        />
+          {/* Meijer Brand Routes */}
+          <Route 
+            path="/MeijerBrand" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerBrand /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Meijer-Pantry" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerPantry /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Meijer-Dairy" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerDairy /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Meijer-Snacks" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerSnacks /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Meijer-Frozen" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerFrozen /></DefaultLayout>} 
+          />
+          <Route 
+            path="/Meijer-Beverage" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MeijerBeverage /></DefaultLayout>} 
+          />
 
-        {/* Simply Give */}
-        <Route 
-          path="/SimplyGive" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><SimplyGive /></DefaultLayout>} 
-        />
+          {/* Simply Give */}
+          <Route 
+            path="/SimplyGive" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><SimplyGive /></DefaultLayout>} 
+          />
 
-        { /* Order Confirmation Page */ }
-        <Route 
-          path="/OrderConfirmation" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderConfirmation /></DefaultLayout>} 
-        />
+          { /* Order Confirmation Page */ }
+          <Route 
+            path="/OrderConfirmation" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderConfirmation /></DefaultLayout>} 
+          />
 
-        { /* Order History Page */ }
-        <Route 
-          path="/OrderHistory" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderHistory /></DefaultLayout>} 
-        />
+          { /* Order History Page */ }
+          <Route 
+            path="/OrderHistory" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderHistory /></DefaultLayout>} 
+          />
 
-        { /* Order Page */ }
-        <Route 
-          path="/OrderPage" 
-          element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderPage /></DefaultLayout>} 
-        />    
+          { /* Order Page */ }
+          <Route 
+            path="/OrderPage" 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderPage /></DefaultLayout>} 
+          />    
 
-        { /* Cart Page */ }
-        <Route 
-          path="/CartPage" 
-          element={<DefaultLayout toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><CartPage /></DefaultLayout>} 
-        />
+          { /* Cart Page */ }
+          <Route 
+            path="/CartPage" 
+            element={<DefaultLayout toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><CartPage /></DefaultLayout>} 
+          />
 
-        {/* AuthLayout for login-related pages */}
-        <Route 
-          path="/Login" 
-          element={<AuthLayout><Login /></AuthLayout>} 
-        />
-        <Route 
-          path="/SignInOverlay" 
-          element={<AuthLayout><SignInOverlay /></AuthLayout>} 
-        />
-        <Route 
-          path="/CreateAccount" 
-          element={<AuthLayout><CreateAccount /></AuthLayout>} 
-        />
-        <Route 
-          path="/ForgotPassword" 
-          element={<AuthLayout><ForgotPassword /></AuthLayout>} 
-        />
-        <Route 
-          path="/ResetPassword" 
-          element={<AuthLayout><ResetPassword /></AuthLayout>} 
-        />
-      </Routes>
+          {/* AuthLayout for login-related pages */}
+          <Route 
+            path="/Login" 
+            element={<AuthLayout><Login /></AuthLayout>} 
+          />
+          <Route 
+            path="/SignInOverlay" 
+            element={<AuthLayout><SignInOverlay /></AuthLayout>} 
+          />
+          <Route 
+            path="/CreateAccount" 
+            element={<AuthLayout><CreateAccount /></AuthLayout>} 
+          />
+          <Route 
+            path="/ForgotPassword" 
+            element={<AuthLayout><ForgotPassword /></AuthLayout>} 
+          />
+          <Route 
+            path="/ResetPassword" 
+            element={<AuthLayout><ResetPassword /></AuthLayout>} 
+          />
+        </Routes>
 
-      {/* Render CartOverlay */}
-      {cartOverlayVisible && (
-        <CartOverlay 
-          cartItems={cartItems} 
-          userID = {userID}
-          onClose={toggleCartOverlay} 
-        />
-      )}
+        {/* Render CartOverlay */}
+        {cartOverlayVisible && (
+          <CartOverlay 
+            cartItems={cartItems} 
+            userID = {userID}
+            onClose={toggleCartOverlay} 
+          />
+        )}
 
-      {signInOverlayVisible && (
-        <SignInOverlay 
-          onClose={toggleSignInOverlay} 
-        />
-      )}
+        {signInOverlayVisible && (
+          <SignInOverlay 
+            onClose={toggleSignInOverlay} 
+          />
+        )}
 
-      {pickUpOverlayVisible && (
-        <PickUpOverlay 
-          onClose={togglePickUpOverlay} 
-        />
-      )}
-      
-    </Router>
+        {pickUpOverlayVisible && (
+          <PickUpOverlay 
+            onClose={togglePickUpOverlay} 
+          />
+        )}
+        
+      </Router>
+    </Provider>
   );
 }
 

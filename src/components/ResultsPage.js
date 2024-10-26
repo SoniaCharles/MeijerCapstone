@@ -82,9 +82,9 @@ export default (props) => {
                 </div>
                 <div className='product-grid-with-facets__product-grid col-md-9'>
                     <div className='product-grid row'>
-                        <Provider store={store}>
-                            <ProductList brand= {props.brand} category= {props.category} sort= {sort} />
-                        </Provider> 
+                        {/* <Provider store={store}> */}
+                        <ProductList brand= {props.brand} category= {props.category} sort= {sort} />
+                         
                     </div>
                      
                 </div>

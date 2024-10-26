@@ -1246,6 +1246,7 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/obj/Debug/net8.0/Meijer_MSU.WebApi.genruntimeconfig.cache
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/obj/Debug/net8.0/ref/Meijer_MSU.WebApi.dll
 <<<<<<< HEAD
+<<<<<<< HEAD
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Transactions_Test.core.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Transactions_Test.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Transactions_Test.core.pdb
@@ -1281,6 +1282,8 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Stores.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Stores.DB.pdb
+=======
+>>>>>>> 12731b34 (improved orderpage)
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Http.dll
@@ -1288,9 +1291,15 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Http.dll
+<<<<<<< HEAD
 =======
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Customers.DB.pdb
 >>>>>>> c1770ef4 (added sorting functionality for products)
 =======
 >>>>>>> 55841669 (fixed some merge errors)
+=======
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Http.dll
+>>>>>>> 12731b34 (improved orderpage)

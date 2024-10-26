@@ -18,6 +18,7 @@ export default (props, { route }) => {
     // const [userID, setUserID] = useState(null);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     const user = localStorage.getItem('customerID');
     console.log("user in product list : ", user);
 =======
@@ -29,6 +30,10 @@ export default (props, { route }) => {
         }
     }, []);
 >>>>>>> aa8bc253 (improved orderhistory)
+=======
+    const user = localStorage.getItem('customerID');
+    console.log("user in product list : ", user);
+>>>>>>> 12731b34 (improved orderpage)
 
     useEffect(() => {
         const fetchData = async () => {

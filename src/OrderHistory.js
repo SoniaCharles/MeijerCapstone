@@ -10,9 +10,9 @@ function OrderHistory() {
       <div>
         <h1>Order History</h1>
         <div className='transaction-list'>
-            <Provider store={store}>
-                <Orders />
-            </Provider>
+            {/* <Provider store={store}> */}
+            <Orders />
+            
                 
         </div>
        

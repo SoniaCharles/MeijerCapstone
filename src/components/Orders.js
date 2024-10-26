@@ -11,6 +11,7 @@ import './Orders.css'
 export default (props, { route }) => {
     const dispatch = useDispatch();
     const transactions = useSelector(state => state.transactionsReducer.transactions);
+    // const transaction = useSelector(state => state.transactionsReducer.currentTransaction);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
@@ -40,16 +41,14 @@ export default (props, { route }) => {
 
     const OpenOrderPage = async (id) => {
         
-        const fetchData = async () => {
-            await GetTransaction(dispatch, id);
-            setLoading(false);
-        };
+        // const fetchData = async () => {
+        //     await GetTransaction(dispatch, id);
+        //     setLoading(false);
+        // };
 
-        fetchData();
-
-
-        const transaction = transactions[0];
-        const data = {id: transaction};
+        // fetchData();
+        
+        const data = {id: id};
         navigate('/OrderPage', {state: data});
 
         

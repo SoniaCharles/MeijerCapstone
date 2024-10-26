@@ -4,6 +4,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 d454460d406c462c5e093b35d50b55b219ac8571b50338d2fbdf3038c482db17
 =======
 420799174498dacdaa22e6c5645c471320af187d204a1b3adfaf1da67127fa24
@@ -23,3 +24,6 @@ aca1fbc83011ec1995c5b88c3a682e8a070459ed395de0a68f6031bae46869a0
 =======
 d9009ff21a03ae592a38c996380dbcf8d7c6931cbd412af771e0cd80099de495
 >>>>>>> c5f44ad0 (fixed some styling in orderhistory and orderpage)
+=======
+fb129421beb12e964d11a99c29ae3e2e422c20ee837d197cc5af216d0ca90115
+>>>>>>> 7b14c7f1 (integrated checkout functionality with userid)

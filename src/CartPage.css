@@ -42,7 +42,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start; /* Align items to the start of the column */
-    gap: 20px; /* Space between elements in rewards */
+    gap: 10px; /* Space between elements in rewards */
     padding: 10px;
 }
 

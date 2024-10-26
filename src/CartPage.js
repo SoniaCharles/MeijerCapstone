@@ -138,22 +138,22 @@ function CartPage() {
                     )}
                     {cartItems.length > 0 && (<div className='cart-page-mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
                     {cartItems.length > 0 && (
-                    <div className='cart-page-Donation-value'>
-                       <p>
-                            Thanks to you, <strong>${DonationPrice}</strong>
-                        </p>
-                        <p>
-                            has been donated to, <Link to="/SimplyGive">Simply Give.</Link>
-                        </p>
-                        <br></br>
-                        <p>
-                            Your donation: <strong>${(DonationPrice * 0.85).toFixed(2)}</strong>
-                        </p>
-                        <p>
-                            Meijer's Contribution Match: <strong>${(DonationPrice * 0.15).toFixed(2)}</strong>
-                        </p>
-                    </div>
-                )}
+                        <div className='cart-page-Donation-value'>
+                            <p>
+                                Thanks to you, <strong>${DonationPrice}</strong>
+                            </p>
+                            <p>
+                                has been donated to, <Link to="/SimplyGive">Simply Give.</Link>
+                            </p>
+                            <br></br>
+                            <p>
+                                Your donation: <strong>${(DonationPrice * 0.85).toFixed(2)}</strong>
+                            </p>
+                            <p>
+                                Meijer's Contribution Match: <strong>${(DonationPrice * 0.15).toFixed(2)}</strong>
+                            </p>
+                        </div>
+                    )}
                 </div>  
             </div>
             <div className="checkout">

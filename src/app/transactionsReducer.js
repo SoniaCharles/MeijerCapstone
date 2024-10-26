@@ -3,6 +3,7 @@ import { GetNumberOfTransactions, GetTransactions } from "../services/transactio
 const initialState = {
     transactions: [],
     number_of_transactions: 0,
+    currentTransaction: null,
 }
 
 export const ActionTypes = {
@@ -26,7 +27,7 @@ export default (state = initialState, action) => {
         case ActionTypes.GET_TRANSACTIONS:
             return { ...state, transactions: [...action.payload] };
         case ActionTypes.GET_TRANSACTION:
-            return { ...state, transactions: [...action.payload] };    
+            return { ...state, currentTransaction: action.payload };    
         case ActionTypes.GETNUMBEROF_TRANSACTIONS:
             return { ...state, number_of_transactions: [...action.payload] };        
         default:

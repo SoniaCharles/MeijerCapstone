@@ -58,6 +58,7 @@
     background-color: white;
 }
 
+
 .coupons-button {
     display: inline-block;
 }
@@ -71,6 +72,24 @@
 }
 
 .coupons-button button:hover {
+    background-color: white;
+}
+
+.new-page-order-history-button {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.new-page-order-history-button button {
+    background-color: white;
+    color:#0C60A5;
+    border-radius: 20px;
+    margin-left: 40px;
+    font-weight: bold;
+    
+}
+
+.new-page-order-history-button button:hover {
     background-color: white;
 }
 

@@ -22,10 +22,7 @@ export const NewTransaction = async (dispatch, transaction) => {
 export const GetTransaction = async (dispatch,id) => {
     try {
 
-        const { data } = await axiosInstance.get('/', { id
-        });
-        
-
+        const { data } = await axiosInstance.get(`/${id}`);
         dispatch(ActionCreators.GetTransaction(data));
 
     } catch (error) {
@@ -38,8 +35,6 @@ export const GetTransactions = async (dispatch) => {
 
         const { data } = await axiosInstance.get('/', {
         });
-        
-
         dispatch(ActionCreators.GetTransactions(data));
 
     } catch (error) {

@@ -72,15 +72,11 @@ function Home() {
         </Link>
       </div>
 
-      <Link to="/OrderHistory">
-        <p>Order History</p>
-      </Link>
-
       <script>
         document.addEventListener("DOMContentLoaded", function() {
-          <Provider className= 'hidden' store={store}>
-            <ProductList className='hidden' brand= "Meijer" category= "Bakery"  />
-          </Provider> 
+          // <Provider className= 'hidden' store={store}>
+          <ProductList className='hidden' brand= "Meijer" category= "Bakery"  />
+         
 
         });
       </script>

@@ -17,18 +17,8 @@ export default (props, { route }) => {
 
     // const [userID, setUserID] = useState(null);
 
-<<<<<<< HEAD
-    useEffect(() => {
-
-        const storedUserID = localStorage.getItem('CustomerID');
-        if (storedUserID) {
-            setUserID(storedUserID);
-        }
-    }, []);
-=======
     const user = localStorage.getItem('customerID');
     console.log("user in product list : ", user);
->>>>>>> main
 
     useEffect(() => {
         const fetchData = async () => {

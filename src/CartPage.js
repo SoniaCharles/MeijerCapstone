@@ -165,9 +165,9 @@ function CartPage() {
                 <p className="cart-page-estimated-total">
                     Estimated Total: ${estimatedTotal}
                 </p>
-                <Provider store={store}>
-                    <CheckoutButton /> 
-                </Provider>
+                {/* <Provider store={store}> */}
+                <CheckoutButton /> 
+               
             </div>
         </div>
     );

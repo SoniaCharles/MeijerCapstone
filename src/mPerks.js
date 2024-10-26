@@ -1,7 +1,7 @@
 import './mPerks.css'
 import React from 'react'
 import {useState} from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import bronze_star from "./assets/bronze-star.svg";
 import badge_placeholder from "./assets/badge-placeholder-one.png"
 import pc_champ from "./assets/badge-pc-champ.png"
@@ -20,6 +20,7 @@ function MPerks() {
     const [activeTab, setActiveTab] = useState('badges');
     const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
     const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
+    const navigate = useNavigate();
 
     const handleTabClick = (tabName) => {
         setActiveTab(tabName);
@@ -49,6 +50,11 @@ function MPerks() {
         document.body.style.overflow = '';
     };
 
+    const OpenOrderHistory = () => {
+        navigate('../OrderHistory')
+        
+    };
+
     return (
         <div>
             <div className="mperks-about-banner">
@@ -66,6 +72,9 @@ function MPerks() {
                     </div>
                     <div className="coupons-button">
                         <button onClick={OpenCouponOverlay}>View Coupons</button>
+                    </div>
+                    <div className="new-page-order-history-button">
+                        <button onClick={OpenOrderHistory}>Order History</button>
                     </div>
                 </div>
                 <div className="points">

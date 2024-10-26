@@ -7,7 +7,7 @@ import './OrderHistory.css'
 
 function OrderHistory() {
     return (
-      <div>
+      <div className='main-div'>
         <h1>Order History</h1>
         <div className='transaction-list'>
             {/* <Provider store={store}> */}

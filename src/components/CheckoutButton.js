@@ -101,7 +101,7 @@ export default () => {
 
             ClearCart(dispatch);
 
-            navigate('../OrderConfirmation')
+            navigate('../OrderConfirmation', { replace: true });
 
             
 

@@ -65,7 +65,7 @@ export default (props, { route }) => {
     }
 
     return (
-        <Row>
+        <div >
             {loading ? (
                 // If loading, show skeleton loaders
                 <Col className='loader'>
@@ -73,13 +73,13 @@ export default (props, { route }) => {
                 </Col>
             ) : (
                 transactions.map(e => 
-                    <Col key={e.id}>
+                    <Row className='order' key={e.id}>
                         <ListRow transaction={e} userID= {userID}/>
-                    </Col>
+                    </Row>
                     
                 )
             )}
-        </Row>
+        </div>
            
     );
     

@@ -52,14 +52,23 @@ function OrderPage() {
     
     const productCount = {};
     const productsArray = transaction.products_Purchased.split(',');
-    for (const product of productsArray) {
+    const formattedArray = productsArray.map(product => {
+        // split into wors by spaces, hyphens, or periods
+        return product.split(/[\s\-\.]/)
+        // capitalize the first letter, lowercase rest of each word
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        // Join words back together with original separator
+        .join(product.match(/[\s\-\.]/) ? product.match(/[\s\-\.]/)[0] : '');
+    });
+
+    for (const product of formattedArray) {
         productCount[product] = (productCount[product] || 0) + 1;
     }
 
     console.log(productCount);
     
     return (
-        <Row>
+        <div className='main-div'>
             <h1>Order </h1>
             {loading ? (
                 // If loading, show skeleton loaders
@@ -68,23 +77,24 @@ function OrderPage() {
                 </Col>
             ) : (
                 transaction ? (
-                    <div>
+                    <div className='order-list'>
                         {Object.entries(productCount).map(([product, count]) => (
                             <div key={product}>
                                 <p>{product}: {count}</p>
                                 
                             </div>
                         ))}
-                      
-                        <h3>Total: ${transaction.total.toFixed(2)}</h3>
-                        <h3>Discount: ${transaction.total.toFixed(2)}</h3>
+                    
+                        <h3>Discount: ${transaction.discount.toFixed(2)}</h3>
+                        <h3>Amount Donated: ${transaction.amount_Donated.toFixed(2)}</h3>
+                        <h2>Total: ${transaction.total.toFixed(2)}</h2>
                     </div>
                     
                 ) : (
                     <p>No transaction found.</p>
                 )        
             )}    
-        </Row>
+        </div>
      
       
     );

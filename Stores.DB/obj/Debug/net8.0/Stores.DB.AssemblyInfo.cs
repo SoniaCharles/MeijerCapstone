@@ -16,6 +16,7 @@ using System.Reflection;
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f101a9314db815812693c18668c8e8310b20f6a")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5584166960a36312c6060dbaf217395ee51d5884")]
@@ -26,6 +27,9 @@ using System.Reflection;
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f1445db53c84312db7294af53df465535cd49fb")]
 >>>>>>> 12731b34 (improved orderpage)
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+12731b343dd4115b5dbee8f1bbba5678a11e635a")]
+>>>>>>> c5f44ad0 (fixed some styling in orderhistory and orderpage)
 [assembly: System.Reflection.AssemblyProductAttribute("Stores.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Stores.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

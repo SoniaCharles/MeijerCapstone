@@ -42,7 +42,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start; /* Align items to the start of the column */
-    gap: 20px; /* Space between elements in rewards */
+    gap: 10px; /* Space between elements in rewards */
     padding: 10px;
 }
 
@@ -178,26 +178,23 @@
 
 .cart-page-mPerks-Points-view
 {
-    bottom: 50px;
-    left: 550px;
+    left: 39%;
     font-weight: bold;
     color: #0C60A5;
-    font-size: 20px;
+    font-size: 25px;
+    margin-top: 10%; 
 }
 
 .cart-page-Donation-value
 {
     position: absolute;
-    bottom: 110px;
-    left: 600px;
-    font-size: 35px;
+    bottom: 8%;
+    left: 39%;
+    margin-top: 10%;
+    font-size: 25px;
     color:#0C60A5;
-    font-weight: bold;
     p {
         margin: 0; /* Remove default margin from paragraphs */
     }
 
-}
-.highlight {
-    background-color: yellow; /* Set the background color for the highlight */
 }

@@ -5,18 +5,21 @@ function AddToCartButton  ({id, userId})  {
     const [error, setError] = useState('');
     const AddProductToCart = async () =>
     {
+<<<<<<< HEAD
         
+=======
+        console.log("Adding items with id: ", id);
+>>>>>>> main
         try {
             const response = await fetch('http://localhost:5293/cart/AddProduct/' + id + '/' + userId, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ id, userId }), 
 
             });
             const data = await response.json();
-            console.log('Adding product response: ', response);
+            console.log('Adding product response: ', data);
             if (!response.ok) 
             {
                setError(data.messsage); 

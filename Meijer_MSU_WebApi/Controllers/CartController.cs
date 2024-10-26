@@ -29,8 +29,8 @@ namespace Meijer_MSU_WebApi.Controllers
         [HttpPost("AddProduct/{id}/{userID}")]
         public IActionResult AddProducts(int id, int userID)
         {
-            _cartServices.AddProducts(id, userID);
-            return Ok(new{message = "Product Added!"});
+            
+            return Ok(_cartServices.AddProducts(id, userID));
 
         }
 

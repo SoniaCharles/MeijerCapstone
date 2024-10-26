@@ -23,30 +23,28 @@ namespace Cart.Core
 
         public List<ShoppingCart> GetCartItems(int userID)
         {
-            var items =  _context.Cart.Where(x => x.CustomerID == userID).ToList();
-            return items;
+            return _context.Cart.Where(x => x.CustomerID == userID).ToList();;
         }
 
         //changed it to interact with the products database. 
         public List<ShoppingCart> AddProducts(int id, int userID)
         {
             // Finds the shopping cart item in the products database by matchignit with the product index. 
-            var product = _product_context.Products.FirstOrDefault(x => x.Product_Index == id);
+            var product = _product_context.Products.AsNoTracking().FirstOrDefault(x => x.Product_Index == id);
             
             // if the product in database 
             if (product != null)
             {
                 // Finds the item in the cart. 
-                var item = cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == product.Product_Index);
-                var db_item = _context.Cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == product.Product_Index);
-                var occurance = cart.Select(x => x.CustomerID == userID && x.ProductIndex == id).ToList();
+                var item = cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == product.Product_Index );
+                var db_item = _context.Cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == product.Product_Index );
                 // No trace of the item in the list then add the product to cart.
-                if (occurance.Count == 0 || item == null || db_item == null)
+                if ( item == null || db_item == null)
                 {
                     // Addgng new shoppign cart item to the cart. 
                     var cartItem = new ShoppingCart
                     {
-                        CustomerID = userID,
+                        CustomerID = (byte)userID,
                         ProductIndex = product.Product_Index,
                         BrandID = product.BrandID,
                         Brand = product.Brand,
@@ -57,7 +55,7 @@ namespace Cart.Core
                     };
                     //Adding product to the cart and Cart database. 
                     cart.Add(cartItem);
-                    _context.Cart.Add(cartItem);
+                    _context.Add(cartItem);
                 }
                 else
                 //Found a trace of the item

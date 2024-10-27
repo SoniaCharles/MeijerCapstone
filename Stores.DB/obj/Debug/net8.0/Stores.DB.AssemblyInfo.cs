@@ -20,6 +20,7 @@ using System.Reflection;
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f101a9314db815812693c18668c8e8310b20f6a")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5584166960a36312c6060dbaf217395ee51d5884")]
@@ -42,6 +43,9 @@ using System.Reflection;
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ff325f10e4cc639f4a75e44cbc0b821bd7dcd11")]
 >>>>>>> bd555e6d (changed transaction_teest.cs so it would match updated db schema)
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bd555e6dc8eaea8d243d01ae442b6bf4506ea140")]
+>>>>>>> 3013d254 (merge main into robby)
 [assembly: System.Reflection.AssemblyProductAttribute("Stores.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Stores.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

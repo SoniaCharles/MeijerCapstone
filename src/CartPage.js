@@ -35,9 +35,8 @@ function CartPage() {
     const navigate = useNavigate();
 
     const handleNavigate = () => {
-        navigate('/OrderConfirmation'); // Navigates to the /about page
+        navigate('/OrderConfirmation')
     };
-
     const GetSubTotal = async () =>
     {
         try {
@@ -177,16 +176,7 @@ function CartPage() {
                     Estimated Total: ${(TotalPrice * 1.06).toFixed(2)}
                 </p>
                 <Provider store={store}>
-                    <CheckoutButton onClick={() => navigate('/OrderConfirmation', {
-                        state: {
-                            cartItems,
-                            mPerkPoints,
-                            TotalPrice,
-                            DonationPrice,
-                            Badges,
-                            userID
-                        }
-                    })} />
+                    <CheckoutButton />
                 </Provider>
             </div>
         </div>

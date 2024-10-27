@@ -1,12 +1,97 @@
-import React from 'react';
+import './OrderConfirmation.css';
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import meijer_logo from './assets/meijer_logo.png';
+import pc_champ from "./assets/badge-pc-champ.png";
+import fresh_champ from "./assets/badge-fresh-champ.png";
+import freds_champ from "./assets/badge-freds-champ.png";
+import tg_champ from "./assets/badge-tg-champ.png";
+import century from "./assets/badge-century.png";
+import donation_champ from "./assets/badge-donation-champ.png";
 
 function OrderConfirmation() {
-  return (
-    <div>
-      <h1>Order Confirmation</h1>
-      <h3> Thank you for your purchase! </h3>
-    </div>
-  );
+    const [error, setError] = useState('');
+    const location = useLocation(); // Access the location object
+    const { cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID } = location.state || {}; // Get cartItems from state
+
+    const badge_to_image = {
+        "Century": century,
+        "Frederiks Champion": freds_champ,
+        "Fresh Champion": fresh_champ,
+        "Purple Cow Champion": pc_champ,
+        "True Goodness Champion": tg_champ,
+        "Donation Champion": donation_champ,
+    };
+
+    return (
+        <div className="confirmation-page">
+            <div className="confirmation-page-content">
+                <div className="order-items-container">
+                    <div className="cart-page-title">Items purchased:</div>
+                    <div className="order-items">
+                        {cartItems && cartItems.length > 0 ? (
+                            cartItems.map((item, index) => (
+                                <div key={index} className="order-item">
+                                    <img src={item.image_URL} alt={item.productName} className="cart-page-item-image" />
+                                    <div className="order-item-info">
+                                        <h3 className="order-item-name">
+                                            {item.productName.split(' ')
+                                                .map(word => word[0].toUpperCase() + word.slice(1).toLowerCase())
+                                                .join(' ')}
+                                        </h3>
+                                        <p className="order-item-price">
+                                            Price: ${item.productQuantity * item.retailPrice}
+                                        </p>
+                                        <p className='order-item-quantity'>
+                                            Quantity: {item.productQuantity}
+                                        </p>
+                                    </div>
+                                </div>
+                            ))
+                        ) : (
+                            <div>
+                                <img src={meijer_logo} alt="meijer logo" />
+                                <p>No items in your order.</p>
+                            </div>
+                        )}
+                    </div>
+                    <p className="order-total">Order total: ${(TotalPrice * 1.06).toFixed(2)}</p>
+                </div>
+                <div className="order-rewards-page">
+                    <div className="order-rewards-page-title">Rewards earned from your purchase</div>
+                    <div className='order-rewards-page-content'>
+                        {cartItems && cartItems.length > 0 && (
+                            <div className='order-Badges'>
+                                {Badges.map((item, index) => (
+                                    <img key={index} src={badge_to_image[item]} alt={item} className="order-badge-image" />
+                                ))}
+                            </div>
+                        )}
+                        {cartItems && cartItems.length > 0 && (
+                            <div className='order-mPerks-Points-view'> mPerks Points added to your total: {mPerkPoints} </div>
+                        )}
+                        {cartItems && cartItems.length > 0 && (
+                            <div className='order-Donation-value'>
+                                <p>
+                                    Thanks to you, <strong>${DonationPrice}</strong>
+                                </p>
+                                <p>
+                                    has been donated to, <Link to="/SimplyGive">Simply Give.</Link>
+                                </p>
+                                <br></br>
+                                <p>
+                                    Your donation: <strong>${(DonationPrice * 0.85).toFixed(2)}</strong>
+                                </p>
+                                <p>
+                                    Meijer's Contribution Match: <strong>${(DonationPrice * 0.15).toFixed(2)}</strong>
+                                </p>
+                            </div>
+                        )}
+                    </div>  
+                </div>
+            </div>
+        </div>
+    );
 }
 
 export default OrderConfirmation;

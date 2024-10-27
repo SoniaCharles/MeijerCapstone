@@ -18,6 +18,12 @@ import mperks from "./assets/mperks.png"
 import StreakMeter from './StreakMeter';
 import DonationMeter from './DonationMeter';
 
+import pc_icecream from './assets/pc-icecream.png';
+import tg_cheese from './assets/tg-cheddar-cheese.jpg'
+import tg_yogurt from './assets/tg-yogurt.png'
+import fresh_fruit from './assets/fresh-fruit.jpg'
+import frederiks_pasta from './assets/frederiks-pasta.jpg'
+
 function MPerks() {
     const [activeTab, setActiveTab] = useState('badges');
     const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
@@ -73,7 +79,7 @@ function MPerks() {
                         <button onClick={OpenOrderOverlay}>View mPerks History</button>
                     </div>
                     <div className="coupons-button">
-                        <button onClick={OpenCouponOverlay}>View Coupons</button>
+                        <button onClick={OpenCouponOverlay}>View Rewards</button>
                     </div>
                     <div className="new-page-order-history-button">
                         <button onClick={OpenOrderHistory}>Order History</button>
@@ -88,7 +94,7 @@ function MPerks() {
             {/* Order History Overlay */}
             {orderOverlayVisible && (
                 <div className="overlay-mperks">
-                    <div className="overlay-mperks-content">
+                    <div className="overlay-history-content">
                         <button className="overlay-close" onClick={CloseOrderOverlay}>x</button>
                         <div className="mperks-info">
                             <img className="mperks-graphic" src={mperks} />
@@ -97,17 +103,213 @@ function MPerks() {
                             <p className="mperks-points">Your mPerks Points</p>
                         </div>
                         <div className="info-cols">
-                            <div className="date-col">
-                                <p><b>Date</b></p>
-                                <p>10/21/24</p>
+                            {/* Header Rows */}
+                            <div className="info-row">
+                                <div className="date-col">
+                                    <p><b>Date</b></p>
+                                </div>
+                                <div className="total-col">
+                                    <p><b>Total</b></p>
+                                </div>
+                                <div className="points-col">
+                                    <p><b>Points</b></p>
+                                </div>
+                                <div className="donation-col">
+                                    <p><b>Donations</b></p>
+                                </div>
+                                <div className="quantity-col">
+                                    <p><b>Item Quantity</b></p>
+                                </div>
+                                <div className="items-col">
+                                    <p><b>Items</b></p>
+                                </div>
                             </div>
-                            <div className="points-col">
-                                <p><b>Points</b></p>
-                                <p>+320</p>
-                            </div>
-                            <div className="description-col">
-                                <p><b>Description</b></p>
-                                <p>Frederik's, True Goodness, Meijer Brand</p>
+                            <div className="scrollable-oh">
+                                <div className="info-row grey">
+                                    <div className="date-col">
+                                        <p>10/21/24</p>
+                                    </div>
+                                    <div className="total-col">
+                                        <p>$10.99</p>
+                                    </div>
+                                    <div className="points-col">
+                                        <p className="point-addition">+100</p>
+                                    </div>
+                                    <div className="donation-col">
+                                        <p>$0.00</p>
+                                    </div>
+                                    <div className="quantity-col">
+                                        <p>3</p>
+                                    </div>
+                                    <div className="items-col">
+                                        <div className="history-items grey">
+                                            <div className="oh-item">
+                                                <img src={tg_cheese} className="oh-item-image" />
+                                                <p>$3.19</p>
+                                                <p>x2</p>
+                                            </div>
+                                            <div className="oh-item">
+                                                <img src={fresh_fruit} className="oh-item-image" />
+                                                <p>$3.99</p>
+                                                <p>x1</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="info-row grey">
+                                    <div className="date-col">
+                                        <p>10/21/24</p>
+                                    </div>
+                                    <div className="total-col">
+                                        <p>$32.57</p>
+                                    </div>
+                                    <div className="points-col">
+                                        <p className="point-addition">+320</p>
+                                    </div>
+                                    <div className="donation-col">
+                                        <p>$5.24</p>
+                                    </div>
+                                    <div className="quantity-col">
+                                        <p>5</p>
+                                    </div>
+                                    <div className="items-col">
+                                        <div className="history-items grey">
+                                            <div className="oh-item">
+                                                <img src={frederiks_pasta} className="oh-item-image" />
+                                                <p>$1.99</p>
+                                                <p>x1</p>
+                                            </div>
+                                            <div className="oh-item">
+                                                <img src={pc_icecream} className="oh-item-image" />
+                                                <p>$3.29</p>
+                                                <p>x1</p>
+                                            </div>
+                                            <div className="oh-item">
+                                            <img src={fresh_fruit} className="oh-item-image" />
+                                                <p>$3.99</p>
+                                                <p>x1</p>
+                                            </div>
+                                            <div className="oh-item">
+                                            <img src={tg_cheese} className="oh-item-image" />
+                                                <p>$3.19</p>
+                                                <p>x1</p>
+                                            </div>
+                                            <div className="oh-item">
+                                                <img src={tg_yogurt} className="oh-item-image" />
+                                                <p>$6.19</p>
+                                                <p>x1</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="info-row grey">
+                                    <div className="date-col">
+                                        <p>10/21/24</p>
+                                    </div>
+                                    <div className="total-col">
+                                        <p>$10.99</p>
+                                    </div>
+                                    <div className="points-col">
+                                        <p className="point-addition">+100</p>
+                                    </div>
+                                    <div className="donation-col">
+                                        <p>$0.00</p>
+                                    </div>
+                                    <div className="quantity-col">
+                                        <p>3</p>
+                                    </div>
+                                    <div className="items-col">
+                                        <div className="history-items grey">
+                                            <div className="oh-item">
+                                                <img src={tg_cheese} className="oh-item-image" />
+                                                <p>$3.19</p>
+                                                <p>x2</p>
+                                            </div>
+                                            <div className="oh-item">
+                                                <img src={fresh_fruit} className="oh-item-image" />
+                                                <p>$3.99</p>
+                                                <p>x1</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="info-row grey">
+                                    <div className="date-col">
+                                        <p>10/21/24</p>
+                                    </div>
+                                    <div className="total-col">
+                                        <p>$32.57</p>
+                                    </div>
+                                    <div className="points-col">
+                                        <p className="point-addition">+320</p>
+                                    </div>
+                                    <div className="donation-col">
+                                        <p>$5.24</p>
+                                    </div>
+                                    <div className="quantity-col">
+                                        <p>5</p>
+                                    </div>
+                                    <div className="items-col">
+                                        <div className="history-items grey">
+                                            <div className="oh-item">
+                                                <img src={frederiks_pasta} className="oh-item-image" />
+                                                <p>$1.99</p>
+                                                <p>x1</p>
+                                            </div>
+                                            <div className="oh-item">
+                                                <img src={pc_icecream} className="oh-item-image" />
+                                                <p>$3.29</p>
+                                                <p>x1</p>
+                                            </div>
+                                            <div className="oh-item">
+                                            <img src={fresh_fruit} className="oh-item-image" />
+                                                <p>$3.99</p>
+                                                <p>x1</p>
+                                            </div>
+                                            <div className="oh-item">
+                                            <img src={tg_cheese} className="oh-item-image" />
+                                                <p>$3.19</p>
+                                                <p>x1</p>
+                                            </div>
+                                            <div className="oh-item">
+                                                <img src={tg_yogurt} className="oh-item-image" />
+                                                <p>$6.19</p>
+                                                <p>x1</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="info-row grey">
+                                    <div className="date-col">
+                                        <p>10/21/24</p>
+                                    </div>
+                                    <div className="total-col">
+                                        <p>$10.99</p>
+                                    </div>
+                                    <div className="points-col">
+                                        <p className="point-addition">+100</p>
+                                    </div>
+                                    <div className="donation-col">
+                                        <p>$0.00</p>
+                                    </div>
+                                    <div className="quantity-col">
+                                        <p>3</p>
+                                    </div>
+                                    <div className="items-col">
+                                        <div className="history-items grey">
+                                            <div className="oh-item">
+                                                <img src={tg_cheese} className="oh-item-image" />
+                                                <p>$3.19</p>
+                                                <p>x2</p>
+                                            </div>
+                                            <div className="oh-item">
+                                                <img src={fresh_fruit} className="oh-item-image" />
+                                                <p>$3.99</p>
+                                                <p>x1</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -117,7 +319,7 @@ function MPerks() {
             {/* Coupon Overlay */}
             {couponOverlayVisible && (
                 <div className="overlay-mperks">
-                    <div className="overlay-mperks-content">
+                    <div className="overlay-coupons-content">
                         <button className="overlay-close" onClick={CloseCouponOverlay}>x</button>
                         <p className="coupon-title">Coupons</p>
                     </div>
@@ -264,7 +466,7 @@ function MPerks() {
                     </div>
                 )}
 
-                {/* steaks tab */}
+                {/* streaks tab */}
                 {activeTab === 'streaks' && (
                     <div className="streaks tab-content">
                          <h1>Streak Tracker</h1>

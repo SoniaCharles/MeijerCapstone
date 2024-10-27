@@ -1136,6 +1136,20 @@
         "runtime": {
           "bin/placeholder/PurpleCow.DB.dll": {}
         }
+      },
+      "Transactions_Test.DB/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "8.0.8",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.8"
+        },
+        "compile": {
+          "bin/placeholder/Transactions_Test.DB.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Transactions_Test.DB.dll": {}
+        }
       }
     }
   },
@@ -3268,6 +3282,11 @@
       "type": "project",
       "path": "../PurpleCow.DB/PurpleCow.DB.csproj",
       "msbuildProject": "../PurpleCow.DB/PurpleCow.DB.csproj"
+    },
+    "Transactions_Test.DB/1.0.0": {
+      "type": "project",
+      "path": "../Transactions_Test.DB/Transactions_Test.DB.csproj",
+      "msbuildProject": "../Transactions_Test.DB/Transactions_Test.DB.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -3276,7 +3295,8 @@
       "Microsoft.EntityFrameworkCore >= 8.0.8",
       "Microsoft.EntityFrameworkCore.SqlServer >= 8.0.8",
       "Products.DB >= 1.0.0",
-      "Swashbuckle.AspNetCore >= 6.8.1"
+      "Swashbuckle.AspNetCore >= 6.8.1",
+      "Transactions_Test.DB >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -3306,6 +3326,9 @@
           "projectReferences": {
             "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
               "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+            },
+            "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
             }
           }
         }

@@ -1075,7 +1075,8 @@
           "Microsoft.EntityFrameworkCore": "8.0.10",
           "Microsoft.EntityFrameworkCore.SqlServer": "8.0.8",
           "Products.DB": "1.0.0",
-          "Swashbuckle.AspNetCore": "6.8.1"
+          "Swashbuckle.AspNetCore": "6.8.1",
+          "Transactions_Test.DB": "1.0.0"
         },
         "runtime": {
           "Cart.DB.dll": {

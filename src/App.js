@@ -62,7 +62,7 @@ import ResetPassword from './ResetPassword'
 // pick up pages
 import PickUpOverlay from './PickUpOverlay';
 
-
+import {CartSetter} from './services/CartItem'
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
@@ -92,6 +92,13 @@ function App() {
     setUserID(storedUser);
 
   })
+
+  // set cart Items everytime a product is added, removed, decreased, increased, or clear cart. 
+  useEffect(() =>
+  {
+    CartSetter(setCartItems);
+
+  }, [])
 
 
   const GetCartItems = async() =>
@@ -125,9 +132,7 @@ function App() {
     }
   };
 
-  useEffect(() => {GetCartItems();
-  const interval = setInterval(GetCartItems, 900);
-  return() => clearInterval(interval);},[]);
+  useEffect(() => {GetCartItems();},[]);
   
 
   // Function to toggle cart overlay visibility

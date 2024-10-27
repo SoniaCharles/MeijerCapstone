@@ -44,7 +44,7 @@ namespace Meijer_MSU_WebApi.Controllers
         public IActionResult CreateTransaction(Transaction_Test transaction)
         {
             var newTransaction = _transactions_testServices.CreateTransaction(transaction);
-            return CreatedAtRoute("GetTransaction", new { newTransaction.Id }, newTransaction);
+            return CreatedAtRoute("GetTransaction", new { id = newTransaction.TransactionID }, newTransaction);
         }
 
 

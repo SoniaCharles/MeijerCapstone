@@ -12,8 +12,8 @@ import freds_champ from "./assets/badge-freds-champ.png"
 import tg_champ from "./assets/badge-tg-champ.png"
 import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
-
-
+import first_timer from "./assets/badge-first-timer.png"
+import welcome_back from "./assets/badge-welcome-back.png"
 
 function CartOverlay({ cartItems, userID, onClose }) {
     const [mPerkPoints, setmPerksPoints] = useState(0);
@@ -30,6 +30,8 @@ function CartOverlay({ cartItems, userID, onClose }) {
         "Purple Cow Champion" : pc_champ,
         "True Goodness Champion" : tg_champ,
         "Donation Champion" : donation_champ,
+        "First timer" : first_timer,
+        "Welcome Back" : welcome_back
 
     }
 
@@ -77,7 +79,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
     const GetBadges = async () =>
     {
         try {
-            const response = await fetch('http://localhost:5293/cart/BadgesTriggered/' + userID, {
+            const response = await fetch('http://localhost:5293/cart/BadgesTriggered1/' + userID, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -87,7 +89,12 @@ function CartOverlay({ cartItems, userID, onClose }) {
             console.log('Badges Triggered ', data);
             if (response.ok) 
             {
-                setBadges(data);
+                if (0 < data.Count <= 7)
+                {
+                    setBadges(data);
+                }
+                else GetBadgesTireTwo();
+                
             } else {
                setError(data.messsage); 
             }
@@ -100,6 +107,67 @@ function CartOverlay({ cartItems, userID, onClose }) {
     useEffect(() => {
         GetBadges();
     }, [cartItems]);
+
+    const GetBadgesTireTwo = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/BadgesTriggered2/' + userID, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log('Badges Triggered tire 2: ', data);
+            if (response.ok) 
+            {
+                if (data.Count <= 6)
+                {
+                    setBadges(data);
+                }
+                else GetBadgesTireThree();
+                
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending badges data', err);
+            setError('An error occurred.');
+        }
+    }
+  
+
+    const GetBadgesTireThree = async () =>
+    {
+        try {
+            const response = await fetch('http://localhost:5293/cart/BadgesTriggered3/' + userID, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            console.log('Badges Triggered 3: ', data);
+            if (response.ok) 
+            {
+                if (data.Count <= 6)
+                {
+                    setBadges(data);
+                }
+                
+            } else {
+               setError(data.messsage); 
+            }
+        } catch (err) {
+            console.error('Error sending badges data', err);
+            setError('An error occurred.');
+        }
+    }
+    // useEffect(() => {
+    //     GetBadgesTireThree();
+    // }, []);
+
+
 
     const GetTotalPrice = async () =>
     {

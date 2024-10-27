@@ -1,6 +1,7 @@
 using Cart.DB;
 using System.Linq;
 using Products.DB;
+using Transactions_Test.DB;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cart.Core
@@ -11,14 +12,17 @@ namespace Cart.Core
 
         private ProductDbContext _product_context;
 
+        private Transactions_TestDbContext _transactions_context;
+
         // list of items in the cart. 
         public static List<ShoppingCart> cart = [];
 
 
-        public CartServices(CartDbContext context, ProductDbContext product_context)
+        public CartServices(CartDbContext context, ProductDbContext product_context, Transactions_TestDbContext transactions_context)
         {
             _context = context;
             _product_context = product_context;
+            _transactions_context = transactions_context;
         }
 
         public List<ShoppingCart> GetCartItems(int userID)
@@ -71,7 +75,7 @@ namespace Cart.Core
 
             
         }
-        public void RevomeProducts(int id, int userID)
+        public List<ShoppingCart> RevomeProducts(int id, int userID)
         {
             // Finds if the item in the cart or not. if yes makes alist with out the product by matching the product index. 
             var item = cart.Where(x => x.CustomerID == userID && x.ProductIndex != id).ToList();
@@ -84,9 +88,11 @@ namespace Cart.Core
                 _context.Cart.Remove(db_item);
                 _context.SaveChanges();
             }
+
+            return GetCartItems(userID);
         }
 
-        public void ReduceQuantity(int id, int userID)
+        public List<ShoppingCart> ReduceQuantity(int id, int userID)
         {
             var item = cart.FirstOrDefault(y => y.CustomerID == userID && y.ProductIndex == id);
             var db_item = _context.Cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == id);
@@ -104,9 +110,11 @@ namespace Cart.Core
                 }    
             }
 
+            return GetCartItems(userID);
+
         }
 
-        public void IncreaseQuantity(int id, int userID)
+        public List<ShoppingCart> IncreaseQuantity(int id, int userID)
         {
             var item = cart.FirstOrDefault(y =>  y.CustomerID == userID && y.ProductIndex == id);
             if (item != null)
@@ -115,6 +123,8 @@ namespace Cart.Core
                 _context.Cart.Update(item);
                 _context.SaveChanges();
             }
+
+            return GetCartItems(userID);
         }
 
 
@@ -124,6 +134,8 @@ namespace Cart.Core
             var items = cart.Where(x => x.CustomerID == userID).ToList();
             decimal price = items.Sum(x => x.RetailPrice * x.ProductQuantity);
             return Math.Round(price,2);
+
+            
 
         }
         public decimal DonationValue(int userID)
@@ -162,11 +174,24 @@ namespace Cart.Core
         public int mPerksPoints(int userID)
         {
             int price = (int)Math.Floor(CartValue(userID));
-            List<string> badges = TireOneBadges(userID);
+            List<string> badges1 = TireOneBadges(userID);
+            List<string> badges2 = TireTwoBadges(userID);
+            List<string> badges3 = TireThreeBadges(userID);
+
+
+
             int mPerks = price * 10;
-            if (badges.Count > 0)
+            if (badges1.Count > 0)
             {
-                mPerks += 150 * badges.Count;
+                mPerks += 150 * badges1.Count;
+            }
+            if (badges2.Count > 0)
+            {
+                mPerks += 300 * badges2.Count;
+            }
+            if (badges3.Count > 0)
+            {
+                mPerks += 500 * badges3.Count;
             }
             return mPerks;
         }
@@ -174,15 +199,24 @@ namespace Cart.Core
         public List<string> TireOneBadges(int userID)
         {
             List<string> badges_triggered = [];
+
             int Frederiks = cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
             bool Frederiks_product_qunatity = cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 5 );
+            
             int Fresh = cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
             bool Fresh_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 5);
+
             int Purple_Cow = cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
             bool Purple_cow_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 5);
+
             int True_Goodness = cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
             bool True_Goodness_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 5);
+            
             string badge = "";
+
+
+            var transaction_check = _transactions_context.Transactions_Test.Count(x => x.CustomerID == userID);
+            
 
             // $100 dollars spent DONE
             if (CartValue(userID) >= 100)
@@ -214,9 +248,137 @@ namespace Cart.Core
             {
                 badges_triggered.Add("Donation Champion");   
             }
+
+            // first purchase 
+            if (transaction_check == 0)
+            {
+                badges_triggered.Add("First timer");   
+            }
+
+            // second purchase 
+            if (transaction_check == 1)
+            {
+                badges_triggered.Add("Welcome Back");   
+            }
             return badges_triggered;
             
         }
+
+        public List<string> TireTwoBadges(int userID)
+        {
+            List<string> badges_triggered = [];
+            int Frederiks = cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
+            bool Frederiks_product_qunatity = cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 10 );
+
+            int Fresh = cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
+            bool Fresh_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 10);
+
+            int Purple_Cow = cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
+            bool Purple_cow_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 10);
+
+            int True_Goodness = cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
+            bool True_Goodness_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 10);
+            
+            string badge = "";            
+
+            // $1000 dollars spent DONE
+            if (CartValue(userID) >= 1000)
+            {
+                badges_triggered.Add("Millennium");   
+            }
+            //  10 Frederik’s products purchased DONE
+            if (Frederiks >= 10 || Frederiks_product_qunatity)
+            {
+                badges_triggered.Add("Frederiks Master");   
+            }
+            // 10 Fresh products purchased DONE
+            if (Fresh >= 10 || Fresh_product_quantity)
+            {
+                badges_triggered.Add("Fresh Master");   
+            }
+            // 10 purple cow products purchases DONE
+            if (Purple_Cow >= 10 || Purple_cow_product_quantity)
+            {
+                badges_triggered.Add("Purple Cow Master");   
+            }
+            // 10 True Goodness products purchased DONE
+            if (True_Goodness >= 10 || True_Goodness_product_quantity)
+            {
+                badges_triggered.Add("True Goodness Master");   
+            }
+            // $100 in donations DONE
+            if (DonationValue(userID) >= 100)
+            {
+                badges_triggered.Add("Donation Master");   
+            }
+
+            return badges_triggered;
+            
+        }
+
+         public List<string> TireThreeBadges(int userID)
+        {
+            List<string> badges_triggered = [];
+            int Frederiks = cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
+            bool Frederiks_product_qunatity = cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 20 );
+
+            int Fresh = cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
+            bool Fresh_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 20);
+
+            int Purple_Cow = cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
+            bool Purple_cow_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 20);
+
+            int True_Goodness = cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
+            bool True_Goodness_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 20);
+            
+            string badge = "";            
+
+            // $5000 spent DONE
+            if (CartValue(userID) >= 1000)
+            {
+                badges_triggered.Add("Eon");   
+            }
+            //  20 Frederik’s products purchased DONE
+            if (Frederiks >= 10 || Frederiks_product_qunatity)
+            {
+                badges_triggered.Add("Frederik’s Legend");   
+            }
+            // 20 Fresh products purchased DONE
+            if (Fresh >= 10 || Fresh_product_quantity)
+            {
+                badges_triggered.Add("Fresh Legend");   
+            }
+            // 20 purple cow products purchases DONE
+            if (Purple_Cow >= 10 || Purple_cow_product_quantity)
+            {
+                badges_triggered.Add("Purple Cow Legend");   
+            }
+            // 20 True Goodness products purchased DONE
+            if (True_Goodness >= 10 || True_Goodness_product_quantity)
+            {
+                badges_triggered.Add("True Goodness Legend");   
+            }
+            // $500 in donations DONE
+            if (DonationValue(userID) >= 500)
+            {
+                badges_triggered.Add("Donation Legend");   
+            }
+
+            return badges_triggered;
+            
+        }
+
+
+        // public List<string> Coupons(int userID)
+        // {
+        //     var pc = cart.Count(x =>  x.CustomerID == userID && x.BrandID == 4);
+        //     if (pc == 1)
+        //     {
+
+        //     }
+
+
+        // }
 
         public decimal SubTotal( int userID)
         {

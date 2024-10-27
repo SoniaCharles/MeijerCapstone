@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import './EmptyCartButton.css'
+
+import {fetchcartItems} from '../services/CartItem'
+
+
 function EmptyCartButton  ()  {
     const [error, setError] = useState('');
     const EmptyCart = async () =>
@@ -16,6 +20,10 @@ function EmptyCartButton  ()  {
             console.log('Cleart Cart! ', data);
             if (!response.ok) {
                setError(data.messsage); 
+            }
+            else
+            {
+                fetchcartItems([]);
             }
         } catch (err) {
             console.error('Error clearing the cart', err);

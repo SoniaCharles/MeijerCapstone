@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Products.DB;
+using Transactions_Test.DB;
 
 namespace Cart.DB
 {
@@ -9,7 +10,9 @@ namespace Cart.DB
         public DbSet<ShoppingCart> Cart {get; set;}
 
         public DbSet<Product> Products {get; set;}
-        
+
+        public DbSet<Transaction_Test> Transactions_Test { get; set; }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(

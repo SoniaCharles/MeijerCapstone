@@ -37,22 +37,22 @@ namespace Meijer_MSU_WebApi.Controllers
         [HttpDelete("RemoveProduct/{id}/{userID}")]
         public IActionResult RevomeProducts(int id, int userID)
         {
-            _cartServices.RevomeProducts(id, userID);
-            return Ok("Product Removed!");
+            
+            return Ok(_cartServices.RevomeProducts(id, userID));
         }
 
         [HttpDelete("ReduceQuantity/{id}/{userID}")]
         public IActionResult ReduceQuantity(int id, int userID)
         {
-            _cartServices.ReduceQuantity(id, userID);
-            return Ok(new{message = "Reduced Quantity!"});
+            
+            return Ok(_cartServices.ReduceQuantity(id, userID));
         }
 
         [HttpPost("IncreaseQuantity/{id}/{userID}")]
         public IActionResult IncreaseQuantity(int id, int userID)
         {
-            _cartServices.IncreaseQuantity(id, userID);
-            return Ok(new{message = "Increased Quantity!"});
+            
+            return Ok(_cartServices.IncreaseQuantity(id, userID));
 
         }
 
@@ -73,8 +73,8 @@ namespace Meijer_MSU_WebApi.Controllers
         [HttpPost("ClearCart/{userID}")]
         public IActionResult ClearCart(int userID)
         {
-            _cartServices.ClearCart(userID);
-            return Ok(new{message = "Cleared Cart!"});
+           _cartServices.ClearCart(userID);
+            return Ok("Cleared Cart!" );
         }
 
         [HttpGet("ProductsQuantity/{userID}")]
@@ -89,10 +89,22 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(_cartServices.mPerksPoints(userID));
         }
 
-        [HttpGet("BadgesTriggered/{userID}")]
+        [HttpGet("BadgesTriggered1/{userID}")]
         public IActionResult TireOneBadges(int userID)
         {
             return Ok(_cartServices.TireOneBadges(userID));
+        }
+
+        [HttpGet("BadgesTriggered2/{userID}")]
+        public IActionResult TireTwoBadges(int userID)
+        {
+            return Ok(_cartServices.TireTwoBadges(userID));
+        }
+
+        [HttpGet("BadgesTriggered3/{userID}")]
+        public IActionResult TireThreeBadges(int userID)
+        {
+            return Ok(_cartServices.TireThreeBadges(userID));
         }
 
         [HttpGet("SubTotal/{userID}")]

@@ -6,52 +6,46 @@ import { NewTransaction, GetNumberOfTransactions } from '../services/transaction
 import { useNavigate } from 'react-router-dom';
 
 
-export default () => {
+export default ({cartItems,userID,total, donation , mPerks}) => {
+
+        console.log("userid: ", userID);
         const dispatch = useDispatch();
         const cart = useSelector(state => state.cartReducer.cart);
         const transactions = useSelector(state => state.transactionsReducer.transactions);
         const number_of_transactions = useSelector(state => state.transactionsReducer.number_of_transactions); 
         const [loading, setLoading] = useState(true);
         const navigate = useNavigate();
+        const [count, setCount] = useState(0);
     
-        // useEffect(() => {
-        //     const fetchData = async () => {
-        //         await GetCartItems(dispatch);
-                
-        //     };
-    
-        //     fetchData();     
-            
-        // }, []);
         useEffect(() => {
             const fetchData = async () => {
-                await GetCartItems(dispatch);
-                await GetNumberOfTransactions(dispatch); 
+                await GetCartItems(dispatch,userID );
+                const transactions = await GetNumberOfTransactions(dispatch); 
+                setCount(transactions);
             };
         
             fetchData();
         }, []);
-        
-    
 
       
 
         const Checkout = async () =>
         {
+
             const product_list = [];
             const brand_list = [];
             let number_of_items = 0;
-            let total = 0;
             let discount = 0.99;
+            const price = [];
             
-            cart.map(e => {
+            cartItems.map(e => {
                 let i = 0;
                 while (i < e.productQuantity)
                 {
                     product_list[number_of_items] = e.productName;
                     brand_list[number_of_items] = e.brand;
                     number_of_items++;
-                    total += e.retailPrice;  
+                    price[number_of_items] = e.retailPrice;  
                     i++;
                 }
 
@@ -71,35 +65,30 @@ export default () => {
 
             console.log("right before payload:", brand_list.join(', ') );
 
-            let k = 0;
-            let transaction;
+            console.log("number of transactions:",count);
 
-            for (transaction in number_of_transactions) {
-                k++;
-            }
-
-            const transactions_in_db = k;
-
-            console.log("number of transactions:",transactions_in_db);
+            const prices = (price.map(x => x && x.toString())).join(',');
+            console.log("prices :",prices);
 
             
             const transactionPayload = {  
-                "Id": transactions_in_db + 1,
-                "products_Purchased": product_list.join(', '),
+                "transactionID": count + 1,
+                "customerID": userID,
                 "brands_Purchased": brand_list.join(', '),
                 "date_Time": datetime,
-                "customer_ID": 2,
-                "coupons_Used": "1/2 off", 
+                "coupons": "1/2 off", 
                 "discount": discount, 
-                "amount_Donated": 0.99, 
-                "total": total - discount
-                
+                "mPerks_points": mPerks,
+                "donation": donation, 
+                "Total": total,
+                "products_Purchased": product_list.join(', '),
+                "product_Prices": prices
             }
             console.log("right before transaction:", transactionPayload );
             
             NewTransaction(dispatch,  transactionPayload);
 
-            ClearCart(dispatch);
+            ClearCart(dispatch, userID);
 
             navigate('../OrderConfirmation')
 

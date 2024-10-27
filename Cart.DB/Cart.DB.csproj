@@ -16,6 +16,8 @@
 
   <ItemGroup>
     <ProjectReference Include= "..\Products.DB\Products.DB.csproj"  />
+    <ProjectReference Include= "..\Transactions_Test.DB\Transactions_Test.DB.csproj"  />
+
   </ItemGroup>
 
 </Project>

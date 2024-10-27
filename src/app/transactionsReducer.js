@@ -24,7 +24,7 @@ export default (state = initialState, action) => {
         case ActionTypes.GET_TRANSACTIONS:
             return { ...state, transactions: [...action.payload] };
         case ActionTypes.GETNUMBEROF_TRANSACTIONS:
-            return { ...state, number_of_transactions: [...action.payload] };        
+            return { ...state, number_of_transactions: action.payload };        
         default:
             return state;     
     }

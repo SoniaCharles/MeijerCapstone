@@ -133,3 +133,5 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/obj/Debug/net8.0/refint/Cart.DB.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/obj/Debug/net8.0/Cart.DB.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/obj/Debug/net8.0/ref/Cart.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Transactions_Test.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Transactions_Test.DB.pdb

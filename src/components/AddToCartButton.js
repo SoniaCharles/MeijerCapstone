@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import './AddtoCartButton.css'
 
+import {fetchcartItems} from '../services/CartItem'
+
 function AddToCartButton  ({id, userId})  {
     const [error, setError] = useState('');
     const AddProductToCart = async () =>
@@ -19,6 +21,10 @@ function AddToCartButton  ({id, userId})  {
             if (!response.ok) 
             {
                setError(data.messsage); 
+            }
+            else
+            {
+                fetchcartItems(data);
             }
         } catch (err) {
             console.error('Error Adding product to Cart:', err);

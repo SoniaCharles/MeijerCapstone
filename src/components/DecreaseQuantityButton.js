@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import {fetchcartItems} from '../services/CartItem'
 
 function DecreaseQuantityButton  ({product, userID})  {
     const [error, setError] = useState('');
@@ -16,6 +17,10 @@ function DecreaseQuantityButton  ({product, userID})  {
             console.log('Recudce Quantity for: ', data);
             if (!response.ok) {
                setError(data.messsage); 
+            }
+            else
+            {
+                fetchcartItems(data);
             }
         } catch (err) {
             console.error('Error reducing the product quantity', err);

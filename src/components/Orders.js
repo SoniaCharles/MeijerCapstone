@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Row, Col } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom'
 import SkeletonLoader from './Skeleton';
-import { GetTransactions, GetTransaction } from '../services/transactions';
+import { GetTransactions, GetCustomersTransactions } from '../services/transactions';
 
 import './Orders.css'
 
@@ -21,15 +21,18 @@ export default (props, { route }) => {
 
     useEffect(() => {
 
-        const storedUserID = localStorage.getItem('CustomerID');
+        const storedUserID = localStorage.getItem('customerID');
         if (storedUserID) {
             setUserID(storedUserID);
         }
     }, []);
 
+    
+
     useEffect(() => {
         const fetchData = async () => {
-            await GetTransactions(dispatch);
+            const id = localStorage.getItem('customerID');
+            await GetCustomersTransactions(dispatch, id);
             setLoading(false);
         };
 
@@ -39,7 +42,7 @@ export default (props, { route }) => {
         
     }, [dispatch]);
 
-    const OpenOrderPage = async (id) => {
+    const OpenOrderPage = async (transactionId) => {
         
         // const fetchData = async () => {
         //     await GetTransaction(dispatch, id);
@@ -47,17 +50,20 @@ export default (props, { route }) => {
         // };
 
         // fetchData();
+        // console.log("tran. id in openorderpage:", id);
         
-        const data = {id: id};
+        const data = {transactionId: transactionId};
         navigate('/OrderPage', {state: data});
 
         
     };
 
     const ListRow = ({ transaction, userID }) => {
+        // console.log("transaction:", transaction);
+        // console.log("transactionid:", transaction.transactionId);
         return <div>
             
-                <button onClick={() => OpenOrderPage(transaction.id)} >
+                <button onClick={() => OpenOrderPage(transaction.transactionId)} >
                     {transaction.date_Time}
                 </button>
             <br />
@@ -73,7 +79,7 @@ export default (props, { route }) => {
                 </Col>
             ) : (
                 transactions.map(e => 
-                    <Row className='order' key={e.id}>
+                    <Row className='order' key={e.transactionID}>
                         <ListRow transaction={e} userID= {userID}/>
                     </Row>
                     

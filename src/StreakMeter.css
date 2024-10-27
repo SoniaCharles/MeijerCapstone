@@ -1,0 +1,57 @@
+/* Container for the streak meter */
+.streak-container {
+  width: 150px;
+  margin: 20px auto;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Styling the streak meter */
+.streak-meter {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  background-color: #e0e0e0;
+  border-radius: 20px;
+  border-radius: 15px;
+  padding: 0;
+  height: 600px; /* Adjust to make it bigger */
+}
+
+/* Each segment of the streak */
+.streak-segment {
+  width: 100%; /* Make segments fill the width of the meter */
+  height: calc(100% / 52); /* Height of each segment to evenly fill the meter */
+  margin-bottom: 0; /* Remove space between segments */
+  background-color: #d1d1d1;
+  transition: background-color 0.3s ease-in-out;
+}
+
+/* Filled segment to represent streak progress */
+.streak-segment.filled {
+  background-color: #0c60a5; /* Color for active streak */
+}
+
+/* Label for the streak */
+.streak-label {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Increment button styling */
+.increment-button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  background-color: #0c60a5;
+  color: #ffffff;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.increment-button:hover {
+  background-color: #084c8a;
+}

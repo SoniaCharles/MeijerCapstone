@@ -177,7 +177,16 @@ function CartPage() {
                     Estimated Total: ${(TotalPrice * 1.06).toFixed(2)}
                 </p>
                 <Provider store={store}>
-                    <CheckoutButton /> 
+                    <CheckoutButton onClick={() => navigate('/OrderConfirmation', {
+                        state: {
+                            cartItems,
+                            mPerkPoints,
+                            TotalPrice,
+                            DonationPrice,
+                            Badges,
+                            userID
+                        }
+                    })} />
                 </Provider>
             </div>
         </div>

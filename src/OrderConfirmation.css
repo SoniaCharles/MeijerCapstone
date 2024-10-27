@@ -1,0 +1,143 @@
+/* Container for the entire confirmation page, visually separated from the background */
+.confirmation-page {
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+    background-color: #f2f2f2;
+    min-height: 100vh;
+}
+
+.confirmation-page-content {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Left section of the container */
+.order-items-container {
+    width: 60%;
+    padding-right: 20px;
+    border-right: 2px solid #e6e6e6;
+    overflow-y: auto;
+    max-height: 85vh;
+}
+
+.cart-page-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0C60A5;
+    margin-bottom: 15px;
+}
+
+.order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-page-item-image {
+    width: 100px;
+    height: auto;
+    border-radius: 5px;
+}
+
+.order-item-info {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+}
+
+.order-item-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.order-item-price,
+.order-item-quantity {
+    font-size: 16px;
+    color: #333;
+}
+
+.order-total {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #0C60A5;
+}
+
+/* Right section of the container */
+.order-rewards-page {
+    width: 35%;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.order-rewards-page-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0C60A5;
+    margin-bottom: 15px;
+}
+
+.order-rewards-page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order-Badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.order-badge-image {
+    width: 60px;
+    height: auto;
+}
+
+.order-mPerks-Points-view {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0C60A5;
+    margin-bottom: 20px;
+}
+
+.order-Donation-value {
+    font-size: 18px;
+    color: #0C60A5;
+}
+.order-Donation-value p {
+    margin: 0;
+    margin-bottom: 10px;
+}
+
+/* Adjustments for overflow handling */
+.order-items-container,
+.order-rewards-page {
+    overflow-y: auto;
+    max-height: 80vh;
+}
+
+/* For the entire container to be distinct from the page */
+.confirmation-page-content {
+    border: 2px solid #d1d1d1;
+    background-color: #ffffff;
+} 

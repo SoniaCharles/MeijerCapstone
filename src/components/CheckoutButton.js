@@ -59,13 +59,20 @@ export default () => {
                 
             });
             
-            var currentdate = new Date(); 
-            var datetime = currentdate.getMonth()+1 + "/"
-                + (currentdate.getDate())  + "/" 
+            var currentdate = new Date();
+            var monthNames = ["January", "February", "March", "April", "May", "June", 
+                  "July", "August", "September", "October", "November", "December"];
+            var hours = currentdate.getHours();
+            var ampm = hours >= 12 ? "PM" : "AM";  // Determine AM or PM
+            hours = hours % 12;  // Convert to 12-hour format
+            hours = hours ? hours : 12;      
+            var datetime = monthNames[currentdate.getMonth()+1] + " "
+                + currentdate.getDate()  + ", " 
                 + currentdate.getFullYear() + " @ "  
-                + currentdate.getHours() + ":"  
+                + hours + ":"  
                 + currentdate.getMinutes() + ":" 
-                + currentdate.getSeconds();
+                + currentdate.getSeconds() + " "
+                + ampm;
 
             
 
@@ -86,15 +93,17 @@ export default () => {
 
             
             const transactionPayload = {  
-                "Id": transactions_in_db + 1,
-                "products_Purchased": product_list.join(', '),
-                "brands_Purchased": brand_list.join(', '),
-                "date_Time": datetime,
-                "customer_ID": user,
-                "coupons_Used": "1/2 off", 
-                "discount": discount, 
-                "amount_Donated": 0.99, 
-                "total": final_total
+                "TransactionID": transactions_in_db + 1,
+                "CustomerID": user,
+                "Brands_Purchased": brand_list.join(', '),
+                "Date_Time": datetime,   
+                "Coupons": "1/2 off", 
+                "Discount": discount,
+                "mPerks_points": 123, 
+                "Donation": 0.99, 
+                "Total": final_total,
+                "Products_Purchased": product_list.join(', '),
+                "Product_Prices": "0.99, 1.29",
                 
             }
             console.log("right before transaction:", transactionPayload );

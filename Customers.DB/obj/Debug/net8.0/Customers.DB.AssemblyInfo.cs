@@ -19,6 +19,7 @@ using System.Reflection;
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f101a9314db815812693c18668c8e8310b20f6a")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f12bc18174b7097d01618d05106e20293810d4b6")]
@@ -38,6 +39,9 @@ using System.Reflection;
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61f2c7199c7aefb05af003c8da6ef68107148b6c")]
 >>>>>>> 7b14c7f1 (integrated checkout functionality with userid)
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b14c7f19cee960699353cf2ff2e6388e3ed0947")]
+>>>>>>> 7ff325f1 (transactions_test b/e altered to work w/ new db schema, improved how dates are stored, tied orderhistory to userid)
 [assembly: System.Reflection.AssemblyProductAttribute("Customers.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Customers.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

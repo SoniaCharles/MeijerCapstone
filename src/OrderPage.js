@@ -12,24 +12,21 @@ function OrderPage() {
     const [loading, setLoading] = useState(true);
     const transaction = useSelector(state => state.transactionsReducer.currentTransaction);
     const data = location.state;
-    const initialIdRef = useRef(data.id);
+    const initialIdRef = useRef(data.transactionId);
 
-    // console.log("id:", data.id)
+    console.log("orderpage.js:data.transactionId line 17:", data.transactionId);
 
     useEffect(() => {
         const fetchData = async () => {
-            if (!transaction || transaction.id !== data.id) {
-                await GetTransaction(dispatch, initialIdRef.current);
-            }    
+            await GetTransaction(dispatch, data.transactionId);
             setLoading(false);
         };
-
 
         fetchData();
 
         console.log("transaction:",transaction);
     
-    }, [dispatch, data.id, transaction]);
+    }, [dispatch, data.transactionID, transaction]);
 
     // Check if transaction is loaded and not undefined
     if (loading) {
@@ -86,7 +83,7 @@ function OrderPage() {
                         ))}
                     
                         <h3>Discount: ${transaction.discount.toFixed(2)}</h3>
-                        <h3>Amount Donated: ${transaction.amount_Donated.toFixed(2)}</h3>
+                        <h3>Amount Donated: ${transaction.donation.toFixed(2)}</h3>
                         <h2>Total: ${transaction.total.toFixed(2)}</h2>
                     </div>
                     

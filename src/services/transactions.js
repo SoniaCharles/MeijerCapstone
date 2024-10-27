@@ -42,6 +42,18 @@ export const GetTransactions = async (dispatch) => {
     }
 };
 
+export const GetCustomersTransactions = async (dispatch, customerId) => {
+    try {
+
+        const { data } = await axiosInstance.get(`/transactions/${customerId}`, {
+        });
+        dispatch(ActionCreators.GetCustomersTransactions(data));
+
+    } catch (error) {
+        console.error('Error!', error);
+    }
+};
+
 export const GetNumberOfTransactions = async (dispatch) => {
     try {
 

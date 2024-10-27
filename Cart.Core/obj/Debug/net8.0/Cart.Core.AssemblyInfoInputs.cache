@@ -6,6 +6,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 603d0c2afe5daf0b964be5e035352d43ea5832fd408d835126350830ed10c96f
 =======
 dc1c0c176d8ac50e19434edf10466213623220567e492ba0f679f844cbcbff82
@@ -31,3 +32,6 @@ cccce286d1b22fcb1bc193af716a53da5d80befd696088b4279e5051fd9ae534
 =======
 92523fd1ac6d6c1236bc877c8c089fbf1ed2b7dbbca137d8763cac556bfd8765
 >>>>>>> 7b14c7f1 (integrated checkout functionality with userid)
+=======
+4ee5867b2be0858bf71cd65e1b3093fbdaaf9bd6a873b045dc72afc472f35f0a
+>>>>>>> 7ff325f1 (transactions_test b/e altered to work w/ new db schema, improved how dates are stored, tied orderhistory to userid)

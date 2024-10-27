@@ -35,9 +35,8 @@ function CartPage() {
     const navigate = useNavigate();
 
     const handleNavigate = () => {
-        navigate('/OrderConfirmation'); // Navigates to the /about page
+        navigate('/OrderConfirmation')
     };
-
     const GetSubTotal = async () =>
     {
         try {

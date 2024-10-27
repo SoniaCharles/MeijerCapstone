@@ -15,6 +15,8 @@ import filter_explorer from "./assets/badge-filter-explorer.png"
 import first_timer from "./assets/badge-first-timer.png"
 import welcome_back from "./assets/badge-welcome-back.png"
 import mperks from "./assets/mperks.png"
+import StreakMeter from './StreakMeter';
+import DonationMeter from './DonationMeter';
 
 function MPerks() {
     const [activeTab, setActiveTab] = useState('badges');
@@ -265,14 +267,16 @@ function MPerks() {
                 {/* steaks tab */}
                 {activeTab === 'streaks' && (
                     <div className="streaks tab-content">
-                        <p className="temporary">streak content</p>
+                         <h1>Streak Tracker</h1>
+                         <StreakMeter />
                     </div>
                 )}
 
                 {/* donations tab */}
                 {activeTab === 'donations' && (
                     <div className="donations tab-content">
-                        <p className="temporary">donation content</p>
+                        <h1>Donation Tracker</h1>
+                        <StreakMeter />
                     </div>
                 )}
             </div>

@@ -20,6 +20,7 @@ using System.Reflection;
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f101a9314db815812693c18668c8e8310b20f6a")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f12bc18174b7097d01618d05106e20293810d4b6")]
@@ -42,6 +43,9 @@ using System.Reflection;
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b14c7f19cee960699353cf2ff2e6388e3ed0947")]
 >>>>>>> 7ff325f1 (transactions_test b/e altered to work w/ new db schema, improved how dates are stored, tied orderhistory to userid)
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ff325f10e4cc639f4a75e44cbc0b821bd7dcd11")]
+>>>>>>> bd555e6d (changed transaction_teest.cs so it would match updated db schema)
 [assembly: System.Reflection.AssemblyProductAttribute("Customers.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Customers.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

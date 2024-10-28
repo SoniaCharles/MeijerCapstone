@@ -3280,25 +3280,11 @@
     ]
   },
   "packageFolders": {
-<<<<<<< HEAD
-    "/Users/apbudget/.nuget/packages/": {}
-=======
     "/Users/robbydewar/.nuget/packages/": {}
->>>>>>> f12bc181 (merging main into robby)
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-<<<<<<< HEAD
-      "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
-      "projectName": "Cart.DB",
-      "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
-      "packagesPath": "/Users/apbudget/.nuget/packages/",
-      "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/obj/",
-      "projectStyle": "PackageReference",
-      "configFilePaths": [
-        "/Users/apbudget/.nuget/NuGet/NuGet.Config"
-=======
       "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
       "projectName": "Cart.DB",
       "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
@@ -3307,7 +3293,6 @@
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
->>>>>>> f12bc181 (merging main into robby)
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -3319,13 +3304,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-<<<<<<< HEAD
-            "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
-=======
             "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj": {
               "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj"
->>>>>>> f12bc181 (merging main into robby)
             }
           }
         }

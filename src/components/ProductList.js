@@ -15,13 +15,12 @@ export default (props, { route }) => {
     const products = useSelector(state => state.productsReducer.products);
     const [loading, setLoading] = useState(true);
 
-    // const [userID, setUserID] = useState(null);
+    const [userID, setUserID] = useState(null);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
+
     const user = localStorage.getItem('customerID');
     console.log("user in product list : ", user);
-=======
+
     useEffect(() => {
 
         const storedUserID = localStorage.getItem('CustomerID');
@@ -29,11 +28,7 @@ export default (props, { route }) => {
             setUserID(storedUserID);
         }
     }, []);
->>>>>>> aa8bc253 (improved orderhistory)
-=======
-    const user = localStorage.getItem('customerID');
-    console.log("user in product list : ", user);
->>>>>>> 12731b34 (improved orderpage)
+    
 
     useEffect(() => {
         const fetchData = async () => {

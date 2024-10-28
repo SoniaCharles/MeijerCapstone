@@ -5,15 +5,9 @@ function AddToCartButton  ({id, userId})  {
     const [error, setError] = useState('');
     const AddProductToCart = async () =>
     {
-<<<<<<< HEAD
-<<<<<<< HEAD
+
         console.log("Adding items with id: ", id);
-=======
-        
->>>>>>> 3b901014 (added support for all brands page)
-=======
-        console.log("Adding items with id: ", id);
->>>>>>> 7b14c7f1 (integrated checkout functionality with userid)
+
         try {
             const response = await fetch('http://localhost:5293/cart/AddProduct/' + id + '/' + userId, {
                 method: 'POST',

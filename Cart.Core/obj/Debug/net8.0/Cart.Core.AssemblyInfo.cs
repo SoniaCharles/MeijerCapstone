@@ -13,55 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Cart.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f101a9314db815812693c18668c8e8310b20f6a")]
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0db9095e6870830507db833044ef69f8435b840c")]
->>>>>>> 6bfefc29 (removed conversion that caused backend build to fail)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f12bc18174b7097d01618d05106e20293810d4b6")]
->>>>>>> c1770ef4 (added sorting functionality for products)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5584166960a36312c6060dbaf217395ee51d5884")]
->>>>>>> 3b901014 (added support for all brands page)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9646ce06716ffa378c591029d88da8137b34884b")]
->>>>>>> d4b3b29d (began implementation of order history)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+79f637ba34b1bed05e0958bd2bce64a6515c65d8")]
->>>>>>> aa8bc253 (improved orderhistory)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f1445db53c84312db7294af53df465535cd49fb")]
->>>>>>> 12731b34 (improved orderpage)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+12731b343dd4115b5dbee8f1bbba5678a11e635a")]
->>>>>>> c5f44ad0 (fixed some styling in orderhistory and orderpage)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61f2c7199c7aefb05af003c8da6ef68107148b6c")]
->>>>>>> 7b14c7f1 (integrated checkout functionality with userid)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b14c7f19cee960699353cf2ff2e6388e3ed0947")]
->>>>>>> 7ff325f1 (transactions_test b/e altered to work w/ new db schema, improved how dates are stored, tied orderhistory to userid)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ff325f10e4cc639f4a75e44cbc0b821bd7dcd11")]
->>>>>>> bd555e6d (changed transaction_teest.cs so it would match updated db schema)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bd555e6dc8eaea8d243d01ae442b6bf4506ea140")]
->>>>>>> 3013d254 (merge main into robby)
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3013d2549502aac05545900053db459f44b12e1b")]
->>>>>>> abbe36f6 (merging main into robby)
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78cb9482353c49b183bdb1093355f6547c47021d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Cart.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Cart.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

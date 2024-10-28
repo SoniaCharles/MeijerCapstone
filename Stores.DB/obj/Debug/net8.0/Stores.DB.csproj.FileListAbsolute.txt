@@ -39,17 +39,18 @@
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/refint/Stores.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
-<<<<<<< HEAD
-<<<<<<< HEAD
 =======
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
 >>>>>>> 1d5ea9ddb282d939a4231da4f64de1313d2561a5
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
-=======
-=======
 >>>>>>> 12731b34 (improved orderpage)
+>>>>>>> 3b901014 (added support for all brands page)
+>>>>>>> main
+>>>>>>> aa8bc253 (improved orderhistory)
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.deps.json
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.pdb
@@ -70,19 +71,3 @@
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/refint/Stores.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
-<<<<<<< HEAD
->>>>>>> 3b901014 (added support for all brands page)
-=======
-=======
-/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
-/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
->>>>>>> main
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
-<<<<<<< HEAD
->>>>>>> aa8bc253 (improved orderhistory)
-=======
->>>>>>> 1d5ea9ddb282d939a4231da4f64de1313d2561a5
-/Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
-/Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
->>>>>>> 12731b34 (improved orderpage)

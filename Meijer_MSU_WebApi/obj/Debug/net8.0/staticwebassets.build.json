@@ -1,29 +1,13 @@
 {
   "Version": 1,
-<<<<<<< HEAD
-<<<<<<< HEAD
-  "Hash": "PAOwRa6qXmtr57/lzl/XJ1OMIlESPek9WKkUmMjmH+0=",
-=======
-  "Hash": "BQt43WXocsSiT3HeWmrdqCTDZNxg6hV2EiCIIXJ4Els=",
->>>>>>> c1770ef4 (added sorting functionality for products)
-=======
   "Hash": "MDDvrN07bdvQgaowqXJtmvt8cXc7V7fFdpUTxKEv2kc=",
->>>>>>> 55841669 (fixed some merge errors)
   "Source": "Meijer_MSU.WebApi",
   "BasePath": "_content/Meijer_MSU.WebApi",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
-=======
       "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
->>>>>>> c1770ef4 (added sorting functionality for products)
-=======
-      "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
->>>>>>> 55841669 (fixed some merge errors)
       "Version": 2,
       "Source": "Cart.Core",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -34,15 +18,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
-=======
       "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
->>>>>>> c1770ef4 (added sorting functionality for products)
-=======
-      "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
->>>>>>> 55841669 (fixed some merge errors)
       "Version": 2,
       "Source": "Cart.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -53,15 +29,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
-=======
       "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
->>>>>>> c1770ef4 (added sorting functionality for products)
-=======
-      "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
->>>>>>> 55841669 (fixed some merge errors)
       "Version": 2,
       "Source": "Customers.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",

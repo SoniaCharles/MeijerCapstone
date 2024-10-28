@@ -2,6 +2,7 @@ using Cart.DB;
 using System.Linq;
 using Products.DB;
 using Transactions_Test.DB;
+using UserBadges.DB;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cart.Core
@@ -14,15 +15,18 @@ namespace Cart.Core
 
         private Transactions_TestDbContext _transactions_context;
 
+        private UserBadgesDbContext _badge_context;
+
         // list of items in the cart. 
         public static List<ShoppingCart> cart = [];
 
 
-        public CartServices(CartDbContext context, ProductDbContext product_context, Transactions_TestDbContext transactions_context)
+        public CartServices(CartDbContext context, ProductDbContext product_context, Transactions_TestDbContext transactions_context, UserBadgesDbContext badge_context)
         {
             _context = context;
             _product_context = product_context;
             _transactions_context = transactions_context;
+            _badge_context = badge_context;
         }
 
         public List<ShoppingCart> GetCartItems(int userID)
@@ -55,7 +59,7 @@ namespace Cart.Core
                         ProductName = product.Item,
                         RetailPrice = product.Retail_Price,
                         ProductQuantity = 1,
-                        Image_URL = product.Img_URL
+                        Image_URL = product.Img_URL,
                     };
                     //Adding product to the cart and Cart database. 
                     cart.Add(cartItem);
@@ -196,6 +200,23 @@ namespace Cart.Core
             return mPerks;
         }
 
+        public void NewBadge (int userID, string badgeName,  int teir)
+        {
+            var item = _badge_context.UserBadges.FirstOrDefault(x => x.userID == userID && x.Badges == badgeName );
+            if (item == null)
+            {
+                var badge = new badge
+                {
+                    index = _badge_context.UserBadges.Count() + 1,
+                    userID = (byte)userID,
+                    Badges = badgeName,
+                    Teir = teir
+                };
+                _badge_context.Add(badge);
+                _badge_context.SaveChanges();
+            }
+        }
+
         public List<string> TireOneBadges(int userID)
         {
             List<string> badges_triggered = [];
@@ -212,7 +233,6 @@ namespace Cart.Core
             int True_Goodness = cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
             bool True_Goodness_product_quantity = cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 5);
             
-            string badge = "";
 
 
             var transaction_check = _transactions_context.Transactions_Test.Count(x => x.CustomerID == userID);
@@ -221,44 +241,47 @@ namespace Cart.Core
             // $100 dollars spent DONE
             if (CartValue(userID) >= 100)
             {
-                badges_triggered.Add("Century");   
+                badges_triggered.Add("Century"); 
             }
             //  5 Frederik’s products purchased DONE
+           
             if (Frederiks >= 5 || Frederiks_product_qunatity)
             {
-                badges_triggered.Add("Frederiks Champion");   
+                badges_triggered.Add("Frederiks Champion");
             }
+            
             // 5 Fresh products purchased DONE
             if (Fresh >= 5 || Fresh_product_quantity)
             {
-                badges_triggered.Add("Fresh Champion");   
+                badges_triggered.Add("Fresh Champion");
             }
             // 5 purple cow products purchases DONE
             if (Purple_Cow >= 5 || Purple_cow_product_quantity)
             {
-                badges_triggered.Add("Purple Cow Champion");   
+                badges_triggered.Add("Purple Cow Champion");
             }
             // 5 True Goodness products purchased DONE
             if (True_Goodness >= 5 || True_Goodness_product_quantity)
             {
-                badges_triggered.Add("True Goodness Champion");   
+                badges_triggered.Add("True Goodness Champion");
             }
+            
             // $50 in donations DONE
             if (DonationValue(userID) >= 50)
             {
-                badges_triggered.Add("Donation Champion");   
+                badges_triggered.Add("Donation Champion");
             }
-
-            // first purchase 
+            
+            // Firts purchase
             if (transaction_check == 0)
             {
-                badges_triggered.Add("First timer");   
+                badges_triggered.Add("First timer");  
             }
-
+            
             // second purchase 
             if (transaction_check == 1)
             {
-                badges_triggered.Add("Welcome Back");   
+                badges_triggered.Add("Welcome Back");
             }
             return badges_triggered;
             
@@ -341,7 +364,7 @@ namespace Cart.Core
             //  20 Frederik’s products purchased DONE
             if (Frederiks >= 10 || Frederiks_product_qunatity)
             {
-                badges_triggered.Add("Frederik’s Legend");   
+                badges_triggered.Add("Frederiks Legend");   
             }
             // 20 Fresh products purchased DONE
             if (Fresh >= 10 || Fresh_product_quantity)
@@ -369,16 +392,55 @@ namespace Cart.Core
         }
 
 
-        // public List<string> Coupons(int userID)
-        // {
-        //     var pc = cart.Count(x =>  x.CustomerID == userID && x.BrandID == 4);
-        //     if (pc == 1)
-        //     {
+        public List<string> Coupons(int userID)
+        {
+            List<string> coupons = [];
 
-        //     }
+            var transaction_check = _transactions_context.Transactions_Test.Where(x => x.CustomerID == userID).Sum(x => x.mPerks_points);
+
+            var level = "";
+            if (transaction_check <= 25000)
+            {
+                level = "Bronze";
+            }
+            if (transaction_check >= 25001 && transaction_check <= 60000)
+            {
+                level = "Silver";
+            }
+
+            if (transaction_check >= 60001 && transaction_check <= 100000)
+            {
+                level = "Gold";
+            }
+
+            if (transaction_check > 100000)
+            {
+                level = "Platinum";
+            }
 
 
-        // }
+            if (level == "Bronze")
+            {
+                var pc = cart.FirstOrDefault(x =>  x.CustomerID == userID && x.BrandID == 4);
+                // var fd = cart.FirstOrDefault(x =>  x.CustomerID == userID && x.BrandID == 1 && x.ProductCategory == "Bakery");
+
+                if (pc != null)
+                {
+                    coupons.Add("50% Off One Purple Cow item ");
+                }
+                // if (fd != null)
+                // {
+                //     coupons.Add("Buy 1, Get 1 50% on Any Frederik’s Bakery Item");
+                // }
+                else
+                {
+                    coupons =[];
+                }
+            }
+           
+            return coupons;
+
+        }
 
         public decimal SubTotal( int userID)
         {

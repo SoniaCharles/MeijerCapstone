@@ -89,8 +89,11 @@ function App() {
   useEffect(() =>
   {
     const storedUser = localStorage.getItem('customerID');
-    setUserID(storedUser);
-
+    if (storedUser)
+    {
+      setUserID(storedUser);
+    }
+      
   })
 
   // set cart Items everytime a product is added, removed, decreased, increased, or clear cart. 
@@ -105,31 +108,36 @@ function App() {
   {
     const user = localStorage.getItem('customerID');
     console.log("user: ", user);
-
-    try {
-      const response = await fetch('http://localhost:5293/cart/GetCartItems/' + user, {
-          method: 'GET',
-          headers: {
-              'Content-Type': 'application/json',
-          },
-      });
-      
-      const data = await response.json();
-      console.log("data: ",data );
-      if (response.ok) 
-      {
-        setCartItems(data);
-      } 
-      else 
-      {
-        setError(data.message); 
-      }
-    } 
-    catch (err) 
+    if (user)
     {
-      console.error('Error getting products quantity', err);
-      setError('An error occurred.');
+      try {
+        const response = await fetch('http://localhost:5293/cart/GetCartItems/' + user, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        
+        const data = await response.json();
+        console.log("data: ",data );
+        if (response.ok) 
+        {
+          setCartItems(data);
+        } 
+        else 
+        {
+          setError(data.message); 
+        }
+      } 
+      catch (err) 
+      {
+        console.error('Error getting products quantity', err);
+        setError('An error occurred.');
+      }
+
     }
+
+    
   };
 
   useEffect(() => {GetCartItems();},[]);

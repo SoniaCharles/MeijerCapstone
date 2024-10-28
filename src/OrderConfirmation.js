@@ -8,11 +8,13 @@ import freds_champ from "./assets/badge-freds-champ.png";
 import tg_champ from "./assets/badge-tg-champ.png";
 import century from "./assets/badge-century.png";
 import donation_champ from "./assets/badge-donation-champ.png";
+import first_timer from "./assets/badge-first-timer.png";
+import welcome_back from "./assets/badge-welcome-back.png";
 
 function OrderConfirmation() {
     const [error, setError] = useState('');
     const location = useLocation(); // Access the location object
-    const { cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID } = location.state || {}; // Get cartItems from state
+    const { cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID} = location.state || {}; // Get cartItems from state
 
     const badge_to_image = {
         "Century": century,
@@ -21,6 +23,8 @@ function OrderConfirmation() {
         "Purple Cow Champion": pc_champ,
         "True Goodness Champion": tg_champ,
         "Donation Champion": donation_champ,
+        "First timer" : first_timer,
+        "Welcome Back" : welcome_back
     };
 
     return (

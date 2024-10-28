@@ -1242,3 +1242,5 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Microsoft.Extensions.Http.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/UserBadges.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/UserBadges.DB.pdb

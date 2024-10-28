@@ -18,7 +18,9 @@ namespace Cart.Core
         List<string> TireThreeBadges(int userID);
         decimal SubTotal(int userID);
         decimal EstimatedTotal(int userID);
-        // List<string> Coupons(int userID);
+        List<string> Coupons(int userID);
+        void NewBadge (int userID, string badgeName, int teir);
+        // List<ShoppingCart> ApplyCoupons(int userID);
 
     }
 }

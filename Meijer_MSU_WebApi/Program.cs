@@ -8,6 +8,7 @@ using Stores.DB;
 using Customers.DB;
 using Transactions_Test.DB;
 using Transactions_Test.core;
+using UserBadges.DB;
 
 
 
@@ -26,6 +27,7 @@ builder.Services.AddDbContext<CartDbContext>();
 builder.Services.AddDbContext<CustomersDbContext>();
 builder.Services.AddDbContext<StoresDbContext>();
 builder.Services.AddDbContext<Transactions_TestDbContext>();
+builder.Services.AddDbContext<UserBadgesDbContext>();
 
 builder.Services.AddTransient<IProductsServices, ProductsServices>();
 builder.Services.AddTransient<IBrandsServices, BrandsServices>();

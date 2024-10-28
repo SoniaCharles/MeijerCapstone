@@ -180,7 +180,7 @@ function CartPage() {
                     Estimated Total: ${(TotalPrice * 1.06).toFixed(2)}
                 </p>
                 <Provider store={store}>
-                    <CheckoutButton cartItems = {cartItems} userID = {userID} total = {TotalPrice} donation = {DonationPrice} mPerks = {mPerkPoints}/> 
+                    <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {TotalPrice} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges}/> 
                 </Provider>
             </div>
         </div>

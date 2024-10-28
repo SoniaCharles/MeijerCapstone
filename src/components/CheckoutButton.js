@@ -6,7 +6,7 @@ import { NewTransaction, GetNumberOfTransactions } from '../services/transaction
 import { useNavigate } from 'react-router-dom';
 
 
-export default ({cartItems,userID,total, donation , mPerks}) => {
+export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badges}) => {
 
         console.log("userid: ", userID);
         const dispatch = useDispatch();
@@ -27,6 +27,7 @@ export default ({cartItems,userID,total, donation , mPerks}) => {
             fetchData();
         }, []);
 
+        console.log('Badges: ', Badges);
       
 
         const Checkout = async () =>
@@ -49,7 +50,7 @@ export default ({cartItems,userID,total, donation , mPerks}) => {
                     i++;
                 }
 
-                console.log('product list:', product_list, 'brand_list:', brand_list.join(', '), 'total:', total );
+                console.log('product list:', product_list, 'brand_list:', brand_list.join(', '), 'total:', TotalPrice );
                 
             });
             
@@ -78,9 +79,9 @@ export default ({cartItems,userID,total, donation , mPerks}) => {
                 "date_Time": datetime,
                 "coupons": "1/2 off", 
                 "discount": discount, 
-                "mPerks_points": mPerks,
-                "donation": donation, 
-                "Total": total,
+                "mPerks_points": mPerkPoints,
+                "donation": DonationPrice, 
+                "Total": TotalPrice,
                 "products_Purchased": product_list.join(', '),
                 "product_Prices": prices
             }
@@ -90,11 +91,11 @@ export default ({cartItems,userID,total, donation , mPerks}) => {
 
             ClearCart(dispatch, userID);
 
-            navigate('../OrderConfirmation')
 
-            
-
-        
+            navigate('../OrderConfirmation',
+            {
+                state: {cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID}
+            });
 
             console.log('Number of Items', number_of_items);
                

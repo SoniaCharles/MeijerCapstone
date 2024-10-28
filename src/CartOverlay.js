@@ -6,6 +6,8 @@ import DecreaseQuantityButton from './components/DecreaseQuantityButton';
 import IncreaseQuantityButton from './components/IncreaseQuantityButton';
 import EmptyCartButton from './components/EmptyCartButton';
 import CartPage from './CartPage'
+
+// teir 1
 import pc_champ from "./assets/badge-pc-champ.png"
 import fresh_champ from "./assets/badge-fresh-champ.png"
 import freds_champ from "./assets/badge-freds-champ.png"
@@ -14,6 +16,24 @@ import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
 import first_timer from "./assets/badge-first-timer.png"
 import welcome_back from "./assets/badge-welcome-back.png"
+
+// teir 2
+import millennium from "./assets/millenium.png"
+import freds_master from  "./assets/frederiks-master.png"
+import fresh_master from "./assets/fresh-master.png"
+import pc_master from "./assets/purple-cow-master.png"
+import tg_master from "./assets/true-goodness-master.png"
+import donation_master from "./assets/donation-master.png"
+
+//teir 3
+import eon from "./assets/eon.png"
+import freds_legend from  "./assets/frederiks-legend.png"
+import fresh_legend from "./assets/fresh-legend.png"
+import pc_legend from "./assets/purple-cow-legend.png"
+import tg_legend from "./assets/true-goodness-legend.png"
+import donation_legend from "./assets/donation-legend.png"
+
+
 
 function CartOverlay({ cartItems, userID, onClose }) {
     const [mPerkPoints, setmPerksPoints] = useState(0);
@@ -24,6 +44,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
 
     const badge_to_image = 
     {
+        // teir 1 images
         "Century" : century,
         "Frederiks Champion" : freds_champ,
         "Fresh Champion" : fresh_champ,
@@ -31,7 +52,23 @@ function CartOverlay({ cartItems, userID, onClose }) {
         "True Goodness Champion" : tg_champ,
         "Donation Champion" : donation_champ,
         "First timer" : first_timer,
-        "Welcome Back" : welcome_back
+        "Welcome Back" : welcome_back,
+        
+        // teir 2 images
+        "Millennium": millennium,
+        "Frederiks Master": freds_master,
+        "Fresh Master" : fresh_master,
+        "Purple Cow Master" : pc_master,
+        "True Goodness Master" : tg_master,
+        "Donation Master": donation_master, 
+
+        // teir 3 images
+        "Eon": eon,
+        "Frederiks Legend": freds_legend,
+        "Fresh Legend" : fresh_legend,
+        "Purple Cow Legend" : pc_legend,
+        "True Goodness Legend" : tg_legend,
+        "Donation Legend": donation_legend, 
 
     }
 
@@ -51,144 +88,102 @@ function CartOverlay({ cartItems, userID, onClose }) {
 
     const GetmPerkPoints = async () =>
     {
-        try {
-            const response = await fetch('http://localhost:5293/cart/mPerksPoints/' + userID, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            const data = await response.json();
-            console.log('mPerk points: ', data);
-            if (response.ok) 
-            {
-                setmPerksPoints(data);
-            } else {
-               setError(data.messsage); 
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/cart/mPerksPoints/' + userID, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                console.log('mPerk points: ', data);
+                if (response.ok) 
+                {
+                    setmPerksPoints(data);
+                } else {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending mPerk points data', err);
+                setError('An error occurred.');
             }
-        } catch (err) {
-            console.error('Error sending mPerk points data', err);
-            setError('An error occurred.');
+
         }
+        
     }
 
     useEffect(() => {
         GetmPerkPoints();
     }, [cartItems]);
     
-    const GetBadges = async () =>
+    const GetBadges = async (teir) =>
     {
-        try {
-            const response = await fetch('http://localhost:5293/cart/BadgesTriggered1/' + userID, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            const data = await response.json();
-            console.log('Badges Triggered ', data);
-            if (response.ok) 
-            {
-                if (0 < data.Count <= 7)
+        var str = teir.toString();
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/cart/BadgesTriggered' + str + '/' + userID, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                console.log('Badges Triggered ', data);
+                if (response.ok) 
                 {
-                    setBadges(data);
+                    if ( data.length < 6)
+                    {
+                        setBadges(data);
+                    }
+                    else 
+                    {
+                        GetBadges(teir+1);
+                    }
+                    
+                } else {
+                   setError(data.messsage); 
                 }
-                else GetBadgesTireTwo();
-                
-            } else {
-               setError(data.messsage); 
+            } catch (err) {
+                console.error('Error sending badges data', err);
+                setError('An error occurred.');
             }
-        } catch (err) {
-            console.error('Error sending badges data', err);
-            setError('An error occurred.');
         }
+        
     }
 
     useEffect(() => {
-        GetBadges();
+        GetBadges(1);
     }, [cartItems]);
-
-    const GetBadgesTireTwo = async () =>
-    {
-        try {
-            const response = await fetch('http://localhost:5293/cart/BadgesTriggered2/' + userID, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            const data = await response.json();
-            console.log('Badges Triggered tire 2: ', data);
-            if (response.ok) 
-            {
-                if (data.Count <= 6)
-                {
-                    setBadges(data);
-                }
-                else GetBadgesTireThree();
-                
-            } else {
-               setError(data.messsage); 
-            }
-        } catch (err) {
-            console.error('Error sending badges data', err);
-            setError('An error occurred.');
-        }
-    }
-  
-
-    const GetBadgesTireThree = async () =>
-    {
-        try {
-            const response = await fetch('http://localhost:5293/cart/BadgesTriggered3/' + userID, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            const data = await response.json();
-            console.log('Badges Triggered 3: ', data);
-            if (response.ok) 
-            {
-                if (data.Count <= 6)
-                {
-                    setBadges(data);
-                }
-                
-            } else {
-               setError(data.messsage); 
-            }
-        } catch (err) {
-            console.error('Error sending badges data', err);
-            setError('An error occurred.');
-        }
-    }
-    // useEffect(() => {
-    //     GetBadgesTireThree();
-    // }, []);
-
+    
 
 
     const GetTotalPrice = async () =>
     {
-        try {
-            const response = await fetch('http://localhost:5293/cart/CartValue/' + userID, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            const data = await response.json();
-            if (response.ok) 
-            {
-                setTotalPrice(data);
-            } else {
-               setError(data.messsage); 
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/cart/CartValue/' + userID, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                if (response.ok) 
+                {
+                    setTotalPrice(data);
+                } else {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending total price data', err);
+                setError('An error occurred.');
             }
-        } catch (err) {
-            console.error('Error sending total price data', err);
-            setError('An error occurred.');
         }
+       
     }
     useEffect(() => {
         GetTotalPrice();
@@ -196,24 +191,28 @@ function CartOverlay({ cartItems, userID, onClose }) {
 
     const GetDonationPrice = async () =>
     {
-        try {
-            const response = await fetch('http://localhost:5293/cart/DonationValue/' + userID, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            const data = await response.json();
-            if (response.ok) 
-            {
-                setDonationPrice(data);
-            } else {
-               setError(data.messsage); 
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/cart/DonationValue/' + userID, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                if (response.ok) 
+                {
+                    setDonationPrice(data);
+                } else {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending total price data', err);
+                setError('An error occurred.');
             }
-        } catch (err) {
-            console.error('Error sending total price data', err);
-            setError('An error occurred.');
         }
+        
     }
     useEffect(() => {
         GetDonationPrice();

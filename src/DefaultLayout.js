@@ -20,7 +20,8 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay, toggl
 
 
   const handleLogout = () => {
-    localStorage.removeItem('userName'); 
+    localStorage.removeItem('userName');
+    localStorage.removeItem('customerID'); 
     setUserName(null); 
     navigate('/'); 
   };

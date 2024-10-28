@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom'; 
 import './Login.css'; 
 import meijer_logo from './assets/meijer_logo.png';
+import {fetchcartItems} from './services/CartItem';
 
 function Login() {
     const [email, setEmail] = useState(''); // Changed username to email for consistency
@@ -46,6 +47,13 @@ function Login() {
                 console.log("zipcode: ", data.nearestStore.zipcode);
                 alert(`Login successful! Welcome, ${data.firstName}`); // Greet the user
                 navigate('/mPerks'); // Redirect to mPerks page on successful login
+
+                if (data.customerID)
+                {
+                    fetchcartItems(data.customerID);
+                }
+                
+
             } else {
                 setError(data.message || 'Invalid credentials. Please try again.'); // Show the error message
             }

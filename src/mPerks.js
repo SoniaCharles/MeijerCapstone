@@ -29,6 +29,8 @@ function MPerks() {
     const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
     const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
     const [mPerksPoints, setMperks] = useState(0);
+    const [level, setLevel] = useState('');
+
     const navigate = useNavigate();
 
     const handleTabClick = (tabName) => {
@@ -74,7 +76,7 @@ function MPerks() {
        {
             try
             {
-                const response = await fetch('http://localhost:5293/mPerks/mPerksPoints/' + user, {
+                const response = await fetch('http://localhost:5293/mPerks/' + user, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -85,7 +87,8 @@ function MPerks() {
                 console.log("here are the mPerk points: ", data);
                 if (response.ok)
                 {
-                    setMperks(data);
+                    setMperks(data.mPerksPoints);
+                    setLevel(data.level);
                 }
             }
             catch(err)
@@ -113,7 +116,7 @@ function MPerks() {
             </div>
             <div className="mperks-shopping">
                 <div>
-                    <h3 className="shopping-status">Bronze Level Shopper</h3>
+                    <h3 className="shopping-status">{level} Level Shopper</h3>
                     <div className="order-history-button">
                         <button onClick={OpenOrderOverlay}>View mPerks History</button>
                     </div>

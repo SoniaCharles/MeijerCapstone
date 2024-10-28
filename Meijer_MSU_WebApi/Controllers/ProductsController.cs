@@ -25,6 +25,13 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(_productsServices.GetProducts(brand, category, sort));
         }
 
+        [HttpGet("search")]
+        public IActionResult Search(string searchTerm)
+        {
+            var results = _productsServices.SearchProducts(searchTerm);
+            return Ok(results);
+        }
+
 
 
     }

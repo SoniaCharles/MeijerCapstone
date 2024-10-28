@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Collections.Generic;
 using System;
+using Microsoft.EntityFrameworkCore; 
 using System.Linq.Expressions;
 using Products.DB;
 
@@ -158,5 +159,29 @@ namespace Products.Core
         // }
 
 
+        public List<Product> SearchProducts(string searchTerm)
+{
+    // Perform a case-insensitive search on the Item field
+    return _context.Products
+        .Where(p => EF.Functions.Like(p.Item, $"%{searchTerm}%")) // Using SQL LIKE for partial match
+        .Select(p => new Product
+        {
+            Product_Index = p.Product_Index,
+            Brand = p.Brand,
+            Item = p.Item,
+            UPC = p.UPC,
+            Retail_Price = p.Retail_Price,
+            Description = p.Description,
+            Img_URL = p.Img_URL,
+            Product_Category = p.Product_Category,
+            BrandID = p.BrandID
+        })
+        .Take(40) // Limiting results to 40 for performance
+        .ToList();
+}
+
+
     }
+
+    
 }

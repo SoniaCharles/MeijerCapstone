@@ -1,59 +1,59 @@
 import './PickUpOverlay.css';
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 
-
-
-
-
-function PickUpOverlay({ onClose }) { // Accept nearestStore as a prop
+function PickUpOverlay({ onClose }) {
     const navigate = useNavigate();
-    const [customer, setCustomer] = useState(null);
+    const [nearestStore, setNearestStore] = useState(null);
 
-   const [zipcode, setZipcode] = useState(0); 
     useEffect(() => {
+        const updateNearestStore = () => {
+            
+            const storeData = {
+                streetName: localStorage.getItem('store_StreetName'),
+                city: localStorage.getItem('store_City'),
+                state: localStorage.getItem('store_State'),
+                zipcode: localStorage.getItem('store_ZipCode')
+            };
+            // console.log("city", city);
+            // Check if store data exists and set it to state
+            if (storeData.streetName && storeData.city && storeData.state && storeData.zipcode) {
+                setNearestStore(storeData);
+            } else {
+                setNearestStore(null); // Reset if no store data is found
+            }
+        };
+    
+        updateNearestStore(); // Initial fetch
+    
+        // Add event listener for storage changes (for demonstration purposes)
+        window.addEventListener('storage', updateNearestStore);
+        
         // Disable scrolling when the overlay is open
         document.body.classList.add('no-scroll');
         return () => {
-            // Re-enable scrolling when the overlay is closed
             document.body.classList.remove('no-scroll');
+            window.removeEventListener('storage', updateNearestStore); // Clean up the listener
         };
-    }, []); 
-
-        // Close overlay when navigating to a new page
-        const handleNavigation = (path) => {
-            navigate(path);
-            onClose(); // Trigger overlay close when navigation happens
-        };
+    }, []);
     
 
-    useEffect(() => 
-    {
-        const savedStore = localStorage.getItem('zipcode');
-        console.log("store: ", savedStore);
+    const handleNavigation = (path) => {
+        navigate(path);
+        onClose(); // Trigger overlay close when navigating
+    };
 
-        setZipcode(savedStore);
-        // if (savedStore)
-        // {
-        //     console.log("store: ", savedStore.store_Address);
-        //     setNearestStore(savedStore);
-        // }
-
-    })
     return (
         <div className="pick-up-overlay">
             <div className="pick-up-overlay-content">
                 <button className="pick-up-overlay-close" onClick={onClose}>x</button>
                 <div className="pick-up-overlay-body">
                     <h3>Your pick-up location:</h3>
-                    {/* {nearestStore ? (  */}
-                        {/* // Display nearest store information */}
-                        {/* {nearestStore.Store_Address}, {nearestStore.CITY}, {nearestStore.STATE} */}
-                        <p> {zipcode}</p>
-                    {/* ) : (
+                    {nearestStore ? (
+                        <p>{nearestStore.streetName}, {nearestStore.city}, {nearestStore.state} {nearestStore.zipcode}</p>
+                    ) : (
                         <p>No store information available.</p>
-                    )} */}
+                    )}
                 </div>
             </div>
         </div>

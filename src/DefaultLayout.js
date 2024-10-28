@@ -18,12 +18,48 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay, toggl
     }
   }, []);
 
+  // Add this state and function in DefaultLayout.js
 
-  const handleLogout = () => {
-    localStorage.removeItem('userName'); 
-    setUserName(null); 
-    navigate('/'); 
-  };
+const [searchQuery, setSearchQuery] = useState(''); // State for search input
+
+const handleSearch = async (e) => {
+  e.preventDefault(); // Prevent page refresh on form submit
+  
+  // Assuming your backend has an endpoint like /search for handling queries
+  try {
+    const response = await fetch(`http://localhost:5293/search?query=${searchQuery}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      // Assuming you have a way to handle search results or navigate to a results page
+      navigate('/searchResults', { state: { results: data } }); // Navigate to a new page with search results
+    } else {
+      console.error('Failed to fetch search results');
+    }
+  } catch (error) {
+    console.error('Error:', error);
+  }
+};
+
+
+
+const handleLogout = () => {
+  localStorage.removeItem('userName');
+  setUserName(null);
+  localStorage.removeItem('store_StreetName');
+  localStorage.removeItem('store_City');
+  localStorage.removeItem('store_State');
+  localStorage.removeItem('store_ZipCode');
+  localStorage.removeItem('customerID');
+  navigate('/');
+};
+
+
 
   return (
     <div>
@@ -32,11 +68,19 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay, toggl
           <img src={meijer_logo} style={{ width: '100px', height: 'auto' }} className="App-logo" alt="meijer_logo" />
         </Link>
         <div className="search-bar">
-          <input type="text" placeholder="Search" />
-          <button type="submit" className="search-btn">
-            <i className="fas fa-search"></i>
-          </button>
-        </div>
+  <form onSubmit={handleSearch}>
+    <input 
+      type="text" 
+      placeholder="Search" 
+      value={searchQuery} 
+      onChange={(e) => setSearchQuery(e.target.value)} // Update search query state
+    />
+    <button type="submit" className="search-btn">
+      <i className="fas fa-search"></i>
+    </button>
+  </form>
+</div>
+
         <div className="menu-icon">
           <i className="fas fa-bars"></i>
         </div>

@@ -1,5 +1,5 @@
 import './mPerks.css'
-import React from 'react'
+import React, { useEffect } from 'react'
 import {useState} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import bronze_star from "./assets/bronze-star.svg";
@@ -28,6 +28,7 @@ function MPerks() {
     const [activeTab, setActiveTab] = useState('badges');
     const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
     const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
+    const [mPerksPoints, setMperks] = useState(0);
     const navigate = useNavigate();
 
     const handleTabClick = (tabName) => {
@@ -63,6 +64,44 @@ function MPerks() {
         
     };
 
+
+    const mPerks = async () =>
+    {
+       const user = localStorage.getItem("customerID");
+       console.log("the user in mPerks page: ", user);
+
+       if (user)
+       {
+            try
+            {
+                const response = await fetch('http://localhost:5293/mPerks/mPerksPoints/' + user, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+
+                });
+                const data = await response.json();
+                console.log("here are the mPerk points: ", data);
+                if (response.ok)
+                {
+                    setMperks(data);
+                }
+            }
+            catch(err)
+            {
+                console.log("Error providing the mPerks points: ", err);
+            }
+
+       }
+    }
+
+    useEffect(() =>
+    {
+        mPerks();
+
+    },[])
+
     return (
         <div>
             <div className="mperks-about-banner">
@@ -87,7 +126,7 @@ function MPerks() {
                 </div>
                 <div className="points">
                     <img src={bronze_star} className="star-image" alt="star" />
-                    <p className="point-count">578 mPerks Points</p>
+                    <p className="point-count">{mPerksPoints} mPerks Points</p>
                 </div>
             </div>
 

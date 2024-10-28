@@ -24,14 +24,13 @@ export const GetCartItems = async (dispatch, userID) => {
 
 export const ClearCart = async (dispatch, userID) => {
     try {
-        const response = await fetch('http://localhost:5293/cart/ClearCart/' + userID, {
+        const response = await fetch('/ClearCart/' + userID, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
         });
         const data = await response.text();
-        console.log('Cleart Cart! ', data);
         if(response.ok)
         {
             fetchcartItems([]);

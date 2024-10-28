@@ -1,0 +1,22 @@
+.main-div {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.loader {
+    justify-content: center;
+    align-items: flex-start;
+    
+}
+
+.order-list {
+    display: block;
+  }
+  
+.order-list > div, 
+.order-list > h2, 
+.order-list > h3 {
+    margin-bottom: 10px;  
+}

@@ -5,12 +5,16 @@ const axiosInstance = axios.create({
     baseURL: 'http://localhost:5293/Products'
 })
 
-export const GetProducts = async (dispatch, brand, category = undefined, sort) => {
+export const GetProducts = async (dispatch, brand = undefined, category = undefined, sort) => {
     try {
         // Prepare params
         const params = {
-            brand: brand,
+            
         };
+
+        if (brand) {
+            params.brand = brand;
+        }
 
         // Only add category if it has a valid value
         if (category) {

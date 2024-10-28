@@ -54,13 +54,20 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
                 
             });
             
-            var currentdate = new Date(); 
-            var datetime = currentdate.getMonth()+1 + "/"
-                + (currentdate.getDate())  + "/" 
+            var currentdate = new Date();
+            var monthNames = ["January", "February", "March", "April", "May", "June", 
+                  "July", "August", "September", "October", "November", "December"];
+            var hours = currentdate.getHours();
+            var ampm = hours >= 12 ? "PM" : "AM";  // Determine AM or PM
+            hours = hours % 12;  // Convert to 12-hour format
+            hours = hours ? hours : 12;      
+            var datetime = monthNames[currentdate.getMonth()+1] + " "
+                + currentdate.getDate()  + ", " 
                 + currentdate.getFullYear() + " @ "  
-                + currentdate.getHours() + ":"  
+                + hours + ":"  
                 + currentdate.getMinutes() + ":" 
-                + currentdate.getSeconds();
+                + currentdate.getSeconds() + " "
+                + ampm;
 
             
 

@@ -74,9 +74,9 @@ function Home() {
 
       <script>
         document.addEventListener("DOMContentLoaded", function() {
-          <Provider className= 'hidden' store={store}>
-            <ProductList className='hidden' brand= "Meijer" category= "Bakery"  />
-          </Provider> 
+          // <Provider className= 'hidden' store={store}>
+          <ProductList className='hidden' brand= "Meijer" category= "Bakery"  />
+         
 
         });
       </script>

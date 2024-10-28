@@ -7,6 +7,7 @@ function AddToCartButton  ({id, userId})  {
     const [error, setError] = useState('');
     const AddProductToCart = async () =>
     {
+
         console.log("Adding items with id: ", id);
         if (userId)
         {

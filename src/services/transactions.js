@@ -20,14 +20,35 @@ export const NewTransaction = async (dispatch, transaction) => {
     }
 };
 
+export const GetTransaction = async (dispatch,id) => {
+    try {
+
+        const { data } = await axiosInstance.get(`/${id}`);
+        dispatch(ActionCreators.GetTransaction(data));
+
+    } catch (error) {
+        console.error('Error!', error);
+    }
+};
+
 export const GetTransactions = async (dispatch) => {
     try {
 
         const { data } = await axiosInstance.get('/', {
         });
-        
-
         dispatch(ActionCreators.GetTransactions(data));
+
+    } catch (error) {
+        console.error('Error!', error);
+    }
+};
+
+export const GetCustomersTransactions = async (dispatch, customerId) => {
+    try {
+
+        const { data } = await axiosInstance.get(`/transactions/${customerId}`, {
+        });
+        dispatch(ActionCreators.GetCustomersTransactions(data));
 
     } catch (error) {
         console.error('Error!', error);

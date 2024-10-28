@@ -179,9 +179,10 @@ function CartPage() {
                 <p className="cart-page-estimated-total">
                     Estimated Total: ${(TotalPrice * 1.06).toFixed(2)}
                 </p>
-                <Provider store={store}>
-                    <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {TotalPrice} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges}/> 
-                </Provider>
+                
+                {/* <Provider store={store}> */}
+                <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {TotalPrice} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges}/> 
+               
             </div>
         </div>
     );

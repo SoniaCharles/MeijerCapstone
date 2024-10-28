@@ -235,7 +235,7 @@ namespace Cart.Core
             
 
 
-            var transaction_check = _transactions_context.Transactions_Test.Count(x => x.CustomerID == userID);
+            var transaction_check = _transactions_context.Transactions_Test.Count(x => x.CustomerId == userID);
             
 
             // $100 dollars spent DONE
@@ -396,7 +396,7 @@ namespace Cart.Core
         {
             List<string> coupons = [];
 
-            var transaction_check = _transactions_context.Transactions_Test.Where(x => x.CustomerID == userID).Sum(x => x.mPerks_points);
+            var transaction_check = _transactions_context.Transactions_Test.Where(x => x.CustomerId == userID).Sum(x => x.mPerks_points);
 
             var level = "";
             if (transaction_check <= 25000)

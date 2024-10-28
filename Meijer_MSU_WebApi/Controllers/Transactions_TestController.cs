@@ -39,12 +39,22 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(_transactions_testServices.GetTransaction(id));
         }
 
+        [HttpGet("transactions/{customerId}", Name = "GetCustomersTransactions")]
+        public IActionResult GetCustomersTransactions(int customerId)
+        {
+            return Ok(_transactions_testServices.GetCustomersTransactions(customerId));
+        }
+
 
         [HttpPost]
         public IActionResult CreateTransaction(Transaction_Test transaction)
         {
             var newTransaction = _transactions_testServices.CreateTransaction(transaction);
+<<<<<<< HEAD
             return CreatedAtRoute("GetTransaction", new { id = newTransaction.TransactionID }, newTransaction);
+=======
+            return CreatedAtRoute("GetTransaction", new { id = newTransaction.TransactionId }, newTransaction);
+>>>>>>> 1a0f7ccf022a88e15eefe650bc3ca018862c80e5
         }
 
 

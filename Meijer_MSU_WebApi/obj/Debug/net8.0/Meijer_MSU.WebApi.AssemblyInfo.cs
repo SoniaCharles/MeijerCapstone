@@ -13,11 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Meijer_MSU.WebApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-<<<<<<< HEAD
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33744f5b871fffbfad12f9847845526daa3e68a4")]
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0d6a2faaa6807a0d0db265c3682d3946a7702cd5")]
->>>>>>> 1a0f7ccf022a88e15eefe650bc3ca018862c80e5
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1ed32995cce75ad2f4a56ad4efd0b18e9a1b950d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Meijer_MSU.WebApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Meijer_MSU.WebApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

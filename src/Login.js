@@ -34,7 +34,7 @@ function Login() {
             if (response.ok) {
                 setUserName(data.firstName);
                 localStorage.setItem('userName', data.firstName);
-                localStorage.setItem('customerID', data.customerID);
+                
 
                 // Save nearest store details to localStorage
                 if (data.nearestStore) {
@@ -44,13 +44,9 @@ function Login() {
                     localStorage.setItem("store_ZipCode", data.nearestStore.zip_Code);
                 }
 
-                console.log("zipcode: ", data.nearestStore.zipcode);
-                alert(`Login successful! Welcome, ${data.firstName}`); // Greet the user
-                navigate('/mPerks'); // Redirect to mPerks page on successful login
-
                 if (data.customerID)
                 {
-                    fetchcartItems(data.customerID);
+                    localStorage.setItem('customerID', data.customerID);
                 }
                 
 

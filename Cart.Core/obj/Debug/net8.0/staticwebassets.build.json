@@ -1,17 +1,13 @@
 {
   "Version": 1,
-<<<<<<< HEAD
   "Hash": "ffQ6irr7n7Pv0ZbKznDGFlslOEyz6GQ2MDam1fHM4sc=",
-=======
-  "Hash": "JHNDCW3Oy/A7D+JeHe0iRtZ9Vn6OFlLPpu1zf8gLJBM=",
->>>>>>> 1a0f7ccf022a88e15eefe650bc3ca018862c80e5
   "Source": "Cart.Core",
   "BasePath": "_content/Cart.Core",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24-1/Cart.DB/Cart.DB.csproj",
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
       "Version": 2,
       "Source": "Cart.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",

@@ -1,11 +1,11 @@
+/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/bin/Debug/net8.0/UserBadges.DB.deps.json
+/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/bin/Debug/net8.0/UserBadges.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/bin/Debug/net8.0/UserBadges.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/obj/Debug/net8.0/UserBadges.DB.csproj.AssemblyReference.cache
 /Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/obj/Debug/net8.0/UserBadges.DB.GeneratedMSBuildEditorConfig.editorconfig
 /Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/obj/Debug/net8.0/UserBadges.DB.AssemblyInfoInputs.cache
 /Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/obj/Debug/net8.0/UserBadges.DB.AssemblyInfo.cs
 /Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/obj/Debug/net8.0/UserBadges.DB.csproj.CoreCompileInputs.cache
-/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/bin/Debug/net8.0/UserBadges.DB.deps.json
-/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/bin/Debug/net8.0/UserBadges.DB.dll
-/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/bin/Debug/net8.0/UserBadges.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/obj/Debug/net8.0/staticwebassets.build.json
 /Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/obj/Debug/net8.0/staticwebassets.development.json
 /Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/obj/Debug/net8.0/staticwebassets/msbuild.UserBadges.DB.Microsoft.AspNetCore.StaticWebAssets.props

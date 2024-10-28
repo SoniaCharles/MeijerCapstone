@@ -1,17 +1,13 @@
 {
   "Version": 1,
-<<<<<<< HEAD
   "Hash": "RbFq+jMT55PqVSVNHQZ0W1t1zoThQckWIbceQVASJD8=",
-=======
-  "Hash": "P3xLMwGAEuCxujd+s0AhcTqlpL9vEzFwKaNph91zEEQ=",
->>>>>>> 1a0f7ccf022a88e15eefe650bc3ca018862c80e5
   "Source": "Meijer_MSU.WebApi",
   "BasePath": "_content/Meijer_MSU.WebApi",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24-1/Cart.Core/Cart.Core.csproj",
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
       "Version": 2,
       "Source": "Cart.Core",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -22,7 +18,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24-1/Cart.DB/Cart.DB.csproj",
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
       "Version": 2,
       "Source": "Cart.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -33,7 +29,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24-1/Customers.DB/Customers.DB.csproj",
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
       "Version": 2,
       "Source": "Customers.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -44,7 +40,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/Stores.DB.csproj",
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/Stores.DB.csproj",
       "Version": 2,
       "Source": "Stores.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",

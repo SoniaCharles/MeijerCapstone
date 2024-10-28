@@ -35,7 +35,7 @@ function Quantity  ()
                         }
                         
                     } else {
-                    setError(data.message); 
+                        setError(data.message); 
                     }
                 } catch (err) {
                     console.error('Error getting products quantity', err);

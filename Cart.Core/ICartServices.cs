@@ -16,11 +16,12 @@ namespace Cart.Core
         List<string> TireOneBadges(int userID);
         List<string> TireTwoBadges(int userID);
         List<string> TireThreeBadges(int userID);
+
+        void StoreBadge(int userID, List<string> badges);
         decimal SubTotal(int userID);
         decimal EstimatedTotal(int userID);
         List<string> Coupons(int userID);
-        void NewBadge (int userID, string badgeName, int teir);
-        // List<ShoppingCart> ApplyCoupons(int userID);
+       
 
     }
 }

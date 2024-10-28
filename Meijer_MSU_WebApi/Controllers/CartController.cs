@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Cart.DB;
 using Cart.Core;
+using Meijer_MSU_WebApi.Models;
+
 
 
 namespace Meijer_MSU_WebApi.Controllers
@@ -87,6 +89,13 @@ namespace Meijer_MSU_WebApi.Controllers
         public IActionResult mPerksPoints(int userID)
         {
             return Ok(_cartServices.mPerksPoints(userID));
+        }
+
+        [HttpPost("badge/{userID}")]
+        public IActionResult StoreBadge(int userID, [FromBody] BadgeRequest badgeRequest)
+        {
+            _cartServices.StoreBadge(userID, badgeRequest.Badges);
+            return Ok("New Badge Added");
         }
 
         [HttpGet("BadgesTriggered1/{userID}")]

@@ -6,10 +6,10 @@ namespace UserBadges.DB
     public class badge
     {
         [Key]
-        public int index {get; set;}
+        public int BadgeIndex {get; set;}
         
-        public byte userID {get; set;}
         public string Badges {get; set;}
+        public byte userID {get; set;}
         public int Teir {get; set;}
 
     }

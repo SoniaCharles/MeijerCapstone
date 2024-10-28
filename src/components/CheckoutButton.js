@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from "react-redux";
 import './CheckoutButton.css'
-import { ClearCart, GetCartItems } from '../services/cart';
+import { ClearCart, GetCartItems} from '../services/cart';
+import { BadgeEarned } from '../services/BadgeEarned'
 import { NewTransaction, GetNumberOfTransactions } from '../services/transactions';
 import { useNavigate } from 'react-router-dom';
 
@@ -98,6 +99,7 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
 
             ClearCart(dispatch, userID);
 
+            BadgeEarned(userID, Badges);
 
             navigate('../OrderConfirmation',
             {

@@ -4106,19 +4106,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/apbudget/.nuget/packages/": {}
+    "/Users/robbydewar/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
+      "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
       "projectName": "PurpleCow.DB",
-      "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
-      "packagesPath": "/Users/apbudget/.nuget/packages/",
-      "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/obj/",
+      "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
+      "packagesPath": "/Users/robbydewar/.nuget/packages/",
+      "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/PurpleCow.DB/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/apbudget/.nuget/NuGet/NuGet.Config"
+        "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"

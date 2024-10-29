@@ -1,0 +1,75 @@
+.loader {
+    justify-content: center;
+    align-items: flex-start;    
+}
+
+.info-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.date-col {
+    flex: 1;
+}
+
+.total-col {
+    flex: 1
+}
+
+.points-col {
+    flex: 1;
+}
+
+.donation-col {
+    flex: 1;
+}
+
+.quantity-col {
+    flex: 1;
+}
+
+.items-col {
+    flex: 4;
+}
+
+.date-col p, .total-col p, .points-col p, .donation-col p, .quantity-col p, .items-col p {
+    margin: 0;
+    text-align: center;
+}
+
+.point-addition {
+    color: green;
+}
+
+.history-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    /* padding: 10px; */
+    height: 100px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background-color: white;
+}
+
+.oh-item {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+    height: 90px;
+    background: white;
+    margin: 5px;
+    border-radius: 10px;
+}
+
+.grey {
+    background-color: #F5F9FB;
+}
+
+.oh-item-image {
+    padding-left: 10px;
+    width: 40%;
+}

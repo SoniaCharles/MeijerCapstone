@@ -5,6 +5,32 @@
     align-items: center;
 }
 
+.receipt-title {
+    margin: 0;
+    color: #2A2E30;
+    font-family: "Oswald", sans-serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+.receipt {
+    width: 30%;
+    box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.2);
+    margin: 0 auto;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.receipt-logo {
+    margin: 0 auto;
+    margin-top: 10px;
+}
+
+.receipt-table {
+    text-align: left;
+}
+
 .loader {
     justify-content: center;
     align-items: flex-start;

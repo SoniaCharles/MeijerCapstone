@@ -131,6 +131,18 @@ namespace Products.Core
             throw new NotImplementedException();
         }
 
+        public List<string> GetProductsImgURL(List<string> products)
+        {
+            var imageUrls = products
+                .Select(product => _context.Products
+                .Where(p => p.Item == product)
+                .Select(p => p.Img_URL ?? string.Empty)
+                .FirstOrDefault()) // Get only the first match for each product
+            .ToList();
+
+            return imageUrls;
+        }
+
         // public List<Product> GetProducts(string brand, string sort)
         // {
         //     Expression<Func<Product, object>> orderBy = b => b.Img_URL;

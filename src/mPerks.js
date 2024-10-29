@@ -23,6 +23,7 @@ import tg_cheese from './assets/tg-cheddar-cheese.jpg'
 import tg_yogurt from './assets/tg-yogurt.png'
 import fresh_fruit from './assets/fresh-fruit.jpg'
 import frederiks_pasta from './assets/frederiks-pasta.jpg'
+import MPerksHistory from './components/mPerksHistory';
 
 function MPerks() {
     const [activeTab, setActiveTab] = useState('badges');
@@ -125,7 +126,8 @@ function MPerks() {
                                 </div>
                             </div>
                             <div className="scrollable-oh">
-                                <div className="info-row grey">
+                                <MPerksHistory />
+                                {/* <div className="info-row grey">
                                     <div className="date-col">
                                         <p>10/21/24</p>
                                     </div>
@@ -309,7 +311,7 @@ function MPerks() {
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </div> */}
                             </div>
                         </div>
                     </div>

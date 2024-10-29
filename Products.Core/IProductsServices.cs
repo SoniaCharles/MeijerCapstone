@@ -7,6 +7,8 @@ namespace Products.Core
     {
         List<Product> GetProducts(string? brand, string? category, string? sort);
         List<Product> GetProducts(string brand, string sort);
+
+        List<string> GetProductsImgURL(List<string> products);
         Product GetProduct(int id);
         Product CreateProduct(Product product);
         void DeleteProduct(Product product);

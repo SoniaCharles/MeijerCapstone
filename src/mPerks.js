@@ -17,6 +17,9 @@ import welcome_back from "./assets/badge-welcome-back.png"
 import mperks from "./assets/mperks.png"
 import StreakMeter from './StreakMeter';
 import DonationMeter from './DonationMeter';
+import TrackingPurpleCowBadges from './TrackingPurpleCowBadges';
+import TrackingFreshBadges from './TrackingFreshBadges';
+import TrackingFrederiksBadges from './TrackingFrederiksBadges';
 
 import pc_icecream from './assets/pc-icecream.png';
 import tg_cheese from './assets/tg-cheddar-cheese.jpg'
@@ -393,6 +396,11 @@ function MPerks() {
                 {/* badges tab */}
                 {activeTab === 'badges' && (
                     <div className="badges tab-content">
+                        <div className="badges-meters">
+                            <TrackingPurpleCowBadges /> 
+                            <TrackingFreshBadges />
+                            <TrackingFrederiksBadges />
+                        </div> 
                         <div className="badges-earned">
                             <p className="badge-header">Badges Earned:</p>
                             <div class="badge-container">

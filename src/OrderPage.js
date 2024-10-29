@@ -95,7 +95,7 @@ function OrderPage() {
                             <tr key={product}>
                                 <td>{product}</td>
                                 <td>{count}</td>
-                                {/* <td>${(transaction.productPrices[product] || 0).toFixed(2)}</td> */}
+                                {/* Price goes here! */}
                             </tr>
                         ))}
                     </tbody>

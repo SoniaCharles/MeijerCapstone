@@ -46,8 +46,6 @@ const handleSearch = async (e) => {
   }
 };
 
-
-
 const handleLogout = () => {
   localStorage.removeItem('userName');
   setUserName(null);
@@ -59,8 +57,9 @@ const handleLogout = () => {
   navigate('/');
 };
 
-
-
+const handlemperks = () => {
+  navigate('/mPerks');
+};
 
   return (
     <div>
@@ -97,6 +96,7 @@ const handleLogout = () => {
               {dropdownOpen && (
                 <div className="dropdown-content">
                   <button onClick={handleLogout}>Logout</button>
+                  <button onClick={handlemperks}>My mPerks Dashboard</button>
                 </div>
               )}
             </div>

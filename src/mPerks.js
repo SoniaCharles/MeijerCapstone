@@ -11,7 +11,7 @@ import tg_champ from "./assets/badge-tg-champ.png"
 import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
 import smart_saver from "./assets/badge-smart-saver.png"
-import filter_explorer from "./assets/badge-filter-explorer.png"
+import newbie from './assets/badge-newbie.png'
 import first_timer from "./assets/badge-first-timer.png"
 import welcome_back from "./assets/badge-welcome-back.png"
 import mperks from "./assets/mperks.png"
@@ -144,7 +144,7 @@ function MPerks() {
                         <div className="mperks-info">
                             <img className="mperks-graphic" src={mperks} />
                             {/* point total */}
-                            <p className="point-total">578</p>
+                            <p className="point-total">{mPerksPoints}</p>
                             <p className="mperks-points">Your mPerks Points</p>
                         </div>
                         <div className="info-cols">
@@ -429,8 +429,8 @@ function MPerks() {
                                     <p className="hidden-text">century</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">filter explorer</p>
+                                    <img src={newbie}/>
+                                    <p>newbie</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder}/>
@@ -486,9 +486,9 @@ function MPerks() {
                                     <div className="description">Spend over $100 to unlock this badge!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={filter_explorer}/>
-                                    <p>filter explorer</p>
-                                    <div className="description">Use the filter options on an order to unlock this badge!</div>
+                                    <img src={newbie} className="collected"/>
+                                    <p>newbie</p>
+                                    <div className="description">Thank you for supporting Meijer by creating an mPerks account!</div>
                                 </div>
                                 <div class="badge">
                                     <img src={smart_saver}/>

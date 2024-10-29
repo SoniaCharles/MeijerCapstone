@@ -19,6 +19,60 @@
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
 <<<<<<< HEAD
+=======
+/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
+>>>>>>> 1d5ea9ddb282d939a4231da4f64de1313d2561a5
+>>>>>>> 12731b34 (improved orderpage)
+>>>>>>> 3b901014 (added support for all brands page)
+>>>>>>> main
+>>>>>>> aa8bc253 (improved orderhistory)
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.deps.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.pdb
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.csproj.AssemblyReference.cache
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.GeneratedMSBuildEditorConfig.editorconfig
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.AssemblyInfoInputs.cache
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.AssemblyInfo.cs
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.csproj.CoreCompileInputs.cache
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/staticwebassets.build.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/staticwebassets.development.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/staticwebassets/msbuild.Stores.DB.Microsoft.AspNetCore.StaticWebAssets.props
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/staticwebassets/msbuild.build.Stores.DB.props
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.Stores.DB.props
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.Stores.DB.props
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/staticwebassets.pack.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/scopedcss/bundle/Stores.DB.styles.css
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/refint/Stores.DB.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/bin/Debug/net8.0/appsettings.json
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/bin/Debug/net8.0/Stores.DB.deps.json
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/bin/Debug/net8.0/Stores.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/bin/Debug/net8.0/Stores.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/Stores.DB.csproj.AssemblyReference.cache
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/Stores.DB.GeneratedMSBuildEditorConfig.editorconfig
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/Stores.DB.AssemblyInfoInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/Stores.DB.AssemblyInfo.cs
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/Stores.DB.csproj.CoreCompileInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/staticwebassets.build.json
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/staticwebassets.development.json
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/staticwebassets/msbuild.Stores.DB.Microsoft.AspNetCore.StaticWebAssets.props
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/staticwebassets/msbuild.build.Stores.DB.props
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.Stores.DB.props
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.Stores.DB.props
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/staticwebassets.pack.json
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/scopedcss/bundle/Stores.DB.styles.css
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/Stores.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/refint/Stores.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24-1/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
+/Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.deps.json
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.pdb
@@ -39,6 +93,7 @@
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/refint/Stores.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/Stores.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/obj/Debug/net8.0/ref/Stores.DB.dll
+<<<<<<< HEAD
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.deps.json
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/Stores.DB.pdb
@@ -68,3 +123,5 @@
 >>>>>>> 1d5ea9ddb282d939a4231da4f64de1313d2561a5
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.Development.json
 /Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/bin/Debug/net8.0/appsettings.json
+=======
+>>>>>>> main

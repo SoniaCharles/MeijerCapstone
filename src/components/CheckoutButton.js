@@ -1,61 +1,57 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from "react-redux";
 import './CheckoutButton.css'
-import { ClearCart, GetCartItems } from '../services/cart';
+import { ClearCart, GetCartItems} from '../services/cart';
+import { BadgeEarned } from '../services/BadgeEarned'
 import { NewTransaction, GetNumberOfTransactions } from '../services/transactions';
 import { useNavigate } from 'react-router-dom';
 
 
-export default () => {
+export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badges}) => {
+
+        console.log("userid: ", userID);
         const dispatch = useDispatch();
         const cart = useSelector(state => state.cartReducer.cart);
         const transactions = useSelector(state => state.transactionsReducer.transactions);
         const number_of_transactions = useSelector(state => state.transactionsReducer.number_of_transactions); 
         const [loading, setLoading] = useState(true);
         const navigate = useNavigate();
+        const [count, setCount] = useState(0);
     
-        // useEffect(() => {
-        //     const fetchData = async () => {
-        //         await GetCartItems(dispatch);
-                
-        //     };
-    
-        //     fetchData();     
-            
-        // }, []);
         useEffect(() => {
             const fetchData = async () => {
-                await GetCartItems(dispatch);
-                await GetNumberOfTransactions(dispatch); 
+                await GetCartItems(dispatch,userID );
+                const transactions = await GetNumberOfTransactions(dispatch); 
+                setCount(transactions);
             };
         
             fetchData();
         }, []);
-        
-    
 
+        console.log('Badges: ', Badges);
       
 
         const Checkout = async () =>
         {
+
             const product_list = [];
             const brand_list = [];
             let number_of_items = 0;
-            let total = 0;
             let discount = 0.99;
+            const price = [];
             
-            cart.map(e => {
+            cartItems.map(e => {
                 let i = 0;
                 while (i < e.productQuantity)
                 {
                     product_list[number_of_items] = e.productName;
                     brand_list[number_of_items] = e.brand;
                     number_of_items++;
-                    total += e.retailPrice;  
+                    price[number_of_items] = e.retailPrice;  
                     i++;
                 }
 
-                console.log('product list:', product_list, 'brand_list:', brand_list.join(', '), 'total:', total );
+                console.log('product list:', product_list, 'brand_list:', brand_list.join(', '), 'total:', TotalPrice );
                 
             });
             
@@ -78,41 +74,38 @@ export default () => {
 
             console.log("right before payload:", brand_list.join(', ') );
 
-            let k = 0;
-            let transaction;
+            console.log("number of transactions:",count);
 
-            for (transaction in number_of_transactions) {
-                k++;
-            }
-
-            const transactions_in_db = k;
-
-            console.log("number of transactions:",transactions_in_db);
-            const user = localStorage.getItem('customerID');
-            const final_total = (total - discount).toFixed(2);
+            const prices = (price.map(x => x && x.toString())).join(',');
+            console.log("prices :",prices);
 
             
             const transactionPayload = {  
-                "TransactionID": transactions_in_db + 1,
-                "CustomerID": user,
-                "Brands_Purchased": brand_list.join(', '),
-                "Date_Time": datetime,   
-                "Coupons": "1/2 off", 
-                "Discount": discount,
-                "mPerks_points": 123, 
-                "Donation": 0.99, 
-                "Total": final_total,
-                "Products_Purchased": product_list.join(', '),
-                "Product_Prices": "0.99, 1.29",
-                
+                "transactionID": count + 1,
+                "customerID": userID,
+                "brands_Purchased": brand_list.join(', '),
+                "date_Time": datetime,
+                "coupons": "1/2 off", 
+                "discount": discount, 
+                "mPerks_points": mPerkPoints,
+                "donation": DonationPrice, 
+                "Total": TotalPrice,
+                "products_Purchased": product_list.join(', '),
+                "product_Prices": prices
             }
             console.log("right before transaction:", transactionPayload );
             
             NewTransaction(dispatch,  transactionPayload);
 
-            ClearCart(dispatch);
+            ClearCart(dispatch, userID);
 
-            navigate('../OrderConfirmation', { replace: true });
+            BadgeEarned(userID, Badges);
+
+            navigate('../OrderConfirmation',
+            {
+                state: {cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID},
+                replace: true,
+            });
 
             console.log('Number of Items', number_of_items);
                

@@ -9,6 +9,7 @@ namespace Products.Core
         List<Product> GetProducts(string brand, string sort);
 
         List<string> GetProductsImgURL(List<string> products);
+        List<Product> SearchProducts(string searchTerm);
         Product GetProduct(int id);
         Product CreateProduct(Product product);
         void DeleteProduct(Product product);

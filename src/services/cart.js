@@ -1,15 +1,17 @@
 import { ActionCreators } from '../app/cartReducer';
 import axios from 'axios'
 
+import {fetchcartItems} from '../services/CartItem'
+
+
 const axiosInstance = axios.create({
     baseURL: 'http://localhost:5293/cart'
 })
 
-export const GetCartItems = async (dispatch) => {
-    const user = localStorage.getItem('customerID');
+export const GetCartItems = async (dispatch, userID) => {
     try {
 
-        const { data } = await axiosInstance.get('/GetCartItems/' + user, {
+        const { data } = await axiosInstance.get('/GetCartItems/' + userID, {
         });
         
 
@@ -20,17 +22,20 @@ export const GetCartItems = async (dispatch) => {
     }
 };
 
-export const ClearCart = async (dispatch) => {
-    const user = localStorage.getItem('customerID');
+export const ClearCart = async (dispatch, userID) => {
     try {
-
-        await axiosInstance.post('/ClearCart/' + user, {
+        const response = await fetch('http://localhost:5293/cart/ClearCart/' + userID, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
         });
-        
-
-        dispatch(ActionCreators.clearCart());
-
-    } catch (error) {
-        console.error('Error!', error);
+        const data = await response.text();
+        if(response.ok)
+        {
+            fetchcartItems([]);
+        }
+    } catch (err) {
+        console.error('Error clearing the cart', err);
     }
 };

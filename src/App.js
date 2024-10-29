@@ -66,7 +66,7 @@ import PickUpOverlay from './PickUpOverlay';
 import store from './app/store';
 import { Provider } from 'react-redux';
 
-
+import {CartSetter} from './services/CartItem'
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
@@ -93,45 +93,58 @@ function App() {
   useEffect(() =>
   {
     const storedUser = localStorage.getItem('customerID');
-    setUserID(storedUser);
-
+    if (storedUser)
+    {
+      setUserID(storedUser);
+    }
+      
   })
+
+  // set cart Items everytime a product is added, removed, decreased, increased, or clear cart. 
+  useEffect(() =>
+  {
+    CartSetter(setCartItems);
+
+  }, [])
 
 
   const GetCartItems = async() =>
   {
     const user = localStorage.getItem('customerID');
     console.log("user: ", user);
-
-    try {
-      const response = await fetch('http://localhost:5293/cart/GetCartItems/' + user, {
-          method: 'GET',
-          headers: {
-              'Content-Type': 'application/json',
-          },
-      });
-      
-      const data = await response.json();
-      console.log("data: ",data );
-      if (response.ok) 
-      {
-        setCartItems(data);
-      } 
-      else 
-      {
-        setError(data.message); 
-      }
-    } 
-    catch (err) 
+    if (user)
     {
-      console.error('Error getting products quantity', err);
-      setError('An error occurred.');
+      try {
+        const response = await fetch('http://localhost:5293/cart/GetCartItems/' + user, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        
+        const data = await response.json();
+        console.log("data: ",data );
+        if (response.ok) 
+        {
+          setCartItems(data);
+        } 
+        else 
+        {
+          setError(data.message); 
+        }
+      } 
+      catch (err) 
+      {
+        console.error('Error getting products quantity', err);
+        setError('An error occurred.');
+      }
+
     }
+
+    
   };
 
-  useEffect(() => {GetCartItems();
-  const interval = setInterval(GetCartItems, 900);
-  return() => clearInterval(interval);},[]);
+  useEffect(() => {GetCartItems();},[]);
   
 
   // Function to toggle cart overlay visibility

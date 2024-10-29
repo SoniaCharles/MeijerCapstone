@@ -11,34 +11,39 @@ function Quantity  ()
     const ProductQuantity = async () =>
         {
             const user = localStorage.getItem('customerID');
-            try {
-                const response = await fetch('http://localhost:5293/cart/ProductsQuantity/' + user , {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                });
-                
-                const data = await response.json();
-                if (response.ok) 
-                {
-                    setQuantity(data);
-                    if (data > 0)
-                    {
-                        setCartQuantityVisible(!cartQuantityVisible);
-                    }
-                    else
-                    {
-                        setCartQuantityVisible(cartQuantityVisible);
-                    }
+            if (user)
+            {
+                try {
+                    const response = await fetch('http://localhost:5293/cart/ProductsQuantity/' + user , {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    });
                     
-                } else {
-                setError(data.message); 
+                    const data = await response.json();
+                    if (response.ok) 
+                    {
+                        setQuantity(data);
+                        if (data > 0)
+                        {
+                            setCartQuantityVisible(!cartQuantityVisible);
+                        }
+                        else
+                        {
+                            setCartQuantityVisible(cartQuantityVisible);
+                        }
+                        
+                    } else {
+                        setError(data.message); 
+                    }
+                } catch (err) {
+                    console.error('Error getting products quantity', err);
+                    setError('An error occurred.');
                 }
-            } catch (err) {
-                console.error('Error getting products quantity', err);
-                setError('An error occurred.');
+
             }
+            
         };
         useEffect(() => {
             ProductQuantity();

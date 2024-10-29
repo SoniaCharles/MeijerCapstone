@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Products.DB;
+using Transactions_Test.DB;
+using UserBadges.DB;
 
 namespace Cart.DB
 {
@@ -9,7 +11,11 @@ namespace Cart.DB
         public DbSet<ShoppingCart> Cart {get; set;}
 
         public DbSet<Product> Products {get; set;}
-        
+
+        public DbSet<Transaction_Test> Transactions_Test { get; set; }
+
+        public DbSet<badge> UserBadges {get; set;}
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(
@@ -19,6 +25,7 @@ namespace Cart.DB
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<ShoppingCart>().HasKey( s => new {s.CustomerID, s.ProductIndex});
+
         }
     }
 }

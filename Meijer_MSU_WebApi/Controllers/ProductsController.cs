@@ -29,6 +29,12 @@ namespace Meijer_MSU_WebApi.Controllers
         public IActionResult GetProductsImgURL([FromQuery] List<string> products)
         {
             return Ok(_productsServices.GetProductsImgURL(products));
+        }    
+        [HttpGet("search")]
+        public IActionResult Search(string searchTerm)
+        {
+            var results = _productsServices.SearchProducts(searchTerm);
+            return Ok(results);
         }
 
 

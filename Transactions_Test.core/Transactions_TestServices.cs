@@ -29,12 +29,13 @@ namespace Transactions_Test.core
 
         public int GetNumberOfTransactions()
         {
-            int i = 0;
-            foreach(Transaction_Test transaction in _context.Transactions_Test.ToList() )
-            {
-                i++;
-            }
-            return i;
+            // int i = 0;
+            // foreach(Transaction_Test transaction in _context.Transactions_Test.ToList() )
+            // {
+            //     i++;
+            // }
+
+            return _context.Transactions_Test.Count();
         }
 
         public Transaction_Test GetTransaction(int id)

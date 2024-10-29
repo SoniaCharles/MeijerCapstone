@@ -11,6 +11,8 @@ import freds_champ from "./assets/badge-freds-champ.png"
 import tg_champ from "./assets/badge-tg-champ.png"
 import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
+import first_timer from "./assets/badge-first-timer.png"
+import welcome_back from "./assets/badge-welcome-back.png"
 
 function CartPage() {
     const [error, setError] = useState('');
@@ -26,6 +28,8 @@ function CartPage() {
         "Purple Cow Champion" : pc_champ,
         "True Goodness Champion" : tg_champ,
         "Donation Champion" : donation_champ,
+        "First timer" : first_timer,
+        "Welcome Back" : welcome_back
 
     }
 
@@ -175,8 +179,9 @@ function CartPage() {
                 <p className="cart-page-estimated-total">
                     Estimated Total: ${(TotalPrice * 1.06).toFixed(2)}
                 </p>
+                
                 {/* <Provider store={store}> */}
-                <CheckoutButton /> 
+                <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {TotalPrice} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges}/> 
                
             </div>
         </div>

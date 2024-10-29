@@ -1,5 +1,5 @@
 import './mPerks.css'
-import React from 'react'
+import React, { useEffect } from 'react'
 import {useState} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import bronze_star from "./assets/bronze-star.svg";
@@ -17,6 +17,9 @@ import welcome_back from "./assets/badge-welcome-back.png"
 import mperks from "./assets/mperks.png"
 import StreakMeter from './StreakMeter';
 import DonationMeter from './DonationMeter';
+import TrackingPurpleCowBadges from './TrackingPurpleCowBadges';
+import TrackingFreshBadges from './TrackingFreshBadges';
+import TrackingFrederiksBadges from './TrackingFrederiksBadges';
 
 import pc_icecream from './assets/pc-icecream.png';
 import tg_cheese from './assets/tg-cheddar-cheese.jpg'
@@ -29,6 +32,9 @@ function MPerks() {
     const [activeTab, setActiveTab] = useState('badges');
     const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
     const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
+    const [mPerksPoints, setMperks] = useState(0);
+    const [level, setLevel] = useState('');
+
     const navigate = useNavigate();
 
     const handleTabClick = (tabName) => {
@@ -64,6 +70,45 @@ function MPerks() {
         
     };
 
+
+    const mPerks = async () =>
+    {
+       const user = localStorage.getItem("customerID");
+       console.log("the user in mPerks page: ", user);
+
+       if (user)
+       {
+            try
+            {
+                const response = await fetch('http://localhost:5293/mPerks/' + user, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+
+                });
+                const data = await response.json();
+                console.log("here are the mPerk points: ", data);
+                if (response.ok)
+                {
+                    setMperks(data.mPerksPoints);
+                    setLevel(data.level);
+                }
+            }
+            catch(err)
+            {
+                console.log("Error providing the mPerks points: ", err);
+            }
+
+       }
+    }
+
+    useEffect(() =>
+    {
+        mPerks();
+
+    },[])
+
     return (
         <div>
             <div className="mperks-about-banner">
@@ -75,7 +120,7 @@ function MPerks() {
             </div>
             <div className="mperks-shopping">
                 <div>
-                    <h3 className="shopping-status">Bronze Level Shopper</h3>
+                    <h3 className="shopping-status">{level} Level Shopper</h3>
                     <div className="order-history-button">
                         <button onClick={OpenOrderOverlay}>View mPerks History</button>
                     </div>
@@ -88,7 +133,7 @@ function MPerks() {
                 </div>
                 <div className="points">
                     <img src={bronze_star} className="star-image" alt="star" />
-                    <p className="point-count">578 mPerks Points</p>
+                    <p className="point-count">{mPerksPoints} mPerks Points</p>
                 </div>
             </div>
 
@@ -353,6 +398,11 @@ function MPerks() {
                 {/* badges tab */}
                 {activeTab === 'badges' && (
                     <div className="badges tab-content">
+                        <div className="badges-meters">
+                            <TrackingPurpleCowBadges /> 
+                            <TrackingFreshBadges />
+                            <TrackingFrederiksBadges />
+                        </div> 
                         <div className="badges-earned">
                             <p className="badge-header">Badges Earned:</p>
                             <div class="badge-container">

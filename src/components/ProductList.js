@@ -15,10 +15,20 @@ export default (props, { route }) => {
     const products = useSelector(state => state.productsReducer.products);
     const [loading, setLoading] = useState(true);
 
-    // const [userID, setUserID] = useState(null);
+    const [userID, setUserID] = useState(null);
+
 
     const user = localStorage.getItem('customerID');
     console.log("user in product list : ", user);
+
+    useEffect(() => {
+
+        const storedUserID = localStorage.getItem('CustomerID');
+        if (storedUserID) {
+            setUserID(storedUserID);
+        }
+    }, []);
+    
 
     useEffect(() => {
         const fetchData = async () => {

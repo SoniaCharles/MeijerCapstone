@@ -13,14 +13,15 @@ function OrderPage() {
     const location = useLocation();
     const [loading, setLoading] = useState(true);
     const transaction = useSelector(state => state.transactionsReducer.currentTransaction);
-    const data = location.state;
-    const initialIdRef = useRef(data.transactionId);
+    const locationState  = location.state;
+    console.log("transactionID orderpage:", locationState?.transactionId );
+    // const initialIdRef = useRef(data.transactionId);
 
-    console.log("orderpage.js:data.transactionId line 17:", data.transactionId);
+    
 
     useEffect(() => {
         const fetchData = async () => {
-            await GetTransaction(dispatch, data.transactionId);
+            await GetTransaction(dispatch, locationState?.transactionId);
             setLoading(false);
         };
 
@@ -28,7 +29,7 @@ function OrderPage() {
 
         console.log("transaction:",transaction);
     
-    }, [dispatch, data.transactionID, transaction]);
+    }, []);
 
     // Check if transaction is loaded and not undefined
     if (loading) {

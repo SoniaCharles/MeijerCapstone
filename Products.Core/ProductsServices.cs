@@ -132,17 +132,32 @@ namespace Products.Core
             throw new NotImplementedException();
         }
 
-        public List<string> GetProductsImgURL(List<string> products)
+        public Dictionary<string, string> GetProductsImgURL(List<string> products)
         {
-            var imageUrls = products
-                .Select(product => _context.Products
-                .Where(p => p.Item == product)
-                .Select(p => p.Img_URL ?? string.Empty)
-                .FirstOrDefault()) // Get only the first match for each product
-            .ToList();
+            var productImageUrls = new Dictionary<string, string>();
 
-            return imageUrls;
+            foreach (var product in products)
+            {
+                // Retrieve the first matching Img_URL for the current product or use an empty string if not found
+                var imageUrl = _context.Products
+                    .Where(p => p.Item == product)
+                    .Select(p => p.Img_URL ?? string.Empty)
+                    .FirstOrDefault();
+
+                // Add the product and its image URL to the dictionary
+                productImageUrls[product] = imageUrl;
+            }
+
+            return productImageUrls;
         }
+            // var imageUrls = products
+            //     .Select(product => _context.Products
+            //     .Where(p => p.Item == product)
+            //     .Select(p => p.Img_URL ?? string.Empty)
+            //     .FirstOrDefault()) // Get only the first match for each product
+            // .ToList();
+
+        
 
         // public List<Product> GetProducts(string brand, string sort)
         // {

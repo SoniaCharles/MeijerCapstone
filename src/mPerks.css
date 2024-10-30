@@ -140,6 +140,8 @@
     /* justify-content: space-between; */
     gap: 10%;
     margin-bottom: 40px;
+    position: relative;
+    padding-top: 100px;
 }
 
 .badge-header {
@@ -428,4 +430,17 @@
 .oh-item-image {
     padding-left: 10px;
     width: 40%;
+}
+
+
+.badges-meters {
+    position: absolute;   /* Position absolutely within the badges container */
+    top: 0;               /* Align to the top of the container */
+    left: 50%;            
+    transform: translateX(-50%);
+    display: flex;        
+    flex-direction: row;  /* Arrange meters in a row */
+    gap: 10px;            /* Add space between each meter */
+    align-items: flex-start;     
+    margin-top: 20px; 
 }

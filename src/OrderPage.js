@@ -1,9 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
 import { GetTransaction } from './services/transactions';
 import { useDispatch, useSelector } from "react-redux";
 import { Row, Col } from 'react-bootstrap';
 import SkeletonLoader from './components/Skeleton';
+import m_logo from './assets/m-transparent.png'
 import './OrderPage.css'
 
 function OrderPage() {
@@ -63,38 +65,81 @@ function OrderPage() {
     }
 
     console.log(productCount);
-    
+
     return (
-        <div className='main-div'>
-            <h1>Order </h1>
-            {loading ? (
-                // If loading, show skeleton loaders
-                <Col className='loader'>
-                    <SkeletonLoader />
-                </Col>
-            ) : (
-                transaction ? (
-                    <div className='order-list'>
+        <div className="main-div">
+            <div class="page-nav">
+                <Link to="/" class="page-nav-link">
+                    <p>Meijer</p>
+                </Link>
+                <p> | </p>
+                <Link to="/mPerks" class="page-nav-link">
+                    <p>mPerks</p>
+                </Link>
+                <p> | </p>
+                <p>Receipt</p>
+            </div>
+            <h1 className="receipt-title">Order Receipt</h1>
+            <div className="receipt">
+                <img src={m_logo} className="receipt-logo" />
+                <table className='receipt-table'>
+                    <thead>
+                        <tr>
+                            <th>ITEM</th>
+                            <th>QTY</th>
+                            <th>PRICE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
                         {Object.entries(productCount).map(([product, count]) => (
-                            <div key={product}>
-                                <p>{product}: {count}</p>
-                                
-                            </div>
+                            <tr key={product}>
+                                <td>{product}</td>
+                                <td>{count}</td>
+                                {/* Price goes here! */}
+                            </tr>
                         ))}
-                    
-                        <h3>Discount: ${transaction.discount.toFixed(2)}</h3>
-                        <h3>Amount Donated: ${transaction.donation.toFixed(2)}</h3>
-                        <h2>Total: ${transaction.total.toFixed(2)}</h2>
-                    </div>
-                    
-                ) : (
-                    <p>No transaction found.</p>
-                )        
-            )}    
+                    </tbody>
+                </table>
+                <div className='summary'>
+                    <p>Discount: ${transaction.discount.toFixed(2)}</p>
+                    <p>Amount Donated: ${transaction.donation.toFixed(2)}</p>
+                    <h2>Total: ${transaction.total.toFixed(2)}</h2>
+                </div>
+            </div>
         </div>
+    );
+    
+    // return (
+    //     <div className='main-div'>
+    //         <h1>Order </h1>
+    //         {loading ? (
+    //             // If loading, show skeleton loaders
+    //             <Col className='loader'>
+    //                 <SkeletonLoader />
+    //             </Col>
+    //         ) : (
+    //             transaction ? (
+    //                 <div className='order-list'>
+    //                     {Object.entries(productCount).map(([product, count]) => (
+    //                         <div key={product}>
+    //                             <p>{product}: {count}</p>
+                                
+    //                         </div>
+    //                     ))}
+                    
+    //                     <h3>Discount: ${transaction.discount.toFixed(2)}</h3>
+    //                     <h3>Amount Donated: ${transaction.donation.toFixed(2)}</h3>
+    //                     <h2>Total: ${transaction.total.toFixed(2)}</h2>
+    //                 </div>
+                    
+    //             ) : (
+    //                 <p>No transaction found.</p>
+    //             )        
+    //         )}    
+    //     </div>
      
       
-    );
+    // );
 }
   
 export default OrderPage;

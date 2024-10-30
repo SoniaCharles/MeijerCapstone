@@ -103,7 +103,8 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
 
             navigate('../OrderConfirmation',
             {
-                state: {cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID}
+                state: {cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID},
+                replace: true,
             });
 
             console.log('Number of Items', number_of_items);

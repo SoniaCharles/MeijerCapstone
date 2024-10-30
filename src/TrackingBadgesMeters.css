@@ -1,0 +1,56 @@
+/* Container for the streak meter */
+.badges-streak-container {
+    width: 300px;
+    margin: 10px auto;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Styling the streak meter */
+  .badges-streak-meter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  
+  /* Each segment of the streak */
+  .badges-streak-segment {
+    width: 20%;
+    height: 20px;
+    background-color: #d1d1d1;
+    border-radius: 10px;
+    transition: background-color 0.3s ease-in-out;
+  }
+  
+  /* Filled segment to represent streak progress */
+  .badges-streak-segment.filled {
+    background-color: #0c60a5; /* Color for active streak */
+  }
+  
+  /* Label for the streak */
+  .badges-streak-label {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #333;
+  }
+  
+  /* Increment button styling */
+  .badges-increment-button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #0c60a5;
+    color: #ffffff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  
+  .badges-increment-button:hover {
+    background-color: #084c8a;
+  }
+  

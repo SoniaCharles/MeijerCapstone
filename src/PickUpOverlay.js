@@ -1,6 +1,7 @@
 import './PickUpOverlay.css';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import pin from './assets/pickup_location_pin.png';
 
 function PickUpOverlay({ onClose }) {
     const navigate = useNavigate();
@@ -48,6 +49,7 @@ function PickUpOverlay({ onClose }) {
             <div className="pick-up-overlay-content">
                 <button className="pick-up-overlay-close" onClick={onClose}>x</button>
                 <div className="pick-up-overlay-body">
+                    <img src={pin} alt="location" />
                     <h3>Your pick-up location:</h3>
                     {nearestStore ? (
                         <p>{nearestStore.streetName}, {nearestStore.city}, {nearestStore.state} {nearestStore.zipcode}</p>

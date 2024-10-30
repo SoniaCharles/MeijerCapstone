@@ -315,6 +315,23 @@ namespace Cart.Core
         public List<string> TireTwoBadges(int userID)
         {
             List<string> badges_triggered = [];
+
+            var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
+            
+
+            var pc = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "PURPLE COW");
+
+            var tg = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "TRUE GOODNESS");
+            
+            var fbm = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FREDERIKS BY MEIJER");
+            
+            var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FRESH");
+
+
             int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
             bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 10 );
 
@@ -332,32 +349,56 @@ namespace Cart.Core
             // $1000 dollars spent DONE
             if (CartValue(userID) >= 1000)
             {
-                badges_triggered.Add("Millennium");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Millennium"))
+                {
+                    badges_triggered.Add("Millennium");  
+                }
             }
+
             //  10 Frederik’s products purchased DONE
-            if (Frederiks >= 10 || Frederiks_product_qunatity)
+            if (Frederiks >= 10 || Frederiks_product_qunatity || fs >= 10)
             {
-                badges_triggered.Add("Frederiks Master");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Frederiks Master"))
+                {
+                    badges_triggered.Add("Frederiks Master");   
+                }
+               
             }
             // 10 Fresh products purchased DONE
-            if (Fresh >= 10 || Fresh_product_quantity)
+            if (Fresh >= 10 || Fresh_product_quantity || fs >= 10)
             {
-                badges_triggered.Add("Fresh Master");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Fresh Master"))
+                {
+                    badges_triggered.Add("Fresh Master");   
+                }
             }
+
             // 10 purple cow products purchases DONE
-            if (Purple_Cow >= 10 || Purple_cow_product_quantity)
+            if (Purple_Cow >= 10 || Purple_cow_product_quantity || pc >= 10)
             {
-                badges_triggered.Add("Purple Cow Master");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Purple Cow Master"))
+                {
+                    badges_triggered.Add("Purple Cow Master");   
+                }
             }
+
             // 10 True Goodness products purchased DONE
-            if (True_Goodness >= 10 || True_Goodness_product_quantity)
+            if (True_Goodness >= 10 || True_Goodness_product_quantity || tg >= 10)
             {
-                badges_triggered.Add("True Goodness Master");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "True Goodness Master"))
+                {
+                    badges_triggered.Add("True Goodness Master"); 
+                }
             }
+
+
             // $100 in donations DONE
             if (DonationValue(userID) >= 100)
             {
-                badges_triggered.Add("Donation Master");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Donation Master"))
+                {
+                    badges_triggered.Add("Donation Master");   
+                }
             }
 
             return badges_triggered;

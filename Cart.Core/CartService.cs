@@ -492,16 +492,11 @@ namespace Cart.Core
             if (level == "Bronze")
             {
                 var pc = _context.Cart.FirstOrDefault(x =>  x.CustomerID == userID && x.BrandID == 4);
-                // var fd = cart.FirstOrDefault(x =>  x.CustomerID == userID && x.BrandID == 1 && x.ProductCategory == "Bakery");
 
                 if (pc != null)
                 {
                     coupons.Add("50% Off One Purple Cow item ");
                 }
-                // if (fd != null)
-                // {
-                //     coupons.Add("Buy 1, Get 1 50% on Any Frederik’s Bakery Item");
-                // }
                 else
                 {
                     coupons =[];

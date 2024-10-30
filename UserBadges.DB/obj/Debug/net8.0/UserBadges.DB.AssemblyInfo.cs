@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UserBadges.DB")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f97b8c1eeafbdd601c1895fe0511dbb0df7d5c4a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+96a22e9e86e61bdd4d87444012598857b9ed468f")]
 [assembly: System.Reflection.AssemblyProductAttribute("UserBadges.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UserBadges.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

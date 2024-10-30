@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "Hash": "mgtppPCGfXTnLQgOAnF3IFAUHY/yszXrZTwuPLPYqXU=",
+  "Hash": "vrnj8qo6t/GRPlH5/2S9RTUQtvCurcDtXZn5W3TVQC8=",
   "Source": "Cart.DB",
   "BasePath": "_content/Cart.DB",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-      "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
       "Version": 2,
       "Source": "UserBadges.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",

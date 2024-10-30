@@ -12,6 +12,8 @@
           "Brands.DB": "1.0.0",
           "Cart.Core": "1.0.0",
           "Cart.DB": "1.0.0",
+          "Coupons.Core": "1.0.0",
+          "Coupons.DB": "1.0.0",
           "Customers.DB": "1.0.0",
           "Microsoft.AspNetCore.OpenApi": "8.0.10",
           "Microsoft.EntityFrameworkCore": "8.0.10",
@@ -1087,6 +1089,31 @@
           }
         }
       },
+      "Coupons.Core/1.0.0": {
+        "dependencies": {
+          "Coupons.DB": "1.0.0"
+        },
+        "runtime": {
+          "Coupons.Core.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Coupons.DB/1.0.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.OpenApi": "8.0.10",
+          "Microsoft.EntityFrameworkCore": "8.0.10",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.10",
+          "Swashbuckle.AspNetCore": "6.8.1"
+        },
+        "runtime": {
+          "Coupons.DB.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "Customers.DB/1.0.0": {
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": "8.0.10",
@@ -1837,6 +1864,16 @@
       "sha512": ""
     },
     "Cart.DB/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Coupons.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Coupons.DB/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

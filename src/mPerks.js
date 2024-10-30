@@ -28,12 +28,15 @@ import fresh_fruit from './assets/fresh-fruit.jpg'
 import frederiks_pasta from './assets/frederiks-pasta.jpg'
 import MPerksHistory from './components/mPerksHistory';
 
+
+
 function MPerks() {
     const [activeTab, setActiveTab] = useState('badges');
     const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
     const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
     const [mPerksPoints, setMperks] = useState(0);
     const [level, setLevel] = useState('');
+    const [currentCoupons, setCoupons] = useState([]);
 
     const navigate = useNavigate();
 
@@ -74,7 +77,6 @@ function MPerks() {
     const mPerks = async () =>
     {
        const user = localStorage.getItem("customerID");
-       console.log("the user in mPerks page: ", user);
 
        if (user)
        {
@@ -88,7 +90,6 @@ function MPerks() {
 
                 });
                 const data = await response.json();
-                console.log("here are the mPerk points: ", data);
                 if (response.ok)
                 {
                     setMperks(data.mPerksPoints);
@@ -108,6 +109,40 @@ function MPerks() {
         mPerks();
 
     },[])
+
+    const Coupons = async () => {
+        var currLevel = 1;
+        if (level == "Bronze")
+        {
+            currLevel = 1;
+        }
+        try {
+            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + currLevel, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            if (response.ok)
+            {
+                setCoupons(data);
+            }
+        } catch (err) {
+            console.error('Error sending coupons', err);
+        }
+    };
+
+
+    useEffect(() =>
+    {
+        Coupons();
+    }, []);
+
+
+
+
+    
 
     return (
         <div>
@@ -369,6 +404,14 @@ function MPerks() {
                     <div className="overlay-coupons-content">
                         <button className="overlay-close" onClick={CloseCouponOverlay}>x</button>
                         <p className="coupon-title">Coupons</p>
+                        <div className='Coupons'>
+                            {currentCoupons.map((item, index) => (
+                                <div className='coupon-content'>
+                                    <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
+                                    <button className='coupon-apply-button'>Apply</button>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
             )}

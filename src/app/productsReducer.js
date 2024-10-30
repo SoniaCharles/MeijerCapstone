@@ -3,6 +3,7 @@ import { GetProducts } from "../services/products";
 const initialState = {
     products: [],
     img_URLs: [],
+    product_img_urls: {},
 }
 
 export const ActionTypes = {
@@ -20,7 +21,7 @@ export default (state = initialState, action) => {
         case ActionTypes.SET_PRODUCTS:
             return { ...state, products: [...action.payload] };
         case ActionTypes.GET_PRODUCTS_IMG_URL:
-            return { ...state, img_URLs: [...action.payload] };    
+            return { ...state, product_img_urls: { ...state.product_img_urls, ...action.payload} };    
         default:
             return state;     
     }

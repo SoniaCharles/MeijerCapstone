@@ -1,0 +1,23 @@
+{
+  "Version": 1,
+  "Hash": "8iV+y7mpGwFOeuDRCsOVaRqcyziNEqYBg0+PDJA8oIA=",
+  "Source": "Coupons.Core",
+  "BasePath": "_content/Coupons.Core",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
+      "Version": 2,
+      "Source": "Coupons.DB",
+      "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
+    }
+  ],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

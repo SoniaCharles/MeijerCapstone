@@ -438,3 +438,22 @@
     align-items: flex-start;     
     margin-top: 20px; 
 }
+
+.Coupons
+{
+    font-size: 16px;
+    color: black;
+    align-items: center;
+
+}
+
+.coupon-content
+{
+    text-align: center;
+}
+
+.coupon-apply-button
+{
+    width: 50%;
+    align-items: center;
+}

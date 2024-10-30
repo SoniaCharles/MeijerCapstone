@@ -31,6 +31,8 @@
     <ProjectReference Include="..\Transactions_Test.core\Transactions_Test.core.csproj" />
     <ProjectReference Include="..\Transactions_Test.DB\Transactions_Test.DB.csproj" />
     <ProjectReference Include="..\UserBadges.DB\UserBadges.DB.csproj" />
+    <ProjectReference Include="..\Coupons.Core\Coupons.Core.csproj" />
+    <ProjectReference Include="..\Coupons.DB\Coupons.DB.csproj" />
   </ItemGroup>
 
 </Project>

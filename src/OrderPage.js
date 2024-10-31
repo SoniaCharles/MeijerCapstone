@@ -90,6 +90,7 @@ function OrderPage() {
             <h1 className="receipt-title">Order Receipt</h1>
             <div className="receipt">
                 <img src={m_logo} className="receipt-logo" />
+                <p>{transaction.date_Time}</p>
                 <table className='receipt-table'>
                     <thead>
                         <tr>
@@ -104,7 +105,6 @@ function OrderPage() {
                                 <td>{product}</td>
                                 <td>{count}</td>
                                 <td>{productPrices[product]}</td>
-                                {/* Price goes here! */}
                             </tr>
                         ))}
                     </tbody>

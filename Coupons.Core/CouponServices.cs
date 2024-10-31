@@ -48,7 +48,7 @@ namespace Coupons.Core
             }
             if (coupon_id == 5)
             {
-                var tg = _cart_context.Cart.Where(x => x.CustomerID == userId && x.BrandID == 5).ToList();
+                var tg = _cart_context.Cart.Where(x => x.CustomerID == userId && x.BrandID == 5 &&  x.ProductCategory == "Snacks").ToList();
                 if (tg.Count >= 2)
                 {
                     CanApply = true;
@@ -71,13 +71,13 @@ namespace Coupons.Core
 
                 if (coupon_id == 1)
                 {
-                    var pc = _cart_context.Cart.FirstOrDefault(x => x.CustomerID == userId && x.BrandID == 4  && x.ProductCategory == "Bakery");
+                    var pc = _cart_context.Cart.FirstOrDefault(x => x.CustomerID == userId && x.BrandID == 4  );
                     discount = pc.RetailPrice * 0.5M;
                 }
 
                 if (coupon_id == 2)
                 {
-                    var fd = _cart_context.Cart.Where(x => x.CustomerID == userId && x.BrandID == 1).ToList();
+                    var fd = _cart_context.Cart.Where(x => x.CustomerID == userId && x.BrandID == 1 && x.ProductCategory == "Bakery").ToList();
                     if (fd.Count >= 2)
                     {
                         var fd_2 = fd.Skip(1).First();
@@ -87,7 +87,7 @@ namespace Coupons.Core
 
                 if (coupon_id == 5)
                 {
-                    var tg = _cart_context.Cart.Where(x => x.CustomerID == userId && x.BrandID == 5).ToList();
+                    var tg = _cart_context.Cart.Where(x => x.CustomerID == userId && x.BrandID == 5 && x.ProductCategory == "Snacks").ToList();
                     if (tg.Count >= 2)
                     {
                         var tg_2 = tg.Skip(1).First();

@@ -51,7 +51,9 @@ function OrderPage() {
     }
     
     const productCount = {};
+    const productPrices = {};
     const productsArray = transaction.products_Purchased.split(',');
+    const pricesArray = transaction.product_Prices.replace(/^,/, "").split(','); 
     const formattedArray = productsArray.map(product => {
         // split into wors by spaces, hyphens, or periods
         return product.split(/[\s\-\.]/)
@@ -60,10 +62,15 @@ function OrderPage() {
         // Join words back together with original separator
         .join(product.match(/[\s\-\.]/) ? product.match(/[\s\-\.]/)[0] : '');
     });
+    let i = 0;
 
     for (const product of formattedArray) {
         productCount[product] = (productCount[product] || 0) + 1;
+        productPrices[product] = pricesArray[i];
+        i++;
     }
+
+
 
     console.log(productCount);
 
@@ -96,6 +103,7 @@ function OrderPage() {
                             <tr key={product}>
                                 <td>{product}</td>
                                 <td>{count}</td>
+                                <td>{productPrices[product]}</td>
                                 {/* Price goes here! */}
                             </tr>
                         ))}

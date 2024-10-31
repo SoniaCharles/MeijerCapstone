@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Stores.DB")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+021a7ebfea0f939e22c61601ca69e3d18f09565d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+098df7f03cec960001f64064a40f894a31623974")]
 [assembly: System.Reflection.AssemblyProductAttribute("Stores.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Stores.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

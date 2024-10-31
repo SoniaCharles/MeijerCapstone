@@ -28,7 +28,15 @@ namespace Cart.Core
 
         public List<ShoppingCart> GetCartItems(int userID)
         {
-            return _context.Cart.Where(x => x.CustomerID == userID).ToList();
+            var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
+            if (items != null)
+            {
+                return items;
+            }
+            else
+            {
+                return [];
+            }
         }
 
         //changed it to interact with the products database. 
@@ -53,8 +61,9 @@ namespace Cart.Core
                         ProductName = product.Item,
                         RetailPrice = product.Retail_Price,
                         ProductQuantity = 1,
-                        ProductCategory = product.Product_Category,
                         Image_URL = product.Img_URL,
+                        ProductCategory = product.Product_Category
+
                     };
                     
                     _context.Add(cartItem);
@@ -121,7 +130,7 @@ namespace Cart.Core
         {
             // Calculates the cart value. Retail price * quantity. 
             var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
-            decimal price = items.Sum(x => x.RetailPrice * x.ProductQuantity);
+            decimal price = items.Sum(x => x.RetailPrice * (x.ProductQuantity ?? 0));
             return Math.Round(price,2);
 
             
@@ -154,7 +163,12 @@ namespace Cart.Core
         public int ProductsQuantity(int userID)
         {
             var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
-            int product_quantity = items.Sum(x => x.ProductQuantity);
+            int product_quantity = 0;
+            if (items != null)
+            {
+                product_quantity = items.Sum(x => (x.ProductQuantity ?? 0));
+
+            }
             return product_quantity;
         }
         

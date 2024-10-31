@@ -163,9 +163,6 @@ function MPerks() {
                     <div className="coupons-button">
                         <button onClick={OpenCouponOverlay}>View Rewards</button>
                     </div>
-                    <div className="new-page-order-history-button">
-                        <button onClick={OpenOrderHistory}>Order History</button>
-                    </div>
                 </div>
                 <div className="points">
                     <img src={bronze_star} className="star-image" alt="star" />

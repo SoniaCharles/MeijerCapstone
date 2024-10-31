@@ -1091,6 +1091,7 @@
       },
       "Coupons.Core/1.0.0": {
         "dependencies": {
+          "Cart.DB": "1.0.0",
           "Coupons.DB": "1.0.0"
         },
         "runtime": {

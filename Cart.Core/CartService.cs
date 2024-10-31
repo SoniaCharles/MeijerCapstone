@@ -53,6 +53,7 @@ namespace Cart.Core
                         ProductName = product.Item,
                         RetailPrice = product.Retail_Price,
                         ProductQuantity = 1,
+                        ProductCategory = product.Product_Category,
                         Image_URL = product.Img_URL,
                     };
                     

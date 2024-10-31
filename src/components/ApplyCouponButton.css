@@ -1,0 +1,17 @@
+.apply-button
+{
+    width: 50%; /* Full width for each button */
+    padding: 8px; /* Increase padding for a larger, more prominent button */
+    border-radius: 15px;
+    background-color: #0C60A5; /* Meijer brand blue */
+    color: white;
+    font-size: 18px; /* Slightly larger font size for readability */
+    margin-top: 5px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+}
+
+.apply-button:hover {
+    background-color: #0a4c7a; /* Darken on hover */
+}

@@ -28,7 +28,7 @@ import fresh_fruit from './assets/fresh-fruit.jpg'
 import frederiks_pasta from './assets/frederiks-pasta.jpg'
 import MPerksHistory from './components/mPerksHistory';
 
-
+import ApplyCouponButton from './components/ApplyCouponButton';
 
 function MPerks() {
     const [activeTab, setActiveTab] = useState('badges');
@@ -37,6 +37,8 @@ function MPerks() {
     const [mPerksPoints, setMperks] = useState(0);
     const [level, setLevel] = useState('');
     const [currentCoupons, setCoupons] = useState([]);
+    const [userId, setUserId] = useState('');
+    const [levelNo, setLevelNo] = useState(1);
 
     const navigate = useNavigate();
 
@@ -73,6 +75,21 @@ function MPerks() {
         
     };
 
+
+    useEffect(() =>
+    {
+        const fetchUser =  () =>
+        {
+            const user = localStorage.getItem("customerID");
+            setUserId(user);
+        }
+        fetchUser();
+    }, [])
+
+    useEffect(() =>
+    {
+        console.log("here is the userid in mperks: ", userId);
+    })
 
     const mPerks = async () =>
     {
@@ -408,7 +425,9 @@ function MPerks() {
                             {currentCoupons.map((item, index) => (
                                 <div className='coupon-content'>
                                     <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
-                                    <button className='coupon-apply-button'>Apply</button>
+                                    {/* <button className='coupon-apply-button'>Apply</button> */}
+                                    <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo}/>
+
                                 </div>
                             ))}
                         </div>

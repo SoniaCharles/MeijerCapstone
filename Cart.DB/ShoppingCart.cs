@@ -13,6 +13,7 @@ namespace Cart.DB
         public decimal RetailPrice {get; set;}
         public int ProductQuantity {get; set;} = 1;
         public string Image_URL {get; set;}
+        public string ProductCategory {get; set;}
 
     }
 }

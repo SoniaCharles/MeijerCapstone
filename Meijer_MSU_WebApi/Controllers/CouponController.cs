@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Coupons.Core;
 using Coupons.DB;
-
+using Meijer_MSU_WebApi.Models;
 namespace Meijer_MSU_WebApi.Controllers
 {
     [ApiController]
@@ -20,5 +20,14 @@ namespace Meijer_MSU_WebApi.Controllers
         {
             return Ok(_couponServices.GetCoupons(level));
         }
+
+        [HttpPost("ApplyCoupon/{userId}")]
+        public IActionResult ApplyCoupon([FromBody] CouponRequest request, int userId)
+        {
+            return Ok(_couponServices.ApplyCoupon(request.couponType, request.couponCriteria, request.level, userId));
+
+        }
+
+
     }
 }

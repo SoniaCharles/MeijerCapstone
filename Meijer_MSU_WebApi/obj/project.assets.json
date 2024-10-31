@@ -1807,6 +1807,42 @@
           "Microsoft.AspNetCore.App"
         ]
       },
+      "Coupons.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Cart.DB": "1.0.0",
+          "Coupons.DB": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Coupons.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Coupons.Core.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      },
+      "Coupons.DB/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Microsoft.AspNetCore.OpenApi": "8.0.10",
+          "Microsoft.EntityFrameworkCore": "8.0.10",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.10",
+          "Swashbuckle.AspNetCore": "6.8.1"
+        },
+        "compile": {
+          "bin/placeholder/Coupons.DB.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Coupons.DB.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      },
       "Customers.DB/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
@@ -5105,6 +5141,16 @@
       "path": "../Cart.DB/Cart.DB.csproj",
       "msbuildProject": "../Cart.DB/Cart.DB.csproj"
     },
+    "Coupons.Core/1.0.0": {
+      "type": "project",
+      "path": "../Coupons.Core/Coupons.Core.csproj",
+      "msbuildProject": "../Coupons.Core/Coupons.Core.csproj"
+    },
+    "Coupons.DB/1.0.0": {
+      "type": "project",
+      "path": "../Coupons.DB/Coupons.DB.csproj",
+      "msbuildProject": "../Coupons.DB/Coupons.DB.csproj"
+    },
     "Customers.DB/1.0.0": {
       "type": "project",
       "path": "../Customers.DB/Customers.DB.csproj",
@@ -5152,6 +5198,8 @@
       "Brands.DB >= 1.0.0",
       "Cart.Core >= 1.0.0",
       "Cart.DB >= 1.0.0",
+      "Coupons.Core >= 1.0.0",
+      "Coupons.DB >= 1.0.0",
       "Customers.DB >= 1.0.0",
       "Microsoft.AspNetCore.OpenApi >= 8.0.10",
       "Microsoft.EntityFrameworkCore >= 8.0.10",
@@ -5204,6 +5252,12 @@
             },
             "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
               "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+            },
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj"
+            },
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj"
             },
             "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
               "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj"

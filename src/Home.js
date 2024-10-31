@@ -63,7 +63,7 @@ function Home() {
         <div className="rewards-graphic">
           <img src={mgraphic} alt="meijer image" />
         </div>
-        <Link to="/mPerks" className="rewards-link">
+        <Link to="/SignIn" className="rewards-link">
         <div className="rewards-about">
           <h3 className="rewards-promo-title">Join Our New Rewards Program!</h3>
           <p className="rewards-promo-about">Donate to a good cause and save money through exclusive rewards!</p>

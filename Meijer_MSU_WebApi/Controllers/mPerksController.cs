@@ -30,9 +30,6 @@ namespace Meijer_MSU_WebApi.Controllers
                 Level = level
 
             };
-            Console.WriteLine("mPerks points: ", mPerkResponse.mPerksPoints);
-            Console.WriteLine("mPerks level: ", mPerkResponse.Level);
-
             return Ok(mPerkResponse);
         }
 

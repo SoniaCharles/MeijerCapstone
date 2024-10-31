@@ -61,6 +61,10 @@ const handlemperks = () => {
   navigate('/mPerks');
 };
 
+const handleOrderHistory = () => {
+  navigate('/OrderHistory');
+};
+
   return (
     <div>
       <header className="App-header">
@@ -97,6 +101,7 @@ const handlemperks = () => {
                 <div className="dropdown-content">
                   <button onClick={handleLogout}>Logout</button>
                   <button onClick={handlemperks}>My mPerks Dashboard</button>
+                  <button onClick={handleOrderHistory}>My Order History</button>
                 </div>
               )}
             </div>

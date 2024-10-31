@@ -9,6 +9,8 @@ using Customers.DB;
 using Transactions_Test.DB;
 using Transactions_Test.core;
 using UserBadges.DB;
+using Coupons.DB;
+using Coupons.Core;
 
 
 
@@ -28,11 +30,13 @@ builder.Services.AddDbContext<CustomersDbContext>();
 builder.Services.AddDbContext<StoresDbContext>();
 builder.Services.AddDbContext<Transactions_TestDbContext>();
 builder.Services.AddDbContext<UserBadgesDbContext>();
+builder.Services.AddDbContext<CouponsDbContext>();
 
 builder.Services.AddTransient<IProductsServices, ProductsServices>();
 builder.Services.AddTransient<IBrandsServices, BrandsServices>();
 builder.Services.AddTransient<ICartServices, CartServices>();
 builder.Services.AddTransient<ITransactions_TestServices, Transactions_TestServices>();
+builder.Services.AddTransient<ICouponServices, CouponServices>();
 
 builder.Services.AddCors(options =>
 {

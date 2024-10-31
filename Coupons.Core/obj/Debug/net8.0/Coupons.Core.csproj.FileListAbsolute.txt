@@ -21,3 +21,15 @@
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/obj/Debug/net8.0/refint/Coupons.Core.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/obj/Debug/net8.0/Coupons.Core.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/obj/Debug/net8.0/ref/Coupons.Core.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Brands.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Cart.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Products.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/PurpleCow.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Transactions_Test.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/UserBadges.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Cart.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Brands.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Products.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/PurpleCow.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Transactions_Test.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/UserBadges.DB.pdb

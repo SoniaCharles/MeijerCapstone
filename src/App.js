@@ -50,6 +50,7 @@ import meijer_logo from "./assets/meijer_logo.png"
 // Login pages 
 import Login from './Login';
 import SignInOverlay from './SignInOverlay';
+import SignIn from './SignIn';
 import CreateAccount from './CreateAccount';
 // navigation pages
 import DefaultLayout from './DefaultLayout';
@@ -358,6 +359,10 @@ function App() {
           <Route 
             path="/SignInOverlay" 
             element={<AuthLayout><SignInOverlay /></AuthLayout>} 
+          />
+          <Route 
+            path="/SignIn" 
+            element={<AuthLayout><SignIn /></AuthLayout>} 
           />
           <Route 
             path="/CreateAccount" 

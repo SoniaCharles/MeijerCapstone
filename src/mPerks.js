@@ -20,6 +20,7 @@ import DonationMeter from './DonationMeter';
 import TrackingPurpleCowBadges from './TrackingPurpleCowBadges';
 import TrackingFreshBadges from './TrackingFreshBadges';
 import TrackingFrederiksBadges from './TrackingFrederiksBadges';
+import TierCarousel from './TierCarousel';
 
 import pc_icecream from './assets/pc-icecream.png';
 import tg_cheese from './assets/tg-cheddar-cheese.jpg'
@@ -178,9 +179,6 @@ function MPerks() {
                     </div>
                     <div className="coupons-button">
                         <button onClick={OpenCouponOverlay}>View Rewards</button>
-                    </div>
-                    <div className="new-page-order-history-button">
-                        <button onClick={OpenOrderHistory}>Order History</button>
                     </div>
                 </div>
                 <div className="points">
@@ -460,123 +458,7 @@ function MPerks() {
                 {/* badges tab */}
                 {activeTab === 'badges' && (
                     <div className="badges tab-content">
-                        <div className="badges-meters">
-                            <TrackingPurpleCowBadges /> 
-                            <TrackingFreshBadges />
-                            <TrackingFrederiksBadges />
-                        </div> 
-                        <div className="badges-earned">
-                            <p className="badge-header">Badges Earned:</p>
-                            <div class="badge-container">
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">purple cow champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">fresh champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={freds_champ}/>
-                                    <p>frederik's champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">true goodness champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">donation champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">century</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={newbie}/>
-                                    <p>newbie</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">smart saver</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                                <div class="badge">
-                                    <img src={first_timer}/>
-                                    <p>first timer</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">welcome back</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                            </div>
-                        </div>
-                        <div className="badges-to-collect">
-                            <p className="badge-header">Badges To Collect:</p>
-                            <div class="badge-container">
-                                <div class="badge">
-                                    <img src={pc_champ}/>
-                                    <p>purple cow champion</p>
-                                    <div className="description">Purchase 5 Purple Cow products to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={fresh_champ}/>
-                                    <p>fresh champion</p>
-                                    <div className="description">Purchase 5 Fresh products to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={freds_champ} className="collected"/>
-                                    <p>frederik's champion</p>
-                                    <div className="description">Purchase 5 Frederik's products to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={tg_champ}/>
-                                    <p>true goodness champion</p>
-                                    <div className="description">Purchase 5 True Goodness products to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={donation_champ}/>
-                                    <p>donation champion</p>
-                                    <div className="description">Reach $50 in donations to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={century}/>
-                                    <p>century</p>
-                                    <div className="description">Spend over $100 to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={newbie} className="collected"/>
-                                    <p>newbie</p>
-                                    <div className="description">Thank you for supporting Meijer by creating an mPerks account!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={smart_saver}/>
-                                    <p>smart saver</p>
-                                    <div className="description">Use a coupon for the first time to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                                <div class="badge">
-                                    <img src={first_timer} className="collected" />
-                                    <p>first timer</p>
-                                    <div className="description">Place your first order to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={welcome_back}/>
-                                    <p>welcome back</p>
-                                    <div className="description">Place your second order to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                            </div>
-                        </div>
+                        <TierCarousel />
                     </div>
                 )}
 

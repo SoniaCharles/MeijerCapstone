@@ -134,20 +134,18 @@
 }
 
 .badges {
-    width: 85%;
+    width: 90%;
     margin: 0 auto;
     display: flex;
     /* justify-content: space-between; */
     gap: 10%;
     margin-bottom: 40px;
     position: relative;
-    padding-top: 100px;
 }
 
 .badge-header {
     font-size: 28px;
     font-weight: bold;
-    padding-top: 50px;
     color:#2A2E30;
 }
 
@@ -434,10 +432,6 @@
 
 
 .badges-meters {
-    position: absolute;   /* Position absolutely within the badges container */
-    top: 0;               /* Align to the top of the container */
-    left: 50%;            
-    transform: translateX(-50%);
     display: flex;        
     flex-direction: row;  /* Arrange meters in a row */
     gap: 10px;            /* Add space between each meter */

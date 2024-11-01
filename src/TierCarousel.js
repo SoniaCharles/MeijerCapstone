@@ -197,46 +197,46 @@ const TierCarousel = () => {
                             <div class="badge-container">
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">purple cow champion</p>
+                                    <p className="hidden-text">purple cow master</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">fresh champion</p>
+                                    <p className="hidden-text">fresh master</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p>frederik's champion</p>
+                                    <p className="hidden-text">frederik's master</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">true goodness champion</p>
+                                    <p className="hidden-text">true goodness master</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">donation champion</p>
+                                    <p className="hidden-text">donation master</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">century</p>
+                                    <p className="hidden-text">millenium</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p>newbie</p>
+                                    <p className="hidden-text">savvy saver</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">smart saver</p>
+                                    <p className="hidden-text">birthday shopper</p>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p>first timer</p>
+                                    <p className="hidden-text">night owl</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">welcome back</p>
+                                    <p className="hidden-text">early bird</p>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
@@ -247,57 +247,57 @@ const TierCarousel = () => {
                             <p className="badge-header">Badges To Collect:</p>
                             <div class="badge-container">
                                 <div class="badge">
-                                    <img src={pc_champ}/>
-                                    <p>purple cow champion</p>
-                                    <div className="description">Purchase 5 Purple Cow products to unlock this badge!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">purple cow master</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={fresh_champ}/>
-                                    <p>fresh champion</p>
-                                    <div className="description">Purchase 5 Fresh products to unlock this badge!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">fresh master</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={freds_champ} className="collected"/>
-                                    <p>frederik's champion</p>
-                                    <div className="description">Purchase 5 Frederik's products to unlock this badge!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">frederik's master</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={tg_champ}/>
-                                    <p>true goodness champion</p>
-                                    <div className="description">Purchase 5 True Goodness products to unlock this badge!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">true goodness master</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={donation_champ}/>
-                                    <p>donation champion</p>
-                                    <div className="description">Reach $50 in donations to unlock this badge!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">donation master</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={century}/>
-                                    <p>century</p>
-                                    <div className="description">Spend over $100 to unlock this badge!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">millenium</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={newbie} className="collected"/>
-                                    <p>newbie</p>
-                                    <div className="description">Thank you for supporting Meijer by creating an mPerks account!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">savvy saver</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={smart_saver}/>
-                                    <p>smart saver</p>
-                                    <div className="description">Use a coupon for the first time to unlock this badge!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">birthday shopper</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
                                 </div>
                                 <div class="badge">
-                                    <img src={first_timer} className="collected" />
-                                    <p>first timer</p>
-                                    <div className="description">Place your first order to unlock this badge!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">night owl</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={welcome_back}/>
-                                    <p>welcome back</p>
-                                    <div className="description">Place your second order to unlock this badge!</div>
+                                    <img src={locked_two}/>
+                                    <p className="hidden-text">early bird</p>
+                                    <div className="description">Complete tier one to unlock!</div>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
@@ -306,6 +306,7 @@ const TierCarousel = () => {
                         </div>
                     </div>
                 </div>
+                {/* Tier Three */}
                 <div className="tier">
                     <h2 className="tier-heading">Tier Three</h2>
                     <div className="badges-meters">
@@ -319,46 +320,46 @@ const TierCarousel = () => {
                             <div class="badge-container">
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">purple cow champion</p>
+                                    <p className="hidden-text">purple cow legend</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">fresh champion</p>
+                                    <p className="hidden-text">fresh legend</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p>frederik's champion</p>
+                                    <p className="hidden-text">frederik's legend</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">true goodness champion</p>
+                                    <p className="hidden-text">true goodness legend</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">donation champion</p>
+                                    <p className="hidden-text">donation legend</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">century</p>
+                                    <p className="hidden-text">eon</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p>newbie</p>
+                                    <p className="hidden-text">mega shopper</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">smart saver</p>
+                                    <p className="hidden-text">streak holder</p>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p>first timer</p>
+                                    <p className="hidden-text">big haul hero</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">welcome back</p>
+                                    <p className="hidden-text">holiday hero</p>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
@@ -369,57 +370,57 @@ const TierCarousel = () => {
                             <p className="badge-header">Badges To Collect:</p>
                             <div class="badge-container">
                                 <div class="badge">
-                                    <img src={pc_champ}/>
-                                    <p>purple cow champion</p>
-                                    <div className="description">Purchase 5 Purple Cow products to unlock this badge!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">purple cow legend</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={fresh_champ}/>
-                                    <p>fresh champion</p>
-                                    <div className="description">Purchase 5 Fresh products to unlock this badge!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">fresh legend</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={freds_champ} className="collected"/>
-                                    <p>frederik's champion</p>
-                                    <div className="description">Purchase 5 Frederik's products to unlock this badge!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">frederik's legend</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={tg_champ}/>
-                                    <p>true goodness champion</p>
-                                    <div className="description">Purchase 5 True Goodness products to unlock this badge!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">true goodness legend</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={donation_champ}/>
-                                    <p>donation champion</p>
-                                    <div className="description">Reach $50 in donations to unlock this badge!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">donation legend</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={century}/>
-                                    <p>century</p>
-                                    <div className="description">Spend over $100 to unlock this badge!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">eon</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={newbie} className="collected"/>
-                                    <p>newbie</p>
-                                    <div className="description">Thank you for supporting Meijer by creating an mPerks account!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">mega shopper</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={smart_saver}/>
-                                    <p>smart saver</p>
-                                    <div className="description">Use a coupon for the first time to unlock this badge!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">streak holder</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
                                 </div>
                                 <div class="badge">
-                                    <img src={first_timer} className="collected" />
-                                    <p>first timer</p>
-                                    <div className="description">Place your first order to unlock this badge!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">big haul hero</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
-                                    <img src={welcome_back}/>
-                                    <p>welcome back</p>
-                                    <div className="description">Place your second order to unlock this badge!</div>
+                                    <img src={locked_three}/>
+                                    <p className="hidden-text">holiday hero</p>
+                                    <div className="description">Complete tier two to unlock!</div>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}

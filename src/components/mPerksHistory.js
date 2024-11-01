@@ -2,6 +2,7 @@ import {  useEffect, useState } from 'react';
 import { useDispatch, useSelector } from "react-redux";
 import SkeletonLoader from './Skeleton';
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { GetCustomersTransactions } from '../services/transactions';
 import { GetProductsImgURL } from '../services/products';
 import { Row, Col } from 'react-bootstrap';
@@ -108,21 +109,24 @@ const ListRow = ({ transaction, imageURLS }) => {
 
     const totalProductCount = Object.values(productCount).reduce((sum, count) => sum + count, 0);
     
-    
-    // Fetch image URLs based on the products
-    // console.log("formatted array:", formattedArray);
-    
-    // console.log("images_url from selector:", imageURLS);
-    // console.log("product count", productCount);
-    // Object.entries(productCount).forEach(([product, count]) => {
-    //     console.log("URLS:", imageURLS[product.trimStart()]);
-    // });
 
-    // console.log("images_url from setimages:", images);
+    console.log("transaction mperks", transaction.transactionId);
+
+    const CloseOrderOverlay = () => {
+        // setOrderOverlayVisible(false);
+        document.body.style.overflow = '';
+    };
+    
     return (
         <div className="info-row grey">        
             <div className="date-col">
-                <p>{transaction.date_Time.split('@')[0].trim()}</p>
+                {/* <p>{transaction.date_Time.split('@')[0].trim()}</p> */}
+                <Link  to="/OrderPage"
+                    state={{ transactionId: transaction.transactionId }}
+                    onClick={CloseOrderOverlay}
+                >
+                    <p className="mperks-about-link">{transaction.date_Time.split('@')[0].trim()} </p>
+                </Link>
             </div>
             <div className="total-col">
                 <p>${transaction.total}</p>

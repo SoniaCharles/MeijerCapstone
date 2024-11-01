@@ -13,14 +13,15 @@ function OrderPage() {
     const location = useLocation();
     const [loading, setLoading] = useState(true);
     const transaction = useSelector(state => state.transactionsReducer.currentTransaction);
-    const data = location.state;
-    const initialIdRef = useRef(data.transactionId);
+    const locationState  = location.state;
+    console.log("transactionID orderpage:", locationState?.transactionId );
+    // const initialIdRef = useRef(data.transactionId);
 
-    console.log("orderpage.js:data.transactionId line 17:", data.transactionId);
+    
 
     useEffect(() => {
         const fetchData = async () => {
-            await GetTransaction(dispatch, data.transactionId);
+            await GetTransaction(dispatch, locationState?.transactionId);
             setLoading(false);
         };
 
@@ -28,7 +29,7 @@ function OrderPage() {
 
         console.log("transaction:",transaction);
     
-    }, [dispatch, data.transactionID, transaction]);
+    }, []);
 
     // Check if transaction is loaded and not undefined
     if (loading) {
@@ -50,7 +51,9 @@ function OrderPage() {
     }
     
     const productCount = {};
+    const productPrices = {};
     const productsArray = transaction.products_Purchased.split(',');
+    const pricesArray = transaction.product_Prices.replace(/^,/, "").split(','); 
     const formattedArray = productsArray.map(product => {
         // split into wors by spaces, hyphens, or periods
         return product.split(/[\s\-\.]/)
@@ -59,10 +62,15 @@ function OrderPage() {
         // Join words back together with original separator
         .join(product.match(/[\s\-\.]/) ? product.match(/[\s\-\.]/)[0] : '');
     });
+    let i = 0;
 
     for (const product of formattedArray) {
         productCount[product] = (productCount[product] || 0) + 1;
+        productPrices[product] = pricesArray[i];
+        i++;
     }
+
+
 
     console.log(productCount);
 
@@ -82,6 +90,7 @@ function OrderPage() {
             <h1 className="receipt-title">Order Receipt</h1>
             <div className="receipt">
                 <img src={m_logo} className="receipt-logo" />
+                <p>{transaction.date_Time}</p>
                 <table className='receipt-table'>
                     <thead>
                         <tr>
@@ -95,7 +104,7 @@ function OrderPage() {
                             <tr key={product}>
                                 <td>{product}</td>
                                 <td>{count}</td>
-                                {/* Price goes here! */}
+                                <td>{productPrices[product]}</td>
                             </tr>
                         ))}
                     </tbody>

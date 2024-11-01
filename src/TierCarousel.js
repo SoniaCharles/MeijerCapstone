@@ -1,6 +1,7 @@
 import './TierCarousel.css'
 import React, { useState } from "react";
-import badge_placeholder from "./assets/badge-placeholder-one.png"
+// tier one badges
+import badge_placeholder_one from "./assets/badge-placeholder-one.png"
 import pc_champ from "./assets/badge-pc-champ.png"
 import fresh_champ from "./assets/badge-fresh-champ.png"
 import freds_champ from "./assets/badge-freds-champ.png"
@@ -11,6 +12,33 @@ import smart_saver from "./assets/badge-smart-saver.png"
 import newbie from './assets/badge-newbie.png'
 import first_timer from "./assets/badge-first-timer.png"
 import welcome_back from "./assets/badge-welcome-back.png"
+// tier two badges
+import badge_placeholder_two from "./assets/badge-placeholder-two.png"
+import locked_two from "./assets/badge-tier-two-locked.png"
+import pc_master from "./assets/purple-cow-master.png"
+import fresh_master from "./assets/fresh-master.png"
+import freds_master from "./assets/frederiks-master.png"
+import tg_master from "./assets/true-goodness-master.png"
+import donation_master from "./assets/donation-master.png"
+import millenium from "./assets/millenium.png"
+import savvy_saver from "./assets/savvy-saver.png"
+import bday_shopper from "./assets/birthday-shopper.png"
+import night_owl from "./assets/night-owl.png"
+import early_bird from "./assets/early-bird.png"
+// tier three badges
+import badge_placeholder_three from "./assets/badge-placeholder-three.png"
+import locked_three from "./assets/badge-tier-three-locked.png"
+import pc_legend from "./assets/purple-cow-legend.png"
+import fresh_legend from "./assets/fresh-legend.png"
+import freds_legend from "./assets/frederiks-legend.png"
+import tg_legend from "./assets/true-goodness-legend.png"
+import donation_legend from "./assets/donation-legend.png"
+import eon from "./assets/eon.png"
+import mega_shopper from "./assets/mega-shopper.png"
+import streak_holder from "./assets/streak-holder.png"
+import haul_hero from "./assets/big-haul-hero.png"
+import holiday_hero from "./assets/holiday-hero.png"
+
 import mperks from "./assets/mperks.png"
 import StreakMeter from './StreakMeter';
 import DonationMeter from './DonationMeter';
@@ -32,6 +60,7 @@ const TierCarousel = () => {
         <div className="tier-carousel">
             <button class="scroll" onClick={() => scrollTiers(-1)}>&lt;</button>
             <div className="tier-categories" id="carousel-tiers">
+                {/* Tier One */}
                 <div className="tier">
                     <h2 className="tier-heading">Tier One</h2>
                     <div className="badges-meters">
@@ -44,11 +73,11 @@ const TierCarousel = () => {
                             <p className="badge-header">Badges Earned:</p>
                             <div class="badge-container">
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_one}/>
                                     <p className="hidden-text">purple cow champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_one}/>
                                     <p className="hidden-text">fresh champion</p>
                                 </div>
                                 <div class="badge">
@@ -56,15 +85,15 @@ const TierCarousel = () => {
                                     <p>frederik's champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_one}/>
                                     <p className="hidden-text">true goodness champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_one}/>
                                     <p className="hidden-text">donation champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_one}/>
                                     <p className="hidden-text">century</p>
                                 </div>
                                 <div class="badge">
@@ -72,7 +101,7 @@ const TierCarousel = () => {
                                     <p>newbie</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_one}/>
                                     <p className="hidden-text">smart saver</p>
                                 </div>
                                 <div class="badge">
@@ -83,7 +112,7 @@ const TierCarousel = () => {
                                     <p>first timer</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_one}/>
                                     <p className="hidden-text">welcome back</p>
                                 </div>
                                 <div class="badge">
@@ -154,6 +183,7 @@ const TierCarousel = () => {
                         </div>
                     </div>
                 </div>
+                {/* Tier Two */}
                 <div className="tier">
                     <h2 className="tier-heading">Tier Two</h2>
                     <div className="badges-meters">
@@ -166,46 +196,46 @@ const TierCarousel = () => {
                             <p className="badge-header">Badges Earned:</p>
                             <div class="badge-container">
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p className="hidden-text">purple cow champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p className="hidden-text">fresh champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={freds_champ}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p>frederik's champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p className="hidden-text">true goodness champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p className="hidden-text">donation champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p className="hidden-text">century</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={newbie}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p>newbie</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p className="hidden-text">smart saver</p>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
                                 </div>
                                 <div class="badge">
-                                    <img src={first_timer}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p>first timer</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_two}/>
                                     <p className="hidden-text">welcome back</p>
                                 </div>
                                 <div class="badge">
@@ -288,46 +318,46 @@ const TierCarousel = () => {
                             <p className="badge-header">Badges Earned:</p>
                             <div class="badge-container">
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p className="hidden-text">purple cow champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p className="hidden-text">fresh champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={freds_champ}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p>frederik's champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p className="hidden-text">true goodness champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p className="hidden-text">donation champion</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p className="hidden-text">century</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={newbie}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p>newbie</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p className="hidden-text">smart saver</p>
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
                                 </div>
                                 <div class="badge">
-                                    <img src={first_timer}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p>first timer</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={badge_placeholder}/>
+                                    <img src={badge_placeholder_three}/>
                                     <p className="hidden-text">welcome back</p>
                                 </div>
                                 <div class="badge">

@@ -1,3 +1,9 @@
+let setDiscount = () => {};
+
+export const discountSetter = (setter) =>
+{
+    setDiscount = setter;
+}
 export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
     {
         console.log("userid in apply coupons: ",userID );
@@ -15,12 +21,12 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
                 body: JSON.stringify({couponType,couponCriteria, level }),
             });
             const data = await response.text();
-            console.log("data in coupons: ", data);
             if (response.ok)
             {
                 if (data > 0)
                 {
-                    alert("Successfully Applied Coupon to your Cart!")
+                    localStorage.setItem("discount", data);
+                    alert("Successfully Applied Coupon to your Cart!");
                     return data;
                 }
                 else

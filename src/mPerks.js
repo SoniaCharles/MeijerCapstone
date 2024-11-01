@@ -31,7 +31,7 @@ import MPerksHistory from './components/mPerksHistory';
 
 import ApplyCouponButton from './components/ApplyCouponButton';
 
-function MPerks() {
+function MPerks({setDiscount}) {
     const [activeTab, setActiveTab] = useState('badges');
     const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
     const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
@@ -39,6 +39,7 @@ function MPerks() {
     const [level, setLevel] = useState('');
     const [currentCoupons, setCoupons] = useState([]);
     const [userId, setUserId] = useState('');
+    const [donation, setDonation] = useState(0.00);
     const [levelNo, setLevelNo] = useState(1);
 
     const navigate = useNavigate();
@@ -112,6 +113,8 @@ function MPerks() {
                 {
                     setMperks(data.mPerksPoints);
                     setLevel(data.level);
+                    setDonation(data.donation);
+
                 }
             }
             catch(err)
@@ -424,7 +427,7 @@ function MPerks() {
                                 <div className='coupon-content'>
                                     <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
                                     {/* <button className='coupon-apply-button'>Apply</button> */}
-                                    <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo}/>
+                                    <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
 
                                 </div>
                             ))}
@@ -474,7 +477,7 @@ function MPerks() {
                 {activeTab === 'donations' && (
                     <div className="donations tab-content">
                         <h1>Donation Tracker</h1>
-                        <StreakMeter />
+                        <DonationMeter donation = {donation}/>
                     </div>
                 )}
             </div>

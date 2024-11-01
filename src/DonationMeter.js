@@ -1,13 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './StreakMeter.css';
 
-const DonationMeter = () => {
+function DonationMeter  ({donation}) {
   const [streakCount, setStreakCount] = useState(0); // Set the initial streak count (example with 26)
 
+  useEffect(() => 
+  {
+    console.log("donation value in the donation meter: ", donation);
+  }, []);
+
   // Function to increase streak for demonstration purposes
-  const incrementStreak = () => {
-    setStreakCount((prevCount) => Math.min(prevCount + 1, 52)); // Limit to max 52 segments
-  };
+  useEffect(() => {
+    setStreakCount(Math.min(Math.floor(donation / 10), 52)); // Limit to max 52 segments
+
+  }, [donation]);
 
   return (
     <div className="streak-container">
@@ -19,8 +25,8 @@ const DonationMeter = () => {
           ></div>
         ))}
       </div>
-      <div className="streak-label">{streakCount} Week Streak</div>
-      <button className="increment-button" onClick={incrementStreak}>Increment Streak</button>
+      <div className="streak-label">${donation} Donated</div>
+      {/* <button className="increment-button" onClick={incrementStreak}>Increment Streak</button> */}
     </div>
   );
 };

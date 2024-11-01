@@ -14,11 +14,11 @@ import donation_champ from "./assets/badge-donation-champ.png"
 import first_timer from "./assets/badge-first-timer.png"
 import welcome_back from "./assets/badge-welcome-back.png"
 
-function CartPage() {
+function CartPage({discount}) {
     const [error, setError] = useState('');
     const [subTotal, setSubTotal] = useState(0.00);
     const [estimatedTotal, setEstimatedTotal] = useState(0.00);
-
+    const [discountTotal, setDiscountTotal] = useState(0.00);
 
     const badge_to_image = 
     {
@@ -94,6 +94,12 @@ function CartPage() {
     }, []);
 
 
+    useEffect(() =>
+    {
+        const discountValue = localStorage.getItem("discount");
+        setDiscountTotal(discountValue);
+
+    }, [discount]);
 
     return (
         <div className="cart-page">
@@ -173,15 +179,15 @@ function CartPage() {
                 </p>
                 <hr></hr>
                 <p className="cart-page-item-price">
-                    Total Savings: $0.00
+                    Total Savings: -${(parseFloat(discountTotal)).toFixed(2)}
                 </p>
                 <hr></hr>
                 <p className="cart-page-estimated-total">
-                    Estimated Total: ${(TotalPrice * 1.06).toFixed(2)}
+                    Estimated Total: ${((TotalPrice * 1.06) - discountTotal).toFixed(2)}
                 </p>
                 
                 {/* <Provider store={store}> */}
-                <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {TotalPrice} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges}/> 
+                <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {TotalPrice} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges} discount = {discountTotal}/> 
                
             </div>
         </div>

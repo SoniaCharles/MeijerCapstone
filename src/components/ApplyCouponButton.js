@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import './ApplyCouponButton.css'
-import {ApplyCoupon} from '../services/ApplyCoupon'
+import {ApplyCoupon, discountSetter} from '../services/ApplyCoupon'
 import { useEffect } from 'react'
 
-function ApplyCouponButton ({userID, couponType, couponCriteria, level}) 
+function ApplyCouponButton ({userID, couponType, couponCriteria, level, setDiscount}) 
 {
     const fetchDiscount = async () =>
     {
         const coupon = await ApplyCoupon(userID, couponType, couponCriteria, level);
+        setDiscount(coupon);
+
     }
     
     

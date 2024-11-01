@@ -7,7 +7,7 @@ import { NewTransaction, GetNumberOfTransactions } from '../services/transaction
 import { useNavigate } from 'react-router-dom';
 
 
-export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badges}) => {
+export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badges, discount}) => {
 
         console.log("userid: ", userID);
         const dispatch = useDispatch();
@@ -37,7 +37,6 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
             const product_list = [];
             const brand_list = [];
             let number_of_items = 0;
-            let discount = 0.99;
             const price = [];
             
             cartItems.map(e => {

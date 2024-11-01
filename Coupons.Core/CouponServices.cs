@@ -98,7 +98,7 @@ namespace Coupons.Core
 
             }
 
-            return Math.Round(discount,2);
+            return discount;
         }
     }
 }

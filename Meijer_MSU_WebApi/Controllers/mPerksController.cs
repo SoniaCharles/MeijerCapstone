@@ -19,14 +19,17 @@ namespace Meijer_MSU_WebApi.Controllers
         }
 
         [HttpGet("{userID}")]
-        public async Task<IActionResult> GetUsermPerksPoints(int userID)
+        public async Task<IActionResult> GetUsermPerks(int userID)
         {
             var points = _transactions_context.Transactions_Test.Where(x => x.CustomerId == userID).Sum(x => x.mPerks_points);
-            var level = await GetLevel( userID, points ?? 0);
+            var donation = _transactions_context.Transactions_Test.Where(x => x.CustomerId == userID).Sum(x => x.Donation);
 
+            var level = await GetLevel( userID, points ?? 0);
+            
             var mPerkResponse = new mPerksResponse
             {
                 mPerksPoints = points,
+                Donation = donation,
                 Level = level
 
             };
@@ -60,6 +63,5 @@ namespace Meijer_MSU_WebApi.Controllers
 
         }
 
-    
     }
 }

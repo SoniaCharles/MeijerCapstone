@@ -74,6 +74,7 @@ function App() {
   const [error, setError] = useState('');
 
   const [userID, setUserID] = useState(null);
+  const [discount, setDiscount] = useState(0.0);
 
 
 
@@ -147,7 +148,6 @@ function App() {
 
   useEffect(() => {GetCartItems();},[]);
   
-
   // Function to toggle cart overlay visibility
   const toggleSignInOverlay = () => {
     setSignInOverlayVisible(!signInOverlayVisible);
@@ -168,7 +168,7 @@ function App() {
           />
           <Route 
             path="/mPerks" 
-            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MPerks /></DefaultLayout>} 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MPerks setDiscount = {setDiscount}/></DefaultLayout>} 
           />
 
           {/* Purple Cow Routes */}
@@ -348,7 +348,7 @@ function App() {
           { /* Cart Page */ }
           <Route 
             path="/CartPage" 
-            element={<DefaultLayout toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><CartPage /></DefaultLayout>} 
+            element={<DefaultLayout toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><CartPage discount = {discount}/></DefaultLayout>} 
           />
 
           {/* AuthLayout for login-related pages */}

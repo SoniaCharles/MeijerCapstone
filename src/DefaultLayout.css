@@ -60,7 +60,7 @@ nav ul li a:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 1px;
+  /* padding: 1px; */
   margin-left: 0;
 }
 
@@ -98,8 +98,13 @@ nav ul li a:hover {
 
 .search-bar .search-btn i {
   font-size: 20px;
-  color: #0066cc; /* Icon color */
+  color: #0c60a5; /* Icon color */
   margin-left: 360px;
+}
+
+.search-bar:focus-within {
+  border: 1px solid #007bff;
+  border-radius: 30px;
 }
 
 .dropdowns {

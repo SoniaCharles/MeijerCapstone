@@ -58,45 +58,48 @@ nav ul li a:hover {
 
 .search-bar {
   display: flex;
+  justify-content: center;
   align-items: center;
-  border: 1px solid #d1d1d1;
-  border-radius: 30px;
-  background-color: #edf2f2;
-  padding: 4px 15px;
-  width: 525px;
-  height: 30px;
-  margin: 0 auto;
-  margin-left: 35px;
+  padding: 1px;
+  margin-left: 0;
 }
 
-.search-bar input {
+.search-bar form {
+  display: flex;
+  align-items: center;
+  background-color: #f5f8fc; /* Light background color */
+  border-radius: 30px;
+  border: 1px solid #e0e0e0; /* Light border */
+  padding: 5px 10px;
+  width: 600px;
+  height: 30px; 
+}
+
+.search-bar input[type="text"] {
   border: none;
-  background-color: transparent;
-  font-size: 15px;
-  padding: 2px;
-  width: 100%;
   outline: none;
-  color: #7a7a7a;
+  background: none;
+  font-size: 16px;
+  flex: 1;
+  padding: 10px;
+  color: #666; /* Text color */
+}
+
+.search-bar input::placeholder {
+  color: #999;
 }
 
 .search-bar .search-btn {
   background: none;
   border: none;
+  outline: none;
   cursor: pointer;
-  text-align: right;
 }
 
 .search-bar .search-btn i {
-  color: #0a54a3;
-  font-size: 18px;
-}
-
-.search-bar input::placeholder {
-  color: #7a7a7a;
-}
-
-.search-bar:focus-within {
-  border: 1px solid #007bff;
+  font-size: 20px;
+  color: #0066cc; /* Icon color */
+  margin-left: 360px;
 }
 
 .dropdowns {

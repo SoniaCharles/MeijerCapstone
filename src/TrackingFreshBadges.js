@@ -11,16 +11,16 @@ const TrackingFreshBadges = () => {
 
   return (
     <div className="badges-streak-container">
+      <p>Fresh</p>
       <div className="badges-streak-meter">
         {[...Array(5)].map((_, index) => (
           <div
             key={index}
-            className={`badges-streak-segment ${index < streakCount ? 'filled' : ''}`}
+            className={`fresh-badges-streak-segment ${index < streakCount ? 'filled' : ''}`}
           ></div>
         ))}
       </div>
-      <div className="badges-streak-label">{streakCount} Day Streak</div>
-      <button className="badges-increment-button" onClick={incrementStreak}>Increment Streak</button>
+      <div className="badges-streak-label">{streakCount} of 5 products</div>
     </div>
   );
 };

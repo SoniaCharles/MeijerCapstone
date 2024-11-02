@@ -111,7 +111,7 @@ function OrderPage() {
                 </table>
                 <div className='summary'>
                     <p>Discount: ${transaction.discount.toFixed(2)}</p>
-                    <p>Amount Donated: ${transaction.donation.toFixed(2)}</p>
+                    <p>Amount Donated: <strong>${transaction.donation.toFixed(2)}</strong></p>
                     <h2>Total: ${transaction.total.toFixed(2)}</h2>
                 </div>
             </div>

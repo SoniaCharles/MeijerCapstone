@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "Hash": "vrnj8qo6t/GRPlH5/2S9RTUQtvCurcDtXZn5W3TVQC8=",
+  "Hash": "fK3eWH7qDjrn8HmatbtUCHrWZKCNcWA08BVCG+j3d/s=",
   "Source": "Cart.DB",
   "BasePath": "_content/Cart.DB",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
+      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
       "Version": 2,
       "Source": "UserBadges.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",

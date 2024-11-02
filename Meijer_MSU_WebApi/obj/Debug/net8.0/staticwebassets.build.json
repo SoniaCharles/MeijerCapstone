@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "Hash": "3u4yaHmPtnF02Hdaf40NiwYKe+mHHjq8hCJrahw9RwY=",
+  "Hash": "1lUKFudskYk8ldgYyA6ZnfGwlgEfAIacTjgpeFwSn1M=",
   "Source": "Meijer_MSU.WebApi",
   "BasePath": "_content/Meijer_MSU.WebApi",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
+      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
       "Version": 2,
       "Source": "Cart.Core",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -18,7 +18,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
+      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
       "Version": 2,
       "Source": "Cart.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -29,7 +29,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj",
+      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj",
       "Version": 2,
       "Source": "Coupons.Core",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -40,7 +40,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
+      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
       "Version": 2,
       "Source": "Coupons.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -51,7 +51,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
+      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
       "Version": 2,
       "Source": "Customers.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -62,7 +62,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Stores.DB/Stores.DB.csproj",
+      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24/Stores.DB/Stores.DB.csproj",
       "Version": 2,
       "Source": "Stores.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -73,7 +73,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
+      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
       "Version": 2,
       "Source": "UserBadges.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
@@ -84,7 +84,7 @@
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     },
     {
-      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
+      "Identity": "/Users/virajshah/Downloads/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
       "Version": 2,
       "Source": "UserCoupons.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",

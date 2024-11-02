@@ -24,27 +24,39 @@ const [searchQuery, setSearchQuery] = useState(''); // State for search input
 
 const handleSearch = async (e) => {
   e.preventDefault(); // Prevent page refresh on form submit
-  
-  // Assuming your backend has an endpoint like /search for handling queries
+
+  // Ensure the search query is not empty before proceeding
+  if (!searchQuery.trim()) {
+      alert("Please enter a search term."); // Optional: Alert if the search query is empty
+      return;
+  }
+
+  // Construct the URL with the search term
+  const url = `http://localhost:5293/Products/search?searchTerm=${(searchQuery)}`;
+
   try {
-    const response = await fetch(`http://localhost:5293/search?query=${searchQuery}`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
-    
-    if (response.ok) {
-      const data = await response.json();
-      // Assuming you have a way to handle search results or navigate to a results page
-      navigate('/searchResults', { state: { results: data } }); // Navigate to a new page with search results
-    } else {
-      console.error('Failed to fetch search results');
-    }
+      const response = await fetch(url, {
+          method: 'GET',
+          headers: {
+              'Accept': '*/*', // Set accept header to indicate the expected response format
+          },
+      });
+
+      if (response.ok) {
+          const data = await response.json();
+          console.log("searchResults", data);
+          // Navigate to the search results page with the results
+          navigate('/searchResults', { state: { data } });
+      } else {
+          console.error('Failed to fetch search results');
+          // Optional: You can also display an error message to the user
+      }
   } catch (error) {
-    console.error('Error:', error);
+      console.error('Error:', error);
+      // Optional: Display an error message if there's a network issue
   }
 };
+
 
 const handleLogout = () => {
   localStorage.removeItem('userName');

@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import Home from './Home'
 import MPerks from './mPerks'
+import SearchResults from './components/SearchResults';
 // Purple Cow
 import PurpleCow from './PurpleCow'
 import PurpleCowTubResults from './PurpleCowTubResults';
@@ -74,12 +75,14 @@ function App() {
   const [error, setError] = useState('');
 
   const [userID, setUserID] = useState(null);
-  const [discount, setDiscount] = useState(0.0);
 
 
 
   const [signInOverlayVisible, setSignInOverlayVisible] = useState(false); // State for sign in overlay visibility
   const [pickUpOverlayVisible, setPickUpOverlayVisible] = useState(false); // State for pick up overlay visibility
+  //const [searchTerm, setSearchTerm] = useState(''); // State for search term
+  //const [filteredResults, setFilteredResults] = useState([]); // State for search results
+
 
   // Function to toggle cart overlay visibility
   const toggleCartOverlay = () => {
@@ -148,6 +151,7 @@ function App() {
 
   useEffect(() => {GetCartItems();},[]);
   
+
   // Function to toggle cart overlay visibility
   const toggleSignInOverlay = () => {
     setSignInOverlayVisible(!signInOverlayVisible);
@@ -168,7 +172,7 @@ function App() {
           />
           <Route 
             path="/mPerks" 
-            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MPerks setDiscount = {setDiscount}/></DefaultLayout>} 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><MPerks /></DefaultLayout>} 
           />
 
           {/* Purple Cow Routes */}
@@ -348,7 +352,7 @@ function App() {
           { /* Cart Page */ }
           <Route 
             path="/CartPage" 
-            element={<DefaultLayout toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><CartPage discount = {discount}/></DefaultLayout>} 
+            element={<DefaultLayout toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><CartPage /></DefaultLayout>} 
           />
 
           {/* AuthLayout for login-related pages */}
@@ -376,6 +380,11 @@ function App() {
             path="/ResetPassword" 
             element={<AuthLayout><ResetPassword /></AuthLayout>} 
           />
+          <Route 
+            path="/searchResults"
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><SearchResults /></DefaultLayout>} 
+        />
+          
         </Routes>
 
         {/* Render CartOverlay */}

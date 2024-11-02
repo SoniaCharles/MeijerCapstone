@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "F7ppqjN5kivHO2aGWzwQ1CG5IPcwIaYKonNkbMyDI7s=",
+  "Hash": "3u4yaHmPtnF02Hdaf40NiwYKe+mHHjq8hCJrahw9RwY=",
   "Source": "Meijer_MSU.WebApi",
   "BasePath": "_content/Meijer_MSU.WebApi",
   "Mode": "Default",
@@ -76,6 +76,17 @@
       "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
       "Version": 2,
       "Source": "UserBadges.DB",
+      "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
+    },
+    {
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
+      "Version": 2,
+      "Source": "UserCoupons.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
       "AdditionalPublishProperties": "",
       "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",

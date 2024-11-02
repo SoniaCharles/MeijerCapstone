@@ -33,3 +33,5 @@
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/PurpleCow.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Transactions_Test.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/UserBadges.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/UserCoupons.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/UserCoupons.DB.pdb

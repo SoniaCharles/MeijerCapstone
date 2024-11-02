@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "zcrhwC65CbzO5MDEZvrxs7u5zBtNmrAVpPcs5D5T5RE=",
+  "Hash": "fh9lHdbahGpu9TMa1a9UmUyyRBjSpI5JGT1Ou8TDefQ=",
   "Source": "Coupons.Core",
   "BasePath": "_content/Coupons.Core",
   "Mode": "Default",
@@ -32,6 +32,17 @@
       "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
       "Version": 2,
       "Source": "UserBadges.DB",
+      "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
+    },
+    {
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
+      "Version": 2,
+      "Source": "UserCoupons.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
       "AdditionalPublishProperties": "",
       "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",

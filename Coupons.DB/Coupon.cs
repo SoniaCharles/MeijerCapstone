@@ -11,5 +11,6 @@ namespace Coupons.DB
         public string CouponType {get; set;}
         public string CouponCriteria {get; set; }
         public byte mPerksLevel {get; set;}
+        public int mPerksPointsThreshold {get; set;}
     }
 }

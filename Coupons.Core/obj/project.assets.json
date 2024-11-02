@@ -1208,6 +1208,25 @@
         "frameworkReferences": [
           "Microsoft.AspNetCore.App"
         ]
+      },
+      "UserCoupons.DB/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Microsoft.AspNetCore.OpenApi": "8.0.10",
+          "Microsoft.EntityFrameworkCore": "8.0.10",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.10",
+          "Swashbuckle.AspNetCore": "6.4.0"
+        },
+        "compile": {
+          "bin/placeholder/UserCoupons.DB.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/UserCoupons.DB.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       }
     }
   },
@@ -3360,12 +3379,19 @@
       "type": "project",
       "path": "../UserBadges.DB/UserBadges.DB.csproj",
       "msbuildProject": "../UserBadges.DB/UserBadges.DB.csproj"
+    },
+    "UserCoupons.DB/1.0.0": {
+      "type": "project",
+      "path": "../UserCoupons.DB/UserCoupons.DB.csproj",
+      "msbuildProject": "../UserCoupons.DB/UserCoupons.DB.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net8.0": [
       "Cart.DB >= 1.0.0",
-      "Coupons.DB >= 1.0.0"
+      "Coupons.DB >= 1.0.0",
+      "Transactions_Test.DB >= 1.0.0",
+      "UserCoupons.DB >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -3398,6 +3424,12 @@
             },
             "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
               "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj"
+            },
+            "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+            },
+            "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
+              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
             }
           }
         }

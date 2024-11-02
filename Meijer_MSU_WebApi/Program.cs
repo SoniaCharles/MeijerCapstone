@@ -11,6 +11,7 @@ using Transactions_Test.core;
 using UserBadges.DB;
 using Coupons.DB;
 using Coupons.Core;
+using UserCoupons.DB;
 
 
 
@@ -31,6 +32,8 @@ builder.Services.AddDbContext<StoresDbContext>();
 builder.Services.AddDbContext<Transactions_TestDbContext>();
 builder.Services.AddDbContext<UserBadgesDbContext>();
 builder.Services.AddDbContext<CouponsDbContext>();
+builder.Services.AddDbContext<UserCouponsDbContext>();
+
 
 builder.Services.AddTransient<IProductsServices, ProductsServices>();
 builder.Services.AddTransient<IBrandsServices, BrandsServices>();

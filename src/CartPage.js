@@ -97,7 +97,8 @@ function CartPage({discount}) {
     useEffect(() =>
     {
         const discountValue = localStorage.getItem("discount");
-        setDiscountTotal(discountValue);
+        if (discountValue)
+            setDiscountTotal(discountValue);
 
     }, [discount]);
 

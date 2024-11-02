@@ -10,6 +10,8 @@
   <ItemGroup>
     <ProjectReference Include="..\Coupons.DB\Coupons.DB.csproj" />
     <ProjectReference Include="..\Cart.DB\Cart.DB.csproj"/>
-
+    <ProjectReference Include= "..\Transactions_Test.DB\Transactions_Test.DB.csproj"  />
+    <ProjectReference Include= "..\UserCoupons.DB\UserCoupons.DB.csproj" />
   </ItemGroup>
+
 </Project>

@@ -116,12 +116,14 @@ function MPerks({setDiscount}) {
 
     const Coupons = async () => {
         var currLevel = 1;
+        const user = localStorage.getItem("customerID");
+
         if (level == "Bronze")
         {
             currLevel = 1;
         }
         try {
-            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + currLevel, {
+            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + currLevel + '/' + user, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -221,14 +223,22 @@ function MPerks({setDiscount}) {
                         <button className="overlay-close" onClick={CloseCouponOverlay}>x</button>
                         <p className="coupon-title">Coupons</p>
                         <div className='Coupons'>
-                            {currentCoupons.map((item, index) => (
-                                <div className='coupon-content'>
-                                    <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
-                                    {/* <button className='coupon-apply-button'>Apply</button> */}
-                                    <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
-
+                            {currentCoupons.length > 0 ? (
+                                <div>
+                                {currentCoupons.map((item, index) => (
+                                    <div className='coupon-content'>
+                                        <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
+                                        {/* <button className='coupon-apply-button'>Apply</button> */}
+                                        <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
+    
+                                    </div>
+                                ))}
                                 </div>
-                            ))}
+                            ):
+                            (
+                                <p className='no-coupons'> NO COUPONS TO DISPLAY </p>
+                            )}
+                            
                         </div>
                     </div>
                 </div>

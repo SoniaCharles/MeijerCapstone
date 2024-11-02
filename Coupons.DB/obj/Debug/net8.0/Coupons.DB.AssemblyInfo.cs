@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Coupons.DB")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cc6bb1197c67a36d55ce62b8b8ada1344db550d5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+55a3c833005831db0c8a7c5d4a3485d5cacd5b70")]
 [assembly: System.Reflection.AssemblyProductAttribute("Coupons.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Coupons.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

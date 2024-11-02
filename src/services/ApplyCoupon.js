@@ -20,14 +20,24 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
                 },
                 body: JSON.stringify({couponType,couponCriteria, level }),
             });
-            const data = await response.text();
+            const data = await response.json();
+            console.log("the discount : ", data);
+
             if (response.ok)
             {
-                if (data > 0)
+                if (data.discount > 0)
                 {
-                    localStorage.setItem("discount", data);
+
+                    localStorage.setItem("discount", data.discount);
+                    localStorage.setItem("couponId", data.coupon);
+
+                    
                     alert("Successfully Applied Coupon to your Cart!");
-                    return data;
+                    return data.discount;
+                }
+                if (data.discount  == -1)
+                {
+                    alert('Sorry! You have already used the coupon!');
                 }
                 else
                 {

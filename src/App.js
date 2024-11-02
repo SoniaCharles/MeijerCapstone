@@ -96,6 +96,7 @@ function App() {
     const storedUser = localStorage.getItem('customerID');
     if (storedUser)
     {
+      console.log("storeduser app.js:", storedUser);
       setUserID(storedUser);
     }
       

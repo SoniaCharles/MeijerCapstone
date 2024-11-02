@@ -26,7 +26,6 @@ export const GetProducts = async (dispatch, brand = undefined, category = undefi
         }
         // api call
 
-        console.log(params);
 
         const { data } = await axiosInstance.get('/', {
             params: params,
@@ -43,8 +42,6 @@ export const GetProductsImgURL = async (dispatch, products) => {
     try {
 
 
-        console.log(products);
-
         const { data } = await axiosInstance.get('/urls', {
             params: { 
                 products: products
@@ -57,8 +54,6 @@ export const GetProductsImgURL = async (dispatch, products) => {
                 }
               }
         });
-
-        console.log('Fetched Image URls:', data);
 
         dispatch(ActionCreators.getProductsImgURL(data));
     } catch (error) {

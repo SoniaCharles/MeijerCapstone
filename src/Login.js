@@ -32,6 +32,7 @@ function Login() {
             const data = await response.json();
             // console.log("Data: ", data);
             if (response.ok) {
+                console.log("login.js customerid:",data.customerID);
                 setUserName(data.firstName);
                 localStorage.setItem('userName', data.firstName);
                 

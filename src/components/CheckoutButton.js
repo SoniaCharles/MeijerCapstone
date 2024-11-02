@@ -62,12 +62,12 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
             var ampm = hours >= 12 ? "PM" : "AM";  // Determine AM or PM
             hours = hours % 12;  // Convert to 12-hour format
             hours = hours ? hours : 12;      
-            var datetime = monthNames[currentdate.getMonth()+1] + " "
+            var datetime = monthNames[currentdate.getMonth()] + " "
                 + currentdate.getDate()  + ", " 
                 + currentdate.getFullYear() + " @ "  
                 + hours + ":"  
-                + currentdate.getMinutes() + ":" 
-                + currentdate.getSeconds() + " "
+                + String(currentdate.getMinutes()).padStart(2, '0') + ":" 
+                + String(currentdate.getSeconds()).padStart(2, '0') + " "
                 + ampm;
 
             

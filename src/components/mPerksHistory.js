@@ -32,6 +32,7 @@ const MPerksHistory = React.memo(() => {
         
         const fetchData = async () => {
             const id = localStorage.getItem('customerID');
+            console.log('id/mperkshistory.js:', id);
             await GetCustomersTransactions(dispatch, id);
 
             // await GetProducts(dispatch, props.brand, props.category, props.sort);
@@ -116,6 +117,14 @@ const ListRow = ({ transaction, imageURLS }) => {
         // setOrderOverlayVisible(false);
         document.body.style.overflow = '';
     };
+
+    function toTitleCase(str) {
+        // Split the string into words
+        return str.toLowerCase()
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
     
     return (
         <div className="info-row grey">        
@@ -145,7 +154,7 @@ const ListRow = ({ transaction, imageURLS }) => {
                     {Object.entries(productCount).map(([product, count], index) => (
                         <div className="oh-item" key={product.trimStart()}>
                             <img src={imageURLS[product.trimStart()]} alt={product.trimStart()} className="oh-item-image" />
-                            <p>{product}</p>
+                            <p>{toTitleCase(product)}</p>
                             <p>x{count}</p>
                         </div>
                     ))}    

@@ -7,11 +7,9 @@ const axiosInstance = axios.create({
 
 export const NewTransaction = async (dispatch, transaction) => {
     try {
-        console.log('services/transactions.js:', transaction);
-
+        
         const { data } = await axiosInstance.post('/', transaction);
         
-        console.log("data: ", data);
 
         dispatch(ActionCreators.NewTransaction(data));
 
@@ -72,7 +70,7 @@ export const GetNumberOfTransactions = async (dispatch) => {
         const { data } = await axiosInstance.get('/transactions/count', {
         });
         
-        console.log("count : ", data);
+        
         return data;
         dispatch(ActionCreators.GetNumberOfTransactions(data));
 

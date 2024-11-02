@@ -3,6 +3,7 @@ using System.Linq;
 using Cart.DB;
 using Transactions_Test.DB;
 using UserCoupons.DB;
+using Cart.Core;
 
 
 using Microsoft.EntityFrameworkCore;
@@ -20,13 +21,21 @@ namespace Coupons.Core
 
         private UserCouponsDbContext _coupons_context;
 
+        private ICartServices _cartServices ;
 
-        public CouponServices (CouponsDbContext context, CartDbContext cart_context, Transactions_TestDbContext transactions_context, UserCouponsDbContext coupons_context)
+
+
+        public CouponServices (CouponsDbContext context, 
+                            CartDbContext cart_context, 
+                            Transactions_TestDbContext transactions_context, 
+                            UserCouponsDbContext coupons_context, 
+                            ICartServices cartServices)
         {
             _context = context;
             _cart_context = cart_context;
             _transactions_context = transactions_context;
             _coupons_context = coupons_context;
+            _cartServices = cartServices;
         }
 
         public List<Coupon> GetCoupons(int level, int userID)
@@ -57,6 +66,18 @@ namespace Coupons.Core
                 {
                     CanApply = true;
                 }
+            }
+
+            if (coupon_id == 3)
+            {
+                var total = _cartServices.CartValue(userId);
+                if (total >= 50)
+                {
+                    CanApply = true;
+                }
+
+
+
             }
             if (coupon_id == 4)
             {
@@ -123,6 +144,24 @@ namespace Coupons.Core
                     {
                         discount = -1;
                     }
+                }
+
+                if (coupon_id == 3)
+                {
+                    if(!_coupons_context.UserCoupons.Any(x => x.UserId == userId && x.CouponId == coupon_id))
+                    {
+                        var total = _cartServices.CartValue(userId);
+                        if (total >= 50)
+                        {
+                            discount = 5;
+                            id = coupon_id;
+                        }
+                    }
+                    else
+                    {
+                        discount = -1;
+                    }
+
                 }
 
                 if (coupon_id == 4)

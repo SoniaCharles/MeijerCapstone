@@ -35,3 +35,5 @@
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/UserBadges.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/UserCoupons.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/UserCoupons.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Cart.Core.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Cart.Core.pdb

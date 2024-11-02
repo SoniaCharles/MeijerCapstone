@@ -1,11 +1,22 @@
 {
   "Version": 1,
-  "Hash": "fh9lHdbahGpu9TMa1a9UmUyyRBjSpI5JGT1Ou8TDefQ=",
+  "Hash": "m9qLCKSAJuRut96LSgALBPaa/sb6iLu8b2Nx6M1cJos=",
   "Source": "Coupons.Core",
   "BasePath": "_content/Coupons.Core",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
+      "Version": 2,
+      "Source": "Cart.Core",
+      "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
+    },
     {
       "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
       "Version": 2,

@@ -1811,6 +1811,7 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
         "dependencies": {
+          "Cart.Core": "1.0.0",
           "Cart.DB": "1.0.0",
           "Coupons.DB": "1.0.0",
           "Transactions_Test.DB": "1.0.0",

@@ -25,12 +25,18 @@ namespace Meijer_MSU_WebApi.Controllers
             var donation = _transactions_context.Transactions_Test.Where(x => x.CustomerId == userID).Sum(x => x.Donation);
 
             var level = await GetLevel( userID, points ?? 0);
+
+            string year = DateTime.Now.Year.ToString();
+            var user_transactions = _transactions_context.Transactions_Test.Where(e => e.CustomerId == userID).ToList();
+            var count = user_transactions.Count(e => e.Date_Time.Split('@')[0].Contains(year));
+
             
             var mPerkResponse = new mPerksResponse
             {
                 mPerksPoints = points,
                 Donation = donation,
-                Level = level
+                Level = level,
+                Streak = count
 
             };
             return Ok(mPerkResponse);

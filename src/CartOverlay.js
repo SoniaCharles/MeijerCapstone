@@ -182,6 +182,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
                 {
                     var change_tier = await getCountOfBadges(teir);
                     console.log("change: ", change_tier);
+                    console.log("badges_triggered: ", data);
                     if (!change_tier)
                     {
                         setBadges(data);

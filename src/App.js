@@ -100,6 +100,7 @@ function App() {
     const storedUser = localStorage.getItem('customerID');
     if (storedUser)
     {
+      console.log("storeduser app.js:", storedUser);
       setUserID(storedUser);
     }
       
@@ -383,7 +384,7 @@ function App() {
           <Route 
             path="/searchResults"
             element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><SearchResults /></DefaultLayout>} 
-        />
+          />
           
         </Routes>
 

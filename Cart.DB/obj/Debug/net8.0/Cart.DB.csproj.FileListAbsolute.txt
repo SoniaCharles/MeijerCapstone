@@ -141,6 +141,10 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/obj/Debug/net8.0/refint/Cart.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/obj/Debug/net8.0/Cart.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/obj/Debug/net8.0/ref/Cart.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Transactions_Test.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/UserBadges.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Transactions_Test.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/UserBadges.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Cart.DB.deps.json
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Cart.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Cart.DB.pdb
@@ -172,6 +176,7 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/obj/Debug/net8.0/refint/Cart.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/obj/Debug/net8.0/Cart.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/obj/Debug/net8.0/ref/Cart.DB.dll
+<<<<<<< HEAD
 /Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Transactions_Test.DB.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/UserBadges.DB.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Transactions_Test.DB.pdb
@@ -180,3 +185,5 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/UserCoupons.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Customers.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/bin/Debug/net8.0/Customers.DB.pdb
+=======
+>>>>>>> e8880a3725e4c66768f0212e0250df5dd6d31bde

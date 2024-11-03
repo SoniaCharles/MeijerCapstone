@@ -198,3 +198,13 @@
     }
 
 }
+
+.cart-page-coupons button {
+    width: 50%; 
+    border-radius: 15px; 
+    background-color: #0C60A5
+}
+
+.cart-page-coupons button:hover {
+    background-color: #123781
+}

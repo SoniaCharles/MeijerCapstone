@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Net.Http;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Customers.DB; 
 using Meijer_MSU_WebApi.Models;
@@ -11,14 +13,17 @@ namespace Meijer_MSU_WebApi.Controllers
     public class CreateAccountController : ControllerBase
     {
         private readonly CustomersDbContext _context;
+        private readonly HttpClient _httpClient;
 
-        public CreateAccountController(CustomersDbContext context)
+        public CreateAccountController(CustomersDbContext context, HttpClient httpClient)
         {
             _context = context;
+            _httpClient = httpClient;
         }
 
         [HttpPost]
         [HttpPost]
+[HttpPost]
 public async Task<IActionResult> CreateAccount([FromBody] CreateAccountRequest createAccountRequest)
 {
     // Validate the incoming request
@@ -36,23 +41,84 @@ public async Task<IActionResult> CreateAccount([FromBody] CreateAccountRequest c
         return Conflict("Email is already in use.");
     }
 
+    // Fetch latitude and longitude
+    var address = $"{createAccountRequest.Street_Name}, {createAccountRequest.City}, {createAccountRequest.State} {createAccountRequest.Zip_Code}";
+    var coordinates = await GetCoordinatesAsync(address);
+
     // Create a new user instance
-    var newUser = new Customer // Changed from Customers to Customer
+    var newUser = new Customer
     {
+        CustomerID = (byte)(_context.Customers.Count() + 1),
         FirstName = createAccountRequest.FirstName,
         LastName = createAccountRequest.LastName,
         Birthdate = createAccountRequest.Birthdate,
         Email = createAccountRequest.Email,
         Phone1 = createAccountRequest.Phone1,
-        Password = createAccountRequest.Password // Store the plain text password for now (avoid in production)
+        Password = createAccountRequest.Password, // Store the plain text password for now (avoid in production)
+
+        // Map the new address fields
+        Street_Name = createAccountRequest.Street_Name,
+        City = createAccountRequest.City,
+        Zip_Code = createAccountRequest.Zip_Code,
+        State = createAccountRequest.State,
+        
+        // Set coordinates
+        Latitude = coordinates.Latitude,
+        Longitude = coordinates.Longitude
     };
 
     // Add the new user to the database
-    await _context.Customers.AddAsync(newUser);
+    _context.Customers.Add(newUser);
     await _context.SaveChangesAsync();
 
     return CreatedAtAction(nameof(CreateAccount), new { id = newUser.CustomerID }, newUser);
 }
 
+
+
+private async Task<(double Latitude, double Longitude)> GetCoordinatesAsync(string address)
+{
+    var client = new HttpClient();
+    var apiKey = "AIzaSyBcbyTGh8kLwGVMeq6rJnmT2VYPbqUKpXs"; // Your API key
+    var requestUri = $"https://maps.googleapis.com/maps/api/geocode/json?address={Uri.EscapeDataString(address)}&key={apiKey}";
+
+    var response = await client.GetAsync(requestUri);
+    if (response.IsSuccessStatusCode)
+    {
+        var json = await response.Content.ReadAsStringAsync();
+        var jsonDocument = JsonDocument.Parse(json);
+        var results = jsonDocument.RootElement.GetProperty("results");
+
+        if (results.GetArrayLength() > 0)
+        {
+            var location = results[0].GetProperty("geometry").GetProperty("location");
+            return (location.GetProperty("lat").GetDouble(), location.GetProperty("lng").GetDouble());
+        }
+    }
+
+    throw new Exception("Could not retrieve coordinates for the given address.");
+}
+    }
+
+    public class GeocodeResponse
+    {
+        public GeocodeResult[] Results { get; set; }
+        public string Status { get; set; }
+    }
+
+    public class GeocodeResult
+    {
+        public Geometry Geometry { get; set; }
+    }
+
+    public class Geometry
+    {
+        public Location Location { get; set; }
+    }
+
+    public class Location
+    {
+        public double Latitude { get; set; }
+        public double Longitude { get; set; }
     }
 }

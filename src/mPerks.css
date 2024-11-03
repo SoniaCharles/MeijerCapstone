@@ -58,6 +58,7 @@
     background-color: white;
 }
 
+
 .coupons-button {
     display: inline-block;
 }
@@ -71,6 +72,24 @@
 }
 
 .coupons-button button:hover {
+    background-color: white;
+}
+
+.new-page-order-history-button {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.new-page-order-history-button button {
+    background-color: white;
+    color:#0C60A5;
+    border-radius: 20px;
+    margin-left: 40px;
+    font-weight: bold;
+    
+}
+
+.new-page-order-history-button button:hover {
     background-color: white;
 }
 
@@ -115,18 +134,18 @@
 }
 
 .badges {
-    width: 85%;
+    width: 90%;
     margin: 0 auto;
     display: flex;
     /* justify-content: space-between; */
     gap: 10%;
     margin-bottom: 40px;
+    position: relative;
 }
 
 .badge-header {
     font-size: 28px;
     font-weight: bold;
-    padding-top: 50px;
     color:#2A2E30;
 }
 
@@ -236,19 +255,22 @@
     z-index: 1000;
 }
 
-.overlay-mperks-content {
-    width: 30%;
-    height: 70%;
+.overlay-history-content {
+    width: 70%;
+    height: 90%;
     border-radius: 20px;
     background: white;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .overlay-close {
-    width: 10%;
+    width: 5%;
     position: absolute;
-    top: 10px;
     right: 10px;
+    top: 10px;
     background-color: white;
     color:#0C60A5;
     font-size: 20px;
@@ -263,10 +285,11 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    flex-shrink: 0;
 }
 
 .mperks-graphic {
-    width: 40%;
+    width: 20%;
     margin: 0 auto;
 }
 
@@ -286,30 +309,156 @@
     font-weight: bold;
 }
 
+.scrollable-oh {
+    overflow-y: auto;
+    flex-grow: 1;
+    height: 400px;
+    padding-right: 20px; /* Add right padding for space */
+    box-sizing: content-box; /* Ensure padding doesn't affect overall width */
+}
+
+.history-items::-webkit-scrollbar {
+    width: 5px;
+}
+
+.history-items::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.history-items::-webkit-scrollbar-thumb {
+    background: #0C60A5;
+    border-radius: 10px;
+}
+
+.history-items::-webkit-scrollbar-thumb:hover {
+    background: #0A4D7A;
+}
+
 .info-cols {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
     box-sizing: border-box;
     padding: 20px;
-    gap: 10px;
+    width: 100%;
+}
+
+.info-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 15px;
 }
 
 .date-col {
     flex: 1;
 }
 
+.total-col {
+    flex: 1
+}
+
 .points-col {
     flex: 1;
 }
 
-.description-col {
-    flex: 3;
+.donation-col {
+    flex: 1;
+}
+
+.quantity-col {
+    flex: 1;
+}
+
+.items-col {
+    flex: 4;
 }
 
 .coupon-title {
     font-weight: bold;
     color:#0C60A5;
     font-size: 32px;
+    text-align: center;
+}
+
+.point-addition {
+    color: green;
+}
+
+.overlay-coupons-content {
+    width: 30%;
+    height: 70%;
+    border-radius: 20px;
+    background: white;
+    position: relative;
+}
+
+.date-col p, .total-col p, .points-col p, .donation-col p, .quantity-col p, .items-col p {
+    margin: 0;
+    text-align: center;
+}
+
+.history-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    /* padding: 10px; */
+    height: 100px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background-color: white;
+}
+
+.oh-item {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+    height: 90px;
+    background: white;
+    margin: 5px;
+    border-radius: 10px;
+}
+
+.grey {
+    background-color: #F5F9FB;
+}
+
+.oh-item-image {
+    padding-left: 10px;
+    width: 40%;
+}
+
+
+.badges-meters {
+    display: flex;        
+    flex-direction: row;  /* Arrange meters in a row */
+    gap: 10px;            /* Add space between each meter */
+    align-items: flex-start;     
+    margin-top: 20px; 
+}
+
+.Coupons
+{
+    font-size: 16px;
+    color: black;
+    align-items: center;
+
+}
+
+.coupon-content
+{
+    text-align: center;
+}
+
+.coupon-apply-button
+{
+    width: 50%;
+    align-items: center;
+}
+
+.no-coupons
+{
     text-align: center;
 }

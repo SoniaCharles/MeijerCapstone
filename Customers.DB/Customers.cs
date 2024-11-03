@@ -3,31 +3,49 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Customers.DB
 {
-    public class Customer // Changed from Customers to Customer
+    public class Customer
     {
         [Key]
-        public short CustomerID { get; set; } // Unique identifier for the Customer
+      
+        public byte CustomerID { get; set; } 
 
-        [Required] // Ensures this field is required
-        [StringLength(100)] // Sets a maximum length for the First Name
-        public string FirstName { get; set; } // Customer's first name
+        [Required]
+        [StringLength(100)]
+        public string FirstName { get; set; } 
 
-        [Required] // Ensures this field is required
-        [StringLength(100)] // Sets a maximum length for the Last Name
-        public string LastName { get; set; } // Customer's last name
+        [Required]
+        [StringLength(100)]
+        public string LastName { get; set; } 
 
-        [Required] // Ensures this field is required
-        [EmailAddress] // Validates that this field is a valid email address
-        public string Email { get; set; } // Customer's email
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } 
 
-        [Required] // Ensures this field is required
-        public string Password { get; set; } // Hashed password for security
+        [Required]
+        public string Password { get; set; } 
 
-        [Required] // Ensures this field is required
-        public DateTime Birthdate { get; set; } // Customer's date of birth
+        [Required]
+        public DateTime Birthdate { get; set; } 
 
-        [Required] // Ensures this field is required
-        [StringLength(15)] // Optional: Set a maximum length for the phone number
-        public long Phone1 { get; set; } // Customer's phone number
+        [Required]
+        [StringLength(15)]
+        public long Phone1 { get; set; } 
+
+        [StringLength(50)] 
+        public string Street_Name { get; set; } 
+
+        [StringLength(50)]
+        public string City { get; set; } 
+
+        public int Zip_Code { get; set; } 
+
+        [StringLength(50)]
+        public string? State { get; set; } 
+
+        [Range(-90, 90)]
+        public double Latitude { get; set; } 
+
+        [Range(-180, 180)]
+        public double Longitude { get; set; }
     }
 }

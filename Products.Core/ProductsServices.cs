@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Collections.Generic;
 using System;
+using Microsoft.EntityFrameworkCore; 
 using System.Linq.Expressions;
 using Products.DB;
 
@@ -56,24 +57,55 @@ namespace Products.Core
 
         public List<Product> GetProducts(string brand, string category, string sort)
         {
-            Expression<Func<Product, object>> orderBy = b => b.Img_URL;
+            Expression<Func<Product, object>> orderBy = b => b.Product_Index;
 
             Expression<Func<Product, bool>> sqlWhereCategory = b => b.Product_Category == category;
+            
+            Expression<Func<Product, bool>> sqlWhereBrand = b => b.Brand == brand;
+            
+            var products = _context.Products.Where(b => b.Brand == "robby").ToList();
 
-            if (sort == "alpha")
-            {
+            if (sort == "alpha" || sort == "z_a"){
                 orderBy = b => b.Item;
-            }
+            } else if (sort == "pricel_h" || sort == "priceh_l"){
+                orderBy = b => b.Retail_Price;
+            } 
 
-            if (category is null)
-            {
+            if (category is null){
                 sqlWhereCategory = b => b == b;
             }
+            if (brand is null){
+                sqlWhereBrand = b => b == b;
+            }
 
 
-            return _context.Products
-                                            
-                            .Where(b => b.Brand == brand)
+            
+            
+
+            if (sort == "alpha" || sort == "pricel_h" || sort == "normal"){
+
+            
+                products = _context.Products
+                                                
+                                .Where(sqlWhereBrand)
+                                .Where(sqlWhereCategory)                       
+                                .Select(b => new Product
+                                {
+                                    Product_Index = Convert.ToInt32(b.Product_Index),
+                                    //Brand = b.Brand,
+                                    Item = b.Item,
+                                    //UPC = Convert.ToInt64(b.UPC),
+                                    Retail_Price = b.Retail_Price,
+                                    //Description = b.Description,
+                                    Img_URL = b.Img_URL,
+                                    //Product_Category = b.Product_Category,
+                                    //BrandID = Convert.ToInt32(b.BrandID),
+                                }).OrderBy(orderBy).Take(40).ToList();
+            }
+            if (sort == "z_a" || sort == "priceh_l"){
+                
+                products = _context.Products                 
+                            .Where(sqlWhereBrand)
                             .Where(sqlWhereCategory)                       
                             .Select(b => new Product
                             {
@@ -86,35 +118,76 @@ namespace Products.Core
                                 Img_URL = b.Img_URL,
                                 //Product_Category = b.Product_Category,
                                 //BrandID = Convert.ToInt32(b.BrandID),
-                            }).Take(40).ToList();
+                            }).OrderByDescending(orderBy).Take(40).ToList(); 
+
+            }                    
+                           
+
+            
+            return products;                
         }
 
         public List<Product> GetProducts(string brand, string sort)
         {
-            Expression<Func<Product, object>> orderBy = b => b.Img_URL;
-
-            if (sort == "alpha")
-            {
-                orderBy = b => b.Item;
-            }
-
-            return _context.Products                            
-                            .Where(b => b.Brand == brand)
-                            .OrderBy(orderBy)
-                            .Select(b => new Product
-                            {
-                                Product_Index = b.Product_Index,
-                                Brand = b.Brand,
-                                Item = b.Item,
-                                UPC = b.UPC,
-                                Retail_Price = b.Retail_Price,
-                                Description = b.Description,
-                                Img_URL = b.Img_URL,
-                                Product_Category = b.Product_Category,
-                                BrandID = b.BrandID,
-                            }).Take(40).ToList();
+            throw new NotImplementedException();
         }
 
+        public Dictionary<string, string> GetProductsImgURL(List<string> products)
+        {
+            var productImageUrls = new Dictionary<string, string>();
+
+            foreach (var product in products)
+            {
+                // Retrieve the first matching Img_URL for the current product or use an empty string if not found
+                var imageUrl = _context.Products
+                    .Where(p => p.Item == product)
+                    .Select(p => p.Img_URL ?? string.Empty)
+                    .FirstOrDefault();
+
+                // Add the product and its image URL to the dictionary
+                productImageUrls[product] = imageUrl;
+            }
+
+            return productImageUrls;
+        }
+            // var imageUrls = products
+            //     .Select(product => _context.Products
+            //     .Where(p => p.Item == product)
+            //     .Select(p => p.Img_URL ?? string.Empty)
+            //     .FirstOrDefault()) // Get only the first match for each product
+            // .ToList();
+
         
+
+        // public List<Product> GetProducts(string brand, string sort)
+        // {
+        //     Expression<Func<Product, object>> orderBy = b => b.Img_URL;
+
+        
+
+        public List<Product> SearchProducts(string searchTerm)
+        {
+            // Perform a case-insensitive search on the Item field
+            return _context.Products
+                .Where(p => EF.Functions.Like(p.Item, $"%{searchTerm}%")) // Using SQL LIKE for partial match
+                .Select(p => new Product
+                {
+                    Product_Index = p.Product_Index,
+                    Brand = p.Brand,
+                    Item = p.Item,
+                    UPC = p.UPC,
+                    Retail_Price = p.Retail_Price,
+                    Description = p.Description,
+                    Img_URL = p.Img_URL,
+                    Product_Category = p.Product_Category,
+                    BrandID = p.BrandID
+                })
+                .Take(40) // Limiting results to 40 for performance
+                .ToList();
+        }
+
+
     }
+
+    
 }

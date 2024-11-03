@@ -1,25 +1,31 @@
 import './mPerks.css'
-import React from 'react'
+import React, { useEffect } from 'react'
 import {useState} from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import bronze_star from "./assets/bronze-star.svg";
-import badge_placeholder from "./assets/badge-placeholder-one.png"
-import pc_champ from "./assets/badge-pc-champ.png"
-import fresh_champ from "./assets/badge-fresh-champ.png"
-import freds_champ from "./assets/badge-freds-champ.png"
-import tg_champ from "./assets/badge-tg-champ.png"
-import century from "./assets/badge-century.png"
-import donation_champ from "./assets/badge-donation-champ.png"
-import smart_saver from "./assets/badge-smart-saver.png"
-import filter_explorer from "./assets/badge-filter-explorer.png"
-import first_timer from "./assets/badge-first-timer.png"
-import welcome_back from "./assets/badge-welcome-back.png"
 import mperks from "./assets/mperks.png"
+import StreakMeter from './StreakMeter';
+import DonationMeter from './DonationMeter';
+import TrackingPurpleCowBadges from './TrackingPurpleCowBadges';
+import TrackingFreshBadges from './TrackingFreshBadges';
+import TrackingFrederiksBadges from './TrackingFrederiksBadges';
+import TierCarousel from './TierCarousel';
+import MPerksHistory from './components/mPerksHistory';
 
-function MPerks() {
+import ApplyCouponButton from './components/ApplyCouponButton';
+
+function MPerks({setDiscount}) {
     const [activeTab, setActiveTab] = useState('badges');
     const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
     const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
+    const [mPerksPoints, setMperks] = useState(0);
+    const [level, setLevel] = useState('');
+    const [currentCoupons, setCoupons] = useState([]);
+    const [userId, setUserId] = useState('');
+    const [donation, setDonation] = useState(0.00);
+    const [levelNo, setLevelNo] = useState(1);
+
+    const navigate = useNavigate();
 
     const handleTabClick = (tabName) => {
         setActiveTab(tabName);
@@ -49,6 +55,112 @@ function MPerks() {
         document.body.style.overflow = '';
     };
 
+    const OpenOrderHistory = () => {
+        navigate('../OrderHistory')
+        
+    };
+
+
+    useEffect(() =>
+    {
+        const fetchUser =  () =>
+        {
+            const user = localStorage.getItem("customerID");
+            setUserId(user);
+        }
+        fetchUser();
+    }, [])
+
+    useEffect(() =>
+    {
+        console.log("here is the userid in mperks: ", userId);
+    })
+
+    const mPerks = async () =>
+    {
+       const user = localStorage.getItem("customerID");
+
+       if (user)
+       {
+            try
+            {
+                const response = await fetch('http://localhost:5293/mPerks/' + user, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+
+                });
+                const data = await response.json();
+                if (response.ok)
+                {
+                    setMperks(data.mPerksPoints);
+                    setLevel(data.level);
+                    setDonation(data.donation);
+
+                }
+            }
+            catch(err)
+            {
+                console.log("Error providing the mPerks points: ", err);
+            }
+
+       }
+    }
+
+    useEffect(() =>
+    {
+        mPerks();
+
+    },[])
+
+    const Coupons = async () => {
+        const user = localStorage.getItem("customerID");
+
+        if (level == "Bronze")
+        {
+            setLevelNo(1);
+        }
+        if (level == "Silver")
+        {
+            setLevelNo(2);
+        }
+        if (level == "Gold")
+        {
+            setLevelNo(3);
+        }
+        if (level == "Platinum")
+        {
+            setLevelNo(4);
+        }
+        try {
+            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + levelNo + '/' + user, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            const data = await response.json();
+            if (response.ok)
+            {
+                setCoupons(data);
+            }
+        } catch (err) {
+            console.error('Error sending coupons', err);
+        }
+    };
+
+
+    useEffect(() =>
+    {
+        Coupons();
+    }, [level]);
+
+
+
+
+    
+
     return (
         <div>
             <div className="mperks-about-banner">
@@ -60,43 +172,55 @@ function MPerks() {
             </div>
             <div className="mperks-shopping">
                 <div>
-                    <h3 className="shopping-status">Bronze Level Shopper</h3>
+                    <h3 className="shopping-status">{level} Level Shopper</h3>
                     <div className="order-history-button">
                         <button onClick={OpenOrderOverlay}>View mPerks History</button>
                     </div>
                     <div className="coupons-button">
-                        <button onClick={OpenCouponOverlay}>View Coupons</button>
+                        <button onClick={OpenCouponOverlay}>View Rewards</button>
                     </div>
                 </div>
                 <div className="points">
                     <img src={bronze_star} className="star-image" alt="star" />
-                    <p className="point-count">578 mPerks Points</p>
+                    <p className="point-count">{mPerksPoints} mPerks Points</p>
                 </div>
             </div>
 
             {/* Order History Overlay */}
             {orderOverlayVisible && (
                 <div className="overlay-mperks">
-                    <div className="overlay-mperks-content">
+                    <div className="overlay-history-content">
                         <button className="overlay-close" onClick={CloseOrderOverlay}>x</button>
                         <div className="mperks-info">
                             <img className="mperks-graphic" src={mperks} />
                             {/* point total */}
-                            <p className="point-total">578</p>
+                            <p className="point-total">{mPerksPoints}</p>
                             <p className="mperks-points">Your mPerks Points</p>
                         </div>
                         <div className="info-cols">
-                            <div className="date-col">
-                                <p><b>Date</b></p>
-                                <p>10/21/24</p>
+                            {/* Header Rows */}
+                            <div className="info-row">
+                                <div className="date-col">
+                                    <p><b>Date</b></p>
+                                </div>
+                                <div className="total-col">
+                                    <p><b>Total</b></p>
+                                </div>
+                                <div className="points-col">
+                                    <p><b>Points</b></p>
+                                </div>
+                                <div className="donation-col">
+                                    <p><b>Donations</b></p>
+                                </div>
+                                <div className="quantity-col">
+                                    <p><b>Total quantity</b></p>
+                                </div>
+                                <div className="items-col">
+                                    <p><b>Items</b></p>
+                                </div>
                             </div>
-                            <div className="points-col">
-                                <p><b>Points</b></p>
-                                <p>+320</p>
-                            </div>
-                            <div className="description-col">
-                                <p><b>Description</b></p>
-                                <p>Frederik's, True Goodness, Meijer Brand</p>
+                            <div className="scrollable-oh">
+                                <MPerksHistory />
                             </div>
                         </div>
                     </div>
@@ -106,9 +230,27 @@ function MPerks() {
             {/* Coupon Overlay */}
             {couponOverlayVisible && (
                 <div className="overlay-mperks">
-                    <div className="overlay-mperks-content">
+                    <div className="overlay-coupons-content">
                         <button className="overlay-close" onClick={CloseCouponOverlay}>x</button>
                         <p className="coupon-title">Coupons</p>
+                        <div className='Coupons'>
+                            {currentCoupons.length > 0 ? (
+                                <div>
+                                {currentCoupons.map((item, index) => (
+                                    <div className='coupon-content'>
+                                        <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
+                                        {/* <button className='coupon-apply-button'>Apply</button> */}
+                                        <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
+    
+                                    </div>
+                                ))}
+                                </div>
+                            ):
+                            (
+                                <p className='no-coupons'> NO COUPONS TO DISPLAY </p>
+                            )}
+                            
+                        </div>
                     </div>
                 </div>
             )}
@@ -138,132 +280,23 @@ function MPerks() {
                 {/* badges tab */}
                 {activeTab === 'badges' && (
                     <div className="badges tab-content">
-                        <div className="badges-earned">
-                            <p className="badge-header">Badges Earned:</p>
-                            <div class="badge-container">
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">purple cow champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">fresh champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={freds_champ}/>
-                                    <p>frederik's champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">true goodness champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">donation champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">century</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">filter explorer</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">smart saver</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                                <div class="badge">
-                                    <img src={first_timer}/>
-                                    <p>first timer</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder}/>
-                                    <p className="hidden-text">welcome back</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                            </div>
-                        </div>
-                        <div className="badges-to-collect">
-                            <p className="badge-header">Badges To Collect:</p>
-                            <div class="badge-container">
-                                <div class="badge">
-                                    <img src={pc_champ}/>
-                                    <p>purple cow champion</p>
-                                    <div className="description">Purchase 5 Purple Cow products to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={fresh_champ}/>
-                                    <p>fresh champion</p>
-                                    <div className="description">Purchase 5 Fresh products to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={freds_champ} className="collected"/>
-                                    <p>frederik's champion</p>
-                                    <div className="description">Purchase 5 Frederik's products to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={tg_champ}/>
-                                    <p>true goodness champion</p>
-                                    <div className="description">Purchase 5 True Goodness products to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={donation_champ}/>
-                                    <p>donation champion</p>
-                                    <div className="description">Reach $50 in donations to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={century}/>
-                                    <p>century</p>
-                                    <div className="description">Spend over $100 to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={filter_explorer}/>
-                                    <p>filter explorer</p>
-                                    <div className="description">Use the filter options on an order to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={smart_saver}/>
-                                    <p>smart saver</p>
-                                    <div className="description">Use a coupon for the first time to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                                <div class="badge">
-                                    <img src={first_timer} className="collected" />
-                                    <p>first timer</p>
-                                    <div className="description">Place your first order to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    <img src={welcome_back}/>
-                                    <p>welcome back</p>
-                                    <div className="description">Place your second order to unlock this badge!</div>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                            </div>
-                        </div>
+                        <TierCarousel />
                     </div>
                 )}
 
-                {/* steaks tab */}
+                {/* streaks tab */}
                 {activeTab === 'streaks' && (
                     <div className="streaks tab-content">
-                        <p className="temporary">streak content</p>
+                         <h1>Streak Tracker</h1>
+                         <StreakMeter />
                     </div>
                 )}
 
                 {/* donations tab */}
                 {activeTab === 'donations' && (
                     <div className="donations tab-content">
-                        <p className="temporary">donation content</p>
+                        <h1>Donation Tracker</h1>
+                        <DonationMeter donation = {donation}/>
                     </div>
                 )}
             </div>

@@ -4,6 +4,8 @@
     padding: 20px;
     background-color: #f9f9f9;
     min-height: 100vh; /* Ensure page takes full height */
+    height: 100vh; /* Set height to 100% of the viewport */
+    overflow: hidden;
 }
 
 .cart-page-content {
@@ -12,6 +14,7 @@
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
 }
 
 .rewards-page {
@@ -24,6 +27,7 @@
     display: flex;
     flex-direction: column; /* Stack elements vertically */
     align-items: flex-start;
+    overflow-y: auto;
 }
 
 .rewards-page-title {
@@ -38,7 +42,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start; /* Align items to the start of the column */
-    gap: 20px; /* Space between elements in rewards */
+    gap: 10px; /* Space between elements in rewards */
     padding: 10px;
 }
 
@@ -119,6 +123,7 @@
     background-color: #fff;
     border-radius: 10px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); 
+    overflow-y: auto;
 }
 
 .checkout-title {
@@ -154,16 +159,14 @@
     font-weight: 600;
 }
 
-.cart-page-Badges
-{
-    position: absolute;
-    bottom: 410px;
-    left: 550px;
-    display:flex;
+.cart-page-Badges {
+    display: flex;
     flex-direction: row;
+    flex-wrap: wrap; /* This allows the badges to wrap onto the next row */
     align-items: center;
-    gap: 10px;
-    width: 100px;
+    justify-content: flex-start; /* Align badges to the left */
+    width: 100%; /* Ensure badges take up full width of the container */
+    padding-top: 20px;
 }
 
 .cart-page-badge-image
@@ -173,12 +176,25 @@
 
 }
 
-
 .cart-page-mPerks-Points-view
 {
-    bottom: 50px;
-    left: 550px;
+    left: 39%;
     font-weight: bold;
-    color: red;
-    font-size: 20px;
+    color: #0C60A5;
+    font-size: 25px;
+    margin-top: 10%; 
+}
+
+.cart-page-Donation-value
+{
+    position: absolute;
+    bottom: 8%;
+    left: 39%;
+    margin-top: 10%;
+    font-size: 25px;
+    color:#0C60A5;
+    p {
+        margin: 0; /* Remove default margin from paragraphs */
+    }
+
 }

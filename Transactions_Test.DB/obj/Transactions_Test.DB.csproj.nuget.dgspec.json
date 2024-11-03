@@ -1,6 +1,7 @@
 {
   "format": 1,
   "restore": {
+<<<<<<< HEAD
     "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj": {}
   },
   "projects": {
@@ -16,6 +17,22 @@
         "configFilePaths": [
           "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+=======
+    "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {}
+  },
+  "projects": {
+    "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+        "projectName": "Transactions_Test.DB",
+        "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+        "packagesPath": "/Users/robbydewar/.nuget/packages/",
+        "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+>>>>>>> main
         ],
         "originalTargetFrameworks": [
           "net8.0"

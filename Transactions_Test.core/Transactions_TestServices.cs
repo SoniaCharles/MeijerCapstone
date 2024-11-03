@@ -20,19 +20,27 @@ namespace Transactions_Test.core
             return transaction;
         }
 
+        public List<Transaction_Test> GetCustomersTransactions(int customerId)
+        {
+            return _context.Transactions_Test
+                .Where(t => t.CustomerId == customerId)
+                .ToList();
+        }
+
         public int GetNumberOfTransactions()
         {
-            int i = 0;
-            foreach(Transaction_Test transaction in _context.Transactions_Test.ToList() )
-            {
-                i++;
-            }
-            return i;
+            // int i = 0;
+            // foreach(Transaction_Test transaction in _context.Transactions_Test.ToList() )
+            // {
+            //     i++;
+            // }
+
+            return _context.Transactions_Test.Count();
         }
 
         public Transaction_Test GetTransaction(int id)
         {
-            return _context.Transactions_Test.First(e => e.Id == id );
+            return _context.Transactions_Test.First(e => e.TransactionId == id );
         }
 
         public List<Transaction_Test> GetTransactions()

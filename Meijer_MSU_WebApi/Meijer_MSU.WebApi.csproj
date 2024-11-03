@@ -7,13 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.8" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.10" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.8">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.10" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.8.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.8.1" />
   </ItemGroup>
@@ -24,10 +25,14 @@
     <ProjectReference Include="..\Products.Core\Products.Core.csproj" />
     <ProjectReference Include="..\Products.DB\Products.DB.csproj" />
     <ProjectReference Include="..\Customers.DB\Customers.DB.csproj" />
+    <ProjectReference Include="..\Stores.DB\Stores.DB.csproj" />
     <ProjectReference Include="..\Cart.Core\Cart.Core.csproj" />
     <ProjectReference Include="..\Cart.DB\Cart.DB.csproj" />
     <ProjectReference Include="..\Transactions_Test.core\Transactions_Test.core.csproj" />
     <ProjectReference Include="..\Transactions_Test.DB\Transactions_Test.DB.csproj" />
+    <ProjectReference Include="..\UserBadges.DB\UserBadges.DB.csproj" />
+    <ProjectReference Include="..\Coupons.Core\Coupons.Core.csproj" />
+    <ProjectReference Include="..\Coupons.DB\Coupons.DB.csproj" />
   </ItemGroup>
 
 </Project>

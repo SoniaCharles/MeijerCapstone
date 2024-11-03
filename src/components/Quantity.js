@@ -10,6 +10,7 @@ function Quantity  ()
     
     const ProductQuantity = async () =>
         {
+<<<<<<< HEAD
             try {
                 const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/ProductsQuantity', {
                     method: 'GET',
@@ -30,14 +31,42 @@ function Quantity  ()
                     {
                         setCartQuantityVisible(cartQuantityVisible);
                     }
+=======
+            const user = localStorage.getItem('customerID');
+            if (user)
+            {
+                try {
+                    const response = await fetch('http://localhost:5293/cart/ProductsQuantity/' + user , {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    });
+>>>>>>> main
                     
-                } else {
-                setError(data.message); 
+                    const data = await response.json();
+                    if (response.ok) 
+                    {
+                        setQuantity(data);
+                        if (data > 0)
+                        {
+                            setCartQuantityVisible(!cartQuantityVisible);
+                        }
+                        else
+                        {
+                            setCartQuantityVisible(cartQuantityVisible);
+                        }
+                        
+                    } else {
+                        setError(data.message); 
+                    }
+                } catch (err) {
+                    console.error('Error getting products quantity', err);
+                    setError('An error occurred.');
                 }
-            } catch (err) {
-                console.error('Error getting products quantity', err);
-                setError('An error occurred.');
+
             }
+            
         };
         useEffect(() => {
             ProductQuantity();

@@ -1,26 +1,121 @@
-StoreID,Address,City,State,Zipcode,Phone
-7,"4677 Alpine Ave., N.W.",Comstock Park,MI,49321,616-785-4850
-19,700 W. Norton Avenue,Muskegon,MI,49441,231-739-9381
-20,"2425 Alpine Ave., N.W.",Grand Rapids,MI,49544,616-364-6281
-21,5800 Gull Road,Kalamazoo,MI,49048,269-382-6250
-22,5121 S. Westnedge Avenue,Portage,MI,49002,269-381-3465
-23,5125 W. Saginaw Hwy,Lansing,MI,48917,517-321-1302
-25,2055 W. Grand River Ave.,Okemos,MI,48864,517-349-6800
-26,0-550 Baldwin Street,Jenison,MI,49428,616-457-5600
-27,3825 Carpenter Road,Ypsilanti,MI,48197,734-973-1200
-29,2333 S. Center Road,Burton,MI,48519,810-744-4000
-30,2777 Airport Road,Jackson,MI,49202,517-787-7000
-32,45001 Ford Road,Canton,MI,48187,734-981-2600
-33,3955 US 31 South,Traverse City,MI,49684,231-941-1543
-34,5150 Coolidge Hwy,Royal Oak,MI,48073,248-280-1800
-35,14640 Pardee Road,Taylor,MI,48180,734-287-3300
-36,5500 Clyde Park Avenue SW,Wyoming,MI,49509,616-530-8079
-41,1920 Pipestone Road,Benton Harbor,MI,49022,269-926-7204
-42,8400 Gratiot Road,Saginaw,MI,48609,989-781-4644
-43,3360 Tittabawassee Road,Saginaw,MI,48604,989-790-5101
-44,2474 W. Hill Road,Flint,MI,48507,810-235-2700
-45,217 East US Highway 223,Adrian,MI,49221,517-265-7820
-46,8650 W. Grand River Ave.,Brighton,MI,48116,810-227-3404
-47,746 E. 16th Street,Holland,MI,49423,616-396-7221
-48,2980 Wilder Rd.,Bay City,MI,48706,989-686-7722
-50,5531 28th Street S.E.,Grand Rapids,MI,49512,616-949-7200
+StoreID,Street Name,City,State,Zip Code,PHONE
+1,"4677 Alpine Ave., N.W.",Comstock Park,MI,49321,616-785-4850
+2,700 W. Norton Avenue,Muskegon,MI,49441,231-739-9381
+3,"2425 Alpine Ave., N.W.",Grand Rapids,MI,49544,616-364-6281
+4,5800 Gull Road,Kalamazoo,MI,49048,269-382-6250
+5,5121 S. Westnedge Avenue,Portage,MI,49002,269-381-3465
+6,5125 W. Saginaw Hwy,Lansing,MI,48917,517-321-1302
+7,2055 W. Grand River Ave.,Okemos,MI,48864,517-349-6800
+8,0-550 Baldwin Street,Jenison,MI,49428,616-457-5600
+9,3825 Carpenter Road,Ypsilanti,MI,48197,734-973-1200
+10,2333 S. Center Road,Burton,MI,48519,810-744-4000
+11,2777 Airport Road,Jackson,MI,49202,517-787-7000
+12,45001 Ford Road,Canton,MI,48187,734-981-2600
+13,3955 US 31 South,Traverse City,MI,49684,231-941-1543
+14,5150 Coolidge Hwy,Royal Oak,MI,48073,248-280-1800
+15,14640 Pardee Road,Taylor,MI,48180,734-287-3300
+16,5500 Clyde Park Avenue SW,Wyoming,MI,49509,616-530-8079
+17,1920 Pipestone Road,Benton Harbor,MI,49022,269-926-7204
+18,8400 Gratiot Road,Saginaw,MI,48609,989-781-4644
+19,3360 Tittabawassee Road,Saginaw,MI,48604,989-790-5101
+20,2474 W. Hill Road,Flint,MI,48507,810-235-2700
+21,217 East US Highway 223,Adrian,MI,49221,517-265-7820
+22,8650 W. Grand River Ave.,Brighton,MI,48116,810-227-3404
+23,746 E. 16th Street,Holland,MI,49423,616-396-7221
+24,2980 Wilder Rd.,Bay City,MI,48706,989-686-7722
+25,5531 28th Street S.E.,Grand Rapids,MI,49512,616-949-7200
+26,1350 W. Lake Lansing Road,East Lansing,MI,48823,517-332-2444
+27,4200 Highland Road,Waterford,MI,48328,248-682-7200
+28,20401 Haggerty Road,Northville,MI,48167,248-349-2700
+29,36600 VanDyke Avenue,Sterling Heights,MI,48312,586-978-2650
+30,3333 E. Michigan Avenue,Jackson,MI,49202,517-787-8722
+31,3175 S. Rochester Road,Rochester Hills,MI,48307,248-853-5570
+32,30800 Little Mack Road,Roseville,MI,48066,586-296-6900
+33,3145 Ann Arbor-Saline Road,Ann Arbor,MI,48103,734-769-7800
+34,15055 Hall Road,Shelby Twp.,MI,48315,586-566-0400
+35,1700 N. Telegraph Road,Monroe,MI,48162,734-457-1900
+36,37201 Warren Road,Westland,MI,48185,734-728-1800
+37,1015 Pickard Street,Mt. Pleasant,MI,48858,989-772-4700
+38,22600 Allen Road,Woodhaven,MI,48183,734-692-8100
+39,1800 Holton Road,Muskegon,MI,49445,231-744-7441
+40,9701 Belleville Road,Belleville,MI,48111,734-697-1500
+41,27255 23 Mile Road,Chesterfield ,MI,48051,586-598-0600
+42,7300 Eastman Avenue,Midland,MI,48642,989-839-5900
+43,1703 Haggerty Hwy,Commerce,MI,48390,248-960-7000
+44,2591 East M21,Corunna,MI,48817,989-743-3200
+45,6660 W. Main Street,Kalamazoo,MI,49009,269-372-9100
+46,49900 Grand River Avenue,Wixom,MI,48393,248-449-8500
+47,16300 Fort Street,Southgate,MI,48195,734-284-5300
+48,1555 DeMille Road,Lapeer,MI,48446,810-667-8100
+49,34835 Utica Road,Fraser,MI,48026,586-415-6400
+50,1997 E. Beltline Ave. N.E.,Grand Rapids,MI,49525,616-447-1500
+51,4775 24th Avenue,Fort Gratiot,MI,48059,810-385-2100
+52,8605 East 34 Road,Cadillac,MI,49601,231-876-2800
+53,3883 E. Grand River Ave.,Howell,MI,48843,517-552-6600
+54,5645 Jackson Rd.,Ann Arbor,MI,48103,734-222-0300
+55,550 Hull Road,Mason,MI,48854,517-244-1900
+56,"800 S. US Highway 131, Ste. A",Three Rivers,MI,49093,269-279-1200
+57,8401 26 Mile Road,Washington ,MI,48094,586-677-8000
+58,620 East Chicago Rd.,Coldwater,MI,49036,517-279-3300
+59,15000 U.S. 31,Grand Haven,MI,49417,616-847-8000
+60,800 Brown Rd.,Auburn Hills,MI,48326,248-393-5100
+61,595 N. Pine Rd.,Bay City,MI,48708,989-891-1500
+62,13000 Middlebelt Rd.,Livonia,MI,48150,734-367-0000
+63,1195 M-89,Plainwell,MI,49080,269-685-3800
+64,3900 W. US Hwy 10,Ludington,MI,49431,231-845-3700
+65,1167 E. Clinton Trl,Charlotte,MI,48813,517-541-9200
+66,6405 B Drive North,Battle Creek,MI,49014,269-979-6600
+67,8850 Shaver Rd.,Portage,MI,49024,269-321-4300
+68,900 N. Lapeer Rd.,Oxford,MI,48371,248-236-8000
+69,1801 Marketplace Dr. S.E.,Caledonia,MI,49316,616-656-6100 
+70,606 S. Greenville West Dr.,Greenville,MI,48838,616-225-7700
+71,15400 Waldron Way,Big Rapids,MI,49307,231-527-0200
+72,11901 Fulton St. E.,Lowell,MI,49331,616-897-4700
+73,3710 Dix Highway,Lincoln Park,MI,48146,313-294-1700
+74,12821 Cross Over Dr.,DeWitt,MI,48820,517-669-4600
+75,730 E. Saginaw Hwy,Grand Ledge,MI,48837,517-662-6800
+76,9515 Birch Run Road,Birch Run,MI,48415,989-624-1600
+77,"315 Wilson Ave., N.W.",Grand Rapids,MI,49534,616-735-2100 
+78,3320 W. Shore Drive,Holland,MI,49424,616-994-1100
+79,"3434 Century Center St., S.W.",Grandville,MI,49418,616-724-2800
+80,1005 E. 13 Mile Rd.,Madison Heights,MI,48071,248-307-4900
+81,"2799 10 Mile Rd., N.E.",Rockford,MI,49341,616-863-3400
+82,6001 Highland Rd.,White Lake,MI,48383,248-889-6800 
+83,205 S. Range Rd.,Marysville,MI,48040,810-388-9600 
+84,28800 Telegraph Rd.,Southfield,MI,48034,248-304-9500 
+85,5300 Harvey St.,Muskegon,MI,49444,231-799-6900
+86,3565 Fairlane Drive,Allen Park,MI,48101,313-253-1100
+87,4900 M 72 E,Williamsburg,MI,49690,231-534-9800
+88,29505 Mound Rd.,Warren,MI,48092,586-573-2900
+89,36865 26 Mile Rd.,Lenox,MI,48048,586-716-5800
+90,40445 S. Groesbeck Hwy.,Clinton Twp.,MI,48036,586-239-7000
+91,8089 Lapeer Road,Davison,MI,48423,810-658-5400
+92,2160 Hartland Rd.,Hartland,MI,48353,810-632-4200
+93,"3700 17 Mile Rd., N.E.",Cedar Springs,MI,49319,616-696-4600
+94,250 Meijer Drive,Gaylord,MI,49735,989-731-9600
+95,5019 Red Arrow Hwy,Stevensville,MI,49127,269-556-2400
+96,7157 E. Saginaw St.,East Lansing,MI,48823,517-885-9000
+97,4075 32nd Ave,Hudsonville,MI,49426,616-229-9400
+98,1201 Lears Road,Petoskey,MI,49770,231-348-6100
+99,4141 Morrish Rd.,Swartz Creek,MI,48473,810-635-1400
+100,3610 Marketplace Circle,Rochester Hills,MI,48309,248-844-2900
+101,1301 W. Eight Mile Rd.,Detroit,MI,48203,313-369-5200
+102,2805 West Cheesman Rd.,Alma,MI,48801,989-576-6100
+103,1223 Phoenix St.,South Haven,MI,49090,269-639-3500
+104,26100 Vreeland Rd,Flat Rock,MI,48134,734-984-1100
+105,15 Caberfae Hwy,Manistee,MI,49660,231-887-5200
+106,1251 M 32 W,Alpena,MI,49707,989-884-6100
+107,21431 Grand River Ave,Detroit,MI,48219,313-778-7700
+108,408 W South St,Sturgis,MI,49091,269-319-4000
+109,1138 W 3 Mile Rd,Sault Sainte Marie,MI,49783,906-253-2809
+110,505 N 26th St,Escanaba,MI,49829,906-233-1100
+111,3630 US-41 West,Marquette,MI,49855,906-662-6300
+112,2770 S. State Rd.,Ionia,MI,48846,616-527-9200
+113,25225 Schoenherr Rd,Warren,MI,48089,586-210-9829
+114,4665 South Green Ave,Freemont,MI,49412,231-538-2828
+115,1540 28th Street S.E.,Grand Rapids,MI,49508,616-452-9651
+116,3757 Plainfield Avenue N.E.,Grand Rapids,MI,49525,616-365-1400
+117,100 Pigeon Rd,Bad Axe,MI,48413,989-623-1400
+118,2191 Columbia Avenue West,Battle Creek,MI,49015,269-968-3371
+119,6200 S. Pennsylvania Avenue,Lansing,MI,48911,517-394-7720
+120,3691 M-55,West Branch,MI,48661,989-787-3040

@@ -3198,11 +3198,16 @@
     ]
   },
   "packageFolders": {
+<<<<<<< HEAD
     "C:\\Users\\CSE498\\.nuget\\packages\\": {}
+=======
+    "/Users/robbydewar/.nuget/packages/": {}
+>>>>>>> main
   },
   "project": {
     "version": "1.0.0",
     "restore": {
+<<<<<<< HEAD
       "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Customers.DB\\Customers.DB.csproj",
       "projectName": "Customers.DB",
       "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\git_repo_10_16\\teammeijercapstone24\\Customers.DB\\Customers.DB.csproj",
@@ -3212,6 +3217,16 @@
       "configFilePaths": [
         "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+=======
+      "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
+      "projectName": "Customers.DB",
+      "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
+      "packagesPath": "/Users/robbydewar/.nuget/packages/",
+      "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/obj/",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+>>>>>>> main
       ],
       "originalTargetFrameworks": [
         "net8.0"

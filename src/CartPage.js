@@ -11,12 +11,14 @@ import freds_champ from "./assets/badge-freds-champ.png"
 import tg_champ from "./assets/badge-tg-champ.png"
 import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
+import first_timer from "./assets/badge-first-timer.png"
+import welcome_back from "./assets/badge-welcome-back.png"
 
-function CartPage() {
+function CartPage({discount}) {
     const [error, setError] = useState('');
     const [subTotal, setSubTotal] = useState(0.00);
     const [estimatedTotal, setEstimatedTotal] = useState(0.00);
-
+    const [discountTotal, setDiscountTotal] = useState(0.00);
 
     const badge_to_image = 
     {
@@ -26,22 +28,27 @@ function CartPage() {
         "Purple Cow Champion" : pc_champ,
         "True Goodness Champion" : tg_champ,
         "Donation Champion" : donation_champ,
+        "First timer" : first_timer,
+        "Welcome Back" : welcome_back
 
     }
 
     const location = useLocation(); // Access the location object
-    const {cartItems, mPerkPoints, TotalPrice, Badges} = location.state || {}; // Get cartItems from state
+    const {cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID} = location.state || {}; // Get cartItems from state
 
     const navigate = useNavigate();
 
     const handleNavigate = () => {
-        navigate('/OrderConfirmation'); // Navigates to the /about page
+        navigate('/OrderConfirmation')
     };
-
     const GetSubTotal = async () =>
     {
         try {
+<<<<<<< HEAD
             const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/SubTotal', {
+=======
+            const response = await fetch('http://localhost:5293/cart/SubTotal/' + userID, {
+>>>>>>> main
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -67,7 +74,11 @@ function CartPage() {
     const GetEstimatedTotal = async () =>
     {
         try {
+<<<<<<< HEAD
             const response = await fetch('https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart/EstimatedTotal', {
+=======
+            const response = await fetch('http://localhost:5293/cart/EstimatedTotal/' + userID, {
+>>>>>>> main
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -89,6 +100,15 @@ function CartPage() {
     useEffect(() => {
         GetEstimatedTotal();
     }, []);
+
+
+    useEffect(() =>
+    {
+        const discountValue = localStorage.getItem("discount");
+        if (discountValue)
+            setDiscountTotal(discountValue);
+
+    }, [discount]);
 
     return (
         <div className="cart-page">
@@ -135,6 +155,23 @@ function CartPage() {
                         </div>
                     )}
                     {cartItems.length > 0 && (<div className='cart-page-mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
+                    {cartItems.length > 0 && (
+                        <div className='cart-page-Donation-value'>
+                            <p>
+                                Thanks to you, <strong>${DonationPrice}</strong>
+                            </p>
+                            <p>
+                                has been donated to, <Link to="/SimplyGive">Simply Give.</Link>
+                            </p>
+                            <br></br>
+                            <p>
+                                Your donation: <strong>${(DonationPrice * 0.85).toFixed(2)}</strong>
+                            </p>
+                            <p>
+                                Meijer's Contribution Match: <strong>${(DonationPrice * 0.15).toFixed(2)}</strong>
+                            </p>
+                        </div>
+                    )}
                 </div>  
             </div>
             <div className="checkout">
@@ -142,24 +179,25 @@ function CartPage() {
                     <h3>Order Summary</h3>
                 </div>
                 <p className="cart-page-item-price">
-                    Item Total ${TotalPrice}
-                    <p className='cart-page-item-tax'> Tax $1.06 </p>
+                    Item Total: ${TotalPrice}
+                    <p className='cart-page-item-tax'> Tax: ${(TotalPrice * 0.06).toFixed(2)}</p>
                 </p>
                 <hr></hr>
                 <p className="cart-page-item-price">
-                    SubTotal $ {(subTotal).toFixed(2)}
+                    Subtotal ${(TotalPrice * 1.06).toFixed(2)}
                 </p>
                 <hr></hr>
                 <p className="cart-page-item-price">
-                    Total Savings -$0.00
+                    Total Savings: -${(parseFloat(discountTotal)).toFixed(2)}
                 </p>
                 <hr></hr>
                 <p className="cart-page-estimated-total">
-                    Estimated Total ${estimatedTotal}
+                    Estimated Total: ${((TotalPrice * 1.06) - discountTotal).toFixed(2)}
                 </p>
-                <Provider store={store}>
-                    <CheckoutButton /> 
-                </Provider>
+                
+                {/* <Provider store={store}> */}
+                <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {TotalPrice} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges} discount = {discountTotal}/> 
+               
             </div>
         </div>
     );

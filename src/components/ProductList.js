@@ -15,6 +15,21 @@ export default (props, { route }) => {
     const products = useSelector(state => state.productsReducer.products);
     const [loading, setLoading] = useState(true);
 
+    const [userID, setUserID] = useState(null);
+
+
+    const user = localStorage.getItem('customerID');
+    console.log("user in product list : ", user);
+
+    useEffect(() => {
+
+        const storedUserID = localStorage.getItem('CustomerID');
+        if (storedUserID) {
+            setUserID(storedUserID);
+        }
+    }, []);
+    
+
     useEffect(() => {
         const fetchData = async () => {
             await GetProducts(dispatch, props.brand, props.category, props.sort);
@@ -25,7 +40,9 @@ export default (props, { route }) => {
 
         console.log('category is:', props.category);
         
-    }, [dispatch, props.brand, props.category]);
+    }, [dispatch, props.brand, props.category, props.sort]);
+
+    
 
 
     return (
@@ -38,7 +55,7 @@ export default (props, { route }) => {
             ) : (
                 products.map(e => 
                     <Col key={e.id} className='product-grid__product col-xssm-6 col-lg-4 col-xl-3'>
-                        <ListRow product={e} />
+                        <ListRow product={e} userID= {user}/>
                     </Col>
                 )
             )}
@@ -47,7 +64,7 @@ export default (props, { route }) => {
     );
 }
 
-const ListRow = ({ product }) => {
+const ListRow = ({ product, userID }) => {
     const words = product.item.split(/\s+/);
 
     for (let i = 0; i < words.length; i++) {
@@ -57,6 +74,7 @@ const ListRow = ({ product }) => {
             words[i] = word[0].toUpperCase() + word.slice(1).toLowerCase();
         }
     }
+    
 
     // Join the words back into a single string
     const formatted_item = words.join(' ');
@@ -68,7 +86,7 @@ const ListRow = ({ product }) => {
         </div>
         
         <div className="button-box">
-            <AddToCartButton item={product.product_Index}/>
+            <AddToCartButton id={product.product_Index} userId = {userID}/>
         </div>
          
         <h2 className="name-style">{formatted_item}</h2>

@@ -1,0 +1,56 @@
+.main-div {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.receipt-title {
+    margin: 0;
+    color: #2A2E30;
+    font-family: "Oswald", sans-serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+.receipt {
+    width: 30%;
+    box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.2);
+    margin: 0 auto;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.receipt-logo {
+    margin: 0 auto;
+    margin-top: 10px;
+}
+
+.receipt-table {
+    text-align: left;
+}
+
+.receipt-table td,  .receipt-table th{
+    padding: 10px 20px; 
+}
+
+.loader {
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.order-list {
+    display: block;
+  }
+  
+.order-list > div, 
+.order-list > h2, 
+.order-list > h3 {
+    margin-bottom: 10px;  
+}
+
+.summary {
+    text-align: left;
+    padding: 10px 20px; 
+}

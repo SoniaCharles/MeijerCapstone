@@ -5,7 +5,7 @@ import meijer_logo from './assets/meijer_logo.png';
 import Quantity from './components/Quantity';
 
 
-function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
+function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay, togglePickUpOverlay }) {
   const [userName, setUserName] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const navigate = useNavigate();
@@ -18,12 +18,64 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
     }
   }, []);
 
+  // Add this state and function in DefaultLayout.js
 
-  const handleLogout = () => {
-    localStorage.removeItem('userName'); 
-    setUserName(null); 
-    navigate('/'); 
-  };
+const [searchQuery, setSearchQuery] = useState(''); // State for search input
+
+const handleSearch = async (e) => {
+  e.preventDefault(); // Prevent page refresh on form submit
+
+  // Ensure the search query is not empty before proceeding
+  if (!searchQuery.trim()) {
+      alert("Please enter a search term."); // Optional: Alert if the search query is empty
+      return;
+  }
+
+  // Construct the URL with the search term
+  const url = `http://localhost:5293/Products/search?searchTerm=${(searchQuery)}`;
+
+  try {
+      const response = await fetch(url, {
+          method: 'GET',
+          headers: {
+              'Accept': '*/*', // Set accept header to indicate the expected response format
+          },
+      });
+
+      if (response.ok) {
+          const data = await response.json();
+          console.log("searchResults", data);
+          // Navigate to the search results page with the results
+          navigate('/searchResults', { state: { data } });
+      } else {
+          console.error('Failed to fetch search results');
+          // Optional: You can also display an error message to the user
+      }
+  } catch (error) {
+      console.error('Error:', error);
+      // Optional: Display an error message if there's a network issue
+  }
+};
+
+
+const handleLogout = () => {
+  localStorage.removeItem('userName');
+  setUserName(null);
+  localStorage.removeItem('store_StreetName');
+  localStorage.removeItem('store_City');
+  localStorage.removeItem('store_State');
+  localStorage.removeItem('store_ZipCode');
+  localStorage.removeItem('customerID');
+  navigate('/');
+};
+
+const handlemperks = () => {
+  navigate('/mPerks');
+};
+
+const handleOrderHistory = () => {
+  navigate('/OrderHistory');
+};
 
   return (
     <div>
@@ -32,11 +84,19 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
           <img src={meijer_logo} style={{ width: '100px', height: 'auto' }} className="App-logo" alt="meijer_logo" />
         </Link>
         <div className="search-bar">
-          <input type="text" placeholder="Search" />
-          <button type="submit" className="search-btn">
-            <i className="fas fa-search"></i>
-          </button>
+          <form onSubmit={handleSearch}>
+            <input 
+              type="text" 
+              placeholder="Search" 
+              value={searchQuery} 
+              onChange={(e) => setSearchQuery(e.target.value)} // Update search query state
+            />
+            <button type="submit" className="search-btn">
+              <i className="fas fa-search"></i>
+            </button>
+          </form>
         </div>
+
         <div className="menu-icon">
           <i className="fas fa-bars"></i>
         </div>
@@ -52,6 +112,8 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
               {dropdownOpen && (
                 <div className="dropdown-content">
                   <button onClick={handleLogout}>Logout</button>
+                  <button onClick={handlemperks}>My mPerks Dashboard</button>
+                  <button onClick={handleOrderHistory}>My Order History</button>
                 </div>
               )}
             </div>
@@ -64,7 +126,7 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
               <i className="fas fa-chevron-down"></i>
             </div>
           )}
-          <div className="dropdown">
+          <div className="dropdown" onClick={togglePickUpOverlay}>
             <i className="fas fa-shopping-bag"></i>
             <span>Pickup</span>
             <i className="fas fa-chevron-down"></i>
@@ -84,8 +146,7 @@ function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay }) {
           <ul>
             <li>
               <Link to="/AllDepartments">
-                <i className="fa-solid fa-list"></i>
-                All Departments
+                All Brands
               </Link>
             </li>
             <li><Link to="/PurpleCow">Purple Cow</Link></li>

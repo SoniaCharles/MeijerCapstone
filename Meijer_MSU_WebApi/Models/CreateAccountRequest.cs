@@ -23,5 +23,17 @@ namespace Meijer_MSU_WebApi.Models
         [Required(ErrorMessage = "Password is required.")]
         [StringLength(100, ErrorMessage = "Password must be at least 6 characters long.", MinimumLength = 6)]
         public string Password { get; set; }
+
+        // New optional address fields
+        [StringLength(50, ErrorMessage = "Street Name must not exceed 50 characters.")]
+        public string? Street_Name { get; set; } // Optional
+
+        [StringLength(50, ErrorMessage = "City must not exceed 50 characters.")]
+        public string City { get; set; } // Optional
+
+        public int Zip_Code { get; set; } // Optional
+
+        [StringLength(50, ErrorMessage = "State must not exceed 50 characters.")]
+        public string State { get; set; } // Optional
     }
 }

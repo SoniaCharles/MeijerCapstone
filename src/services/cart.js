@@ -1,14 +1,17 @@
 import { ActionCreators } from '../app/cartReducer';
 import axios from 'axios'
 
+import {fetchcartItems} from '../services/CartItem'
+
+
 const axiosInstance = axios.create({
     baseURL: 'https://mperks-simplygive24-backend-atekbqh6gwdkgffj.eastus2-01.azurewebsites.net/cart'
 })
 
-export const GetCartItems = async (dispatch) => {
+export const GetCartItems = async (dispatch, userID) => {
     try {
 
-        const { data } = await axiosInstance.get('/GetCartItems/', {
+        const { data } = await axiosInstance.get('/GetCartItems/' + userID, {
         });
         
 
@@ -19,16 +22,20 @@ export const GetCartItems = async (dispatch) => {
     }
 };
 
-export const ClearCart = async (dispatch) => {
+export const ClearCart = async (dispatch, userID) => {
     try {
-
-        await axiosInstance.post('/ClearCart/', {
+        const response = await fetch('http://localhost:5293/cart/ClearCart/' + userID, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
         });
-        
-
-        dispatch(ActionCreators.clearCart());
-
-    } catch (error) {
-        console.error('Error!', error);
+        const data = await response.text();
+        if(response.ok)
+        {
+            fetchcartItems([]);
+        }
+    } catch (err) {
+        console.error('Error clearing the cart', err);
     }
 };

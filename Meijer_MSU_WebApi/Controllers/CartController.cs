@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Cart.DB;
 using Cart.Core;
+using Meijer_MSU_WebApi.Models;
+
 
 
 namespace Meijer_MSU_WebApi.Controllers
@@ -19,92 +21,118 @@ namespace Meijer_MSU_WebApi.Controllers
             _cartServices = cartServices;   
         }
 
-        [HttpGet("GetCartItems")]
-        public IActionResult GetCartItems()
+        [HttpGet("GetCartItems/{userID}")]
+        public IActionResult GetCartItems(int userID)
         {
-            return Ok(_cartServices.GetCartItems());
+            return Ok(_cartServices.GetCartItems(userID));
 
         }
 
-        [HttpPost("AddProduct/{id}")]
-        public IActionResult AddProducts(int id)
+        [HttpPost("AddProduct/{id}/{userID}")]
+        public IActionResult AddProducts(int id, int userID)
         {
-            _cartServices.AddProducts(id);
-            return Ok(new{message = "Product Added!"});
+            
+            return Ok(_cartServices.AddProducts(id, userID));
 
         }
 
-        [HttpDelete("RemoveProduct/{id}")]
-        public IActionResult RevomeProducts(int id)
+        [HttpDelete("RemoveProduct/{id}/{userID}")]
+        public IActionResult RevomeProducts(int id, int userID)
         {
-            _cartServices.RevomeProducts(id);
-            return Ok("Product Removed!");
+            
+            return Ok(_cartServices.RevomeProducts(id, userID));
         }
 
-        [HttpDelete("ReduceQuantity/{id}")]
-        public IActionResult ReduceQuantity(int id)
+        [HttpDelete("ReduceQuantity/{id}/{userID}")]
+        public IActionResult ReduceQuantity(int id, int userID)
         {
-            _cartServices.ReduceQuantity(id);
-            return Ok(new{message = "Reduced Quantity!"});
+            
+            return Ok(_cartServices.ReduceQuantity(id, userID));
         }
 
-        [HttpPost("IncreaseQuantity/{id}")]
-        public IActionResult IncreaseQuantity(int id)
+        [HttpPost("IncreaseQuantity/{id}/{userID}")]
+        public IActionResult IncreaseQuantity(int id, int userID)
         {
-            _cartServices.IncreaseQuantity(id);
-            return Ok(new{message = "Increased Quantity!"});
-
-        }
-
-        [HttpGet("CartValue")]
-        public IActionResult CartValue()
-        {
-            return Ok(_cartServices.CartValue());
-        }
-
-
-        [HttpGet("DonationValue")]
-        public IActionResult DonationValue()
-        {
-            return Ok(_cartServices.DonationValue());
+            
+            return Ok(_cartServices.IncreaseQuantity(id, userID));
 
         }
 
-        [HttpPost("ClearCart")]
-        public IActionResult ClearCart()
+        [HttpGet("CartValue/{userID}")]
+        public IActionResult CartValue(int userID)
         {
-            _cartServices.ClearCart();
-            return Ok(new{message = "Cleared Cart!"});
+            return Ok(_cartServices.CartValue(userID));
         }
 
-        [HttpGet("ProductsQuantity")]
-        public IActionResult ProductsQuantity()
+
+        [HttpGet("DonationValue/{userID}")]
+        public IActionResult DonationValue(int userID)
         {
-            return Ok(_cartServices.ProductsQuantity());
+            return Ok(_cartServices.DonationValue(userID));
+
         }
 
-        [HttpGet("mPerksPoints")]
-        public IActionResult mPerksPoints()
+        [HttpPost("ClearCart/{userID}")]
+        public IActionResult ClearCart(int userID)
         {
-            return Ok(_cartServices.mPerksPoints());
+           _cartServices.ClearCart(userID);
+            return Ok("Cleared Cart!" );
         }
 
-        [HttpGet("BadgesTriggered")]
-        public IActionResult TireOneBadges()
+        [HttpGet("ProductsQuantity/{userID}")]
+        public IActionResult ProductsQuantity(int userID)
         {
-            return Ok(_cartServices.TireOneBadges());
+            return Ok(_cartServices.ProductsQuantity(userID));
         }
 
-        [HttpGet("SubTotal")]
-        public IActionResult SubTotal()
+        [HttpGet("mPerksPoints/{userID}")]
+        public IActionResult mPerksPoints(int userID)
         {
-            return Ok(_cartServices.SubTotal());
+            return Ok(_cartServices.mPerksPoints(userID));
         }
 
-        [HttpGet("EstimatedTotal")]
-        public IActionResult EstimatedTotal()
+        [HttpPost("badge/{userID}")]
+        public IActionResult StoreBadge(int userID, [FromBody] BadgeRequest badgeRequest)
         {
-            return Ok(_cartServices.EstimatedTotal());
+            _cartServices.StoreBadge(userID, badgeRequest.Badges);
+            return Ok("New Badge Added");
+        }
+
+        [HttpGet("BadgesTriggered1/{userID}")]
+        public IActionResult TireOneBadges(int userID)
+        {
+            return Ok(_cartServices.TireOneBadges(userID));
+        }
+
+        [HttpGet("BadgesTriggered2/{userID}")]
+        public IActionResult TireTwoBadges(int userID)
+        {
+            return Ok(_cartServices.TireTwoBadges(userID));
+        }
+
+        [HttpGet("BadgesTriggered3/{userID}")]
+        public IActionResult TireThreeBadges(int userID)
+        {
+            return Ok(_cartServices.TireThreeBadges(userID));
+        }
+
+        [HttpGet("coupons/{userID}")]
+        public IActionResult Coupons(int userID)
+        {
+            return Ok(_cartServices.Coupons(userID));
+        }
+
+
+        [HttpGet("SubTotal/{userID}")]
+        public IActionResult SubTotal(int userID)
+        {
+            return Ok(_cartServices.SubTotal( userID));
+        }
+
+        [HttpGet("EstimatedTotal/{userID}")]
+        public IActionResult EstimatedTotal(int userID)
+        {
+            return Ok(_cartServices.EstimatedTotal( userID));
         }
     }
 }

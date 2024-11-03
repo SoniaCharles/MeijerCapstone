@@ -5,15 +5,19 @@ namespace Transactions_Test.DB
     public class Transaction_Test
     {
         [Key]
-        public int Id { get; set;}
-        public string? Products_Purchased { get; set; }
+        public int TransactionId { get; set;}
+        public int? CustomerId { get; set; }
         public string? Brands_Purchased { get; set; }
         public string? Date_Time { get; set;}
-        public int Customer_ID { get; set;}
-        public string? Coupons_Used { get; set; }
-        public double Discount { get; set; }
-        public double Amount_Donated { get; set; }
-        public double Total {  get; set; }
+        public string? Coupons { get; set; }
+        public decimal? Discount { get; set; }
+        public int? mPerks_points { get; set; }
+        public decimal? Donation { get; set; }
+        public decimal? Total {  get; set; }
+        public string? Products_Purchased { get; set; }
+        public string? Product_Prices{ get; set; }
+
+        
 
 
     }

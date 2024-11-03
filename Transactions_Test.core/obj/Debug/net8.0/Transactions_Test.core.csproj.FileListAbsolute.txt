@@ -5,21 +5,7 @@
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/refint/Transactions_Test.core.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.pdb
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.deps.json
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.dll
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.pdb
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.DB.dll
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.DB.pdb
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.csproj.AssemblyReference.cache
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.GeneratedMSBuildEditorConfig.editorconfig
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.AssemblyInfoInputs.cache
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.AssemblyInfo.cs
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.csproj.CoreCompileInputs.cache
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transact.1D0B9582.Up2Date
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.dll
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/refint/Transactions_Test.core.dll
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.pdb
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/ref/Transactions_Test.core.dll
+<<<<<<< HEAD
 /Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.deps.json
 /Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.pdb
@@ -35,6 +21,8 @@
 /Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/refint/Transactions_Test.core.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/ref/Transactions_Test.core.dll
+=======
+>>>>>>> main
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.deps.json
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.pdb
@@ -50,6 +38,7 @@
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/refint/Transactions_Test.core.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/ref/Transactions_Test.core.dll
+<<<<<<< HEAD
 C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.core\bin\Debug\net8.0\Transactions_Test.core.deps.json
 C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.core\bin\Debug\net8.0\Transactions_Test.core.dll
 C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.core\bin\Debug\net8.0\Transactions_Test.core.pdb
@@ -65,3 +54,35 @@ C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24
 C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.core\obj\Debug\net8.0\refint\Transactions_Test.core.dll
 C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.core\obj\Debug\net8.0\Transactions_Test.core.pdb
 C:\Users\CSE498\Desktop\meijer_capstone_2024\git_repo_10_16\teammeijercapstone24\Transactions_Test.core\obj\Debug\net8.0\ref\Transactions_Test.core.dll
+=======
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.deps.json
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.dll
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.pdb
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.csproj.AssemblyReference.cache
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.AssemblyInfoInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.AssemblyInfo.cs
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.csproj.CoreCompileInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/Transact.1D0B9582.Up2Date
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.dll
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/refint/Transactions_Test.core.dll
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.pdb
+/Users/virajshah/Downloads/teammeijercapstone24-1/Transactions_Test.core/obj/Debug/net8.0/ref/Transactions_Test.core.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.deps.json
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.core.pdb
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.DB.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/bin/Debug/net8.0/Transactions_Test.DB.pdb
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.csproj.AssemblyReference.cache
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.AssemblyInfoInputs.cache
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.AssemblyInfo.cs
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.csproj.CoreCompileInputs.cache
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transact.1D0B9582.Up2Date
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/refint/Transactions_Test.core.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/Transactions_Test.core.pdb
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.core/obj/Debug/net8.0/ref/Transactions_Test.core.dll
+>>>>>>> main

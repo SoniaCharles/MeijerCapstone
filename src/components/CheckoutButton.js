@@ -80,7 +80,7 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
 
             
             const transactionPayload = {  
-                "transactionID": count + 1,
+                "transactionID": count + 2,
                 "customerID": userID,
                 "brands_Purchased": brand_list.join(', '),
                 "date_Time": datetime,

@@ -151,6 +151,10 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/refint/Cart.Core.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/ref/Cart.Core.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Transactions_Test.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/UserBadges.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Transactions_Test.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/UserBadges.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Cart.Core.deps.json
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Cart.Core.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Cart.Core.pdb
@@ -184,7 +188,3 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/refint/Cart.Core.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/ref/Cart.Core.dll
-/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Transactions_Test.DB.dll
-/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/UserBadges.DB.dll
-/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Transactions_Test.DB.pdb
-/Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/UserBadges.DB.pdb

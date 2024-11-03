@@ -115,15 +115,26 @@ function MPerks({setDiscount}) {
     },[])
 
     const Coupons = async () => {
-        var currLevel = 1;
         const user = localStorage.getItem("customerID");
 
         if (level == "Bronze")
         {
-            currLevel = 1;
+            setLevelNo(1);
+        }
+        if (level == "Silver")
+        {
+            setLevelNo(2);
+        }
+        if (level == "Gold")
+        {
+            setLevelNo(3);
+        }
+        if (level == "Platinum")
+        {
+            setLevelNo(4);
         }
         try {
-            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + currLevel + '/' + user, {
+            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + levelNo + '/' + user, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -143,7 +154,7 @@ function MPerks({setDiscount}) {
     useEffect(() =>
     {
         Coupons();
-    }, []);
+    }, [level]);
 
 
 

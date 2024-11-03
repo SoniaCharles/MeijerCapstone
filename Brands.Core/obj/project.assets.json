@@ -2768,19 +2768,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/virajshah/.nuget/packages/": {}
+    "/Users/apbudget/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
+      "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
       "projectName": "Brands.Core",
-      "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
-      "packagesPath": "/Users/virajshah/.nuget/packages/",
-      "outputPath": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/obj/",
+      "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
+      "packagesPath": "/Users/apbudget/.nuget/packages/",
+      "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.Core/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+        "/Users/apbudget/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -2792,8 +2792,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
-              "projectPath": "/Users/virajshah/Downloads/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+            "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
             }
           }
         }

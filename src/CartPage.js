@@ -183,6 +183,10 @@ function CartPage({discount}) {
                     Total Savings: -${(parseFloat(discountTotal)).toFixed(2)}
                 </p>
                 <hr></hr>
+                <p className="cart-page-coupons">
+                    <button>Apply Coupons</button> 
+                </p>
+                <hr></hr>
                 <p className="cart-page-estimated-total">
                     Estimated Total: ${((TotalPrice * 1.06) - discountTotal).toFixed(2)}
                 </p>

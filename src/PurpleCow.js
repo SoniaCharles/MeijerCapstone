@@ -1,77 +1,32 @@
-import React from 'react'; 
-import './PurpleCow.css';
-import './PurpleCowTubResults';
-import './PurpleCowCupResults';
-import './PurpleCowBarResults';
-import './PurpleCowConesResults';
-import './PurpleCowLimitedResults';
-import { Link } from 'react-router-dom';
-import tubs from './assets/purplecow-tub.png'
-import cup from './assets/purplecow-cup.png'
-import bars from './assets/purplecow-bars.png'
-import cones from './assets/purplecow-cones.png'
-import limited_edition from './assets/purplecow-limited-edition.png'
-import ResultsPage from './components/ResultsPage';
-import PurpleCowBanner from './assets/purple_cow_banner.jpg'
+import React from 'react';
+import BrandTemplate from './BrandTemplate';
+import banner from './assets/purple_cow_banner.jpg';
+import tubs from './assets/purplecow-tub.png';
+import cup from './assets/purplecow-cup.png';
+import bars from './assets/purplecow-bars.png';
+import cones from './assets/purplecow-cones.png';
+import limited_edition from './assets/purplecow-limited-edition.png';
+import guarantee from './assets/purplecow-guarantee.jpg'
 
 function PurpleCow() {
-    return ( 
-        <div className="purple-cow-container">
-            <div className="purple-cow-page-nav">
-                <Link to="/" className="page-nav-link">
-                    <p>Meijer</p>
-                </Link>
-                <p> | </p>
-                <p>Purple Cow</p>
-            </div>
-            <div className="purple-cow-header">
-                <img src={PurpleCowBanner} alt="banner" />
-            </div>
-            <br></br>
-            <div className="purple-cow-info">
-                <h2>Delightfully good ice cream</h2>
-                <p>Over 60 years and 40 flavors, Purple Cow continues to serve up smiles one delightful scoop after another.</p>
-            </div>
-                <p className="shop">Shop By Category</p>
-                <div className="pc-category-container">
-                    <div className="pc-category-item">
-                        <Link to="/PurpleCowTubResults" className="link">
-                            <img src={tubs}  alt="Tubs" className="purple-cow-icon"/>
-                            <p>Tubs</p>
-                        </Link>
-                    </div>
-                    <div className="pc-category-item"> 
-                        <Link to="/PurpleCowCupResults" class="link">
-                            <img src={cup} alt="Cups" className="purple-cow-icon" />
-                            <p>Cups</p>
-                        </Link>  
-                    </div>
-                    <div className="pc-category-item">
-                        <Link to="/PurpleCowBarResults" class="link">
-                            <img src={bars} alt="Sandwiches, Bars, & Ice Pops" className="purple-cow-icon"/>
-                            <p>Sandwiches, Bars, & Ice Pops</p>
-                        </Link>
-                    </div>
-                    <div className="pc-category-item">
-                        <Link to="/PurpleCowConesResults" class="link">
-                            <img src={cones} alt="Cones" className="purple-cow-icon"/>
-                            <p>Cones</p> 
-                        </Link>   
-                    </div>
-                    <div className="pc-category-item">
-                        <Link to="/PurpleCowLimitedResults" class="link">
-                        <img src={limited_edition} alt="Limited Edition Flavors" className="purple-cow-icon" />
-                            <p>Limited Edition Flavors</p>
-                        </Link>
-                    </div>
+    const categories = [
+        { name: 'Tubs', link: '/PurpleCowTubResults', image: tubs },
+        { name: 'Cups', link: '/PurpleCowCupResults', image: cup },
+        { name: 'Sandwiches, Bars, & Ice Pops', link: '/PurpleCowBarResults', image: bars },
+        { name: 'Cones', link: '/PurpleCowConesResults', image: cones },
+        { name: 'Limited Edition Flavors', link: '/PurpleCowLimitedResults', image: limited_edition },
+    ];
 
-                    
-                </div>
-                <div>
-                    <ResultsPage brand="Purple Cow"/>
-                </div>
-
-        </div>
+    return (
+        <BrandTemplate
+            brandName="Purple Cow"
+            bannerImage={banner}
+            bannerGuarantee={guarantee}
+            brandDescription="Over 60 years and 40 flavors, Purple Cow continues to serve up smiles one delightful scoop after another."
+            brandInfoBgColor="#582a82"
+            shopCategories={categories}
+            resultsBrand="Purple Cow"
+        />
     );
 }
 

@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './StreakMeter.css';
 
-const StreakMeter = () => {
+const StreakMeter = ({streak}) => {
   const [streakCount, setStreakCount] = useState(0); // Set the initial streak count (example with 26)
 
   // Function to increase streak for demonstration purposes
-  const incrementStreak = () => {
-    setStreakCount((prevCount) => Math.min(prevCount + 1, 52)); // Limit to max 52 segments
-  };
+  useEffect(() => {
+    setStreakCount(Math.min(streak, 52)); // Limit to max 52 segments
+  },[streak]);
 
   return (
     <div className="streak-container">

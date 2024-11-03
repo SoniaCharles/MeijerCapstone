@@ -24,6 +24,7 @@ function MPerks({setDiscount}) {
     const [userId, setUserId] = useState('');
     const [donation, setDonation] = useState(0.00);
     const [levelNo, setLevelNo] = useState(1);
+    const [streak, setStreak] = useState(0);
 
     const navigate = useNavigate();
 
@@ -97,7 +98,8 @@ function MPerks({setDiscount}) {
                     setMperks(data.mPerksPoints);
                     setLevel(data.level);
                     setDonation(data.donation);
-
+                    setStreak(data.streak);
+                    
                 }
             }
             catch(err)
@@ -288,8 +290,8 @@ function MPerks({setDiscount}) {
                 {activeTab === 'streaks' && (
                     <div className="streaks-tab-content">
                          <h1>Streak Tracker</h1>
-                         <p>You've shopped at Meijer ____ times this year.</p>
-                         <StreakMeter />
+                         <p>You've shopped at Meijer {streak} times this year.</p>
+                         <StreakMeter streak = {streak}/>
                     </div>
                 )}
 

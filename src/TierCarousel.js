@@ -120,7 +120,7 @@ const TierCarousel = () => {
                                 </div>
                                 <div class="badge">
                                     <img src={first_timer}/>
-                                    <p>first timer</p>
+                                    <p >first timer</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_placeholder_one}/>

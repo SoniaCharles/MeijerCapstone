@@ -12,7 +12,7 @@
 
 .meijer-banner {
     background-color: #ffffff;
-    width: 85%;
+    width: 100%;
     margin: 0 auto;
     margin-top: 30px;
     border-radius: 20px;
@@ -42,7 +42,7 @@
 .meijer-info {
     background: #DB232D;
     color: white;
-    width: 85%;
+    width: 100%;
     margin: 0 auto;
     padding: 50px 30px;
     box-sizing: border-box;
@@ -70,7 +70,7 @@
 .meijer-all-categories {
     display: flex;
     justify-content: space-around;
-    width: 70%;
+    width: 90%;
     box-sizing: border-box;
     margin: 0 auto;
     box-sizing: border-box;
@@ -90,6 +90,10 @@
     align-items: center;
     text-align: center;
 }
+
+.meijer-category:hover {
+    opacity: 90%;
+} 
 
 .meijer-icon {
     width: 80%;

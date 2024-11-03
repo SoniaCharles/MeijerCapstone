@@ -1,17 +1,21 @@
 .page {
-    color: #2A2E30;
+    text-align: center;
+    padding: 20px;
+    width: 85%; 
+    margin: 0 auto;
+    color:#2A2E30;
+   
 }
 
 .page-nav {
     display: flex;
     align-items: center;
-    padding-top: 20px;
-    width: 85%;
+    width: 100%;
     margin: 0 auto;
 }
 
 .page-nav p {
-    margin: 20px 5px;
+    margin: 10px 5px;
 }
 
 .shop {
@@ -23,7 +27,7 @@
 .fresh-banner {
     background: #CADEB9;
     color: white;
-    width: 85%;
+    width: 100%;
     margin: 0 auto;
     border-radius: 20px;
     box-sizing: border-box;
@@ -42,7 +46,7 @@
 .fresh-info {
     background: #00973A;
     color: white;
-    width: 85%;
+    width: 100%;
     margin: 0 auto;
     padding: 50px 30px;
     box-sizing: border-box;
@@ -70,7 +74,7 @@
 .fresh-all-categories {
     display: flex;
     justify-content: space-around;
-    width: 70%;
+    width: 90%;
     box-sizing: border-box;
     margin: 0 auto;
     color: #2A2E30;
@@ -92,9 +96,9 @@
     text-align: center;
 }
 
-/* .fresh-category:hover {
+.fresh-category:hover {
     opacity: 90%;
-} */
+} 
 
 .fresh-link {
     color: black;

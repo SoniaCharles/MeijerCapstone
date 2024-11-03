@@ -462,3 +462,10 @@
 {
     text-align: center;
 }
+
+.donations-tab-content p, .streaks-tab-content p {
+    text-align: center;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 35px;
+    color: #0C60A5;
+}

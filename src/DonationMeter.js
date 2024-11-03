@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import './StreakMeter.css';
 
 function DonationMeter  ({donation}) {
-  const [streakCount, setStreakCount] = useState(0); // Set the initial streak count (example with 26)
-
+  const [streakCount, setStreakCount] = useState(0); 
+  
   useEffect(() => 
   {
     console.log("donation value in the donation meter: ", donation);
@@ -25,7 +25,7 @@ function DonationMeter  ({donation}) {
           ></div>
         ))}
       </div>
-      <div className="streak-label">${donation} Donated</div>
+      <div className="streak-label">${donation} donated</div>
       {/* <button className="increment-button" onClick={incrementStreak}>Increment Streak</button> */}
     </div>
   );

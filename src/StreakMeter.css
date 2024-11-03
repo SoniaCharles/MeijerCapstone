@@ -1,6 +1,6 @@
 /* Container for the streak meter */
 .streak-container {
-  width: 150px;
+  width: 75%;
   margin: 20px auto;
   text-align: center;
   font-family: Arial, sans-serif;
@@ -9,20 +9,20 @@
 /* Styling the streak meter */
 .streak-meter {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: row;
   justify-content: flex-end;
   align-items: center;
   background-color: #e0e0e0;
   border-radius: 20px;
   border-radius: 15px;
   padding: 0;
-  height: 600px; /* Adjust to make it bigger */
+  height: 120px; /* Adjust to make it bigger */
 }
 
 /* Each segment of the streak */
 .streak-segment {
-  width: 100%; /* Make segments fill the width of the meter */
-  height: calc(100% / 52); /* Height of each segment to evenly fill the meter */
+  height: 100%; /* Make segments fill the width of the meter */
+  width: calc(100% / 52); /* Height of each segment to evenly fill the meter */
   margin-bottom: 0; /* Remove space between segments */
   background-color: #d1d1d1;
   transition: background-color 0.3s ease-in-out;

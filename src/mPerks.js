@@ -286,16 +286,18 @@ function MPerks({setDiscount}) {
 
                 {/* streaks tab */}
                 {activeTab === 'streaks' && (
-                    <div className="streaks tab-content">
+                    <div className="streaks-tab-content">
                          <h1>Streak Tracker</h1>
+                         <p>You've shopped at Meijer ____ times this year.</p>
                          <StreakMeter />
                     </div>
                 )}
 
                 {/* donations tab */}
                 {activeTab === 'donations' && (
-                    <div className="donations tab-content">
+                    <div className="donations-tab-content">
                         <h1>Donation Tracker</h1>
+                        <p>Thanks to you, <strong>${donation}</strong>, has been donated through <br></br> <Link to='/SimplyGive'>Simply Give</Link> to those in need.</p>
                         <DonationMeter donation = {donation}/>
                     </div>
                 )}

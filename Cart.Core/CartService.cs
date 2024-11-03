@@ -157,8 +157,7 @@ namespace Cart.Core
         {
             // Calculates the donation value( if 3 brand items then, donation = highest_value + 50% of the others)
             var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
-            var brands = items.Select(x => x.BrandID).Distinct().ToList();
-            if (brands.Count >= 3)
+            if (items.Count >= 3)
             {
                 var Prices_List = items.OrderBy((x => x.RetailPrice)).ToList();
                 decimal high_value = Prices_List.Select(y => y.RetailPrice).ToList().Max();

@@ -384,7 +384,7 @@ function App() {
           <Route 
             path="/searchResults"
             element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><SearchResults /></DefaultLayout>} 
-        />
+          />
           
         </Routes>
 

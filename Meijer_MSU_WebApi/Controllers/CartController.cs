@@ -116,12 +116,6 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(_cartServices.TireThreeBadges(userID));
         }
 
-        [HttpGet("coupons/{userID}")]
-        public IActionResult Coupons(int userID)
-        {
-            return Ok(_cartServices.Coupons(userID));
-        }
-
 
         [HttpGet("SubTotal/{userID}")]
         public IActionResult SubTotal(int userID)

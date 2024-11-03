@@ -7,7 +7,7 @@ import IncreaseQuantityButton from './components/IncreaseQuantityButton';
 import EmptyCartButton from './components/EmptyCartButton';
 import CartPage from './CartPage'
 
-// teir 1
+// tier 1
 import pc_champ from "./assets/badge-pc-champ.png"
 import fresh_champ from "./assets/badge-fresh-champ.png"
 import freds_champ from "./assets/badge-freds-champ.png"
@@ -16,24 +16,31 @@ import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
 import first_timer from "./assets/badge-first-timer.png"
 import welcome_back from "./assets/badge-welcome-back.png"
+import smart_saver from "./assets/badge-smart-saver.png"
 
-// teir 2
-import millennium from "./assets/millenium.png"
-import freds_master from  "./assets/frederiks-master.png"
-import fresh_master from "./assets/fresh-master.png"
+// tier 2
 import pc_master from "./assets/purple-cow-master.png"
+import fresh_master from "./assets/fresh-master.png"
+import freds_master from "./assets/frederiks-master.png"
 import tg_master from "./assets/true-goodness-master.png"
 import donation_master from "./assets/donation-master.png"
+import millenium from "./assets/millenium.png"
+import savvy_saver from "./assets/savvy-saver.png"
+import bday_shopper from "./assets/birthday-shopper.png"
+import night_owl from "./assets/night-owl.png"
+import early_bird from "./assets/early-bird.png"
 
-//teir 3
-import eon from "./assets/eon.png"
-import freds_legend from  "./assets/frederiks-legend.png"
-import fresh_legend from "./assets/fresh-legend.png"
+//tier 3
 import pc_legend from "./assets/purple-cow-legend.png"
+import fresh_legend from "./assets/fresh-legend.png"
+import freds_legend from "./assets/frederiks-legend.png"
 import tg_legend from "./assets/true-goodness-legend.png"
 import donation_legend from "./assets/donation-legend.png"
-
-
+import eon from "./assets/eon.png"
+import mega_shopper from "./assets/mega-shopper.png"
+import streak_holder from "./assets/streak-holder.png"
+import haul_hero from "./assets/big-haul-hero.png"
+import holiday_hero from "./assets/holiday-hero.png"
 
 function CartOverlay({ cartItems, userID, onClose }) {
     const [mPerkPoints, setmPerksPoints] = useState(0);
@@ -44,7 +51,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
 
     const badge_to_image = 
     {
-        // teir 1 images
+        // tier 1 images
         "Century" : century,
         "Frederiks Champion" : freds_champ,
         "Fresh Champion" : fresh_champ,
@@ -53,22 +60,32 @@ function CartOverlay({ cartItems, userID, onClose }) {
         "Donation Champion" : donation_champ,
         "First timer" : first_timer,
         "Welcome Back" : welcome_back,
+        "Smart Saver" : smart_saver,
         
-        // teir 2 images
-        "Millennium": millennium,
+        // tier 2 images
+        "Millennium": millenium,
         "Frederiks Master": freds_master,
         "Fresh Master" : fresh_master,
         "Purple Cow Master" : pc_master,
         "True Goodness Master" : tg_master,
         "Donation Master": donation_master, 
+        "Birthday Shopper": bday_shopper,
+        "Savvy Saver": savvy_saver,
 
-        // teir 3 images
+        // tier 3 images
         "Eon": eon,
         "Frederiks Legend": freds_legend,
         "Fresh Legend" : fresh_legend,
         "Purple Cow Legend" : pc_legend,
         "True Goodness Legend" : tg_legend,
         "Donation Legend": donation_legend, 
+        "Holiday Hero" : holiday_hero,
+        "Mega Shopper" : mega_shopper,
+        "Big Haul Hero" : haul_hero,
+
+        // tier 4 images
+        // "Keyes Club" : 
+
 
     }
 
@@ -81,6 +98,35 @@ function CartOverlay({ cartItems, userID, onClose }) {
         };
     }, []);
 
+    const getCountOfBadges = async (tier) =>
+    {
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/badge/count/' + userID + '/' + tier, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                console.log("value :", data);
+                if (response.ok) 
+                {
+                    return data;
+                } else {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending mPerk points data', err);
+                setError('An error occurred.');
+            }
+
+        }
+        
+    }
+    
+  
     const handleNavigation = (path) => {
         navigate(path, { state: { cartItems, mPerkPoints, TotalPrice, DonationPrice ,Badges , userID } });
         onClose(); // Close the overlay when navigating
@@ -131,19 +177,22 @@ function CartOverlay({ cartItems, userID, onClose }) {
                     },
                 });
                 const data = await response.json();
-                console.log('Badges Triggered ', data);
+                console.log("in tire: ", teir);
                 if (response.ok) 
                 {
-                    if ( data.length < 6)
+                    var change_tier = await getCountOfBadges(teir);
+                    console.log("change: ", change_tier);
+                    if (!change_tier)
                     {
                         setBadges(data);
                     }
-                    else 
+                    else
                     {
                         GetBadges(teir+1);
                     }
-                    
-                } else {
+                } 
+                else 
+                {
                    setError(data.messsage); 
                 }
             } catch (err) {

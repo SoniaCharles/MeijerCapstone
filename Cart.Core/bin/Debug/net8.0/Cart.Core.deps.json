@@ -613,16 +613,32 @@
       },
       "Cart.DB/1.0.0": {
         "dependencies": {
+          "Customers.DB": "1.0.0",
           "Microsoft.AspNetCore.OpenApi": "8.0.10",
           "Microsoft.EntityFrameworkCore": "8.0.10",
           "Microsoft.EntityFrameworkCore.SqlServer": "8.0.10",
           "Products.DB": "1.0.0",
           "Swashbuckle.AspNetCore": "6.8.1",
           "Transactions_Test.DB": "1.0.0",
-          "UserBadges.DB": "1.0.0"
+          "UserBadges.DB": "1.0.0",
+          "UserCoupons.DB": "1.0.0"
         },
         "runtime": {
           "Cart.DB.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Customers.DB/1.0.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.OpenApi": "8.0.10",
+          "Microsoft.EntityFrameworkCore": "8.0.10",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.10",
+          "Swashbuckle.AspNetCore": "6.8.1"
+        },
+        "runtime": {
+          "Customers.DB.dll": {
             "assemblyVersion": "1.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -675,6 +691,20 @@
         },
         "runtime": {
           "UserBadges.DB.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "UserCoupons.DB/1.0.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.OpenApi": "8.0.10",
+          "Microsoft.EntityFrameworkCore": "8.0.10",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.10",
+          "Swashbuckle.AspNetCore": "6.8.1"
+        },
+        "runtime": {
+          "UserCoupons.DB.dll": {
             "assemblyVersion": "1.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -1132,6 +1162,11 @@
       "serviceable": false,
       "sha512": ""
     },
+    "Customers.DB/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
     "Products.DB/1.0.0": {
       "type": "project",
       "serviceable": false,
@@ -1148,6 +1183,11 @@
       "sha512": ""
     },
     "UserBadges.DB/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "UserCoupons.DB/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

@@ -18,6 +18,9 @@
     <ProjectReference Include= "..\Products.DB\Products.DB.csproj"  />
     <ProjectReference Include= "..\Transactions_Test.DB\Transactions_Test.DB.csproj"  />
     <ProjectReference Include= "..\UserBadges.DB\UserBadges.DB.csproj" />
+    <ProjectReference Include= "..\UserCoupons.DB\UserCoupons.DB.csproj" />
+    <ProjectReference Include= "..\Customers.DB\Customers.DB.csproj" />
+
   </ItemGroup>
 
 </Project>

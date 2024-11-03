@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Products.DB;
 using Transactions_Test.DB;
 using UserBadges.DB;
+using UserCoupons.DB;
+using Customers.DB;
 
 namespace Cart.DB
 {
@@ -15,6 +17,10 @@ namespace Cart.DB
         public DbSet<Transaction_Test> Transactions_Test { get; set; }
 
         public DbSet<badge> UserBadges {get; set;}
+        
+        public DbSet<UserCoupon> UserCoupons { get; set; }
+
+        public DbSet<Customer> Customers { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

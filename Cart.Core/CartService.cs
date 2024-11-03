@@ -193,18 +193,38 @@ namespace Cart.Core
         {
             int price = (int)Math.Floor(CartValue(userID));
 
-            List<string> badges1 = TireOneBadges(userID);
-            // List<string> badges2 = TireTwoBadges(userID);
-            // List<string> badges3 = TireThreeBadges(userID);
-
-
-
+            List<string> badges = [];
             int mPerks = price * 10;
 
-            if (badges1.Count > 0)
+            var count_tier_1 = _context.UserBadges.Count(c => c.userID == userID && c.Teir == 1);
+            var count_tier_2 = _context.UserBadges.Count(c => c.userID == userID && c.Teir == 2);
+            var count_tier_3 = _context.UserBadges.Count(c => c.userID == userID && c.Teir == 3);
+
+            if (count_tier_1 <= 9)
             {
-                mPerks += 150 * badges1.Count;
+                badges = TireOneBadges(userID);
+                if (badges.Count > 0)
+                {
+                    mPerks += 150 * badges.Count;
+                }
             }
+            if (count_tier_2 <= 10)
+            {
+                badges = TireTwoBadges(userID);
+                if (badges.Count > 0)
+                {
+                    mPerks += 300 * badges.Count;
+                }
+            }
+            if (count_tier_1 <= 10)
+            {
+                badges = TireThreeBadges(userID);
+                if (badges.Count > 0)
+                {
+                    mPerks += 500 * badges.Count;
+                }
+            }
+
             return mPerks;
         }
 

@@ -1,17 +1,12 @@
 {
   "Version": 1,
-<<<<<<< HEAD
   "Hash": "ZunvBi5FSnGAMc1Hs9XG2PmvNkB+ye2UIQCY5/8N63k=",
-=======
-  "Hash": "mgtppPCGfXTnLQgOAnF3IFAUHY/yszXrZTwuPLPYqXU=",
->>>>>>> e8880a3725e4c66768f0212e0250df5dd6d31bde
   "Source": "Cart.DB",
   "BasePath": "_content/Cart.DB",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-<<<<<<< HEAD
       "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
       "Version": 2,
       "Source": "Customers.DB",
@@ -24,9 +19,6 @@
     },
     {
       "Identity": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
-=======
-      "Identity": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
->>>>>>> e8880a3725e4c66768f0212e0250df5dd6d31bde
       "Version": 2,
       "Source": "UserBadges.DB",
       "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",

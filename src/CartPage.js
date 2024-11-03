@@ -13,6 +13,7 @@ import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
 import first_timer from "./assets/badge-first-timer.png"
 import welcome_back from "./assets/badge-welcome-back.png"
+import smart_saver from "./assets/badge-smart-saver.png"
 
 function CartPage({discount}) {
     const [error, setError] = useState('');
@@ -29,7 +30,8 @@ function CartPage({discount}) {
         "True Goodness Champion" : tg_champ,
         "Donation Champion" : donation_champ,
         "First timer" : first_timer,
-        "Welcome Back" : welcome_back
+        "Welcome Back" : welcome_back,
+        "Smart Saver": smart_saver
 
     }
 

@@ -3,6 +3,8 @@ using System.Linq;
 using Products.DB;
 using Transactions_Test.DB;
 using UserBadges.DB;
+using UserCoupons.DB;
+using Customers.DB;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cart.Core
@@ -17,13 +19,28 @@ namespace Cart.Core
 
         private UserBadgesDbContext _badge_context;
 
+        private UserCouponsDbContext _coupon_context;
 
-        public CartServices(CartDbContext context, ProductDbContext product_context, Transactions_TestDbContext transactions_context, UserBadgesDbContext badge_context)
+        private CustomersDbContext _customer_context;
+
+
+
+
+
+        public CartServices(
+            CartDbContext context, 
+            ProductDbContext product_context, 
+            Transactions_TestDbContext transactions_context, 
+            UserBadgesDbContext badge_context, 
+            UserCouponsDbContext coupon_context, 
+            CustomersDbContext customer_context)
         {
             _context = context;
             _product_context = product_context;
             _transactions_context = transactions_context;
             _badge_context = badge_context;
+            _coupon_context = coupon_context;
+            _customer_context = customer_context;
         }
 
         public List<ShoppingCart> GetCartItems(int userID)
@@ -188,14 +205,6 @@ namespace Cart.Core
             {
                 mPerks += 150 * badges1.Count;
             }
-            // if (badges2.Count > 0)
-            // {
-            //     mPerks += 300 * badges2.Count;
-            // }
-            // if (badges3.Count > 0)
-            // {
-            //     mPerks += 500 * badges3.Count;
-            // }
             return mPerks;
         }
 
@@ -254,7 +263,9 @@ namespace Cart.Core
 
             var transaction_check = _transactions_context.Transactions_Test.Count(x => x.CustomerId == userID);
 
-            
+
+            var user_coupons = _coupon_context.UserCoupons.Count(x => x.UserId == userID);
+
 
             // $100 dollars spent DONE
             if (CartValue(userID) >= 100)
@@ -325,6 +336,17 @@ namespace Cart.Core
                     badges_triggered.Add("Welcome Back");
                 }
             }
+
+            // Used a coupon for the first time
+            if(user_coupons == 1)
+            {
+                if (!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Smart Saver"))
+                {
+                    badges_triggered.Add("Smart Saver");
+                }
+
+            }
+
             return badges_triggered;
             
         }
@@ -350,18 +372,26 @@ namespace Cart.Core
 
 
             int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
-            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 10 );
+            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 15 );
 
             int Fresh = _context.Cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
-            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 10);
+            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 15);
 
             int Purple_Cow = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
-            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 10);
+            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 15);
 
             int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
-            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 10);
+            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 15);
             
-            string badge = "";            
+            string badge = "";  
+
+            var user_coupons = _coupon_context.UserCoupons.Where(x => x.UserId == userID).Sum(x => x.Discount);
+
+            var customerBday = _customer_context.Customers.Where(x => x.CustomerID == userID).Select(x => x.Birthdate.Month).FirstOrDefault();
+
+            // var Transaction_time = user_transactions.Select(x => x.Date_Time.Split('@')[1].Trim()).ToList();
+
+
 
             // $1000 dollars spent DONE
             if (CartValue(userID) >= 1000)
@@ -373,7 +403,7 @@ namespace Cart.Core
             }
 
             //  10 Frederik’s products purchased DONE
-            if (Frederiks >= 10 || Frederiks_product_qunatity || fs >= 10)
+            if (Frederiks >= 15 || Frederiks_product_qunatity || fs >= 15)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Frederiks Master"))
                 {
@@ -382,7 +412,7 @@ namespace Cart.Core
                
             }
             // 10 Fresh products purchased DONE
-            if (Fresh >= 10 || Fresh_product_quantity || fs >= 10)
+            if (Fresh >= 15 || Fresh_product_quantity || fs >= 15)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Fresh Master"))
                 {
@@ -391,7 +421,7 @@ namespace Cart.Core
             }
 
             // 10 purple cow products purchases DONE
-            if (Purple_Cow >= 10 || Purple_cow_product_quantity || pc >= 10)
+            if (Purple_Cow >= 15 || Purple_cow_product_quantity || pc >= 15)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Purple Cow Master"))
                 {
@@ -400,7 +430,7 @@ namespace Cart.Core
             }
 
             // 10 True Goodness products purchased DONE
-            if (True_Goodness >= 10 || True_Goodness_product_quantity || tg >= 10)
+            if (True_Goodness >= 15 || True_Goodness_product_quantity || tg >= 15)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "True Goodness Master"))
                 {
@@ -418,6 +448,28 @@ namespace Cart.Core
                 }
             }
 
+            // Make a purchase in your birthday month
+            if (customerBday == DateTime.Now.Month)
+            {
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Birthday Shopper"))
+                {
+                    badges_triggered.Add("Birthday Shopper");   
+                }
+
+            }
+
+
+            // Saved $100 using coupons
+            if (user_coupons >= 100)
+            {
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Savvy Saver"))
+                {
+                    badges_triggered.Add("Savvy Saver");   
+                }
+
+            }
+
+
             return badges_triggered;
             
         }
@@ -427,102 +479,154 @@ namespace Cart.Core
             List<string> badges_triggered = [];
 
             
-           
+           var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
+            
+
+            var pc = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "PURPLE COW");
+
+            var tg = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "TRUE GOODNESS");
+            
+            var fbm = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FREDERIKS BY MEIJER");
+            
+            var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FRESH");
+
 
             int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
-            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 20 );
+            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 25 );
 
             int Fresh = _context.Cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
-            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 20);
+            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 25);
 
             int Purple_Cow = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
-            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 20);
+            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 25);
 
             int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
-            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 20);
+            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 25);
             
-            string badge = "";            
+            string badge = "";    
+
+
+            var transaction_check = _transactions_context.Transactions_Test.Count(x => x.CustomerId == userID);
+
+            var purcahse = user_transactions.Where(x => x.Total > 200).ToList();
+
+
+            var holiday =  user_transactions
+                .Where(x => x.Date_Time.Split(' ')[0] == "November" || x.Date_Time.Split(' ')[0] == "December" || x.Date_Time.Split(' ')[0] == "January")
+                .Sum(x => x.Total);
 
             // $5000 spent DONE
-            if (CartValue(userID) >= 1000)
+            if (CartValue(userID) >= 5000)
             {
-                badges_triggered.Add("Eon");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Eon"))
+                {
+                    badges_triggered.Add("Eon");   
+                }
             }
             //  20 Frederik’s products purchased DONE
-            if (Frederiks >= 10 || Frederiks_product_qunatity)
+            if (Frederiks >= 25 || Frederiks_product_qunatity || fbm >= 25)
             {
-                badges_triggered.Add("Frederiks Legend");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Frederiks Legend"))
+                {
+                    badges_triggered.Add("Frederiks Legend");   
+                }
+
+                
             }
             // 20 Fresh products purchased DONE
-            if (Fresh >= 10 || Fresh_product_quantity)
+            if (Fresh >= 25 || Fresh_product_quantity || fs >= 25)
             {
-                badges_triggered.Add("Fresh Legend");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Fresh Legend"))
+                {
+                    badges_triggered.Add("Fresh Legend");   
+                }
             }
             // 20 purple cow products purchases DONE
-            if (Purple_Cow >= 10 || Purple_cow_product_quantity)
+            if (Purple_Cow >= 25 || Purple_cow_product_quantity || pc >= 25)
             {
-                badges_triggered.Add("Purple Cow Legend");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Purple Cow Legend"))
+                {
+                    badges_triggered.Add("Purple Cow Legend");   
+                }
             }
             // 20 True Goodness products purchased DONE
-            if (True_Goodness >= 10 || True_Goodness_product_quantity)
+            if (True_Goodness >= 25 || True_Goodness_product_quantity || tg >= 25)
             {
-                badges_triggered.Add("True Goodness Legend");   
+
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "True Goodness Legend"))
+                {
+                    badges_triggered.Add("True Goodness Legend"); 
+                }
             }
             // $500 in donations DONE
             if (DonationValue(userID) >= 500)
             {
-                badges_triggered.Add("Donation Legend");   
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Donation Legend"))
+                {
+                    badges_triggered.Add("Donation Legend");   
+                }
+
+                
             }
+
+            // $2000 dollars spent during holiday season (november - january)
+            if (holiday >= 2000)
+            {
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Holiday Hero"))
+                {
+                    badges_triggered.Add("Holiday Hero");   
+                }
+
+
+            }
+            
+            // Place 200 orders total
+            if (transaction_check >= 200)
+            {
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Mega Shopper"))
+                {
+                    badges_triggered.Add("Mega Shopper");   
+                }
+            }
+
+            // Make 10 purchases over $200
+            if (purcahse.Count > 10)
+            {
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Big Haul Hero"))
+                {
+                    badges_triggered.Add("Big Haul Hero");   
+                }
+            }
+
 
             return badges_triggered;
             
         }
 
 
-        public List<string> Coupons(int userID)
+        public List<string> TireFourBadges(int userID)
         {
-            List<string> coupons = [];
+            List<string> badges_triggered = [];
 
-            var transaction_check = _transactions_context.Transactions_Test.Where(x => x.CustomerId == userID).Sum(x => x.mPerks_points);
+            var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
 
-            var level = "";
-            if (transaction_check <= 25000)
+            var spent = user_transactions.Sum(x => x.Total);
+            if (spent >= 7500)
             {
-                level = "Bronze";
-            }
-            if (transaction_check >= 25001 && transaction_check <= 60000)
-            {
-                level = "Silver";
-            }
-
-            if (transaction_check >= 60001 && transaction_check <= 100000)
-            {
-                level = "Gold";
-            }
-
-            if (transaction_check > 100000)
-            {
-                level = "Platinum";
-            }
-
-
-            if (level == "Bronze")
-            {
-                var pc = _context.Cart.FirstOrDefault(x =>  x.CustomerID == userID && x.BrandID == 4);
-
-                if (pc != null)
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Keyes Club"))
                 {
-                    coupons.Add("50% Off One Purple Cow item ");
-                }
-                else
-                {
-                    coupons =[];
+                    badges_triggered.Add("Keyes Club");   
                 }
             }
-           
-            return coupons;
+
+            return badges_triggered;
 
         }
+
 
         public decimal SubTotal( int userID)
         {

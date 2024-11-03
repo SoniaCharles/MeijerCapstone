@@ -7,7 +7,7 @@ import IncreaseQuantityButton from './components/IncreaseQuantityButton';
 import EmptyCartButton from './components/EmptyCartButton';
 import CartPage from './CartPage'
 
-// teir 1
+// tire 1
 import pc_champ from "./assets/badge-pc-champ.png"
 import fresh_champ from "./assets/badge-fresh-champ.png"
 import freds_champ from "./assets/badge-freds-champ.png"
@@ -16,8 +16,9 @@ import century from "./assets/badge-century.png"
 import donation_champ from "./assets/badge-donation-champ.png"
 import first_timer from "./assets/badge-first-timer.png"
 import welcome_back from "./assets/badge-welcome-back.png"
+import smart_saver from "./assets/badge-smart-saver.png"
 
-// teir 2
+// tire 2
 import millennium from "./assets/millenium.png"
 import freds_master from  "./assets/frederiks-master.png"
 import fresh_master from "./assets/fresh-master.png"
@@ -25,7 +26,7 @@ import pc_master from "./assets/purple-cow-master.png"
 import tg_master from "./assets/true-goodness-master.png"
 import donation_master from "./assets/donation-master.png"
 
-//teir 3
+//tire 3
 import eon from "./assets/eon.png"
 import freds_legend from  "./assets/frederiks-legend.png"
 import fresh_legend from "./assets/fresh-legend.png"
@@ -44,7 +45,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
 
     const badge_to_image = 
     {
-        // teir 1 images
+        // tire 1 images
         "Century" : century,
         "Frederiks Champion" : freds_champ,
         "Fresh Champion" : fresh_champ,
@@ -53,8 +54,9 @@ function CartOverlay({ cartItems, userID, onClose }) {
         "Donation Champion" : donation_champ,
         "First timer" : first_timer,
         "Welcome Back" : welcome_back,
+        "Smart Saver" : smart_saver,
         
-        // teir 2 images
+        // tire 2 images
         "Millennium": millennium,
         "Frederiks Master": freds_master,
         "Fresh Master" : fresh_master,
@@ -62,7 +64,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
         "True Goodness Master" : tg_master,
         "Donation Master": donation_master, 
 
-        // teir 3 images
+        // tire 3 images
         "Eon": eon,
         "Frederiks Legend": freds_legend,
         "Fresh Legend" : fresh_legend,
@@ -81,6 +83,35 @@ function CartOverlay({ cartItems, userID, onClose }) {
         };
     }, []);
 
+    const getCountOfBadges = async (tier) =>
+    {
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/badge/count/' + userID + '/' + tier, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                console.log("value :", data);
+                if (response.ok) 
+                {
+                    return data;
+                } else {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending mPerk points data', err);
+                setError('An error occurred.');
+            }
+
+        }
+        
+    }
+    
+  
     const handleNavigation = (path) => {
         navigate(path, { state: { cartItems, mPerkPoints, TotalPrice, DonationPrice ,Badges , userID } });
         onClose(); // Close the overlay when navigating
@@ -131,19 +162,22 @@ function CartOverlay({ cartItems, userID, onClose }) {
                     },
                 });
                 const data = await response.json();
-                console.log('Badges Triggered ', data);
+                console.log("in tire: ", teir);
                 if (response.ok) 
                 {
-                    if ( data.length < 6)
+                    var change_tier = await getCountOfBadges(teir);
+                    console.log("change: ", change_tier);
+                    if (!change_tier)
                     {
                         setBadges(data);
                     }
-                    else 
+                    else
                     {
                         GetBadges(teir+1);
                     }
-                    
-                } else {
+                } 
+                else 
+                {
                    setError(data.messsage); 
                 }
             } catch (err) {

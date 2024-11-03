@@ -76,3 +76,5 @@
 /Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/obj/Debug/net8.0/refint/Coupons.Core.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/obj/Debug/net8.0/Coupons.Core.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/obj/Debug/net8.0/ref/Coupons.Core.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Customers.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Customers.DB.pdb

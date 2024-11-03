@@ -242,6 +242,9 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
+              "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj"
+              },
               "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
                 "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
               },
@@ -250,6 +253,9 @@
               },
               "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
                 "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj"
+              },
+              "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
               }
             }
           }

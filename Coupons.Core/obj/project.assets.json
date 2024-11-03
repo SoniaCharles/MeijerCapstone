@@ -1126,13 +1126,15 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
         "dependencies": {
+          "Customers.DB": "1.0.0",
           "Microsoft.AspNetCore.OpenApi": "8.0.10",
           "Microsoft.EntityFrameworkCore": "8.0.10",
           "Microsoft.EntityFrameworkCore.SqlServer": "8.0.10",
           "Products.DB": "1.0.0",
           "Swashbuckle.AspNetCore": "6.8.1",
           "Transactions_Test.DB": "1.0.0",
-          "UserBadges.DB": "1.0.0"
+          "UserBadges.DB": "1.0.0",
+          "UserCoupons.DB": "1.0.0"
         },
         "compile": {
           "bin/placeholder/Cart.DB.dll": {}
@@ -1158,6 +1160,25 @@
         },
         "runtime": {
           "bin/placeholder/Coupons.DB.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      },
+      "Customers.DB/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Microsoft.AspNetCore.OpenApi": "8.0.8",
+          "Microsoft.EntityFrameworkCore": "8.0.8",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.8",
+          "Swashbuckle.AspNetCore": "6.4.0"
+        },
+        "compile": {
+          "bin/placeholder/Customers.DB.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Customers.DB.dll": {}
         },
         "frameworkReferences": [
           "Microsoft.AspNetCore.App"
@@ -3381,6 +3402,11 @@
       "type": "project",
       "path": "../Coupons.DB/Coupons.DB.csproj",
       "msbuildProject": "../Coupons.DB/Coupons.DB.csproj"
+    },
+    "Customers.DB/1.0.0": {
+      "type": "project",
+      "path": "../Customers.DB/Customers.DB.csproj",
+      "msbuildProject": "../Customers.DB/Customers.DB.csproj"
     },
     "Products.DB/1.0.0": {
       "type": "project",

@@ -202,7 +202,7 @@ function MPerks({setDiscount}) {
                                     <p><b>Donations</b></p>
                                 </div>
                                 <div className="quantity-col">
-                                    <p><b>Item Quantity</b></p>
+                                    <p><b>Total quantity</b></p>
                                 </div>
                                 <div className="items-col">
                                     <p><b>Items</b></p>

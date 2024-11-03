@@ -45,6 +45,16 @@ import DonationMeter from './DonationMeter';
 import TrackingPurpleCowBadges from './TrackingPurpleCowBadges';
 import TrackingFreshBadges from './TrackingFreshBadges';
 import TrackingFrederiksBadges from './TrackingFrederiksBadges';
+import TrackingTrueGoodnessBadges from './TrackingTrueGoodnessBadges';
+import TrackingPurpleCowBadges2 from './TrackingPurpleCowBadges2';
+import TrackingFreshBadges2 from './TrackingFreshBadges2';
+import TrackingFrederiksBadges2 from './TrackingFrederiksBadges2';
+import TrackingTrueGoodnessBadges2 from './TrackingTrueGoodnessBadges2';
+import TrackingPurpleCowBadges3 from './TrackingPurpleCowBadges3';
+import TrackingFreshBadges3 from './TrackingFreshBadges3';
+import TrackingFrederiksBadges3 from './TrackingFrederiksBadges3';
+import TrackingTrueGoodnessBadges3 from './TrackingTrueGoodnessBadges3';
+
 
 const TierCarousel = () => {
     // Scroll function to control the carousel
@@ -67,6 +77,7 @@ const TierCarousel = () => {
                         <TrackingPurpleCowBadges /> 
                         <TrackingFreshBadges />
                         <TrackingFrederiksBadges />
+                        <TrackingTrueGoodnessBadges />
                     </div> 
                     <div className='all-badges'>
                         <div className="badges-earned">
@@ -187,9 +198,10 @@ const TierCarousel = () => {
                 <div className="tier">
                     <h2 className="tier-heading">Tier Two</h2>
                     <div className="badges-meters">
-                        <TrackingPurpleCowBadges /> 
-                        <TrackingFreshBadges />
-                        <TrackingFrederiksBadges />
+                        <TrackingPurpleCowBadges2 /> 
+                        <TrackingFreshBadges2 />
+                        <TrackingFrederiksBadges2 />
+                        <TrackingTrueGoodnessBadges2 />
                     </div> 
                     <div className='all-badges'>
                         <div className="badges-earned">
@@ -309,11 +321,12 @@ const TierCarousel = () => {
                 {/* Tier Three */}
                 <div className="tier">
                     <h2 className="tier-heading">Tier Three</h2>
-                    <div className="badges-meters">
-                        <TrackingPurpleCowBadges /> 
-                        <TrackingFreshBadges />
-                        <TrackingFrederiksBadges />
-                    </div> 
+                    <div className="badges-meters">    
+                        <TrackingPurpleCowBadges3 /> 
+                        <TrackingFreshBadges3 />
+                        <TrackingFrederiksBadges3 />
+                        <TrackingTrueGoodnessBadges3 />
+                    </div>  
                     <div className='all-badges'>
                         <div className="badges-earned">
                             <p className="badge-header">Badges Earned:</p>

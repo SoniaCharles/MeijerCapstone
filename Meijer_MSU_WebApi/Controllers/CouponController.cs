@@ -15,10 +15,10 @@ namespace Meijer_MSU_WebApi.Controllers
             _couponServices = couponServices;
         }
 
-        [HttpGet("GetCoupons/{level}")]
-        public IActionResult GetCoupons (int level)
+        [HttpGet("GetCoupons/{level}/{userID}")]
+        public IActionResult GetCoupons (int level, int userID)
         {
-            return Ok(_couponServices.GetCoupons(level));
+            return Ok(_couponServices.GetCoupons(level, userID));
         }
 
         [HttpPost("ApplyCoupon/{userId}")]
@@ -27,6 +27,14 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(_couponServices.ApplyCoupon(request.couponType, request.couponCriteria, request.level, userId));
 
         }
+
+        [HttpPost("AddCoupon/{userId}/{coupon_id}")]
+        public IActionResult AddCoupon (int coupon_id, int userId)
+        {
+            _couponServices.AddCoupon(coupon_id, userId);
+            return Ok("coupon Added!");
+        }
+
 
 
     }

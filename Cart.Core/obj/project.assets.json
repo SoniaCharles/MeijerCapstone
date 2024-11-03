@@ -3345,19 +3345,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/robbydewar/.nuget/packages/": {}
+    "/Users/apbudget/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
+      "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
       "projectName": "Cart.Core",
-      "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
-      "packagesPath": "/Users/robbydewar/.nuget/packages/",
-      "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/",
+      "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
+      "packagesPath": "/Users/apbudget/.nuget/packages/",
+      "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+        "/Users/apbudget/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -3369,11 +3369,11 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
-              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+            "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
+              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
             },
-            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj"
+            "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+              "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
             }
           }
         }

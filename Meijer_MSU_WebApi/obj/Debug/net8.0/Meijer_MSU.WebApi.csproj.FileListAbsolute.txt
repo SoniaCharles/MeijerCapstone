@@ -1440,3 +1440,20 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/obj/Debug/net8.0/Meijer_MSU.WebApi.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/obj/Debug/net8.0/Meijer_MSU.WebApi.genruntimeconfig.cache
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Meijer_MSU_WebApi/obj/Debug/net8.0/ref/Meijer_MSU.WebApi.dll
+<<<<<<< HEAD
+=======
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Coupons.Core.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Coupons.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Coupons.Core.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Coupons.DB.pdb
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/UserCoupons.DB.dll
+/Users/apbudget/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/UserCoupons.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Coupons.Core.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Coupons.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/UserBadges.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/UserCoupons.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/UserBadges.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Coupons.Core.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/Coupons.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Meijer_MSU_WebApi/bin/Debug/net8.0/UserCoupons.DB.pdb
+>>>>>>> main

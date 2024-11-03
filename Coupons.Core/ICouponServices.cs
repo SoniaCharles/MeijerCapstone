@@ -4,8 +4,8 @@ namespace Coupons.Core
 {
     public interface ICouponServices
     {
-        List<Coupon> GetCoupons(int level);
-        bool CheckCoupon(string type, string criteria, int level, int userId);
-        decimal ApplyCoupon( string type, string criteria, int level, int userId);
+        List<Coupon> GetCoupons(int level,int userID);
+        CouponReturn ApplyCoupon( string type, string criteria, int level, int userId);
+        void AddCoupon (int coupon_id, int userId);
     }
 }

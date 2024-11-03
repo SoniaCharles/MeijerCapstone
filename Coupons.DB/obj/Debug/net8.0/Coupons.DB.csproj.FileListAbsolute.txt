@@ -18,6 +18,7 @@
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/refint/Coupons.DB.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/Coupons.DB.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/ref/Coupons.DB.dll
+<<<<<<< HEAD
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.DB/bin/Debug/net8.0/Coupons.DB.deps.json
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.DB/bin/Debug/net8.0/Coupons.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.DB/bin/Debug/net8.0/Coupons.DB.pdb
@@ -38,3 +39,25 @@
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/refint/Coupons.DB.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/Coupons.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/ref/Coupons.DB.dll
+=======
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/bin/Debug/net8.0/Coupons.DB.deps.json
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/bin/Debug/net8.0/Coupons.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/bin/Debug/net8.0/Coupons.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/Coupons.DB.csproj.AssemblyReference.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/Coupons.DB.GeneratedMSBuildEditorConfig.editorconfig
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/Coupons.DB.AssemblyInfoInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/Coupons.DB.AssemblyInfo.cs
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/Coupons.DB.csproj.CoreCompileInputs.cache
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/staticwebassets.build.json
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/staticwebassets.development.json
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/staticwebassets/msbuild.Coupons.DB.Microsoft.AspNetCore.StaticWebAssets.props
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/staticwebassets/msbuild.build.Coupons.DB.props
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.Coupons.DB.props
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.Coupons.DB.props
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/staticwebassets.pack.json
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/scopedcss/bundle/Coupons.DB.styles.css
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/Coupons.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/refint/Coupons.DB.dll
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/Coupons.DB.pdb
+/Users/virajshah/Downloads/teammeijercapstone24/Coupons.DB/obj/Debug/net8.0/ref/Coupons.DB.dll
+>>>>>>> main

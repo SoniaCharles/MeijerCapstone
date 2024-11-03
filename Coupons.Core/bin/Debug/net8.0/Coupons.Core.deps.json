@@ -8,8 +8,11 @@
     ".NETCoreApp,Version=v8.0": {
       "Coupons.Core/1.0.0": {
         "dependencies": {
+          "Cart.Core": "1.0.0",
           "Cart.DB": "1.0.0",
-          "Coupons.DB": "1.0.0"
+          "Coupons.DB": "1.0.0",
+          "Transactions_Test.DB": "1.0.0",
+          "UserCoupons.DB": "1.0.0"
         },
         "runtime": {
           "Coupons.Core.dll": {}
@@ -611,6 +614,18 @@
           }
         }
       },
+      "Cart.Core/1.0.0": {
+        "dependencies": {
+          "Cart.DB": "1.0.0",
+          "Products.DB": "1.0.0"
+        },
+        "runtime": {
+          "Cart.Core.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "Cart.DB/1.0.0": {
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": "8.0.10",
@@ -689,6 +704,20 @@
         },
         "runtime": {
           "UserBadges.DB.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "UserCoupons.DB/1.0.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.OpenApi": "8.0.10",
+          "Microsoft.EntityFrameworkCore": "8.0.10",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.10",
+          "Swashbuckle.AspNetCore": "6.8.1"
+        },
+        "runtime": {
+          "UserCoupons.DB.dll": {
             "assemblyVersion": "1.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -1141,6 +1170,11 @@
       "serviceable": false,
       "sha512": ""
     },
+    "Cart.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
     "Cart.DB/1.0.0": {
       "type": "project",
       "serviceable": false,
@@ -1167,6 +1201,11 @@
       "sha512": ""
     },
     "UserBadges.DB/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "UserCoupons.DB/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

@@ -175,25 +175,27 @@ namespace Cart.Core
         public int mPerksPoints(int userID)
         {
             int price = (int)Math.Floor(CartValue(userID));
+
             List<string> badges1 = TireOneBadges(userID);
-            List<string> badges2 = TireTwoBadges(userID);
-            List<string> badges3 = TireThreeBadges(userID);
+            // List<string> badges2 = TireTwoBadges(userID);
+            // List<string> badges3 = TireThreeBadges(userID);
 
 
 
             int mPerks = price * 10;
+
             if (badges1.Count > 0)
             {
                 mPerks += 150 * badges1.Count;
             }
-            if (badges2.Count > 0)
-            {
-                mPerks += 300 * badges2.Count;
-            }
-            if (badges3.Count > 0)
-            {
-                mPerks += 500 * badges3.Count;
-            }
+            // if (badges2.Count > 0)
+            // {
+            //     mPerks += 300 * badges2.Count;
+            // }
+            // if (badges3.Count > 0)
+            // {
+            //     mPerks += 500 * badges3.Count;
+            // }
             return mPerks;
         }
 

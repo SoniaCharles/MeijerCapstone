@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import Home from './Home'
 import MPerks from './mPerks'
+import SearchResults from './components/SearchResults';
 // Purple Cow
 import PurpleCow from './PurpleCow'
 import PurpleCowTubResults from './PurpleCowTubResults';
@@ -79,6 +80,9 @@ function App() {
 
   const [signInOverlayVisible, setSignInOverlayVisible] = useState(false); // State for sign in overlay visibility
   const [pickUpOverlayVisible, setPickUpOverlayVisible] = useState(false); // State for pick up overlay visibility
+  //const [searchTerm, setSearchTerm] = useState(''); // State for search term
+  //const [filteredResults, setFilteredResults] = useState([]); // State for search results
+
 
   // Function to toggle cart overlay visibility
   const toggleCartOverlay = () => {
@@ -377,6 +381,11 @@ function App() {
             path="/ResetPassword" 
             element={<AuthLayout><ResetPassword /></AuthLayout>} 
           />
+          <Route 
+            path="/searchResults"
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><SearchResults /></DefaultLayout>} 
+        />
+          
         </Routes>
 
         {/* Render CartOverlay */}

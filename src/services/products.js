@@ -5,38 +5,40 @@ const axiosInstance = axios.create({
     baseURL: 'http://localhost:5293/Products'
 })
 
-export const GetProducts = async (dispatch, brand = undefined, category = undefined, sort) => {
+export const GetProducts = async (dispatch, brand = undefined, category = undefined, sort = undefined, searchTerm = undefined) => {
     try {
-        // Prepare params
-        const params = {
-            
-        };
+        // Prepare params object to hold query parameters
+        const params = {};
 
         if (brand) {
             params.brand = brand;
         }
 
-        // Only add category if it has a valid value
         if (category) {
             params.category = category;
         }
-        // Only add category if it has a valid value
+
         if (sort) {
             params.sort = sort;
         }
-        // api call
 
+        if (searchTerm) {
+            params.search = searchTerm;
+        }
+
+        // API call
+        console.log(params);
 
         const { data } = await axiosInstance.get('/', {
             params: params,
         });
 
         dispatch(ActionCreators.setProducts(data));
-
     } catch (error) {
         console.error('Error!', error);
     }
 };
+
 
 export const GetProductsImgURL = async (dispatch, products) => {
     try {
@@ -60,5 +62,7 @@ export const GetProductsImgURL = async (dispatch, products) => {
         console.error('Error!', error);
     }
 }
+
+
 
 

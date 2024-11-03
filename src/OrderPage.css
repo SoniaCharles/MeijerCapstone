@@ -31,10 +31,13 @@
     text-align: left;
 }
 
+.receipt-table td,  .receipt-table th{
+    padding: 10px 20px; 
+}
+
 .loader {
     justify-content: center;
     align-items: flex-start;
-    
 }
 
 .order-list {
@@ -45,4 +48,9 @@
 .order-list > h2, 
 .order-list > h3 {
     margin-bottom: 10px;  
+}
+
+.summary {
+    text-align: left;
+    padding: 10px 20px; 
 }

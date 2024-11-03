@@ -14,7 +14,7 @@ import MPerksHistory from './components/mPerksHistory';
 
 import ApplyCouponButton from './components/ApplyCouponButton';
 
-function MPerks() {
+function MPerks({setDiscount}) {
     const [activeTab, setActiveTab] = useState('badges');
     const [orderOverlayVisible, setOrderOverlayVisible] = useState(false);
     const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
@@ -22,6 +22,7 @@ function MPerks() {
     const [level, setLevel] = useState('');
     const [currentCoupons, setCoupons] = useState([]);
     const [userId, setUserId] = useState('');
+    const [donation, setDonation] = useState(0.00);
     const [levelNo, setLevelNo] = useState(1);
 
     const navigate = useNavigate();
@@ -95,6 +96,8 @@ function MPerks() {
                 {
                     setMperks(data.mPerksPoints);
                     setLevel(data.level);
+                    setDonation(data.donation);
+
                 }
             }
             catch(err)
@@ -112,13 +115,26 @@ function MPerks() {
     },[])
 
     const Coupons = async () => {
-        var currLevel = 1;
+        const user = localStorage.getItem("customerID");
+
         if (level == "Bronze")
         {
-            currLevel = 1;
+            setLevelNo(1);
+        }
+        if (level == "Silver")
+        {
+            setLevelNo(2);
+        }
+        if (level == "Gold")
+        {
+            setLevelNo(3);
+        }
+        if (level == "Platinum")
+        {
+            setLevelNo(4);
         }
         try {
-            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + currLevel, {
+            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + levelNo + '/' + user, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -138,7 +154,7 @@ function MPerks() {
     useEffect(() =>
     {
         Coupons();
-    }, []);
+    }, [level]);
 
 
 
@@ -197,7 +213,7 @@ function MPerks() {
                                     <p><b>Donations</b></p>
                                 </div>
                                 <div className="quantity-col">
-                                    <p><b>Item Quantity</b></p>
+                                    <p><b>Total quantity</b></p>
                                 </div>
                                 <div className="items-col">
                                     <p><b>Items</b></p>
@@ -218,14 +234,22 @@ function MPerks() {
                         <button className="overlay-close" onClick={CloseCouponOverlay}>x</button>
                         <p className="coupon-title">Coupons</p>
                         <div className='Coupons'>
-                            {currentCoupons.map((item, index) => (
-                                <div className='coupon-content'>
-                                    <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
-                                    {/* <button className='coupon-apply-button'>Apply</button> */}
-                                    <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo}/>
-
+                            {currentCoupons.length > 0 ? (
+                                <div>
+                                {currentCoupons.map((item, index) => (
+                                    <div className='coupon-content'>
+                                        <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
+                                        {/* <button className='coupon-apply-button'>Apply</button> */}
+                                        <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
+    
+                                    </div>
+                                ))}
                                 </div>
-                            ))}
+                            ):
+                            (
+                                <p className='no-coupons'> NO COUPONS TO DISPLAY </p>
+                            )}
+                            
                         </div>
                     </div>
                 </div>
@@ -272,7 +296,7 @@ function MPerks() {
                 {activeTab === 'donations' && (
                     <div className="donations tab-content">
                         <h1>Donation Tracker</h1>
-                        <StreakMeter />
+                        <DonationMeter donation = {donation}/>
                     </div>
                 )}
             </div>

@@ -5,9 +5,9 @@ import { ClearCart, GetCartItems} from '../services/cart';
 import { BadgeEarned } from '../services/BadgeEarned'
 import { NewTransaction, GetNumberOfTransactions } from '../services/transactions';
 import { useNavigate } from 'react-router-dom';
+import { AddCouponToUser } from '../services/AddCoupon';
 
-
-export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badges}) => {
+export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badges, discount}) => {
 
         console.log("userid: ", userID);
         const dispatch = useDispatch();
@@ -37,7 +37,6 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
             const product_list = [];
             const brand_list = [];
             let number_of_items = 0;
-            let discount = 0.99;
             const price = [];
             
             cartItems.map(e => {
@@ -96,6 +95,14 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
             console.log("right before transaction:", transactionPayload );
             
             NewTransaction(dispatch,  transactionPayload);
+
+            AddCouponToUser(userID);
+
+
+            localStorage.removeItem("discount");
+
+            localStorage.removeItem("couponId");
+
 
             ClearCart(dispatch, userID);
 

@@ -26,7 +26,7 @@ function Home() {
             <p className="sg-learn-more">Learn more</p>
           </Link>
         </div>
-      <p className="shop">Our Brands</p>
+      <p className="home-shop">Our Brands</p>
       <div className="brand-all-categories">
         <div className="brand-category">
           <Link to="/PurpleCow" className="brand-link"> 

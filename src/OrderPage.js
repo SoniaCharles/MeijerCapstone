@@ -76,16 +76,12 @@ function OrderPage() {
 
     return (
         <div className="main-div">
-            <div class="page-nav">
-                <Link to="/" class="page-nav-link">
-                    <p>Meijer</p>
-                </Link>
-                <p> | </p>
-                <Link to="/mPerks" class="page-nav-link">
-                    <p>mPerks</p>
-                </Link>
-                <p> | </p>
-                <p>Receipt</p>
+            <div className="page-nav">
+                <Link to="/">Meijer</Link>
+                <span> | </span>
+                <Link to="/mPerks">mPerks</Link>
+                <span> | </span>
+                <span>Order Receipt</span>
             </div>
             <h1 className="receipt-title">Order Receipt</h1>
             <div className="receipt">

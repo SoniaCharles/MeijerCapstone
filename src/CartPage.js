@@ -40,11 +40,22 @@ import mega_shopper from "./assets/mega-shopper.png"
 import streak_holder from "./assets/streak-holder.png"
 import haul_hero from "./assets/big-haul-hero.png"
 import holiday_hero from "./assets/holiday-hero.png"
+import m_transparent from "./assets/m-transparent.png"
+import ApplyCouponButton from './components/ApplyCouponButton';
+
 function CartPage({discount}) {
     const [error, setError] = useState('');
     const [subTotal, setSubTotal] = useState(0.00);
     const [estimatedTotal, setEstimatedTotal] = useState(0.00);
     const [discountTotal, setDiscountTotal] = useState(0.00);
+    const [couponOverlayVisible, setCouponOverlayVisible] = useState(false);
+    const [mPerksPoints, setMperks] = useState(0);
+    const [level, setLevel] = useState('');
+    const [currentCoupons, setCoupons] = useState([]);
+    const [userId, setUserId] = useState('');
+    const [donation, setDonation] = useState(0.00);
+    const [levelNo, setLevelNo] = useState(1);
+    const [streak, setStreak] = useState(0);
 
     const badge_to_image = 
     {
@@ -83,6 +94,16 @@ function CartPage({discount}) {
 
 
     }
+
+    const OpenCouponOverlay = () => {
+        setCouponOverlayVisible(true);
+        document.body.style.overflow = 'hidden';
+    };
+    
+    const CloseCouponOverlay = () => {
+        setCouponOverlayVisible(false);
+        document.body.style.overflow = '';
+    };
 
     const location = useLocation(); // Access the location object
     const {cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID} = location.state || {}; // Get cartItems from state
@@ -153,6 +174,88 @@ function CartPage({discount}) {
 
     }, [discount]);
 
+    const mPerks = async () =>
+        {
+           const user = localStorage.getItem("customerID");
+    
+           if (user)
+           {
+                try
+                {
+                    const response = await fetch('http://localhost:5293/mPerks/' + user, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+    
+                    });
+                    const data = await response.json();
+                    if (response.ok)
+                    {
+                        setMperks(data.mPerksPoints);
+                        setLevel(data.level);
+                        setDonation(data.donation);
+                        setStreak(data.streak);
+                        
+                    }
+                }
+                catch(err)
+                {
+                    console.log("Error providing the mPerks points: ", err);
+                }
+    
+           }
+        }
+    
+        useEffect(() =>
+        {
+            mPerks();
+    
+        },[])
+    
+        const Coupons = async () => {
+            const user = localStorage.getItem("customerID");
+    
+            if (level == "Bronze")
+            {
+                setLevelNo(1);
+            }
+            if (level == "Silver")
+            {
+                setLevelNo(2);
+            }
+            if (level == "Gold")
+            {
+                setLevelNo(3);
+            }
+            if (level == "Platinum")
+            {
+                setLevelNo(4);
+            }
+            try {
+                const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + levelNo + '/' + user, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                if (response.ok)
+                {
+                    setCoupons(data);
+                }
+            } catch (err) {
+                console.error('Error sending coupons', err);
+            }
+        };
+    
+    
+        useEffect(() =>
+        {
+            Coupons();
+        }, [level]);
+
+
     return (
         <div className="cart-page">
             <div className="cart-page-content">
@@ -217,6 +320,38 @@ function CartPage({discount}) {
                     )}
                 </div>  
             </div>
+
+            {/* Coupon Overlay */}
+            {couponOverlayVisible && (
+                <div className="overlay-mperks">
+                    <div className="overlay-coupons-content">
+                        <button className="overlay-close" onClick={CloseCouponOverlay}>x</button>
+                        <p className="coupon-title">Coupons</p>
+                        <div className='Coupons'>
+                            {currentCoupons.length > 0 ? (
+                                <div>
+                                {currentCoupons.map((item, index) => (
+                                    <div className='coupon-content'>
+                                        <img src={m_transparent}></img>
+                                        <div className="coupon-text-button">
+                                            <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
+                                            {/* <button className='coupon-apply-button'>Apply</button> */}
+                                            <ApplyCouponButton className='coupon-apply-button' userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {discount}/>
+                                        </div>
+    
+                                </div>
+                                ))}
+                                </div>
+                            ):
+                            (
+                                <p className='no-coupons'> NO COUPONS TO DISPLAY </p>
+                            )}
+                            
+                        </div>
+                    </div>
+                </div>
+            )}   
+
             <div className="checkout">
                 <div className="checkout-title">
                     <h3>Order Summary</h3>
@@ -235,7 +370,7 @@ function CartPage({discount}) {
                 </p>
                 <hr></hr>
                 <p className="cart-page-coupons">
-                    <button>Apply Coupons</button> 
+                    <button onClick={OpenCouponOverlay}>Apply Coupons</button> 
                 </p>
                 <hr></hr>
                 <p className="cart-page-estimated-total">

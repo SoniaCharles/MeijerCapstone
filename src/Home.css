@@ -129,4 +129,11 @@
     max-width: 100%; /* Ensures the image does not overflow */
     width: 300px; /* Adjust this width value as needed */
     height: auto; /* Maintains the aspect ratio */
-  }
+}
+
+.home-shop {
+    font-size: 40px; 
+    text-align: center;
+    font-family: "Oswald", sans-serif;
+    font-weight: bold;
+}

@@ -199,6 +199,10 @@ namespace Cart.Core
                 {
                     mPerks += 150 * badges.Count;
                 }
+                if(count_tier_1 == 9)
+                {
+                    count_tier_2++;
+                }
             }
             if ((0 < count_tier_2) && (count_tier_2 <= 10))
             {
@@ -206,6 +210,10 @@ namespace Cart.Core
                 if (badges.Count > 0)
                 {
                     mPerks += 300 * badges.Count;
+                }
+                if(count_tier_2 == 10)
+                {
+                    count_tier_3++;
                 }
             }
             if ((0 < count_tier_3) && (count_tier_3 <= 10))

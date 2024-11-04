@@ -28,6 +28,7 @@ function TrueGoodness() {
             brandInfoBgColor="#1a4438"
             shopCategories={categories}
             resultsBrand="True Goodness"
+            showArrows={true}
         />
     );
 }

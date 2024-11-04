@@ -26,6 +26,7 @@ function Fresh() {
             brandInfoBgColor="#00973a"
             shopCategories={categories}
             resultsBrand="Fresh From Meijer"
+            showArrows={false}
         />
     );
 }

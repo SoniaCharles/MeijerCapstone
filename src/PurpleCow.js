@@ -26,6 +26,7 @@ function PurpleCow() {
             brandInfoBgColor="#582a82"
             shopCategories={categories}
             resultsBrand="Purple Cow"
+            showArrows={false}
         />
     );
 }

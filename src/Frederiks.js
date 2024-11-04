@@ -35,6 +35,7 @@ function Frederiks() {
             brandInfoBgColor="#000000"
             shopCategories={categories}
             resultsBrand="Frederiks By Meijer"
+            showArrows={true}
         />
     );
 }

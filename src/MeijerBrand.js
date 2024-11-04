@@ -26,6 +26,7 @@ function MeijerBrand() {
             brandInfoBgColor="#db232d"
             shopCategories={categories}
             resultsBrand="Meijer"
+            showArrows={false}
         />
     );
 }

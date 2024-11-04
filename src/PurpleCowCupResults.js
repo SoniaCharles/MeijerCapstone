@@ -5,7 +5,7 @@ function PurpleCowCupResults() {
     return (
         <ResultsTemplate
             displayBrand="PurpleCow"
-            displayCategory="Cup"
+            displayCategory="Cups"
             pageTitle="Results for Purple Cow Cups"
             resultsBrand="Purple Cow"
             resultsCategory="Cups"

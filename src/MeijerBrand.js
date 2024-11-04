@@ -24,6 +24,7 @@ function MeijerBrand() {
             bannerGuarantee={guarantee}
             brandDescription="Meijer brand promises great value with a quality guarantee. Shop thousands of everyday essentials at everyday low prices."
             brandInfoBgColor="#db232d"
+            brandTextBgColor="#ffffff"
             shopCategories={categories}
             resultsBrand="Meijer"
             showArrows={false}

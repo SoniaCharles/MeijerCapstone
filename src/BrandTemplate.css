@@ -51,7 +51,7 @@
 /* General information section below the banner */
 .brand-info {
     /* background-color: #225438;  */
-    color: white;
+    /* color: white; */
     width: 100%;
     margin: 0 auto;
     padding: 30px 30px;
@@ -74,7 +74,7 @@
 }
 
 .brand-text {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: "Oswald", sans-serif;
     margin: 0;
 }
 

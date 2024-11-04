@@ -24,6 +24,7 @@ function Fresh() {
             bannerGuarantee={guarantee}
             brandDescription="Local produce, baked goods, meat and seafood that’s been hand-picked, hand-crafted and hand-cut."
             brandInfoBgColor="#00973a"
+            brandTextBgColor="#ffffff"
             shopCategories={categories}
             resultsBrand="Fresh From Meijer"
             showArrows={false}

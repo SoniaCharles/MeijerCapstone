@@ -26,6 +26,7 @@ function TrueGoodness() {
             bannerGuarantee={guarantee}
             brandDescription="True Goodness by Meijer® offers wholesome, organic, and full-flavored foods the way nature intended—free from artificial flavors and preservatives."
             brandInfoBgColor="#1a4438"
+            brandTextBgColor="#ffffff"
             shopCategories={categories}
             resultsBrand="True Goodness"
             showArrows={true}

@@ -12,6 +12,7 @@ function BrandTemplate({
     resultsBrand,
     navLink,
     brandInfoBgColor, 
+    brandTextBgColor,
     showArrows
 }) {
     // Scroll function to control the carousel
@@ -34,7 +35,7 @@ function BrandTemplate({
 
             {/* Information Section */}
             <div className="brand-info" style={{ backgroundColor: brandInfoBgColor }}>
-                <div className="brand-text">
+                <div className="brand-text" style={{ color: brandTextBgColor }}>
                     <p>{brandDescription}</p>
                 </div>
                 <div>

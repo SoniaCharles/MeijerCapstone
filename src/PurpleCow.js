@@ -24,6 +24,7 @@ function PurpleCow() {
             bannerGuarantee={guarantee}
             brandDescription="Over 60 years and 40 flavors, Purple Cow continues to serve up smiles one delightful scoop after another."
             brandInfoBgColor="#582a82"
+            brandTextBgColor="#ffffff"
             shopCategories={categories}
             resultsBrand="Purple Cow"
             showArrows={false}

@@ -31,8 +31,9 @@ function Frederiks() {
             brandName="Frederik's"
             bannerImage={banner}
             bannerGuarantee={guarantee}
-            brandDescription="Fred Meijer's innovation inspires our best recipes, combining the finest ingredients with authentic flavors."
+            brandDescription="Frederik's innovation inspires our best recipes, combining the finest ingredients with authentic flavors."
             brandInfoBgColor="#000000"
+            brandTextBgColor="#8c7434"
             shopCategories={categories}
             resultsBrand="Frederiks By Meijer"
             showArrows={true}

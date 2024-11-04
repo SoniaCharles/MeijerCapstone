@@ -4,6 +4,7 @@ import {useState} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import bronze_star from "./assets/bronze-star.svg";
 import mperks from "./assets/mperks.png"
+import m_transparent from "./assets/m-transparent.png"
 import StreakMeter from './StreakMeter';
 import DonationMeter from './DonationMeter';
 import TrackingPurpleCowBadges from './TrackingPurpleCowBadges';
@@ -240,11 +241,14 @@ function MPerks({setDiscount}) {
                                 <div>
                                 {currentCoupons.map((item, index) => (
                                     <div className='coupon-content'>
-                                        <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
-                                        {/* <button className='coupon-apply-button'>Apply</button> */}
-                                        <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
+                                        <img src={m_transparent}></img>
+                                        <div className="coupon-text-button">
+                                            <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
+                                            {/* <button className='coupon-apply-button'>Apply</button> */}
+                                            <ApplyCouponButton className='coupon-apply-button' userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
+                                        </div>
     
-                                    </div>
+                                </div>
                                 ))}
                                 </div>
                             ):

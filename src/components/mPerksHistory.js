@@ -130,7 +130,7 @@ const ListRow = ({ transaction, imageURLS }) => {
         <div className="info-row grey">        
             <div className="date-col">
                 {/* <p>{transaction.date_Time.split('@')[0].trim()}</p> */}
-                <Link  to="/OrderPage"
+                <Link className="receipt-link" to="/OrderPage"
                     state={{ transactionId: transaction.transactionId }}
                     onClick={CloseOrderOverlay}
                 >
@@ -154,7 +154,7 @@ const ListRow = ({ transaction, imageURLS }) => {
                     {Object.entries(productCount).map(([product, count], index) => (
                         <div className="oh-item" key={product.trimStart()}>
                             <img src={imageURLS[product.trimStart()]} alt={product.trimStart()} className="oh-item-image" />
-                            <p>{toTitleCase(product)}</p>
+                            {/* <p>{toTitleCase(product)}</p> */}
                             <p>x{count}</p>
                         </div>
                     ))}    

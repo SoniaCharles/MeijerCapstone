@@ -42,7 +42,9 @@ namespace Coupons.Core
         {
             var points = _transactions_context.Transactions_Test.Where(x => x.CustomerId == userID).Sum(x => x.mPerks_points);
 
-            return _context.Coupons.Where(x => x.mPerksLevel == level && x.mPerksPointsThreshold < points).ToList();
+            var user_coupon = _coupons_context.UserCoupons.Where(x => x.UserId == userID).Select(x => x.CouponId).ToList();
+
+            return _context.Coupons.Where(x => x.mPerksLevel == level && x.mPerksPointsThreshold < points && !user_coupon.Contains(x.CouponId)).ToList();
         }
 
         public CouponReturn ApplyCoupon(string type, string criteria, int level, int userId)

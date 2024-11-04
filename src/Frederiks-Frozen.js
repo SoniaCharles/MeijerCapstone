@@ -1,26 +1,16 @@
-import './Frederiks-Results.css';
-import { Link } from 'react-router-dom';
 import React from 'react';
-import ResultsPage from './components/ResultsPage';
+import ResultsTemplate from './ResultsTemplate';
 
 function FrederiksFrozen() {
     return (
-        <div>
-            <div class="page-nav">
-                <Link to="/" class="page-nav-link">
-                    <p>Meijer</p>
-                </Link>
-                <p> | </p>
-                <Link to="/Frederiks" class="page-nav-link">
-                    <p>Frederiks</p>
-                </Link>
-                <p> | </p>
-                <p>Frozen</p>
-            </div>
-            <h1>Shop Frederik's Frozen Products</h1>
-            <ResultsPage brand="Frederiks By Meijer" category="Frozen"  />
-        </div>
+        <ResultsTemplate
+            displayBrand="Frederiks"
+            displayCategory="Frozen"
+            pageTitle="Shop Frederik's Frozen Products"
+            resultsBrand="Frederiks By Meijer"
+            resultsCategory="Frozen"
+        />
     );
 }
-  
+
 export default FrederiksFrozen;

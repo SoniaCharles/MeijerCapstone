@@ -1,26 +1,16 @@
-import './Fresh-Results.css';
-import { Link } from 'react-router-dom';
 import React from 'react';
-import ResultsPage from './components/ResultsPage';
+import ResultsTemplate from './ResultsTemplate';
 
 function FreshDeli() {
     return (
-        <div>
-            <div class="page-nav">
-                <Link to="/" class="page-nav-link">
-                    <p>Meijer</p>
-                </Link>
-                <p> | </p>
-                <Link to="/Fresh" class="page-nav-link">
-                    <p>Fresh</p>
-                </Link>
-                <p> | </p>
-                <p>Deli</p>
-            </div>
-            <h1>Shop Fresh Deli Products</h1>
-            <ResultsPage brand="Fresh From Meijer" category="Deli" />
-        </div>
+        <ResultsTemplate
+            displayBrand="Fresh"
+            displayCategory="Deli"
+            pageTitle="Shop Fresh Deli Products"
+            resultsBrand="Fresh From Meijer"
+            resultsCategory="Deli"
+        />
     );
 }
-  
+
 export default FreshDeli;

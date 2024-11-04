@@ -11,7 +11,9 @@ function BrandTemplate({
     shopCategories,
     resultsBrand,
     navLink,
-    brandInfoBgColor
+    brandInfoBgColor, 
+    brandTextBgColor,
+    showArrows
 }) {
     // Scroll function to control the carousel
     const scrollCategories = (offset) => {
@@ -33,7 +35,7 @@ function BrandTemplate({
 
             {/* Information Section */}
             <div className="brand-info" style={{ backgroundColor: brandInfoBgColor }}>
-                <div className="brand-text">
+                <div className="brand-text" style={{ color: brandTextBgColor }}>
                     <p>{brandDescription}</p>
                 </div>
                 <div>
@@ -43,7 +45,9 @@ function BrandTemplate({
 
             <p className="shop-category-title">Shop By Category</p>
             <div className="carousel">
-                <button className="scroll-button" onClick={() => scrollCategories(-150)}>&lt;</button>
+                {showArrows && (
+                    <button className="scroll-button" onClick={() => scrollCategories(-150)}>&lt;</button>
+                )}
                 <div className="category-carousel" id="carousel-items">
                     {shopCategories.map((category, index) => (
                         <div key={index} className="category-item">
@@ -54,7 +58,9 @@ function BrandTemplate({
                         </div>
                     ))}
                 </div>
-                <button className="scroll-button" onClick={() => scrollCategories(150)}>&gt;</button>
+                {showArrows && (
+                    <button className="scroll-button" onClick={() => scrollCategories(150)}>&gt;</button>
+                )}
             </div>
 
             <div className="results-page">

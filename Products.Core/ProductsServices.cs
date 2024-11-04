@@ -55,7 +55,7 @@ namespace Products.Core
 
        
 
-        public List<Product> GetProducts(string brand, string category, string sort)
+        public List<Product> GetProducts(string? brand, string? category, string? sort)
         {
             Expression<Func<Product, object>> orderBy = b => b.Product_Index;
 
@@ -72,10 +72,10 @@ namespace Products.Core
             } 
 
             if (category is null){
-                sqlWhereCategory = b => b == b;
+                sqlWhereCategory = b => true;
             }
             if (brand is null){
-                sqlWhereBrand = b => b == b;
+                sqlWhereBrand = b => true;
             }
 
 
@@ -150,18 +150,6 @@ namespace Products.Core
 
             return productImageUrls;
         }
-            // var imageUrls = products
-            //     .Select(product => _context.Products
-            //     .Where(p => p.Item == product)
-            //     .Select(p => p.Img_URL ?? string.Empty)
-            //     .FirstOrDefault()) // Get only the first match for each product
-            // .ToList();
-
-        
-
-        // public List<Product> GetProducts(string brand, string sort)
-        // {
-        //     Expression<Func<Product, object>> orderBy = b => b.Img_URL;
 
         
 

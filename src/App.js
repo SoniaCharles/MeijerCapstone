@@ -336,19 +336,19 @@ function App() {
           { /* Order Confirmation Page */ }
           <Route 
             path="/OrderConfirmation" 
-            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderConfirmation /></DefaultLayout>} 
+            element={<DefaultLayout  ><OrderConfirmation /></DefaultLayout>} 
           />
 
           { /* Order History Page */ }
           <Route 
             path="/OrderHistory" 
-            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderHistory /></DefaultLayout>} 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><OrderHistory /></DefaultLayout>} 
           />
 
           { /* Order Page */ }
           <Route 
             path="/OrderPage" 
-            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} ><OrderPage /></DefaultLayout>} 
+            element={<DefaultLayout toggleCartOverlay={toggleCartOverlay} toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><OrderPage /></DefaultLayout>} 
           />    
 
           { /* Cart Page */ }

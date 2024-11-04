@@ -73,3 +73,12 @@
     padding-left: 10px;
     width: 40%;
 }
+
+.receipt-link {
+    text-decoration: none;
+    color: #0C60A5;
+}
+
+.receipt-link:hover {
+    text-decoration: underline;
+}

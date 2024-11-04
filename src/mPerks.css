@@ -450,13 +450,35 @@
 .coupon-content
 {
     text-align: center;
+    width: 80%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-size: 16px;
+    box-sizing: border-box;
+    padding: 8px;
+    box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.2);
+    img {
+        width: 20%;
+        height: 20%;
+    }
 }
 
-.coupon-apply-button
-{
-    width: 50%;
+.coupon-text-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
+    box-sizing: border-box;
+    padding-left: 10px;
 }
+
+/* .coupon-apply-button
+{
+    align-items: center;
+    margin-bottom: 10px;
+} */
 
 .no-coupons
 {

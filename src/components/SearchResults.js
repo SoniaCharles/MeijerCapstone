@@ -15,7 +15,6 @@ const SearchResults = () => {
 
     const [sort, setSort] = useState('normal');
 
-    // Handle sort clicks
     const handleA_ZTextClick = () => {
         setSort('alpha');
     };
@@ -29,18 +28,8 @@ const SearchResults = () => {
         setSort('priceh_l');
     };
 
-    // Sort products based on the selected sort method
     useEffect(() => {
-        if (sort === 'alpha') {
-            products.sort((a, b) => a.productName.localeCompare(b.productName));
-        } else if (sort === 'z_a') {
-            products.sort((a, b) => b.productName.localeCompare(a.productName));
-        } else if (sort === 'pricel_h') {
-            products.sort((a, b) => a.retailPrice - b.retailPrice);
-        } else if (sort === 'priceh_l') {
-            products.sort((a, b) => b.retailPrice - a.retailPrice);
-        }
-    }, [sort, products]);
+    }, [sort]);
 
     return (
         <div className="search-results">
@@ -93,7 +82,7 @@ const SearchResults = () => {
                 <div className="product-grid-with-facets__product-grid col-md-9">
                     <div className="product-grid row">
                         {data && data.length > 0 ? (
-                            <ResultsList products={data} />
+                            <ResultsList products={data} sort= {sort}/>
                         ) : (
                             <p>No results found.</p>
                         )}

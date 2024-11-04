@@ -52,3 +52,19 @@
 .tier-heading {
     margin-top: 0;
 }
+
+/* Scroll buttons for carousel */
+.scroll {
+    width: 4%;
+    color: #084F8C;
+    background: #EAF2F7;
+    margin-bottom: 60px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.scroll:hover {
+    color: #EAF2F7;
+    background: #084F8C;
+}

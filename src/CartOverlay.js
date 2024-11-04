@@ -82,6 +82,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
         "Holiday Hero" : holiday_hero,
         "Mega Shopper" : mega_shopper,
         "Big Haul Hero" : haul_hero,
+        "Streak Holder" : streak_holder,
 
         // tier 4 images
         // "Keyes Club" : 

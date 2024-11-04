@@ -79,6 +79,8 @@ function CartPage({discount}) {
           "Holiday Hero" : holiday_hero,
           "Mega Shopper" : mega_shopper,
           "Big Haul Hero" : haul_hero,
+          "Streak Holder" : streak_holder,
+
 
     }
 

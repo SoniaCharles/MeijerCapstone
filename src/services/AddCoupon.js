@@ -1,6 +1,7 @@
 export const AddCouponToUser = async (userId) =>
 {
     const coupon = localStorage.getItem("couponId");
+    console.log("coupon in add coupon to user: ",coupon );
     try{
         const response = await fetch('http://localhost:5293/coupons/AddCoupon/' + userId + '/' + coupon , {
                 method: 'POST',

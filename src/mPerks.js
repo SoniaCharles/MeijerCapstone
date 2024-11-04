@@ -245,10 +245,9 @@ function MPerks({setDiscount}) {
                                         <div className="coupon-text-button">
                                             <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
                                             {/* <button className='coupon-apply-button'>Apply</button> */}
-                                            <ApplyCouponButton className='coupon-apply-button' userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
+                                            <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
                                         </div>
-    
-                                </div>
+                                    </div>
                                 ))}
                                 </div>
                             ):

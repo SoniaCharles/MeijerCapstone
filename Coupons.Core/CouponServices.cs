@@ -339,7 +339,7 @@ namespace Coupons.Core
             return coupon_added;
         }
 
-        public void AddCoupon (int coupon_id, int userId, decimal discount)
+        public void AddCoupon (int coupon_id, int userId)
         {
             if(!_coupons_context.UserCoupons.Any(x => x.UserId == userId && x.CouponId == coupon_id))
             {
@@ -348,7 +348,6 @@ namespace Coupons.Core
                     Index = _coupons_context.UserCoupons.Count() + 1,
                     UserId = (byte)userId,
                     CouponId = (byte)coupon_id,
-                    Discount = discount,
                 };
                 _coupons_context.Add(newCoupon);
                 _coupons_context.SaveChanges();

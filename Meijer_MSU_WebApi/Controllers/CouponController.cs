@@ -29,9 +29,9 @@ namespace Meijer_MSU_WebApi.Controllers
         }
 
         [HttpPost("AddCoupon/{userId}/{coupon_id}")]
-        public IActionResult AddCoupon (int coupon_id, int userId,[FromBody] AddCouponRequest request)
+        public IActionResult AddCoupon (int coupon_id, int userId)
         {
-            _couponServices.AddCoupon(coupon_id, userId, request.discount);
+            _couponServices.AddCoupon(coupon_id, userId);
             return Ok("coupon Added!");
         }
 

@@ -192,7 +192,7 @@ namespace Cart.Core
             var count_tier_2 = _context.UserBadges.Count(c => c.userID == userID && c.Teir == 2);
             var count_tier_3 = _context.UserBadges.Count(c => c.userID == userID && c.Teir == 3);
 
-            if (count_tier_1 <= 9)
+            if ((0 < count_tier_1 ) && (count_tier_1 <= 9))
             {
                 badges = TireOneBadges(userID);
                 if (badges.Count > 0)
@@ -200,7 +200,7 @@ namespace Cart.Core
                     mPerks += 150 * badges.Count;
                 }
             }
-            if (count_tier_2 <= 10)
+            if ((0 < count_tier_2) && (count_tier_2 <= 10))
             {
                 badges = TireTwoBadges(userID);
                 if (badges.Count > 0)
@@ -208,7 +208,7 @@ namespace Cart.Core
                     mPerks += 300 * badges.Count;
                 }
             }
-            if (count_tier_1 <= 10)
+            if ((0 < count_tier_3) && (count_tier_3 <= 10))
             {
                 badges = TireThreeBadges(userID);
                 if (badges.Count > 0)
@@ -398,7 +398,7 @@ namespace Cart.Core
             
             string badge = "";  
 
-            var user_coupons = _coupon_context.UserCoupons.Where(x => x.UserId == userID).Sum(x => x.Discount);
+            var user_coupons = user_transactions.Sum(x => x.Discount);
 
             var customerBday = _customer_context.Customers.Where(x => x.CustomerID == userID).Select(x => x.Birthdate.Month).FirstOrDefault();
 

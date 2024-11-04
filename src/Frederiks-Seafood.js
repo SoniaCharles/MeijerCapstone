@@ -1,26 +1,16 @@
-import './Frederiks-Results.css';
-import { Link } from 'react-router-dom';
 import React from 'react';
-import ResultsPage from './components/ResultsPage';
+import ResultsTemplate from './ResultsTemplate';
 
 function FrederiksSeafood() {
     return (
-        <div>
-            <div class="page-nav">
-                <Link to="/" class="page-nav-link">
-                    <p>Meijer</p>
-                </Link>
-                <p> | </p>
-                <Link to="/Frederiks" class="page-nav-link">
-                    <p>Frederiks</p>
-                </Link>
-                <p> | </p>
-                <p>Seafood</p>
-            </div>
-            <h1>Shop Frederik's Seafood Products</h1>
-            <ResultsPage brand="Frederiks By Meijer" category="Seafood"  />
-        </div>
+        <ResultsTemplate
+            displayBrand="Frederiks"
+            displayCategory="Seafood"
+            pageTitle="Shop Frederik's Seafood Products"
+            resultsBrand="Frederiks By Meijer"
+            resultsCategory="Seafood"
+        />
     );
 }
-  
+
 export default FrederiksSeafood;

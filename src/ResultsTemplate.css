@@ -1,0 +1,41 @@
+/* ResultsTemplate.css */
+
+.results-page-container {
+    padding: 20px;
+    margin: 0 auto;
+    width: 85%;
+    text-align: center;
+    color: #2A2E30;
+}
+
+.page-nav {
+    display: flex;
+    align-items: center;
+    padding-top: 20px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.page-nav p {
+    margin: 10px 5px;
+}
+
+.page-nav-link {
+    color: #084F8C;
+    text-decoration: none;
+}
+
+.page-nav-link:hover {
+    text-decoration: underline;
+}
+
+.results-title {
+    font-size: 36px;
+    font-family: 'Oswald', sans-serif;
+    margin-top: 20px;
+    color: #2A2E30;
+}
+
+.results-page-container h1 {
+    margin-bottom: 20px;
+}

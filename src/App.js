@@ -74,16 +74,11 @@ function App() {
   const [cartOverlayVisible, setCartOverlayVisible] = useState(false); // State for cart overlay visibility
   const [discount, setDiscount] = useState(0.00);
   const [error, setError] = useState('');
-
   const [userID, setUserID] = useState(null);
-
-
-
   const [signInOverlayVisible, setSignInOverlayVisible] = useState(false); // State for sign in overlay visibility
   const [pickUpOverlayVisible, setPickUpOverlayVisible] = useState(false); // State for pick up overlay visibility
   //const [searchTerm, setSearchTerm] = useState(''); // State for search term
   //const [filteredResults, setFilteredResults] = useState([]); // State for search results
-
 
   // Function to toggle cart overlay visibility
   const toggleCartOverlay = () => {
@@ -94,7 +89,11 @@ function App() {
   const togglePickUpOverlay = () => {
     setPickUpOverlayVisible(!pickUpOverlayVisible);
   };
-  
+
+  // Function to toggle cart overlay visibility
+  const toggleSignInOverlay = () => {
+    setSignInOverlayVisible(!signInOverlayVisible);
+  };
 
   useEffect(() =>
   {
@@ -104,15 +103,18 @@ function App() {
       console.log("storeduser app.js:", storedUser);
       setUserID(storedUser);
     }
-      
   })
 
   // set cart Items everytime a product is added, removed, decreased, increased, or clear cart. 
   useEffect(() =>
   {
     CartSetter(setCartItems);
-
   }, [])
+
+  // get cart items 
+  useEffect(() => {
+    GetCartItems();
+  },[]);
 
 
   const GetCartItems = async() =>
@@ -147,16 +149,7 @@ function App() {
       }
 
     }
-
     
-  };
-
-  useEffect(() => {GetCartItems();},[]);
-  
-
-  // Function to toggle cart overlay visibility
-  const toggleSignInOverlay = () => {
-    setSignInOverlayVisible(!signInOverlayVisible);
   };
 
   return (

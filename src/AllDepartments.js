@@ -1,14 +1,16 @@
-import './AllDepartments.css'; 
 import React from 'react';
-import ResultsPage from './components/ResultsPage';
+import ResultsTemplate from './ResultsTemplate';
 
 function AllDepartments() {
     return (
-        <div>
-            <h1>Shop All Brands</h1>
-            <ResultsPage />
-       </div>
+        <ResultsTemplate
+            displayBrand="AllDepartments"
+            displayCategory="All products" 
+            pageTitle="Shop All Brands"
+            resultsBrand=""
+            resultsCategory="" 
+        />
     );
 }
-  
+
 export default AllDepartments;

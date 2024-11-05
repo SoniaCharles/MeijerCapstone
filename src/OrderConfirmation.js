@@ -29,7 +29,7 @@ function OrderConfirmation() {
 
     return (
         <div>
-            <p className="page-nav"><Link to='/'>Meijer</Link> | Order Confirmation</p>
+            <p className="page-nav-order-confirmation"><Link to='/'>Meijer</Link> | Order Confirmation</p>
             <div className="confirmation-page">
                 <div className="confirmation-page-content">
                     <div className="order-items-container">

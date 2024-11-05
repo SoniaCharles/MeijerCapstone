@@ -9,6 +9,11 @@
 /.pnp
 .pnp.js
 
+# Files to prevent other build errors
+*.dll
+*.pdb
+*.mdb
+
 # testing
 /coverage
 

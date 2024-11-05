@@ -66,8 +66,140 @@ namespace Meijer_MSU_WebApi.Controllers
                 level = "Platinum";
             }
             return level;
-
         }
+
+        [HttpGet("brandCount1/{userID}")]
+        public async Task<IActionResult> GetProductCount1(int userID)
+        {
+            var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
+
+            var pc = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "PURPLE COW");
+
+            var tg = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "TRUE GOODNESS");
+            
+            var fbm = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FREDERIKS BY MEIJER");
+            
+            var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
+
+            int pc_count = pc ;
+            int fd_count = fbm ;
+            int fs_count = fs ;
+            int tg_count = tg ;
+
+            var count = new BadgeCount
+            {
+                Pc_count = pc_count,
+                Fd_count = fd_count,
+                Fs_count = fs_count,
+                Tg_count = tg_count,
+            };
+
+            return Ok(count);
+        }
+
+        [HttpGet("brandCount2/{userID}")]
+        public async Task<IActionResult> GetProductCount2(int userID)
+        {
+            var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
+
+            var pc = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "PURPLE COW");
+
+            var tg = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "TRUE GOODNESS");
+            
+            var fbm = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FREDERIKS BY MEIJER");
+            
+            var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
+
+            int pc_count = pc - 5;
+            if (pc_count < 0)
+            {
+                pc_count = 0;
+            }
+            int fd_count = fbm - 5;
+            if (fd_count < 0)
+            {
+                fd_count = 0;
+            }
+            int fs_count = fs - 5;
+            if (fs_count < 0)
+            {
+                fs_count = 0;
+            }
+            int tg_count = tg - 5;
+            if (tg_count < 0)
+            {
+                tg_count = 0;
+            }
+
+            var count = new BadgeCount
+            {
+                Pc_count = pc_count,
+                Fd_count = fd_count,
+                Fs_count = fs_count,
+                Tg_count = tg_count,
+            };
+
+            return Ok(count);
+        }
+
+        [HttpGet("brandCount3/{userID}")]
+        public async Task<IActionResult> GetProductCount3(int userID)
+        {
+            var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
+
+            var pc = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "PURPLE COW");
+
+            var tg = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "TRUE GOODNESS");
+            
+            var fbm = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FREDERIKS BY MEIJER");
+            
+            var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
+                .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
+
+            int pc_count = pc - 15;
+            if (pc_count < 0)
+            {
+                pc_count = 0;
+            }
+            int fd_count = fbm - 15;
+            if (fd_count < 0)
+            {
+                fd_count = 0;
+            }
+            int fs_count = fs - 15;
+            if (fs_count < 0)
+            {
+                fs_count = 0;
+            }
+            int tg_count = tg - 15;
+            if (tg_count < 0)
+            {
+                tg_count = 0;
+            }
+
+            var count = new BadgeCount
+            {
+                Pc_count = pc_count,
+                Fd_count = fd_count,
+                Fs_count = fs_count,
+                Tg_count = tg_count,
+            };
+
+            return Ok(count);
+        }
+
+
 
     }
 }

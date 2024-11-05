@@ -234,7 +234,7 @@ function MPerks({setDiscount}) {
             {couponOverlayVisible && (
                 <div className="overlay-mperks">
                     <div className="overlay-coupons-content">
-                        <button className="overlay-close" onClick={CloseCouponOverlay}>x</button>
+                        <button className="overlay-close-coupon" onClick={CloseCouponOverlay}>x</button>
                         <p className="coupon-title">Coupons</p>
                         <div className='Coupons'>
                             {currentCoupons.length > 0 ? (

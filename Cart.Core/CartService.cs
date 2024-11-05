@@ -184,46 +184,46 @@ namespace Cart.Core
         public int mPerksPoints(int userID)
         {
             int price = (int)Math.Floor(CartValue(userID));
+            int mPerks = price * 10 ;
 
-            List<string> badges = [];
-            int mPerks = price * 10;
 
-            var count_tier_1 = _badge_context.UserBadges.Count(c => c.userID == userID && c.Teir == 1);
-            var count_tier_2 = _badge_context.UserBadges.Count(c => c.userID == userID && c.Teir == 2);
-            var count_tier_3 = _badge_context.UserBadges.Count(c => c.userID == userID && c.Teir == 3);
+            // var user_badges = _badge_context.UserBadges.Where(c => c.userID == userID).ToList();
+            // var count_tier_1 = user_badges.Count(c => c.Teir == 1) ;
+            // var count_tier_2 = user_badges.Count(c => c.Teir == 2) ;
+            // var count_tier_3 = user_badges.Count(c => c.Teir == 3) ;
 
-            if ((0 < count_tier_1 ) && (count_tier_1 <= 9))
-            {
-                badges = TireOneBadges(userID);
-                if (badges.Count > 0)
-                {
-                    mPerks += 150 * badges.Count;
-                }
-                if(count_tier_1 == 9)
-                {
-                    count_tier_2++;
-                }
-            }
-            if ((0 < count_tier_2) && (count_tier_2 <= 10))
-            {
-                badges = TireTwoBadges(userID);
-                if (badges.Count > 0)
-                {
-                    mPerks += 300 * badges.Count;
-                }
-                if(count_tier_2 == 10)
-                {
-                    count_tier_3++;
-                }
-            }
-            if ((0 < count_tier_3) && (count_tier_3 <= 10))
-            {
-                badges = TireThreeBadges(userID);
-                if (badges.Count > 0)
-                {
-                    mPerks += 500 * badges.Count;
-                }
-            }
+            // if ((0 < count_tier_1 ) && (count_tier_1 <= 9))
+            // {
+            //     badges = TireOneBadges(userID);
+            //     if (badges.Count > 0)
+            //     {
+            //         mPerks += 150 * badges.Count;
+            //     }
+            //     if(count_tier_1 == 9)
+            //     {
+            //         count_tier_2++;
+            //     }
+            // }
+            // if ((0 < count_tier_2) && (count_tier_2 <= 10))
+            // {
+            //     badges = TireTwoBadges(userID);
+            //     if (badges.Count > 0)
+            //     {
+            //         mPerks += 300 * badges.Count;
+            //     }
+            //     if(count_tier_2 == 10)
+            //     {
+            //         count_tier_3++;
+            //     }
+            // }
+            // if ((0 < count_tier_3) && (count_tier_3 <= 10))
+            // {
+            //     badges = TireThreeBadges(userID);
+            //     if (badges.Count > 0)
+            //     {
+            //         mPerks += 500 * badges.Count;
+            //     }
+            // }
 
             return mPerks;
         }
@@ -424,7 +424,7 @@ namespace Cart.Core
             }
 
             //  10 Frederik’s products purchased DONE
-            if (Frederiks >= 15 || Frederiks_product_qunatity || (Frederiks + fs) >= 15 )
+            if (Frederiks >= 15 || Frederiks_product_qunatity || (Frederiks + fbm) >= 15 )
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Frederiks Master"))
                 {

@@ -5,7 +5,6 @@ function IncreaseQuantityButton  ({product, userID})  {
     const [error, setError] = useState('');
     const IncreaseQuanity = async () =>
     {
-        console.log("the product: ", product);
         if (userID)
         {
             try {
@@ -16,7 +15,6 @@ function IncreaseQuantityButton  ({product, userID})  {
                     },
                 });
                 const data = await response.json();
-                console.log('Increase Quantity for: ', data);
                 if (!response.ok) {
                    setError(data.messsage); 
                 }

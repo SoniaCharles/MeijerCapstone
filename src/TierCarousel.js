@@ -136,6 +136,9 @@ const TierCarousel = () => {
                     setFresh2(data.fs_count);
                     setTrueGoodness2(data.tg_count);
 
+
+                    console.log("federiks count: ",data.fd_count );
+
                     
                 } else {
                    setError(data.messsage); 

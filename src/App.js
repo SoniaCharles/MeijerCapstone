@@ -100,7 +100,6 @@ function App() {
     const storedUser = localStorage.getItem('customerID');
     if (storedUser)
     {
-      console.log("storeduser app.js:", storedUser);
       setUserID(storedUser);
     }
   })
@@ -126,9 +125,6 @@ function App() {
       try {
         const response = await fetch('http://localhost:5293/cart/GetCartItems/' + user, {
             method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
         });
         
         const data = await response.json();

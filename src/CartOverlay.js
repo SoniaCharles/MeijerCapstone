@@ -99,6 +99,31 @@ function CartOverlay({ cartItems, userID, onClose }) {
         };
     }, []);
 
+    const GetmPerkPoints = async () =>
+    {
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/cart/mPerksPoints/' + userID, {
+                    method: 'GET',
+                });
+                const data = await response.json();
+                if (response.ok) 
+                {
+                    return data;
+                } else {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending mPerk points data', err);
+                setError('An error occurred.');
+            }
+
+        }
+        
+    }
+
+
     const getCountOfBadges = async (tier) =>
     {
         if (userID)
@@ -106,12 +131,8 @@ function CartOverlay({ cartItems, userID, onClose }) {
             try {
                 const response = await fetch('http://localhost:5293/badge/count/' + userID + '/' + tier, {
                     method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
                 });
                 const data = await response.json();
-                console.log("value :", data);
                 if (response.ok) 
                 {
                     return data;
@@ -133,37 +154,6 @@ function CartOverlay({ cartItems, userID, onClose }) {
         onClose(); // Close the overlay when navigating
     };
 
-    const GetmPerkPoints = async () =>
-    {
-        if (userID)
-        {
-            try {
-                const response = await fetch('http://localhost:5293/cart/mPerksPoints/' + userID, {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                });
-                const data = await response.json();
-                console.log('mPerk points: ', data);
-                if (response.ok) 
-                {
-                    setmPerksPoints(data);
-                } else {
-                   setError(data.messsage); 
-                }
-            } catch (err) {
-                console.error('Error sending mPerk points data', err);
-                setError('An error occurred.');
-            }
-
-        }
-        
-    }
-
-    useEffect(() => {
-        GetmPerkPoints();
-    }, [cartItems]);
     
     const GetBadges = async (teir) =>
     {
@@ -173,19 +163,29 @@ function CartOverlay({ cartItems, userID, onClose }) {
             try {
                 const response = await fetch('http://localhost:5293/cart/BadgesTriggered' + str + '/' + userID, {
                     method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
                 });
                 const data = await response.json();
                 console.log("in tire: ", teir);
                 if (response.ok) 
                 {
                     var change_tier = await getCountOfBadges(teir);
-                    console.log("change: ", change_tier);
                     console.log("badges_triggered: ", data);
                     if (!change_tier)
                     {
+                        var points = await GetmPerkPoints();
+                        if (teir == 1)
+                        {
+                            points += 150 * data.length;
+                        }
+                        if (teir == 2)
+                        {
+                            points += 300 * data.length;
+                        }
+                        if (teir == 3)
+                        {
+                            points += 500 * data.length;
+                        }
+                        setmPerksPoints(points);
                         setBadges(data);
                     }
                     else
@@ -218,9 +218,6 @@ function CartOverlay({ cartItems, userID, onClose }) {
             try {
                 const response = await fetch('http://localhost:5293/cart/CartValue/' + userID, {
                     method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
                 });
                 const data = await response.json();
                 if (response.ok) 
@@ -247,9 +244,6 @@ function CartOverlay({ cartItems, userID, onClose }) {
             try {
                 const response = await fetch('http://localhost:5293/cart/DonationValue/' + userID, {
                     method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
                 });
                 const data = await response.json();
                 if (response.ok) 

@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './TrackingBadgesMeters.css';
 
-const TrackingTrueGoodnessBadges2 = () => {
-  const [streakCount, setStreakCount] = useState(3); // Set the initial streak count
+const TrackingTrueGoodnessBadges2 = ({tg}) => {
+  const [streakCount, setStreakCount] = useState(0); // Set the initial streak count
 
-  // Function to increase streak for demonstration purposes
-  const incrementStreak = () => {
-    setStreakCount((prevCount) => Math.min(prevCount + 1, 10)); // Limit to max 5 segments
-  };
+  useEffect(() =>
+  {
+    setStreakCount(Math.min(tg, 10));
+  }, [tg]);
+  // // Function to increase streak for demonstration purposes
+  // const incrementStreak = () => {
+  //   setStreakCount((prevCount) => Math.min(prevCount + 1, 10)); // Limit to max 5 segments
+  // };
 
   return (
     <div className="badges-streak-container">

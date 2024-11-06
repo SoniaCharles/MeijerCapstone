@@ -1,5 +1,5 @@
 .mperks-about-banner {
-    width: 75%;
+    width: 85%;
     background-color: #0C60A5;
     margin: 0 auto;
     border-radius: 20px;
@@ -490,4 +490,18 @@
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 35px;
     color: #0C60A5;
+}
+
+.overlay-close-coupon {
+    width: 5%;
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    background-color: white;
+    color:#0C60A5;
+    font-size: 20px;
+}
+
+.overlay-close-coupon:hover {
+    background-color: white;
 }

@@ -16,9 +16,6 @@ function Quantity  ()
                 try {
                     const response = await fetch('http://localhost:5293/cart/ProductsQuantity/' + user , {
                         method: 'GET',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
                     });
                     
                     const data = await response.json();

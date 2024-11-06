@@ -5,7 +5,6 @@ function DecreaseQuantityButton  ({product, userID})  {
     const [error, setError] = useState('');
     const DecreaseQuanity = async () =>
     {
-        console.log("the product: ", product);
         if (userID)
         {
             try {
@@ -16,7 +15,6 @@ function DecreaseQuantityButton  ({product, userID})  {
                     },
                 });
                 const data = await response.json();
-                console.log('Recudce Quantity for: ', data);
                 if (!response.ok) {
                    setError(data.messsage); 
                 }

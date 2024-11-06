@@ -19,7 +19,6 @@ export default (props, { route }) => {
 
 
     const user = localStorage.getItem('customerID');
-    console.log("user in product list : ", user);
 
     useEffect(() => {
 

@@ -1,3 +1,10 @@
+.search-results {
+    padding: 20px;
+    margin: 0 auto;
+    width: 85%;
+    text-align: center;
+}
+
 .search-results h1 {
     font-size: 36px;
     font-family: 'Oswald', sans-serif;

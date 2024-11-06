@@ -168,7 +168,7 @@ function MPerks({setDiscount}) {
         <div>
             <div className="mperks-about-banner">
                 <h2 className="mperks-about-title">Meijer is commited to making an impact across local communities.</h2>
-                <p className="mperks-about-info">Through a points system, mPerks users can keep a shopping streak or earn badges for specific milestones and increase their point total. Different levels of points recieve different promotions and rewards. mPerks users can begin making a difference by supporting our Simply Give program by shopping Meijer brands first.</p>
+                <p className="mperks-about-info">mPerks users can begin making a difference by supporting our Simply Give program by shopping Meijer brands first.</p>
                 <Link to="/SimplyGive" className="simply-give-link">
                     <p className="mperks-about-link">Learn more about Meijer’s Simply Give program </p>
                 </Link>
@@ -234,7 +234,7 @@ function MPerks({setDiscount}) {
             {couponOverlayVisible && (
                 <div className="overlay-mperks">
                     <div className="overlay-coupons-content">
-                        <button className="overlay-close" onClick={CloseCouponOverlay}>x</button>
+                        <button className="overlay-close-coupon" onClick={CloseCouponOverlay}>x</button>
                         <p className="coupon-title">Coupons</p>
                         <div className='Coupons'>
                             {currentCoupons.length > 0 ? (

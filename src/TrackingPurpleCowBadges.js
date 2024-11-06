@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './TrackingBadgesMeters.css';
 
-const TrackingPurpleCowBadges = () => {
-  const [streakCount, setStreakCount] = useState(3); // Set the initial streak count
+const TrackingPurpleCowBadges = ({pc}) => {
+  const [streakCount, setStreakCount] = useState(0); // Set the initial streak count
 
-  // Function to increase streak for demonstration purposes
-  const incrementStreak = () => {
-    setStreakCount((prevCount) => Math.min(prevCount + 1, 5)); // Limit to max 5 segments
-  };
+  console.log("purple cow in mPerks: ", pc);
+  useEffect(() =>
+  {
+    setStreakCount(Math.min(pc, 5));
+  }, [pc]);
+  // // Function to increase streak for demonstration purposes
+  // const incrementStreak = () => {
+  //   setStreakCount((prevCount) => Math.min(prevCount + 1, 5)); // Limit to max 5 segments
+  // };
 
   return (
     <div className="badges-streak-container">

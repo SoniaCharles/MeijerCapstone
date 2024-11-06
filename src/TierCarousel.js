@@ -1,5 +1,5 @@
 import './TierCarousel.css'
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 // tier one badges
 import badge_placeholder_one from "./assets/badge-placeholder-one.png"
 import pc_champ from "./assets/badge-pc-champ.png"
@@ -57,6 +57,21 @@ import TrackingTrueGoodnessBadges3 from './TrackingTrueGoodnessBadges3';
 
 
 const TierCarousel = () => {
+    const [purpleCow, setPurpleCow] = useState(0);
+    const [trueGoodness, setTrueGoodness] = useState(0);
+    const [frederiks, setFrederiks] = useState(0);
+    const [fresh, setFresh] = useState(0);
+    const [purpleCow2, setPurpleCow2] = useState(0);
+    const [trueGoodness2, setTrueGoodness2] = useState(0);
+    const [frederiks2, setFrederiks2] = useState(0);
+    const [fresh2, setFresh2] = useState(0);
+    const [purpleCow3, setPurpleCow3] = useState(0);
+    const [trueGoodness3, setTrueGoodness3] = useState(0);
+    const [frederiks3, setFrederiks3] = useState(0);
+    const [fresh3, setFresh3] = useState(0);
+    const [error, setError] = useState('');
+
+
     // Scroll function to control the carousel
     const scrollTiers = (offset) => {
         const carousel = document.getElementById('carousel-tiers');
@@ -66,6 +81,114 @@ const TierCarousel = () => {
         });
     };
 
+    const GetTotalCount= async () =>
+    {
+        const userID = localStorage.getItem('customerID');
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/mPerks/brandCount1/' + userID, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                if (response.ok) 
+                {
+                    setPurpleCow(data.pc_count);
+                    setFrederiks(data.fd_count);
+                    setFresh(data.fs_count);
+                    setTrueGoodness(data.tg_count);
+
+                    
+                } else {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending total price data', err);
+                setError('An error occurred.');
+            }
+        }
+       
+    }
+    useEffect(() => {
+        GetTotalCount();
+    }, []);
+
+    const GetTotalCount2= async () =>
+    {
+        const userID = localStorage.getItem('customerID');
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/mPerks/brandCount2/' + userID, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                if (response.ok) 
+                {
+                    setPurpleCow2(data.pc_count);
+                    setFrederiks2(data.fd_count);
+                    setFresh2(data.fs_count);
+                    setTrueGoodness2(data.tg_count);
+
+
+                    console.log("federiks count: ",data.fd_count );
+
+                    
+                } else {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending total price data', err);
+                setError('An error occurred.');
+            }
+        }
+       
+    }
+    useEffect(() => {
+        GetTotalCount2();
+    }, []);
+
+    const GetTotalCount3= async () =>
+    {
+        const userID = localStorage.getItem('customerID');
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/mPerks/brandCount3/' + userID, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await response.json();
+                if (response.ok) 
+                {
+                    setPurpleCow3(data.pc_count);
+                    setFrederiks3(data.fd_count);
+                    setFresh3(data.fs_count);
+                    setTrueGoodness3(data.tg_count);
+
+                    
+                } else {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending total price data', err);
+                setError('An error occurred.');
+            }
+        }
+       
+    }
+    useEffect(() => {
+        GetTotalCount3();
+    }, []);
+
     return(
         <div className="tier-carousel">
             <button class="scroll" onClick={() => scrollTiers(-1)}>&lt;</button>
@@ -74,10 +197,10 @@ const TierCarousel = () => {
                 <div className="tier">
                     <h2 className="tier-heading">Tier One</h2>
                     <div className="badges-meters">
-                        <TrackingPurpleCowBadges /> 
-                        <TrackingFreshBadges />
-                        <TrackingFrederiksBadges />
-                        <TrackingTrueGoodnessBadges />
+                        <TrackingPurpleCowBadges pc = {purpleCow}/> 
+                        <TrackingFreshBadges fs = {fresh}/>
+                        <TrackingFrederiksBadges fd = {frederiks}/>
+                        <TrackingTrueGoodnessBadges tg = {trueGoodness}/>
                     </div> 
                     <div className='all-badges'>
                         <div className="badges-earned">
@@ -198,10 +321,10 @@ const TierCarousel = () => {
                 <div className="tier">
                     <h2 className="tier-heading">Tier Two</h2>
                     <div className="badges-meters">
-                        <TrackingPurpleCowBadges2 /> 
-                        <TrackingFreshBadges2 />
-                        <TrackingFrederiksBadges2 />
-                        <TrackingTrueGoodnessBadges2 />
+                        <TrackingPurpleCowBadges2 pc = {purpleCow2}/> 
+                        <TrackingFreshBadges2 fs = {fresh2}/>
+                        <TrackingFrederiksBadges2 fd = {frederiks2}/>
+                        <TrackingTrueGoodnessBadges2 tg = {trueGoodness2}/>
                     </div> 
                     <div className='all-badges'>
                         <div className="badges-earned">
@@ -322,10 +445,10 @@ const TierCarousel = () => {
                 <div className="tier">
                     <h2 className="tier-heading">Tier Three</h2>
                     <div className="badges-meters">    
-                        <TrackingPurpleCowBadges3 /> 
-                        <TrackingFreshBadges3 />
-                        <TrackingFrederiksBadges3 />
-                        <TrackingTrueGoodnessBadges3 />
+                        <TrackingPurpleCowBadges3 pc = {purpleCow3}/> 
+                        <TrackingFreshBadges3 fs = {fresh3}/>
+                        <TrackingFrederiksBadges3 fd = {frederiks3}/>
+                        <TrackingTrueGoodnessBadges3 tg = {trueGoodness3}/>
                     </div>  
                     <div className='all-badges'>
                         <div className="badges-earned">

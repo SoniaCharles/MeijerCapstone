@@ -70,6 +70,8 @@ function CartOverlay({ cartItems, userID, onClose }) {
         "True Goodness Master" : tg_master,
         "Donation Master": donation_master, 
         "Birthday Shopper": bday_shopper,
+        "Early Bird": early_bird,
+        "Night Owl" :night_owl,
         "Savvy Saver": savvy_saver,
 
         // tier 3 images

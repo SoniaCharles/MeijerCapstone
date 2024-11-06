@@ -79,6 +79,8 @@ function CartPage({discount}) {
           "Donation Master": donation_master, 
           "Birthday Shopper": bday_shopper,
           "Savvy Saver": savvy_saver,
+          "Early Bird": early_bird,
+          "Night Owl" :night_owl,
   
           // tier 3 images
           "Eon": eon,

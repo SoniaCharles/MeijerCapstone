@@ -1,5 +1,5 @@
 .download-button {
-    display: inline-block;
+    display: block;
     padding: 10px 20px;
     font-size: 16px;
     font-weight: bold;
@@ -10,10 +10,11 @@
     cursor: pointer;
     text-align: center;
     margin: 20px auto;
+    margin-bottom: 100px; 
     width: auto;
 }
 
 .download-button:hover {
-    background-color: #0056b3;
+    background-color: #073d6a;
 }
 

@@ -44,7 +44,7 @@ namespace Coupons.Core
 
             var user_coupon = _coupons_context.UserCoupons.Where(x => x.UserId == userID).Select(x => x.CouponId).ToList();
 
-            return _context.Coupons.Where(x => x.mPerksLevel == level && x.mPerksPointsThreshold < points && !user_coupon.Contains(x.CouponId)).ToList();
+            return _context.Coupons.Where(x => x.mPerksLevel == level && x.mPerksPointsThreshold <= points && !user_coupon.Contains(x.CouponId)).ToList();
         }
 
         public CouponReturn ApplyCoupon(string type, string criteria, int level, int userId)

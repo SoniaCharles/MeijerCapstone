@@ -219,3 +219,14 @@ body.no-scroll {
     height: auto;
 
 }
+
+.loader
+{
+    position: absolute;
+    bottom: 56%;
+    left: -415px;
+    display:flex;
+    size: 12px;
+    align-items: center;
+    justify-content: flex-start;
+}

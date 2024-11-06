@@ -7,6 +7,9 @@ import DecreaseQuantityButton from './components/DecreaseQuantityButton';
 import IncreaseQuantityButton from './components/IncreaseQuantityButton';
 import EmptyCartButton from './components/EmptyCartButton';
 import CartPage from './CartPage'
+import SkeletonLoader from './components/Skeleton';
+import { Row, Col } from 'react-bootstrap';
+
 
 // tier 1
 import pc_champ from "./assets/badge-pc-champ.png"
@@ -48,6 +51,8 @@ function CartOverlay({ cartItems, userID, onClose }) {
     const [TotalPrice, setTotalPrice] = useState(0.00);
     const [DonationPrice, setDonationPrice] = useState(0.00);
     const [Badges, setBadges] = useState([]);
+    const [loading, setLoading] = useState(true);
+
     const [error, setError] = useState('');
 
     const badge_to_image = 
@@ -195,6 +200,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
                         }
                         setmPerksPoints(points);
                         setBadges(data);
+                        setLoading(false);
                     }
                     else
                     {
@@ -326,12 +332,17 @@ function CartOverlay({ cartItems, userID, onClose }) {
                 )}
                 {cartItems.length > 0 && (
                     <div className='Badges'>
-                        {Badges.map((item, index) => (
-                            <img key = {index} src={badge_to_image[item]} alt={item} className="badge-image" />
-
-                        ))}
+                        {loading ? (
+                            <Col className='loader'>
+                                <SkeletonLoader />
+                            </Col>
+                        ) : (
+                        Badges.map((item, index) => (
+                            <img key = {index} src={badge_to_image[item]} alt={item} className="badge-image" />)) 
+                        )}
                     </div>
-                )}
+                    )}
+                    
                 {cartItems.length > 0 && (<div className='mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
                 {cartItems.length > 0 && (
                     <div className="view-cart">

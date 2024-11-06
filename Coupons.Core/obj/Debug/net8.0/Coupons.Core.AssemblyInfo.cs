@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Coupons.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+93dac3af03680a244a83a25ba6e52df56afbbcd3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+19ba0fc1309fa15d8c04fcfc607739d66d8bd130")]
 [assembly: System.Reflection.AssemblyProductAttribute("Coupons.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Coupons.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

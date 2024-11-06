@@ -437,6 +437,7 @@ namespace Cart.Core
                 {
                     var startTime = transactionTime.Date.AddHours(6); // 6 AM
                     var endTime = transactionTime.Date.AddHours(9);   // 9 AM
+                    Console.WriteLine("time: ", startTime);
                     return transactionTime >= startTime && transactionTime < endTime;
                 }
                 return false; // Exclude entries that couldn't be parsed

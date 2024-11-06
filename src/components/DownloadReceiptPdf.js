@@ -37,7 +37,7 @@ const DownloadReceiptPdf = ({ children }) => {
   return (
     <div className="downloading-pdf">
       <div id="pdf-content">{children}</div>
-      <button className="download-button" onClick={handleDownloadPDF}>Download PDF of this receipt</button>
+      <button className="download-button" onClick={handleDownloadPDF}>Download this receipt</button>
     </div>
   );
 };

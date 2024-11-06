@@ -308,7 +308,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
                 {cartItems.length > 0 && (
                     <div className='Donation-value'>
                         <p>
-                            Thanks to you, <strong>${DonationPrice}</strong>
+                            Thanks to you, <strong>${DonationPrice.toFixed(2)}</strong>
                         </p>
                         <p>
                             has been donated to, <Link to="/SimplyGive">Simply Give.</Link>

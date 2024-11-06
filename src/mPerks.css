@@ -491,3 +491,23 @@
     font-size: 35px;
     color: #0C60A5;
 }
+
+.overlay-close-coupon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #0C60A5;
+    cursor: pointer;
+    padding: 10;
+    line-height: 1;
+    width: auto; 
+    height: auto;
+}
+
+.overlay-close-coupon:hover {
+    color: #0C60A5;
+    background-color: rgb(207, 198, 198);
+}

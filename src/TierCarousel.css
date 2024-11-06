@@ -50,7 +50,10 @@
 }
 
 .tier-heading {
-    margin-top: 0;
+    margin-top: 20px;
+    font-size: 36px;
+    font-family: "Oswald", sans-serif;
+    color: #2A2E30;
 }
 
 /* Scroll buttons for carousel */
@@ -67,4 +70,9 @@
 .scroll:hover {
     color: #EAF2F7;
     background: #084F8C;
+}
+
+.badge-header {
+    color: #2A2E30;
+    font-family: "Oswald", sans-serif;
 }

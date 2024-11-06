@@ -1,10 +1,17 @@
 import './PickUpOverlay.css';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import pin from './assets/pickup_location_pin.png';
+import { useClickAway } from 'react-use';
 
 function PickUpOverlay({ onClose }) {
     const navigate = useNavigate();
+    const overlayRef = useRef(null);
+
+    useClickAway(overlayRef, () => {
+        onClose();
+    });
+
     const [nearestStore, setNearestStore] = useState(null);
 
     useEffect(() => {
@@ -46,7 +53,7 @@ function PickUpOverlay({ onClose }) {
 
     return (
         <div className="pick-up-overlay">
-            <div className="pick-up-overlay-content">
+            <div className="pick-up-overlay-content" ref={overlayRef}>
                 <button className="pick-up-overlay-close" onClick={onClose}>x</button>
                 <div className="pick-up-overlay-body">
                     <img src={pin} alt="location" />

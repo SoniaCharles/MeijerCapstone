@@ -1,6 +1,7 @@
 import './CartOverlay.css';
-import React, {  useState, useEffect } from 'react';
+import React, {  useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useClickAway } from 'react-use';
 import meijer_logo from './assets/meijer_logo.png'
 import DecreaseQuantityButton from './components/DecreaseQuantityButton';
 import IncreaseQuantityButton from './components/IncreaseQuantityButton';
@@ -93,6 +94,11 @@ function CartOverlay({ cartItems, userID, onClose }) {
     }
 
     const navigate = useNavigate();
+    const overlayRef = useRef(null);
+
+    useClickAway(overlayRef, () => {
+        onClose();
+    });
 
     useEffect(() => {
         document.body.classList.add('no-scroll');
@@ -268,7 +274,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
 
     return (
         <div className="cart-overlay">
-            <div className="cart-overlay-content">
+            <div className="cart-overlay-content" ref={overlayRef}>
                 <div className="cart-title">Cart</div>
                 <button className="cart-overlay-close" onClick={onClose}>x</button>
                 {cartItems.length > 0 ? (
@@ -304,7 +310,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
                 {cartItems.length > 0 && (
                     <div className='Donation-value'>
                         <p>
-                            Thanks to you, <strong>${DonationPrice}</strong>
+                            Thanks to you, <strong>${DonationPrice.toFixed(2)}</strong>
                         </p>
                         <p>
                             has been donated to, <Link to="/SimplyGive">Simply Give.</Link>

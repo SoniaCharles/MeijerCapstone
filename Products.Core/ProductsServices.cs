@@ -153,25 +153,60 @@ namespace Products.Core
 
         
 
-        public List<Product> SearchProducts(string searchTerm)
+        public List<Product> SearchProducts(string searchTerm, string sort)
         {
-            // Perform a case-insensitive search on the Item field
-            return _context.Products
-                .Where(p => EF.Functions.Like(p.Item, $"%{searchTerm}%")) // Using SQL LIKE for partial match
-                .Select(p => new Product
-                {
-                    Product_Index = p.Product_Index,
-                    Brand = p.Brand,
-                    Item = p.Item,
-                    UPC = p.UPC,
-                    Retail_Price = p.Retail_Price,
-                    Description = p.Description,
-                    Img_URL = p.Img_URL,
-                    Product_Category = p.Product_Category,
-                    BrandID = p.BrandID
-                })
-                .Take(40) // Limiting results to 40 for performance
-                .ToList();
+            Expression<Func<Product, object>> orderBy = b => b.Product_Index;
+            var products = _context.Products.Where(b => b.Brand == "robby").ToList();
+
+            if (sort == "alpha" || sort == "z_a"){
+                orderBy = b => b.Item;
+            } else if (sort == "pricel_h" || sort == "priceh_l"){
+                orderBy = b => b.Retail_Price;
+            }
+            if (sort == "alpha" || sort == "pricel_h" || sort == "normal"){ 
+                // Perform a case-insensitive search on the Item field
+                products = _context.Products
+                    .Where(p => EF.Functions.Like(p.Item, $"%{searchTerm}%")) // Using SQL LIKE for partial match
+                    .Select(p => new Product
+                    {
+                        Product_Index = p.Product_Index,
+                        Brand = p.Brand,
+                        Item = p.Item,
+                        UPC = p.UPC,
+                        Retail_Price = p.Retail_Price,
+                        Description = p.Description,
+                        Img_URL = p.Img_URL,
+                        Product_Category = p.Product_Category,
+                        BrandID = p.BrandID
+                    })
+                    .Take(40) // Limiting results to 40 for performance
+                    .OrderBy(orderBy)
+                    .ToList();
+            }
+
+            if (sort == "z_a" || sort == "priceh_l"){
+                
+                products = _context.Products
+                    .Where(p => EF.Functions.Like(p.Item, $"%{searchTerm}%")) // Using SQL LIKE for partial match
+                    .Select(p => new Product
+                    {
+                        Product_Index = p.Product_Index,
+                        Brand = p.Brand,
+                        Item = p.Item,
+                        UPC = p.UPC,
+                        Retail_Price = p.Retail_Price,
+                        Description = p.Description,
+                        Img_URL = p.Img_URL,
+                        Product_Category = p.Product_Category,
+                        BrandID = p.BrandID
+                    })
+                    .Take(40) // Limiting results to 40 for performance
+                    .OrderByDescending(orderBy)
+                    .ToList();
+
+            }          
+
+            return products;    
         }
 
 

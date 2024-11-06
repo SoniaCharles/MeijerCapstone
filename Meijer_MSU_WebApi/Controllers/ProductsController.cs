@@ -31,9 +31,9 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(_productsServices.GetProductsImgURL(products));
         }    
         [HttpGet("search")]
-        public IActionResult Search(string searchTerm)
+        public IActionResult Search(string searchTerm, string sort)
         {
-            var results = _productsServices.SearchProducts(searchTerm);
+            var results = _productsServices.SearchProducts(searchTerm, sort);
             return Ok(results);
         }
 

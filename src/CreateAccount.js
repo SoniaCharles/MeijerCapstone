@@ -48,7 +48,7 @@ function CreateAccount() {
 
             if (response.ok) { // Check if response is OK (status code 200-299)
                 alert('Account created successfully!');
-                navigate('/mPerks');  // Redirect to mPerks page on successful account creation
+                navigate('/Login');  // Redirect to mPerks page on successful account creation
             } else {
                 // Handle error based on the response status and error message
                 if (response.status === 409) { // Email conflict error

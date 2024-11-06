@@ -364,7 +364,7 @@ function CartPage({discount}) {
                 </p>
                 <hr></hr>
                 <p className="cart-page-item-price">
-                    Subtotal ${(TotalPrice * 1.06).toFixed(2)}
+                    Subtotal ${(subTotal).toFixed(2)}
                 </p>
                 <hr></hr>
                 <p className="cart-page-item-price">
@@ -376,11 +376,11 @@ function CartPage({discount}) {
                 </p>
                 <hr></hr>
                 <p className="cart-page-estimated-total">
-                    Estimated Total: ${((TotalPrice * 1.06) - discountTotal).toFixed(2)}
+                    Estimated Total: ${(subTotal - discountTotal).toFixed(2)}
                 </p>
                 
                 {/* <Provider store={store}> */}
-                <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {TotalPrice} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges} discount = {discountTotal}/> 
+                <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {(subTotal - discountTotal)} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges} discount = {discountTotal}/> 
                
             </div>
         </div>

@@ -738,13 +738,8 @@ namespace Cart.Core
 
 
         public decimal SubTotal( int userID)
-        {
-            decimal total = 0.00M;
-            if (CartValue(userID) > 0)
-            {
-                total += CartValue(userID) + 1.60M;
-            }
-            return total;
+        {           
+            return CartValue(userID) * 1.06M;
 
         }
 

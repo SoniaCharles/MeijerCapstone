@@ -147,7 +147,7 @@ function OrderConfirmation() {
                                         Meijer's Contribution Match: <strong>${(DonationPrice * 0.15).toFixed(2)}</strong>
                                     </p>
                                     <br></br>
-                                    <p className="order-total">Order total: ${(TotalPrice * 1.06).toFixed(2)}</p>
+                                    <p className="order-total">Order total: ${(TotalPrice).toFixed(2)}</p>
                                 </div>
                             )}
                         </div>  

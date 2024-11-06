@@ -110,8 +110,8 @@ function OrderPage() {
                 <div className='summary'>
                     <p>Discount: ${transaction.discount.toFixed(2)}</p>
                     <p>Amount Donated: <strong>${transaction.donation.toFixed(2)}</strong></p>
-                    <p>Tax: ${(transaction.total * 0.06).toFixed(2)}</p>
-                    <h2>Total: ${(transaction.total * 1.06).toFixed(2)}</h2>
+                    <p>Tax: ${((transaction.total + transaction.discount)* 0.06/ 1.06).toFixed(2)}</p>
+                    <h2>Total: ${(transaction.total).toFixed(2)}</h2>
                 </div>
             </div>
         </div>

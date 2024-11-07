@@ -343,7 +343,7 @@ function App() {
           { /* Cart Page */ }
           <Route 
             path="/CartPage" 
-            element={<DefaultLayout toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><CartPage discount = {discount}/></DefaultLayout>} 
+            element={<DefaultLayout toggleSignInOverlay={toggleSignInOverlay} togglePickUpOverlay={togglePickUpOverlay}><CartPage discount = {discount} setDiscount = {setDiscount}/></DefaultLayout>} 
           />
 
           {/* AuthLayout for login-related pages */}

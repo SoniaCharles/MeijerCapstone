@@ -43,7 +43,7 @@ import holiday_hero from "./assets/holiday-hero.png"
 import m_transparent from "./assets/m-transparent.png"
 import ApplyCouponButton from './components/ApplyCouponButton';
 
-function CartPage({discount}) {
+function CartPage({discount, setDiscount}) {
     const [error, setError] = useState('');
     const [subTotal, setSubTotal] = useState(0.00);
     const [estimatedTotal, setEstimatedTotal] = useState(0.00);
@@ -242,6 +242,7 @@ function CartPage({discount}) {
                     },
                 });
                 const data = await response.json();
+                console.log("the coupons : ",data );
                 if (response.ok)
                 {
                     setCoupons(data);
@@ -338,7 +339,7 @@ function CartPage({discount}) {
                                         <div className="coupon-text-button">
                                             <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
                                             {/* <button className='coupon-apply-button'>Apply</button> */}
-                                            <ApplyCouponButton className='coupon-apply-button' userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {discount}/>
+                                            <ApplyCouponButton className='coupon-apply-button' userID = {userID} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
                                         </div>
     
                                 </div>

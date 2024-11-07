@@ -187,7 +187,7 @@
 
 .cart-page-Donation-value
 {
-    position: absolute;
+    /* position: absolute; */
     bottom: 8%;
     left: 39%;
     margin-top: 10%;
@@ -207,4 +207,24 @@
 
 .cart-page-coupons button:hover {
     background-color: #123781
+}
+
+.overlay-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #0C60A5;
+    cursor: pointer;
+    padding: 10;
+    line-height: 1;
+    width: auto; 
+    height: auto;
+}
+
+.overlay-close:hover {
+    color: #0C60A5;
+    background-color: rgb(207, 198, 198);
 }

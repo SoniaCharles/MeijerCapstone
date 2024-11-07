@@ -12,9 +12,6 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.pdb
 C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/Transactions_Test.DB.genruntimeconfig.cache
 C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/obj/Debug/net8.0/ref/Transactions_Test.DB.dll
-<<<<<<< HEAD
-=======
->>>>>>> main
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/bin/Debug/net8.0/Transactions_Test.DB.deps.json
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/bin/Debug/net8.0/Transactions_Test.DB.runtimeconfig.json
 /Users/virajshah/Downloads/teammeijercapstone24/Transactions_Test.DB/bin/Debug/net8.0/Transactions_Test.DB.dll

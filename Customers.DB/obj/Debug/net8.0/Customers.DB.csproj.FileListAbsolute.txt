@@ -32,11 +32,6 @@ C:/Users/CSE498/source/repos/Meijer_MSU_WebApi/Customer.DB/obj/Debug/net8.0/ref/
 /Users/virajshah/Downloads/teammeijercapstone24/Customers.DB/obj/Debug/net8.0/refint/Customers.DB.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Customers.DB/obj/Debug/net8.0/Customers.DB.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Customers.DB/obj/Debug/net8.0/ref/Customers.DB.dll
-<<<<<<< HEAD
-=======
->>>>>>> 3b901014 (added support for all brands page)
->>>>>>> main
->>>>>>> c1770ef4 (added sorting functionality for products)
 /Users/virajshah/Downloads/teammeijercapstone24-1/Customers.DB/bin/Debug/net8.0/Customers.DB.deps.json
 /Users/virajshah/Downloads/teammeijercapstone24-1/Customers.DB/bin/Debug/net8.0/Customers.DB.dll
 /Users/virajshah/Downloads/teammeijercapstone24-1/Customers.DB/bin/Debug/net8.0/Customers.DB.pdb

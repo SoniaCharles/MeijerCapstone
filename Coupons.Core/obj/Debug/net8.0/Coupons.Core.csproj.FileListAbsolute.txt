@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 /Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Coupons.Core.deps.json
 /Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Coupons.Core.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Coupons.Core.pdb
@@ -39,7 +37,6 @@
 /Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/obj/Debug/net8.0/refint/Coupons.Core.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/obj/Debug/net8.0/Coupons.Core.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Coupons.Core/obj/Debug/net8.0/ref/Coupons.Core.dll
->>>>>>> main
 >>>>>>> e8880a3725e4c66768f0212e0250df5dd6d31bde
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Coupons.Core.deps.json
 /Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/bin/Debug/net8.0/Coupons.Core.dll

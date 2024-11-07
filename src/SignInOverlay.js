@@ -1,11 +1,17 @@
 import './SignInOverlay.css';
 import { Link } from 'react-router-dom';
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef} from 'react'
 import { useNavigate } from 'react-router-dom';
+import { useClickAway } from 'react-use';
 import mperks from './assets/mperks.png'
 
 function SignInOverlay( { onClose }) {
     const navigate = useNavigate();
+    const overlayRef = useRef(null);
+
+    useClickAway(overlayRef, () => {
+        onClose();
+    });
 
     useEffect(() => {
         document.body.classList.add('no-scroll');
@@ -22,7 +28,7 @@ function SignInOverlay( { onClose }) {
 
     return (
         <div className="overlay">
-            <div className="overlay-content">
+            <div className="overlay-content" ref={overlayRef}>
                 <button className="cart-overlay-close" onClick={onClose}>x</button>
                 <div className="overlay-header">
                     <img src={mperks} alt="mperks" />

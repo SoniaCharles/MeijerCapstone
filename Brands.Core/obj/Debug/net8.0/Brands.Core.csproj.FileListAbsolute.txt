@@ -58,8 +58,6 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repository_9_28/teammeijercapst
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.Core/obj/Debug/net8.0/refint/Brands.Core.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.Core/obj/Debug/net8.0/Brands.Core.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_9_30/teammeijercapstone24/Brands.Core/obj/Debug/net8.0/ref/Brands.Core.dll
-<<<<<<< HEAD
-=======
 /Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/bin/Debug/net8.0/Brands.Core.deps.json
 /Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/bin/Debug/net8.0/Brands.Core.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/bin/Debug/net8.0/Brands.Core.pdb
@@ -75,7 +73,6 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repository_9_28/teammeijercapst
 /Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/obj/Debug/net8.0/refint/Brands.Core.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/obj/Debug/net8.0/Brands.Core.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Brands.Core/obj/Debug/net8.0/ref/Brands.Core.dll
->>>>>>> main
 C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24/Brands.Core/bin/Debug/net8.0/Brands.Core.deps.json
 C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24/Brands.Core/bin/Debug/net8.0/Brands.Core.dll
 C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24/Brands.Core/bin/Debug/net8.0/Brands.Core.pdb

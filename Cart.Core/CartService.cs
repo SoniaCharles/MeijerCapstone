@@ -230,6 +230,18 @@ namespace Cart.Core
 
         public void StoreBadge(int userID, List<string> badges)
         {
+            int tier = 1;
+            var user_badges = _badge_context.UserBadges.Where(c => c.userID == userID).ToList();
+            var count_tier_1 = user_badges.Count(c => c.Teir == 1) ;
+            var count_tier_2 = user_badges.Count(c => c.Teir == 2) ;
+
+            if (count_tier_1 == 9)
+            {
+                tier = 2;
+                if (count_tier_2 == 10)
+                { tier = 3;}
+            }
+            
             foreach (var badge in badges)
             {
                 if (!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == badge))
@@ -239,7 +251,7 @@ namespace Cart.Core
                         BadgeIndex = _badge_context.UserBadges.Count() + 1,
                         userID = (byte)userID,
                         Badges = badge,
-                        Teir = 1
+                        Teir = tier
                     };
                     _badge_context.Add(badge_earned);
                     _badge_context.SaveChanges();
@@ -392,6 +404,64 @@ namespace Cart.Core
             var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
 
+            // bool hasEarlyBird = user_transactions
+            // .Any(x =>
+            // {
+            //     DateTime transactionTime;
+            //     if (DateTime.TryParseExact(
+            //             x.Date_Time.Replace("@", ""), 
+            //             "MMMM dd, yyyy hh:mm:ss tt", 
+            //             System.Globalization.CultureInfo.InvariantCulture,
+            //             System.Globalization.DateTimeStyles.None, 
+            //             out transactionTime))
+            //     {
+            //         var startTime = transactionTime.Date.AddHours(6); // 6 AM
+            //         var endTime = transactionTime.Date.AddHours(9);   // 9 AM
+            //         return transactionTime >= startTime && transactionTime < endTime;
+            //     }
+            //     return false; // Exclude entries that couldn't be parsed
+            // });
+
+            // // Check if at least one transaction falls between 9 PM and midnight
+            // bool hasNightOwl = user_transactions
+            //     .Any(x =>
+            //     {
+            //         DateTime transactionTime;
+            //         if (DateTime.TryParseExact(
+            //                 x.Date_Time.Replace("@", ""), 
+            //                 "MMMM dd, yyyy hh:mm:ss tt", 
+            //                 System.Globalization.CultureInfo.InvariantCulture,
+            //                 System.Globalization.DateTimeStyles.None, 
+            //                 out transactionTime))
+            //         {
+            //             var startTime = transactionTime.Date.AddHours(21); // 9 PM
+            //             var endTime = transactionTime.Date.AddDays(1).AddHours(0); // Midnight
+            //             return transactionTime >= startTime && transactionTime < endTime;
+            //         }
+            //         return false; // Exclude entries that couldn't be parsed
+            //     });        
+
+
+            int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
+            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 15 );
+
+            int Fresh = _context.Cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
+            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 15);
+
+            int Purple_Cow = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
+            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 15);
+
+            int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
+            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 15);
+            
+            string badge = "";  
+
+            var user_coupons = user_transactions.Sum(x => x.Discount);
+
+            var customerBday = _customer_context.Customers.Where(x => x.CustomerID == userID).Select(x => x.Birthdate.Month).FirstOrDefault();
+
+            // var Transaction_time = user_transactions.Select(x => x.Date_Time.Split('@')[1].Trim()).ToList();
+
             bool hasEarlyBird = user_transactions
             .Any(x =>
             {
@@ -405,6 +475,7 @@ namespace Cart.Core
                 {
                     var startTime = transactionTime.Date.AddHours(6); // 6 AM
                     var endTime = transactionTime.Date.AddHours(9);   // 9 AM
+                    Console.WriteLine("time: ", startTime);
                     return transactionTime >= startTime && transactionTime < endTime;
                 }
                 return false; // Exclude entries that couldn't be parsed
@@ -427,28 +498,8 @@ namespace Cart.Core
                         return transactionTime >= startTime && transactionTime < endTime;
                     }
                     return false; // Exclude entries that couldn't be parsed
-                });        
+                });  
 
-
-            int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
-            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 15 );
-
-            int Fresh = _context.Cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
-            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 15);
-
-            int Purple_Cow = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
-            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 15);
-
-            int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
-            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 15);
-            
-            string badge = "";  
-
-            var user_coupons = user_transactions.Sum(x => x.Discount);
-
-            var customerBday = _customer_context.Customers.Where(x => x.CustomerID == userID).Select(x => x.Birthdate.Month).FirstOrDefault();
-
-            // var Transaction_time = user_transactions.Select(x => x.Date_Time.Split('@')[1].Trim()).ToList();
 
 
 
@@ -546,6 +597,25 @@ namespace Cart.Core
 
             }
 
+            // Make a purchase between 6AM and 9AM ..
+            if (hasEarlyBird)
+            {
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Early Bird"))
+                {
+                    badges_triggered.Add("Early Bird");   
+                }
+
+            }
+
+            // Make a purchase between 9PM and 12AM..
+            if (hasNightOwl)
+            {
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Night Owl"))
+                {
+                    badges_triggered.Add("Night Owl");   
+                }
+
+            }
 
             return badges_triggered;
             
@@ -725,13 +795,8 @@ namespace Cart.Core
 
 
         public decimal SubTotal( int userID)
-        {
-            decimal total = 0.00M;
-            if (CartValue(userID) > 0)
-            {
-                total += CartValue(userID) + 1.60M;
-            }
-            return total;
+        {           
+            return CartValue(userID) * 1.06M;
 
         }
 

@@ -95,8 +95,11 @@ namespace Meijer_MSU_WebApi.Controllers
             int fs_count = fs ;
             int tg_count = tg ;
 
+            var badges = _badge_context.UserBadges.Where(c => c.userID == userID  && c.Teir == 1).Select(c => c.Badges).ToList();
+
             var count = new BadgeCount
             {
+                Badges_Earned = badges,
                 Pc_count = pc_count,
                 Fd_count = fd_count,
                 Fs_count = fs_count,
@@ -129,8 +132,12 @@ namespace Meijer_MSU_WebApi.Controllers
             int fd_count = 0;
             int fs_count = 0;
             int tg_count = 0; 
+
+            List<string> badges = [];
+
             if (count_tier_1 == 9)
             {
+                badges = _badge_context.UserBadges.Where(c => c.userID == userID  && c.Teir == 2).Select(c => c.Badges).ToList();
                 pc_count = pc - 5;
                 if (pc_count < 0)
                 {
@@ -155,6 +162,7 @@ namespace Meijer_MSU_WebApi.Controllers
             
             var count = new BadgeCount
             {
+                Badges_Earned = badges,
                 Pc_count = pc_count,
                 Fd_count = fd_count,
                 Fs_count = fs_count,
@@ -187,8 +195,12 @@ namespace Meijer_MSU_WebApi.Controllers
             int fd_count = 0;
             int fs_count = 0;
             int tg_count = 0; 
+
+            List<string> badges = [];
+
             if (count_tier_2 == 10)
             {
+                badges = _badge_context.UserBadges.Where(c => c.userID == userID  && c.Teir == 3).Select(c => c.Badges).ToList();
                 pc_count = pc - 15;
                 if (pc_count < 0)
                 {
@@ -213,6 +225,7 @@ namespace Meijer_MSU_WebApi.Controllers
 
             var count = new BadgeCount
             {
+                Badges_Earned = badges,
                 Pc_count = pc_count,
                 Fd_count = fd_count,
                 Fs_count = fs_count,

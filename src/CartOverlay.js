@@ -1,11 +1,15 @@
 import './CartOverlay.css';
-import React, {  useState, useEffect } from 'react';
+import React, {  useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useClickAway } from 'react-use';
 import meijer_logo from './assets/meijer_logo.png'
 import DecreaseQuantityButton from './components/DecreaseQuantityButton';
 import IncreaseQuantityButton from './components/IncreaseQuantityButton';
 import EmptyCartButton from './components/EmptyCartButton';
 import CartPage from './CartPage'
+import SkeletonLoader from './components/Skeleton';
+import { Row, Col } from 'react-bootstrap';
+
 
 // tier 1
 import pc_champ from "./assets/badge-pc-champ.png"
@@ -47,6 +51,8 @@ function CartOverlay({ cartItems, userID, onClose }) {
     const [TotalPrice, setTotalPrice] = useState(0.00);
     const [DonationPrice, setDonationPrice] = useState(0.00);
     const [Badges, setBadges] = useState([]);
+    const [loading, setLoading] = useState(true);
+
     const [error, setError] = useState('');
 
     const badge_to_image = 
@@ -70,6 +76,8 @@ function CartOverlay({ cartItems, userID, onClose }) {
         "True Goodness Master" : tg_master,
         "Donation Master": donation_master, 
         "Birthday Shopper": bday_shopper,
+        "Early Bird": early_bird,
+        "Night Owl" :night_owl,
         "Savvy Saver": savvy_saver,
 
         // tier 3 images
@@ -91,6 +99,11 @@ function CartOverlay({ cartItems, userID, onClose }) {
     }
 
     const navigate = useNavigate();
+    const overlayRef = useRef(null);
+
+    useClickAway(overlayRef, () => {
+        onClose();
+    });
 
     useEffect(() => {
         document.body.classList.add('no-scroll');
@@ -187,6 +200,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
                         }
                         setmPerksPoints(points);
                         setBadges(data);
+                        setLoading(false);
                     }
                     else
                     {
@@ -266,7 +280,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
 
     return (
         <div className="cart-overlay">
-            <div className="cart-overlay-content">
+            <div className="cart-overlay-content" ref={overlayRef}>
                 <div className="cart-title">Cart</div>
                 <button className="cart-overlay-close" onClick={onClose}>x</button>
                 {cartItems.length > 0 ? (
@@ -302,7 +316,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
                 {cartItems.length > 0 && (
                     <div className='Donation-value'>
                         <p>
-                            Thanks to you, <strong>${DonationPrice}</strong>
+                            Thanks to you, <strong>${DonationPrice.toFixed(2)}</strong>
                         </p>
                         <p>
                             has been donated to, <Link to="/SimplyGive">Simply Give.</Link>
@@ -318,12 +332,17 @@ function CartOverlay({ cartItems, userID, onClose }) {
                 )}
                 {cartItems.length > 0 && (
                     <div className='Badges'>
-                        {Badges.map((item, index) => (
-                            <img key = {index} src={badge_to_image[item]} alt={item} className="badge-image" />
-
-                        ))}
+                        {loading ? (
+                            <Col className='loader'>
+                                <SkeletonLoader />
+                            </Col>
+                        ) : (
+                        Badges.map((item, index) => (
+                            <img key = {index} src={badge_to_image[item]} alt={item} className="badge-image" />)) 
+                        )}
                     </div>
-                )}
+                    )}
+                    
                 {cartItems.length > 0 && (<div className='mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
                 {cartItems.length > 0 && (
                     <div className="view-cart">

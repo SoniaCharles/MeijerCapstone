@@ -85,9 +85,6 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/refint/Cart.Core.dll
 /Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.pdb
 /Users/virajshah/Downloads/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/ref/Cart.Core.dll
-<<<<<<< HEAD
-=======
->>>>>>> main
 /Users/virajshah/Downloads/teammeijercapstone24-1/Cart.Core/bin/Debug/net8.0/Cart.Core.deps.json
 /Users/virajshah/Downloads/teammeijercapstone24-1/Cart.Core/bin/Debug/net8.0/Cart.Core.dll
 /Users/virajshah/Downloads/teammeijercapstone24-1/Cart.Core/bin/Debug/net8.0/Cart.Core.pdb
@@ -160,6 +157,11 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/refint/Cart.Core.dll
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.pdb
 /Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/ref/Cart.Core.dll
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.csproj.AssemblyReference.cache
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.AssemblyInfoInputs.cache
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.AssemblyInfo.cs
+/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.csproj.CoreCompileInputs.cache
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Cart.Core.deps.json
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Cart.Core.dll
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Cart.Core.pdb
@@ -179,11 +181,6 @@ C:/Users/CSE498/Desktop/meijer_capstone_2024/git_repo_10_16/teammeijercapstone24
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/Transactions_Test.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/UserBadges.DB.pdb
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/bin/Debug/net8.0/UserCoupons.DB.pdb
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.csproj.AssemblyReference.cache
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.GeneratedMSBuildEditorConfig.editorconfig
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.AssemblyInfoInputs.cache
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.AssemblyInfo.cs
-/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/Cart.Core.csproj.CoreCompileInputs.cache
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/staticwebassets.build.json
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/staticwebassets.development.json
 /Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.Core/obj/Debug/net8.0/staticwebassets/msbuild.Cart.Core.Microsoft.AspNetCore.StaticWebAssets.props

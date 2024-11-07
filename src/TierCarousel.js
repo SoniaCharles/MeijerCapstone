@@ -69,9 +69,99 @@ const TierCarousel = () => {
     const [trueGoodness3, setTrueGoodness3] = useState(0);
     const [frederiks3, setFrederiks3] = useState(0);
     const [fresh3, setFresh3] = useState(0);
+    const [tier1, setTier1] = useState([]);
+    const [tier1Count, setTier1Count] = useState(0);
+    const [tier2, setTier2] = useState([]);
+    const [tier2Count, setTier2Count] = useState(0);
+    const [tier3, setTier3] = useState([]);
+
+
+
     const [error, setError] = useState('');
 
 
+    var Tier_1_Badges = [
+        {badgename: "Purple Cow Champion", description: "Purchase 5 Purple Cow products to unlock this badge!"},
+        {badgename: "Fresh Champion", description: "Purchase 5 Fresh products to unlock this badge!"},
+        {badgename: "Frederiks Champion", description: "Purchase 5 Frederik's products to unlock this badge!"},
+        {badgename: "True Goodness Champion", description : "Purchase 5 True Goodness products to unlock this badge!"},
+        {badgename: "Donation Champion", description: "Reach $50 in donations to unlock this badge!" },
+        {badgename: "Century", description: "Spend over $100 to unlock this badge!"},
+        {badgename: "New Bie", description : "Thank you for supporting Meijer by creating an mPerks account!"},
+        {badgename: "Smart Saver",description: "Use a coupon for the first time to unlock this badge!" },
+        {badgename: "First timer", description: "Place your first order to unlock this badge!"}, 
+        {badgename: "Welcome Back", description: "Place your second order to unlock this badge!"}];
+    
+
+    var Tier_2_Badges = [
+        {badgename: "Purple Cow Master", description: "Purchase 10 Purple Cow products to unlock this badge!"},
+        {badgename: "Fresh Master", description: "Purchase 10 Fresh products to unlock this badge!"},
+        {badgename: "Frederiks Master", description: "Purchase 10 Frederik's products to unlock this badge!"},
+        {badgename: "True Goodness Master", description : "Purchase 10 True Goodness products to unlock this badge!"},
+        {badgename: "Donation Master", description: "Reach $100 in donations to unlock this badge!" },
+        {badgename: "Millennium", description: "Spend over $1000 to unlock this badge!"},
+        {badgename: "Birthday Shopper", description : "Unlock this badge in your Birthday Month!"},
+        {badgename: "Early Bird",description: "Make a purchase between 6AM and 9AM to unlock this badge!" },
+        {badgename: "Night Owl", description: "Make a purchase between 9PM and 12AM to unlock this badge!"}, 
+        {badgename: "Savvy Saver", description: "Save $100 using coupons to unlock this badge!"}];
+    
+    var Tier_3_Badges = [
+        {badgename: "Purple Cow Legend", description: "Purchase 20 Purple Cow products to unlock this badge!"},
+        {badgename: "Fresh Legend", description: "Purchase 20 Fresh products to unlock this badge!"},
+        {badgename: "Frederiks Legend", description: "Purchase 20 Frederik's products to unlock this badge!"},
+        {badgename: "True Goodness Legend", description : "Purchase 20 True Goodness products to unlock this badge!"},
+        {badgename: "Donation Legend", description: "Reach $500 in donations to unlock this badge!" },
+        {badgename: "Eon", description: "Spend over $5000 to unlock this badge!"},
+        {badgename: "Holiday Hero", description : "Spend $2000 during the Holiday season to unlock this badge!"},
+        {badgename: "Streak Holder",description: "Shop at Meijers for 12 consecutive months to unlock this badge!" },
+        {badgename: "Mega Shopper", description: "Place 200 orders to unlock this badge!"}, 
+        {badgename: "Big Haul Hero", description: "Make 10 purchases over $200 to unlock this badge!"}];
+
+    
+    const badge_to_image = 
+        {
+            // tier 1 images
+            "Century" : century,
+            "Frederiks Champion" : freds_champ,
+            "Fresh Champion" : fresh_champ,
+            "Purple Cow Champion" : pc_champ,
+            "True Goodness Champion" : tg_champ,
+            "Donation Champion" : donation_champ,
+            "First timer" : first_timer,
+            "Welcome Back" : welcome_back,
+            "Smart Saver" : smart_saver,
+            
+            // tier 2 images
+            "Millennium": millenium,
+            "Frederiks Master": freds_master,
+            "Fresh Master" : fresh_master,
+            "Purple Cow Master" : pc_master,
+            "True Goodness Master" : tg_master,
+            "Donation Master": donation_master, 
+            "Birthday Shopper": bday_shopper,
+            "Early Bird": early_bird,
+            "Night Owl" :night_owl,
+            "Savvy Saver": savvy_saver,
+    
+            // tier 3 images
+            "Eon": eon,
+            "Frederiks Legend": freds_legend,
+            "Fresh Legend" : fresh_legend,
+            "Purple Cow Legend" : pc_legend,
+            "True Goodness Legend" : tg_legend,
+            "Donation Legend": donation_legend, 
+            "Holiday Hero" : holiday_hero,
+            "Mega Shopper" : mega_shopper,
+            "Big Haul Hero" : haul_hero,
+            "Streak Holder" : streak_holder,
+    
+            // tier 4 images
+            // "Keyes Club" : 
+    
+    
+        }
+
+    
     // Scroll function to control the carousel
     const scrollTiers = (offset) => {
         const carousel = document.getElementById('carousel-tiers');
@@ -100,7 +190,15 @@ const TierCarousel = () => {
                     setFrederiks(data.fd_count);
                     setFresh(data.fs_count);
                     setTrueGoodness(data.tg_count);
-
+                    var badges = Tier_1_Badges.map(x => ({
+                        name: data.badges_Earned.includes(x.badgename) ? x.badgename : "",
+                        image: data.badges_Earned.includes(x.badgename) ? badge_to_image[x.badgename] : badge_placeholder_one,
+                        earned: data.badges_Earned.includes(x.badgename)}));
+                        
+                    setTier1(badges);
+                    setTier1Count(data.badges_Earned.length);
+                    
+                   
                     
                 } else {
                    setError(data.messsage); 
@@ -116,7 +214,7 @@ const TierCarousel = () => {
         GetTotalCount();
     }, []);
 
-    const GetTotalCount2= async () =>
+    const GetTotalCount2 = async () =>
     {
         const userID = localStorage.getItem('customerID');
         if (userID)
@@ -137,7 +235,14 @@ const TierCarousel = () => {
                     setTrueGoodness2(data.tg_count);
 
 
-                    console.log("federiks count: ",data.fd_count );
+                    var badges = Tier_2_Badges.map(x => ({
+                        name: data.badges_Earned.includes(x.badgename) ? x.badgename : "",
+                        image: data.badges_Earned.includes(x.badgename) ? badge_to_image[x.badgename] : badge_placeholder_two,
+                        earned: data.badges_Earned.includes(x.badgename)}));
+                        
+                    setTier2(badges);
+                    setTier2Count(data.badges_Earned.length);
+
 
                     
                 } else {
@@ -174,6 +279,13 @@ const TierCarousel = () => {
                     setFresh3(data.fs_count);
                     setTrueGoodness3(data.tg_count);
 
+                    var badges = Tier_3_Badges.map(x => ({
+                        name: data.badges_Earned.includes(x.badgename) ? x.badgename : "",
+                        image: data.badges_Earned.includes(x.badgename) ? badge_to_image[x.badgename] : badge_placeholder_three,
+                        earned: data.badges_Earned.includes(x.badgename)}));
+                        
+                    setTier3(badges);
+
                     
                 } else {
                    setError(data.messsage); 
@@ -189,6 +301,7 @@ const TierCarousel = () => {
         GetTotalCount3();
     }, []);
 
+    
     return(
         <div className="tier-carousel">
             <button class="scroll" onClick={() => scrollTiers(-1)}>&lt;</button>
@@ -205,113 +318,135 @@ const TierCarousel = () => {
                     <div className='all-badges'>
                         <div className="badges-earned">
                             <p className="badge-header">Badges Earned:</p>
-                            <div class="badge-container">
-                                <div class="badge">
-                                    <img src={badge_placeholder_one}/>
-                                    <p className="hidden-text">purple cow champion</p>
+                            {tier1.length > 0 &&
+                            (
+                                <div class="badge-container">
+                                    <div class="badge">
+                                        <img src={tier1[0].image}/>
+                                        <p>{tier1[0].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier1[1].image}/>
+                                        <p>{tier1[1].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier1[2].image}/>
+                                        <p>{tier1[2].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier1[3].image}/>
+                                        <p>{tier1[3].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier1[4].image}/>
+                                        <p>{tier1[4].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier1[5].image}/>
+                                        <p>{tier1[5].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={newbie}/>
+                                        <p>New Bie</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier1[7].image}/>
+                                        <p>{tier1[7].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        {/* for alignment */}
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier1[8].image}/>
+                                        <p>{tier1[8].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier1[9].image}/>
+                                        <p>{tier1[9].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                       {/* for alignment */}
+                                    </div>
                                 </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_one}/>
-                                    <p className="hidden-text">fresh champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={freds_champ}/>
-                                    <p>frederik's champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_one}/>
-                                    <p className="hidden-text">true goodness champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_one}/>
-                                    <p className="hidden-text">donation champion</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_one}/>
-                                    <p className="hidden-text">century</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={newbie}/>
-                                    <p>newbie</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_one}/>
-                                    <p className="hidden-text">smart saver</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                                <div class="badge">
-                                    <img src={first_timer}/>
-                                    <p >first timer</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_one}/>
-                                    <p className="hidden-text">welcome back</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                            </div>
+                            )}
                         </div>
                         <div className="badges-to-collect">
                             <p className="badge-header">Badges To Collect:</p>
+                            
                             <div class="badge-container">
+                                
                                 <div class="badge">
-                                    <img src={pc_champ}/>
-                                    <p>purple cow champion</p>
-                                    <div className="description">Purchase 5 Purple Cow products to unlock this badge!</div>
+                                    <img src={badge_to_image[Tier_1_Badges[0].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[0].badgename) ? "collected" : ""}/>
+                                    <p>{Tier_1_Badges[0].badgename}</p>
+                                    {!tier1.some(x => x.name == Tier_1_Badges[0].badgename) &&
+                                        <div className="description">{Tier_1_Badges[0].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={fresh_champ}/>
-                                    <p>fresh champion</p>
-                                    <div className="description">Purchase 5 Fresh products to unlock this badge!</div>
+                                    <img src={badge_to_image[Tier_1_Badges[1].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[1].badgename) ? "collected" : ""}/>
+                                    <p>{Tier_1_Badges[1].badgename}</p>
+                                    {!tier1.some(x => x.name == Tier_1_Badges[1].badgename) &&
+                                        <div className="description">{Tier_1_Badges[1].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={freds_champ} className="collected"/>
-                                    <p>frederik's champion</p>
-                                    <div className="description">Purchase 5 Frederik's products to unlock this badge!</div>
+                                    <img src={badge_to_image[Tier_1_Badges[2].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[2].badgename) ? "collected" : ""}/>
+                                    <p>{Tier_1_Badges[2].badgename}</p>
+                                    {!tier1.some(x => x.name == Tier_1_Badges[2].badgename) &&
+                                        <div className="description">{Tier_1_Badges[2].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={tg_champ}/>
-                                    <p>true goodness champion</p>
-                                    <div className="description">Purchase 5 True Goodness products to unlock this badge!</div>
+                                    <img src={badge_to_image[Tier_1_Badges[3].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[3].badgename) ? "collected" : ""}/>
+                                    <p>{Tier_1_Badges[3].badgename}</p>
+                                    {!tier1.some(x => x.name == Tier_1_Badges[3].badgename) &&
+                                        <div className="description">{Tier_1_Badges[3].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={donation_champ}/>
-                                    <p>donation champion</p>
-                                    <div className="description">Reach $50 in donations to unlock this badge!</div>
+                                    <img src={badge_to_image[Tier_1_Badges[4].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[4].badgename) ? "collected" : ""}/>
+                                    <p>{Tier_1_Badges[4].badgename}</p>
+                                    {!tier1.some(x => x.name == Tier_1_Badges[4].badgename) &&
+                                        <div className="description">{Tier_1_Badges[4].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={century}/>
-                                    <p>century</p>
-                                    <div className="description">Spend over $100 to unlock this badge!</div>
+                                    <img src={badge_to_image[Tier_1_Badges[5].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[5].badgename) ? "collected" : ""}/>
+                                    <p>{Tier_1_Badges[5].badgename}</p>
+                                    {!tier1.some(x => x.name == Tier_1_Badges[5].badgename) &&
+                                        <div className="description">{Tier_1_Badges[5].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={newbie} className="collected"/>
-                                    <p>newbie</p>
-                                    <div className="description">Thank you for supporting Meijer by creating an mPerks account!</div>
+                                    <img src={newbie} className= "collected" />
+                                    <p>New Bie</p>
                                 </div>
                                 <div class="badge">
-                                    <img src={smart_saver}/>
-                                    <p>smart saver</p>
-                                    <div className="description">Use a coupon for the first time to unlock this badge!</div>
+                                    <img src={badge_to_image[Tier_1_Badges[7].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[7].badgename) ? "collected" : ""}/>
+                                    <p>{Tier_1_Badges[7].badgename}</p>
+                                    {!tier1.some(x => x.name == Tier_1_Badges[7].badgename) &&
+                                        <div className="description">{Tier_1_Badges[7].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
                                 </div>
                                 <div class="badge">
-                                    <img src={first_timer} className="collected" />
-                                    <p>first timer</p>
-                                    <div className="description">Place your first order to unlock this badge!</div>
+                                    <img src={badge_to_image[Tier_1_Badges[8].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[8].badgename) ? "collected" : ""}/>
+                                    <p>{Tier_1_Badges[8].badgename}</p>
+                                    {!tier1.some(x => x.name == Tier_1_Badges[8].badgename) &&
+                                        <div className="description">{Tier_1_Badges[8].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={welcome_back}/>
-                                    <p>welcome back</p>
-                                    <div className="description">Place your second order to unlock this badge!</div>
+                                    <img src={badge_to_image[Tier_1_Badges[9].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[9].badgename) ? "collected" : ""}/>
+                                    <p>{Tier_1_Badges[9].badgename}</p>
+                                    {!tier1.some(x => x.name == Tier_1_Badges[9].badgename) &&
+                                        <div className="description">{Tier_1_Badges[9].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    {/* for alignment */}
+                                    {/* for alignment */} 
                                 </div>
                             </div>
                         </div>
@@ -329,113 +464,136 @@ const TierCarousel = () => {
                     <div className='all-badges'>
                         <div className="badges-earned">
                             <p className="badge-header">Badges Earned:</p>
-                            <div class="badge-container">
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">purple cow master</p>
+                            {tier2.length > 0 &&
+                            (
+                                <div class="badge-container">
+                                    <div class="badge">
+                                        <img src={tier2[0].image}/>
+                                        <p>{tier2[0].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier2[1].image}/>
+                                        <p>{tier2[1].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier2[2].image}/>
+                                        <p>{tier2[2].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier2[3].image}/>
+                                        <p>{tier2[3].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier2[4].image}/>
+                                        <p>{tier2[4].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier2[5].image}/>
+                                        <p>{tier2[5].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier2[6].image}/>
+                                        <p>{tier2[6].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier2[7].image}/>
+                                        <p>{tier2[7].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        {/* for alignment */}
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier2[8].image}/>
+                                        <p>{tier2[8].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier2[9].image}/>
+                                        <p>{tier2[9].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                       {/* for alignment */}
+                                    </div>
                                 </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">fresh master</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">frederik's master</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">true goodness master</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">donation master</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">millenium</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">savvy saver</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">birthday shopper</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">night owl</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_two}/>
-                                    <p className="hidden-text">early bird</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                            </div>
+                            )}
                         </div>
                         <div className="badges-to-collect">
                             <p className="badge-header">Badges To Collect:</p>
                             <div class="badge-container">
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">purple cow master</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[0].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[0].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[0].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[0].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[0].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">fresh master</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[1].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[1].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[1].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[1].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[1].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">frederik's master</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[2].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[2].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[2].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[2].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[2].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">true goodness master</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[3].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[3].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[3].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[3].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[3].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">donation master</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[4].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[4].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[4].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[4].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[4].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">millenium</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[5].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[5].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[5].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[5].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[5].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">savvy saver</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[6].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[6].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[6].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[6].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[6].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">birthday shopper</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[7].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[7].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[7].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[7].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[7].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">night owl</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[8].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[8].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[8].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[8].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[8].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_two}/>
-                                    <p className="hidden-text">early bird</p>
-                                    <div className="description">Complete tier one to unlock!</div>
+                                    <img src={tier1Count < 9 ?  locked_two : badge_to_image[Tier_2_Badges[9].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[9].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 9 ? "" : Tier_2_Badges[9].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[9].badgename) &&
+                                        <div className="description">{tier1Count < 9 ?  "Complete tier one to unlock!" : Tier_2_Badges[9].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    {/* for alignment */}
+                                    {/* for alignment */} 
                                 </div>
                             </div>
                         </div>
@@ -453,110 +611,133 @@ const TierCarousel = () => {
                     <div className='all-badges'>
                         <div className="badges-earned">
                             <p className="badge-header">Badges Earned:</p>
-                            <div class="badge-container">
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">purple cow legend</p>
+                            {tier3.length > 0 &&
+                            (
+                                <div class="badge-container">
+                                    <div class="badge">
+                                        <img src={tier3[0].image}/>
+                                        <p>{tier3[0].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier3[1].image}/>
+                                        <p>{tier3[1].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier3[2].image}/>
+                                        <p>{tier3[2].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier3[3].image}/>
+                                        <p>{tier3[3].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier3[4].image}/>
+                                        <p>{tier3[4].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier3[5].image}/>
+                                        <p>{tier3[5].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier3[6].image}/>
+                                        <p>{tier3[6].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier3[7].image}/>
+                                        <p>{tier3[7].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        {/* for alignment */}
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier3[8].image}/>
+                                        <p>{tier3[8].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                        <img src={tier3[9].image}/>
+                                        <p>{tier3[9].name}</p>
+                                    </div>
+                                    <div class="badge">
+                                       {/* for alignment */}
+                                    </div>
                                 </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">fresh legend</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">frederik's legend</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">true goodness legend</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">donation legend</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">eon</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">mega shopper</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">streak holder</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">big haul hero</p>
-                                </div>
-                                <div class="badge">
-                                    <img src={badge_placeholder_three}/>
-                                    <p className="hidden-text">holiday hero</p>
-                                </div>
-                                <div class="badge">
-                                    {/* for alignment */}
-                                </div>
-                            </div>
+                            )}
                         </div>
                         <div className="badges-to-collect">
                             <p className="badge-header">Badges To Collect:</p>
                             <div class="badge-container">
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">purple cow legend</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[0].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[0].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[0].badgename}</p>
+                                    { !tier3.some(x => x.name == Tier_3_Badges[0].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[0].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">fresh legend</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[1].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[1].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[1].badgename}</p>
+                                    { !tier3.some(x => x.name == Tier_3_Badges[1].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[1].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">frederik's legend</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier1Count < 10 ?  locked_three : badge_to_image[Tier_2_Badges[2].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[2].badgename) ? "collected" : ""}/>
+                                    <p>{tier1Count < 10 ? "" : Tier_2_Badges[2].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_2_Badges[2].badgename) &&
+                                        <div className="description">{tier1Count < 10 ?  "Complete tier two to unlock!" : Tier_2_Badges[2].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">true goodness legend</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[3].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[3].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[3].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_3_Badges[3].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[3].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">donation legend</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[4].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[4].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[4].badgename}</p>
+                                    { !tier3.some(x => x.name == Tier_3_Badges[4].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[4].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">eon</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[5].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[5].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[5].badgename}</p>
+                                    { !tier3.some(x => x.name == Tier_3_Badges[5].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[5].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">mega shopper</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[6].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[6].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[6].badgename}</p>
+                                    { !tier3.some(x => x.name == Tier_3_Badges[6].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[6].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">streak holder</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[7].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[7].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[7].badgename}</p>
+                                    { !tier3.some(x => x.name == Tier_3_Badges[7].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[7].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">big haul hero</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[8].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[8].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[8].badgename}</p>
+                                    { !tier3.some(x => x.name == Tier_3_Badges[8].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[8].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
-                                    <img src={locked_three}/>
-                                    <p className="hidden-text">holiday hero</p>
-                                    <div className="description">Complete tier two to unlock!</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[9].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[9].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[9].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_3_Badges[9].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[9].description}</div>
+                                    }
                                 </div>
                                 <div class="badge">
                                     {/* for alignment */}

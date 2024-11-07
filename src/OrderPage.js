@@ -7,6 +7,7 @@ import { Row, Col } from 'react-bootstrap';
 import SkeletonLoader from './components/Skeleton';
 import m_logo from './assets/m-transparent.png'
 import './OrderPage.css'
+import DownloadReceiptPdf from './components/DownloadReceiptPdf'; 
 
 function OrderPage() {
     const dispatch = useDispatch();
@@ -75,6 +76,7 @@ function OrderPage() {
     console.log(productCount);
 
     return (
+        <DownloadReceiptPdf> 
         <div className="main-div">
             <div className="page-nav">
                 <Link to="/">Meijer</Link>
@@ -84,7 +86,7 @@ function OrderPage() {
                 <span>Order Receipt</span>
             </div>
             <h1 className="receipt-title">Order Receipt</h1>
-            <div className="receipt">
+            <div className="receipt" id="receipt-content">
                 <img src={m_logo} className="receipt-logo" />
                 <p>{transaction.date_Time}</p>
                 <table className='receipt-table'>
@@ -108,11 +110,12 @@ function OrderPage() {
                 <div className='summary'>
                     <p>Discount: ${transaction.discount.toFixed(2)}</p>
                     <p>Amount Donated: <strong>${transaction.donation.toFixed(2)}</strong></p>
-                    <p>Tax: ${(transaction.total * 0.06).toFixed(2)}</p>
-                    <h2>Total: ${(transaction.total * 1.06).toFixed(2)}</h2>
+                    <p>Tax: ${(transaction.total*(0.06/1.06)).toFixed(2)}</p>
+                    <h2>Total: ${transaction.total.toFixed(2)}</h2>
                 </div>
             </div>
         </div>
+        </DownloadReceiptPdf>
     );
     
     // return (

@@ -137,7 +137,7 @@ const ListRow = ({ transaction, imageURLS }) => {
                 </Link>
             </div>
             <div className="total-col">
-                <p>${transaction.total}</p>
+                <p>${transaction.total.toFixed(2)}</p>
             </div>
             <div className="points-col">
                 <p className="point-addition">+{transaction.mPerks_points}</p>

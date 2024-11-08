@@ -15,6 +15,7 @@ const MPerksHistory = React.memo(() => {
     const [loading, setLoading] = useState(true);
     const [loadingImages, setLoadingImages] = useState(true);
     const image_URLs_array = transactions.map(t => t.products_Purchased.split(',')).flat();
+    const uniqueArray = [...new Set(image_URLs_array)];
     const formatted_URLs_array = image_URLs_array.map(product => {
         // split into wors by spaces, hyphens, or periods
         return product.split(/[\s\-\.]/)
@@ -42,11 +43,21 @@ const MPerksHistory = React.memo(() => {
         
     }, []);
 
+
     useEffect(() => {
         
         const fetchData = async () => {
-            console.log("image_URLs_array", image_URLs_array);
-            await GetProductsImgURL(dispatch, image_URLs_array);
+            
+            const numberOfCalls = Math.ceil(uniqueArray.length / 20);
+            
+            console.log("unique", uniqueArray);
+            for (let i = 0; i < numberOfCalls; i++) {
+                const arrayChunk = uniqueArray.slice(i * 20, (i + 1) * 20);
+
+                await GetProductsImgURL(dispatch, arrayChunk);
+
+            }
+            
 
             // await GetProducts(dispatch, props.brand, props.category, props.sort);
             setLoadingImages(false);
@@ -59,13 +70,14 @@ const MPerksHistory = React.memo(() => {
     
 
     
-    console.log("imagesfromselector:", imagesFromSelector);
+    
 
     // Check if images are loaded
     const isImagesLoaded = Object.keys(imagesFromSelector).length > 0;
 
     // Prevent rendering until images are loaded
-    if (loading || loadingImages || !isImagesLoaded) {
+    if (!isImagesLoaded) {
+        console.log("imagesfromselector:", imagesFromSelector);
         return (
             <div className="loader-history">
                 <div className="spinner"></div>

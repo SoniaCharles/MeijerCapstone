@@ -19,49 +19,34 @@ export default (props, { route }) => {
 
 
     const user = localStorage.getItem('customerID');
-    if (props.search == null) {
-        useEffect(() => {
+   
+    useEffect(() => {
 
-            const storedUserID = localStorage.getItem('CustomerID');
-            if (storedUserID) {
-                setUserID(storedUserID);
-            }
-        }, []);
+        const storedUserID = localStorage.getItem('CustomerID');
+        if (storedUserID) {
+            setUserID(storedUserID);
+        }
+    }, []);
 
-        useEffect(() => {
-            const fetchData = async () => {
+    useEffect(() => {
+        // Fetch products based on props and `sort`
+        const fetchData = async () => {
+            setLoading(true); // Set loading to true before fetching
+            if (props.search == null) {
                 await GetProducts(dispatch, props.brand, props.category, props.sort);
-                setLoading(false);
-            };
-    
-            fetchData();
-    
-            console.log('category is:', props.category);
-            
-        }, [dispatch, props.brand, props.category, props.sort]);
-        
-    } else {
-        useEffect(() => {
-            const fetchData = async () => {
+            } else {
                 await SearchProducts(dispatch, props.search, props.sort);
-                setLoading(false);
-            };
-    
-            fetchData();
-    
+                
+            }
+            setLoading(false); // Set loading to false after fetching
+        };
+
+        fetchData();
             
-            
-        }, [props.sort]);
-
-    }
-
+    }, [dispatch, props.brand, props.category, props.search, props.sort]);
+        
     
-    
-
-    
-
-    
-
+    console.log("productlist.js:",products);
 
     return (
         <Row>

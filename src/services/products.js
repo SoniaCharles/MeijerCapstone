@@ -57,6 +57,8 @@ export const GetProductsImgURL = async (dispatch, products) => {
               }
         });
 
+        console.log("products.js, getproductsimgurl http:", data);
+
         dispatch(ActionCreators.getProductsImgURL(data));
     } catch (error) {
         console.error('Error!', error);

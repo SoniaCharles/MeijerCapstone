@@ -356,9 +356,9 @@ namespace Cart.Core
             // Firts purchase
             if (transaction_check == 0)
             {
-                if (!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "First timer"))
+                if (!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "First Timer"))
                 {
-                    badges_triggered.Add("First timer");
+                    badges_triggered.Add("First Timer");
                 }
             }
             

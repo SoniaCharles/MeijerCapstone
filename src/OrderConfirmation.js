@@ -52,7 +52,7 @@ function OrderConfirmation() {
           "Purple Cow Champion" : pc_champ,
           "True Goodness Champion" : tg_champ,
           "Donation Champion" : donation_champ,
-          "First timer" : first_timer,
+          "First Timer" : first_timer,
           "Welcome Back" : welcome_back,
           "Smart Saver" : smart_saver,
           

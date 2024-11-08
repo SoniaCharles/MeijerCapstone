@@ -87,9 +87,9 @@ const TierCarousel = () => {
         {badgename: "True Goodness Champion", description : "Purchase 5 True Goodness products to unlock this badge!"},
         {badgename: "Donation Champion", description: "Reach $50 in donations to unlock this badge!" },
         {badgename: "Century", description: "Spend over $100 to unlock this badge!"},
-        {badgename: "New Bie", description : "Thank you for supporting Meijer by creating an mPerks account!"},
+        {badgename: "NewBie", description : "Thank you for supporting Meijer by creating an mPerks account!"},
         {badgename: "Smart Saver",description: "Use a coupon for the first time to unlock this badge!" },
-        {badgename: "First timer", description: "Place your first order to unlock this badge!"}, 
+        {badgename: "First Timer", description: "Place your first order to unlock this badge!"}, 
         {badgename: "Welcome Back", description: "Place your second order to unlock this badge!"}];
     
 
@@ -127,7 +127,7 @@ const TierCarousel = () => {
             "Purple Cow Champion" : pc_champ,
             "True Goodness Champion" : tg_champ,
             "Donation Champion" : donation_champ,
-            "First timer" : first_timer,
+            "First Timer" : first_timer,
             "Welcome Back" : welcome_back,
             "Smart Saver" : smart_saver,
             
@@ -347,7 +347,7 @@ const TierCarousel = () => {
                                     </div>
                                     <div class="badge">
                                         <img src={newbie}/>
-                                        <p>New Bie</p>
+                                        <p>NewBie</p>
                                     </div>
                                     <div class="badge">
                                         <img src={tier1[7].image}/>

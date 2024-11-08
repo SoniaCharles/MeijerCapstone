@@ -87,9 +87,9 @@ const TierCarousel = () => {
         {badgename: "True Goodness Champion", description : "Purchase 5 True Goodness products to unlock this badge!"},
         {badgename: "Donation Champion", description: "Reach $50 in donations to unlock this badge!" },
         {badgename: "Century", description: "Spend over $100 to unlock this badge!"},
-        {badgename: "New Bie", description : "Thank you for supporting Meijer by creating an mPerks account!"},
+        {badgename: "NewBie", description : "Thank you for supporting Meijer by creating an mPerks account!"},
         {badgename: "Smart Saver",description: "Use a coupon for the first time to unlock this badge!" },
-        {badgename: "First timer", description: "Place your first order to unlock this badge!"}, 
+        {badgename: "First Timer", description: "Place your first order to unlock this badge!"}, 
         {badgename: "Welcome Back", description: "Place your second order to unlock this badge!"}];
     
 
@@ -127,7 +127,7 @@ const TierCarousel = () => {
             "Purple Cow Champion" : pc_champ,
             "True Goodness Champion" : tg_champ,
             "Donation Champion" : donation_champ,
-            "First timer" : first_timer,
+            "First Timer" : first_timer,
             "Welcome Back" : welcome_back,
             "Smart Saver" : smart_saver,
             
@@ -347,7 +347,7 @@ const TierCarousel = () => {
                                     </div>
                                     <div class="badge">
                                         <img src={newbie}/>
-                                        <p>New Bie</p>
+                                        <p>NewBie</p>
                                     </div>
                                     <div class="badge">
                                         <img src={tier1[7].image}/>
@@ -681,16 +681,16 @@ const TierCarousel = () => {
                                     }
                                 </div>
                                 <div class="badge">
-                                    <img src={tier1Count < 10 ?  locked_three : badge_to_image[Tier_2_Badges[2].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[2].badgename) ? "collected" : ""}/>
-                                    <p>{tier1Count < 10 ? "" : Tier_2_Badges[2].badgename}</p>
-                                    { !tier2.some(x => x.name == Tier_2_Badges[2].badgename) &&
-                                        <div className="description">{tier1Count < 10 ?  "Complete tier two to unlock!" : Tier_2_Badges[2].description}</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[2].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[2].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[2].badgename}</p>
+                                    { !tier3.some(x => x.name == Tier_3_Badges[2].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[2].description}</div>
                                     }
                                 </div>
                                 <div class="badge">
                                     <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[3].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[3].badgename) ? "collected" : ""}/>
                                     <p>{tier2Count < 10 ? "" : Tier_3_Badges[3].badgename}</p>
-                                    { !tier2.some(x => x.name == Tier_3_Badges[3].badgename) &&
+                                    { !tier3.some(x => x.name == Tier_3_Badges[3].badgename) &&
                                         <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[3].description}</div>
                                     }
                                 </div>
@@ -735,7 +735,7 @@ const TierCarousel = () => {
                                 <div class="badge">
                                     <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[9].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[9].badgename) ? "collected" : ""}/>
                                     <p>{tier2Count < 10 ? "" : Tier_3_Badges[9].badgename}</p>
-                                    { !tier2.some(x => x.name == Tier_3_Badges[9].badgename) &&
+                                    { !tier3.some(x => x.name == Tier_3_Badges[9].badgename) &&
                                         <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[9].description}</div>
                                     }
                                 </div>

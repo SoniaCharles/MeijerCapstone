@@ -64,7 +64,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
         "Purple Cow Champion" : pc_champ,
         "True Goodness Champion" : tg_champ,
         "Donation Champion" : donation_champ,
-        "First timer" : first_timer,
+        "First Timer" : first_timer,
         "Welcome Back" : welcome_back,
         "Smart Saver" : smart_saver,
         
@@ -185,7 +185,8 @@ function CartOverlay({ cartItems, userID, onClose }) {
                     console.log("badges_triggered: ", data);
                     if (!change_tier)
                     {
-                        var points = await GetmPerkPoints();
+                        var coupon_points = localStorage.getItem("mPerksCoupun");
+                        var points = await GetmPerkPoints() + coupon_points;
                         if (teir == 1)
                         {
                             points += 150 * data.length;

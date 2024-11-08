@@ -3,10 +3,11 @@ import { useLocation } from 'react-router-dom';
 import ResultsList from './ResultsList'; 
 import './SearchResults.css';
 import './ResultsPage.css'; 
+import ProductList from './ProductList';
 
 const SearchResults = () => {
     const location = useLocation();
-    const { data } = location.state || {};
+    const { data, searchQuery } = location.state || {};
     
     let products = [];
     if (typeof data === "object") {
@@ -81,11 +82,7 @@ const SearchResults = () => {
                 {/* Product grid section, same as ResultsPage */}
                 <div className="product-grid-with-facets__product-grid col-md-9">
                     <div className="product-grid row">
-                        {data && data.length > 0 ? (
-                            <ResultsList products={data} sort= {sort}/>
-                        ) : (
-                            <p>No results found.</p>
-                        )}
+                        <ProductList search={searchQuery} sort= {sort}/>    
                     </div>
                 </div>
             </div>

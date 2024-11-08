@@ -10,3 +10,9 @@
     align-items: center;
 }
 
+.order-history-title {
+    font-size: 36px;
+    font-family: "Oswald", sans-serif;
+    color: #2A2E30;
+}
+

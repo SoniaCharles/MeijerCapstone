@@ -2,7 +2,11 @@ import './mPerks.css'
 import React, { useEffect } from 'react'
 import {useState} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import bronze_star from "./assets/bronze-star.svg";
+import bronze_star from "./assets/bronze-star.png";
+import silver_star from "./assets/silver-star.png";
+import gold_star from "./assets/gold-star.png";
+import plati_star from "./assets/gold-star.png";
+
 import mperks from "./assets/mperks.png"
 import m_transparent from "./assets/m-transparent.png"
 import StreakMeter from './StreakMeter';
@@ -12,7 +16,6 @@ import TrackingFreshBadges from './TrackingFreshBadges';
 import TrackingFrederiksBadges from './TrackingFrederiksBadges';
 import TierCarousel from './TierCarousel';
 import MPerksHistory from './components/mPerksHistory';
-
 import ApplyCouponButton from './components/ApplyCouponButton';
 
 function MPerks({setDiscount}) {
@@ -26,6 +29,7 @@ function MPerks({setDiscount}) {
     const [donation, setDonation] = useState(0.00);
     const [levelNo, setLevelNo] = useState(1);
     const [streak, setStreak] = useState(0);
+    const [startLevel, setStarLevel] = useState('');
 
     const navigate = useNavigate();
 
@@ -123,18 +127,22 @@ function MPerks({setDiscount}) {
         if (level == "Bronze")
         {
             setLevelNo(1);
+            setStarLevel(bronze_star);
         }
         if (level == "Silver")
         {
             setLevelNo(2);
+            setStarLevel(silver_star);
         }
         if (level == "Gold")
         {
             setLevelNo(3);
+            setStarLevel(gold_star);
         }
         if (level == "Platinum")
         {
             setLevelNo(4);
+            setStarLevel(bronze_star);
         }
         try {
             const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + levelNo + '/' + user, {
@@ -184,7 +192,7 @@ function MPerks({setDiscount}) {
                     </div>
                 </div>
                 <div className="points">
-                    <img src={bronze_star} className="star-image" alt="star" />
+                    <img src={startLevel} className="star-image" alt="star" />
                     <p className="point-count">{mPerksPoints} mPerks Points</p>
                 </div>
             </div>
@@ -292,7 +300,7 @@ function MPerks({setDiscount}) {
                 {/* streaks tab */}
                 {activeTab === 'streaks' && (
                     <div className="streaks-tab-content">
-                         <h1>Streak Tracker</h1>
+                         <h1 className="tab-header">Streak Tracker</h1>
                          <p>You've shopped at Meijer {streak} times this year.</p>
                          <StreakMeter streak = {streak}/>
                     </div>

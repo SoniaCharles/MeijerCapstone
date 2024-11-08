@@ -1,7 +1,7 @@
 import {  useEffect, useState } from 'react';
 import React from 'react';
 import { useDispatch, useSelector } from "react-redux";
-import { GetProducts } from '../services/products';
+import { GetProducts, SearchProducts } from '../services/products';
 import { Row, Col } from 'react-bootstrap';
 import AddToCartButton from './AddToCartButton';
 import './ProductList.css';
@@ -19,27 +19,46 @@ export default (props, { route }) => {
 
 
     const user = localStorage.getItem('customerID');
+    if (props.search == null) {
+        useEffect(() => {
 
-    useEffect(() => {
+            const storedUserID = localStorage.getItem('CustomerID');
+            if (storedUserID) {
+                setUserID(storedUserID);
+            }
+        }, []);
 
-        const storedUserID = localStorage.getItem('CustomerID');
-        if (storedUserID) {
-            setUserID(storedUserID);
-        }
-    }, []);
+        useEffect(() => {
+            const fetchData = async () => {
+                await GetProducts(dispatch, props.brand, props.category, props.sort);
+                setLoading(false);
+            };
+    
+            fetchData();
+    
+            console.log('category is:', props.category);
+            
+        }, [dispatch, props.brand, props.category, props.sort]);
+        
+    } else {
+        useEffect(() => {
+            const fetchData = async () => {
+                await SearchProducts(dispatch, props.search, props.sort);
+                setLoading(false);
+            };
+    
+            fetchData();
+    
+            
+            
+        }, [props.sort]);
+
+    }
+
+    
     
 
-    useEffect(() => {
-        const fetchData = async () => {
-            await GetProducts(dispatch, props.brand, props.category, props.sort);
-            setLoading(false);
-        };
-
-        fetchData();
-
-        console.log('category is:', props.category);
-        
-    }, [dispatch, props.brand, props.category, props.sort]);
+    
 
     
 
@@ -52,11 +71,18 @@ export default (props, { route }) => {
                     <SkeletonLoader />
                 </Col>
             ) : (
-                products.map(e => 
+                products.length === 0 ? (
+                  // If products array is empty, show a message
+                  <Col>
+                    <p>No products found.</p>
+                  </Col>
+            ) : (
+                products.map(e => (
                     <Col key={e.id} className='product-grid__product col-xssm-6 col-lg-4 col-xl-3'>
                         <ListRow product={e} userID= {user}/>
                     </Col>
-                )
+                ))
+              )  
             )}
         </Row>
            

@@ -280,6 +280,7 @@ namespace Cart.Core
                 .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
 
 
+
             int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
             bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 5 );
             
@@ -355,9 +356,9 @@ namespace Cart.Core
             // Firts purchase
             if (transaction_check == 0)
             {
-                if (!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "First timer"))
+                if (!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "First Timer"))
                 {
-                    badges_triggered.Add("First timer");
+                    badges_triggered.Add("First Timer");
                 }
             }
             
@@ -402,6 +403,43 @@ namespace Cart.Core
             
             var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
+
+            // bool hasEarlyBird = user_transactions
+            // .Any(x =>
+            // {
+            //     DateTime transactionTime;
+            //     if (DateTime.TryParseExact(
+            //             x.Date_Time.Replace("@", ""), 
+            //             "MMMM dd, yyyy hh:mm:ss tt", 
+            //             System.Globalization.CultureInfo.InvariantCulture,
+            //             System.Globalization.DateTimeStyles.None, 
+            //             out transactionTime))
+            //     {
+            //         var startTime = transactionTime.Date.AddHours(6); // 6 AM
+            //         var endTime = transactionTime.Date.AddHours(9);   // 9 AM
+            //         return transactionTime >= startTime && transactionTime < endTime;
+            //     }
+            //     return false; // Exclude entries that couldn't be parsed
+            // });
+
+            // // Check if at least one transaction falls between 9 PM and midnight
+            // bool hasNightOwl = user_transactions
+            //     .Any(x =>
+            //     {
+            //         DateTime transactionTime;
+            //         if (DateTime.TryParseExact(
+            //                 x.Date_Time.Replace("@", ""), 
+            //                 "MMMM dd, yyyy hh:mm:ss tt", 
+            //                 System.Globalization.CultureInfo.InvariantCulture,
+            //                 System.Globalization.DateTimeStyles.None, 
+            //                 out transactionTime))
+            //         {
+            //             var startTime = transactionTime.Date.AddHours(21); // 9 PM
+            //             var endTime = transactionTime.Date.AddDays(1).AddHours(0); // Midnight
+            //             return transactionTime >= startTime && transactionTime < endTime;
+            //         }
+            //         return false; // Exclude entries that couldn't be parsed
+            //     });        
 
 
             int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
@@ -472,6 +510,24 @@ namespace Cart.Core
                 {
                     badges_triggered.Add("Millennium");  
                 }
+            }
+
+            if (hasEarlyBird)
+            {
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Early Bird"))
+                {
+                    badges_triggered.Add("Early Bird");   
+                }
+
+            }
+
+            if (hasNightOwl)
+            {
+                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Night Owl"))
+                {
+                    badges_triggered.Add("Night Owl");   
+                }
+
             }
 
             //  10 Frederik’s products purchased DONE

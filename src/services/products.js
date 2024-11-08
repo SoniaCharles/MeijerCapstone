@@ -63,6 +63,32 @@ export const GetProductsImgURL = async (dispatch, products) => {
     }
 }
 
+export const SearchProducts = async (dispatch, searchTerm = undefined, sort = undefined) => {
+    try {
+        // Prepare params object to hold query parameters
+        const params = {};
+
+        if (searchTerm) {
+            params.searchTerm = searchTerm;
+        }
+
+        if (sort) {
+            params.sort = sort;
+        }
+
+        // API call
+        console.log(params);
+
+        const { data } = await axiosInstance.get('/search', {
+            params: params,
+        });
+
+        dispatch(ActionCreators.searchProducts(data));
+    } catch (error) {
+        console.error('Error!', error);
+    }
+};
+
 
 
 

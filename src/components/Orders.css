@@ -4,14 +4,25 @@
     
 }
 
-.order-list {
-    display: flex;
-    justify-content: center;
+.button-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 
-.order {
-    margin-bottom: 20px;
+.oh-button {
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  color: #084F8C;
+  background: #EAF2F7;
+  font-weight: bold;
+}
 
+.oh-button:hover {
+  color: #EAF2F7;
+  background: #084F8C;
 }
 
 

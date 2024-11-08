@@ -1,6 +1,5 @@
 import {  useEffect, useState } from 'react';
 import { useDispatch, useSelector } from "react-redux";
-import SkeletonLoader from './Skeleton';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { GetCustomersTransactions } from '../services/transactions';
@@ -68,9 +67,9 @@ const MPerksHistory = React.memo(() => {
     // Prevent rendering until images are loaded
     if (loading || loadingImages || !isImagesLoaded) {
         return (
-            <Col className='loader'>
-                <SkeletonLoader />
-            </Col>
+            <div className="loader-history">
+                <div className="spinner"></div>
+            </div>
         );
     }
 

@@ -11,10 +11,6 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
 
         console.log("userid: ", userID);
         const dispatch = useDispatch();
-        const cart = useSelector(state => state.cartReducer.cart);
-        const transactions = useSelector(state => state.transactionsReducer.transactions);
-        const number_of_transactions = useSelector(state => state.transactionsReducer.number_of_transactions); 
-        const [loading, setLoading] = useState(true);
         const navigate = useNavigate();
         const [count, setCount] = useState(0);
     
@@ -124,47 +120,5 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
                 Checkout
                 </button>
         );
-}    
-
-// function CheckoutButton  ()  {
-//     const [error, setError] = useState('');
-//     // const dispatch = useDispatch();
-//     // const cart = useSelector(state => state.cartReducer.cart);
-//     const Checkout = async () =>
-//     {
-//         // cart.map(e => 
-//         //     console.log(e.productIndex, e.brand, e.productName )
-//         // )
-   
-//     };
-
-    
-   
-
-//     return (
-//         <button className="checkout-button" onClick={Checkout} >
-//         Checkout
-//         </button>
-//     );
-// }; 
-
-// export default CheckoutButton;
-
-// export default () => {
-//     const dispatch = useDispatch();
-//     const cart = useSelector(state => state.cartReducer.cart);
-//     const [loading, setLoading] = useState(true);
-
-//     useEffect(() => {
-//         const fetchData = async () => {
-//             await GetTransactions(dispatch);
-//             setLoading(false);
-//         };
-
-//         fetchData();
-
-        
-        
-//     }, []);
-// }    
+}      
 

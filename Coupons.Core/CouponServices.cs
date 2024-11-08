@@ -51,6 +51,7 @@ namespace Coupons.Core
         {
             decimal discount = 0.0M;
 
+            int mPerks = 0;
             
             var id = 0;
             var coupon_id = _context.Coupons.Where(x => x.mPerksLevel == level && x.CouponType == type && x.CouponCriteria == criteria)
@@ -210,6 +211,19 @@ namespace Coupons.Core
                     discount = -1;
                 }
             }
+
+            if (coupon_id == 10)
+            {
+                if(!_coupons_context.UserCoupons.Any(x => x.UserId == userId && x.CouponId == coupon_id))
+                {
+                    mPerks = _cartServices.mPerksPoints(userId) * 2;
+
+                }
+                else
+                {
+                    discount = -1;
+                }
+            }
             
             // Two Free True Goodness product with Any $10 Purchase
             if (coupon_id == 12)
@@ -332,7 +346,9 @@ namespace Coupons.Core
             var coupon_added = new CouponReturn
             {
                 Discount = discount,
-                Coupon = (byte)id
+                Coupon = (byte)id,
+                mPerks = mPerks
+
 
             };
 

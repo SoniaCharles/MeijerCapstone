@@ -681,10 +681,10 @@ const TierCarousel = () => {
                                     }
                                 </div>
                                 <div class="badge">
-                                    <img src={tier1Count < 10 ?  locked_three : badge_to_image[Tier_2_Badges[2].badgename]  } className={tier2.some(x => x.name == Tier_2_Badges[2].badgename) ? "collected" : ""}/>
-                                    <p>{tier1Count < 10 ? "" : Tier_2_Badges[2].badgename}</p>
-                                    { !tier2.some(x => x.name == Tier_2_Badges[2].badgename) &&
-                                        <div className="description">{tier1Count < 10 ?  "Complete tier two to unlock!" : Tier_2_Badges[2].description}</div>
+                                    <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[2].badgename]  } className={tier2.some(x => x.name == Tier_3_Badges[2].badgename) ? "collected" : ""}/>
+                                    <p>{tier2Count < 10 ? "" : Tier_3_Badges[2].badgename}</p>
+                                    { !tier2.some(x => x.name == Tier_3_Badges[2].badgename) &&
+                                        <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[2].description}</div>
                                     }
                                 </div>
                                 <div class="badge">

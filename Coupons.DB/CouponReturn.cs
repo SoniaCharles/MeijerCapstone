@@ -6,6 +6,7 @@ namespace Coupons.DB
     {
         public decimal Discount {get; set;}
         public byte Coupon {get; set;}
+        public int mPerks {get; set;}
         
     }
 

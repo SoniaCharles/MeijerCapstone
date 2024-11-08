@@ -2,7 +2,7 @@ import './mPerks.css'
 import React, { useEffect } from 'react'
 import {useState} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import bronze_star from "./assets/bronze-star.svg";
+import bronze_star from "./assets/bronze-star.png";
 import mperks from "./assets/mperks.png"
 import m_transparent from "./assets/m-transparent.png"
 import StreakMeter from './StreakMeter';
@@ -292,7 +292,7 @@ function MPerks({setDiscount}) {
                 {/* streaks tab */}
                 {activeTab === 'streaks' && (
                     <div className="streaks-tab-content">
-                         <h1>Streak Tracker</h1>
+                         <h1 className="tab-header">Streak Tracker</h1>
                          <p>You've shopped at Meijer {streak} times this year.</p>
                          <StreakMeter streak = {streak}/>
                     </div>

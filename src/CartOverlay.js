@@ -346,6 +346,11 @@ function CartOverlay({ cartItems, userID, onClose }) {
                     
                 {cartItems.length > 0 && (<div className='mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
                 {cartItems.length > 0 && (
+                    <p className="item-price">
+                        Item Total: ${TotalPrice}
+                    </p>
+                )}
+                {cartItems.length > 0 && (
                     <div className="view-cart">
                         <button className="view-cart-button"onClick={() => handleNavigation('/CartPage')}>
                             View Cart

@@ -690,7 +690,7 @@ const TierCarousel = () => {
                                 <div class="badge">
                                     <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[3].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[3].badgename) ? "collected" : ""}/>
                                     <p>{tier2Count < 10 ? "" : Tier_3_Badges[3].badgename}</p>
-                                    { !tier2.some(x => x.name == Tier_3_Badges[3].badgename) &&
+                                    { !tier3.some(x => x.name == Tier_3_Badges[3].badgename) &&
                                         <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[3].description}</div>
                                     }
                                 </div>
@@ -735,7 +735,7 @@ const TierCarousel = () => {
                                 <div class="badge">
                                     <img src={tier2Count < 10 ?  locked_three : badge_to_image[Tier_3_Badges[9].badgename]  } className={tier3.some(x => x.name == Tier_3_Badges[9].badgename) ? "collected" : ""}/>
                                     <p>{tier2Count < 10 ? "" : Tier_3_Badges[9].badgename}</p>
-                                    { !tier2.some(x => x.name == Tier_3_Badges[9].badgename) &&
+                                    { !tier3.some(x => x.name == Tier_3_Badges[9].badgename) &&
                                         <div className="description">{tier2Count < 10 ?  "Complete tier two to unlock!" : Tier_3_Badges[9].description}</div>
                                     }
                                 </div>

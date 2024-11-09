@@ -3198,19 +3198,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/robbydewar/.nuget/packages/": {}
+    "/Users/virajshah/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
+      "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24-1/UserCoupons.DB/UserCoupons.DB.csproj",
       "projectName": "UserCoupons.DB",
-      "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
-      "packagesPath": "/Users/robbydewar/.nuget/packages/",
-      "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/UserCoupons.DB/obj/",
+      "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24-1/UserCoupons.DB/UserCoupons.DB.csproj",
+      "packagesPath": "/Users/virajshah/.nuget/packages/",
+      "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24-1/UserCoupons.DB/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
+        "/Users/virajshah/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"

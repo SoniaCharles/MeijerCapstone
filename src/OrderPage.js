@@ -83,6 +83,8 @@ function OrderPage() {
                 <span> | </span>
                 <Link to="/mPerks">mPerks</Link>
                 <span> | </span>
+                <Link to="/OrderHistory">Order History</Link>
+                <span> | </span>
                 <span>Order Receipt</span>
             </div>
             <h1 className="receipt-title">Order Receipt</h1>

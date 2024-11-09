@@ -30,6 +30,7 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
 
                     localStorage.setItem("discount", data.discount);
                     localStorage.setItem("couponId", data.coupon);
+                    localStorage.setItem("mPerksCoupun", data.mPerks);
 
                     
                     alert("Successfully Applied Coupon to your Cart!");

@@ -1,9 +1,10 @@
-﻿using System.Linq;
+ using System.Linq;
 using System.Collections.Generic;
 using System;
 using Microsoft.EntityFrameworkCore; 
 using System.Linq.Expressions;
 using Products.DB;
+using FuzzySharp;
 
 
 namespace Products.Core
@@ -153,64 +154,49 @@ namespace Products.Core
 
         
 
-        public List<Product> SearchProducts(string searchTerm, string sort)
+
+
+public List<Product> SearchProducts(string searchTerm, string sort)
+{
+    Expression<Func<Product, object>> orderBy = b => b.Product_Index;
+    if (sort == "alpha" || sort == "z_a") orderBy = b => b.Item;
+    else if (sort == "pricel_h" || sort == "priceh_l") orderBy = b => b.Retail_Price;
+
+    var allProducts = _context.Products.ToList();
+    Console.WriteLine($"Total Products Retrieved: {allProducts.Count}");
+
+    var matchedProducts = new List<Product>();
+
+    foreach (var product in allProducts)
+    {
+        var score = Fuzz.PartialRatio(product.Item?.ToLower() ?? string.Empty, searchTerm?.ToLower() ?? string.Empty);
+
+        Console.WriteLine($"Item: {product.Item}, Score: {score}");
+        if (score > 70) // Adjust threshold
         {
-            Expression<Func<Product, object>> orderBy = b => b.Product_Index;
-            var products = _context.Products.Where(b => b.Brand == "robby").ToList();
-
-            if (sort == "alpha" || sort == "z_a"){
-                orderBy = b => b.Item;
-            } else if (sort == "pricel_h" || sort == "priceh_l"){
-                orderBy = b => b.Retail_Price;
-            }
-            if (sort == "alpha" || sort == "pricel_h" || sort == "normal"){ 
-                // Perform a case-insensitive search on the Item field
-                products = _context.Products
-                    .Where(p => EF.Functions.Like(p.Item, $"%{searchTerm}%")) // Using SQL LIKE for partial match
-                    .Select(p => new Product
-                    {
-                        Product_Index = p.Product_Index,
-                        Brand = p.Brand,
-                        Item = p.Item,
-                        UPC = p.UPC,
-                        Retail_Price = p.Retail_Price,
-                        Description = p.Description,
-                        Img_URL = p.Img_URL,
-                        Product_Category = p.Product_Category,
-                        BrandID = p.BrandID
-                    })
-                    .Take(40) // Limiting results to 40 for performance
-                    .OrderBy(orderBy)
-                    .ToList();
-            }
-
-            if (sort == "z_a" || sort == "priceh_l"){
-                
-                products = _context.Products
-                    .Where(p => EF.Functions.Like(p.Item, $"%{searchTerm}%")) // Using SQL LIKE for partial match
-                    .Select(p => new Product
-                    {
-                        Product_Index = p.Product_Index,
-                        Brand = p.Brand,
-                        Item = p.Item,
-                        UPC = p.UPC,
-                        Retail_Price = p.Retail_Price,
-                        Description = p.Description,
-                        Img_URL = p.Img_URL,
-                        Product_Category = p.Product_Category,
-                        BrandID = p.BrandID
-                    })
-                    .Take(40) // Limiting results to 40 for performance
-                    .OrderByDescending(orderBy)
-                    .ToList();
-
-            }          
-
-            return products;    
+            matchedProducts.Add(product);
         }
+    }
+
+    Console.WriteLine($"Matched Products Count: {matchedProducts.Count}");
+
+    matchedProducts = sort switch
+    {
+        "alpha" or "pricel_h" or "normal" => matchedProducts.OrderBy(orderBy.Compile()).Take(40).ToList(),
+        "z_a" or "priceh_l" => matchedProducts.OrderByDescending(orderBy.Compile()).Take(40).ToList(),
+        _ => matchedProducts
+    };
+
+    return matchedProducts;
+}
+
+
+
 
 
     }
 
     
 }
+
+

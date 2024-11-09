@@ -58,35 +58,37 @@ export default (props, { route }) => {
         
     };
 
-    const ListRow = ({ transaction, userID }) => {
-        // console.log("transaction:", transaction);
-        // console.log("transactionid:", transaction.transactionId);
-        return <div>
+    // const ListRow = ({ transaction, userID }) => {
+    //     // console.log("transaction:", transaction);
+    //     // console.log("transactionid:", transaction.transactionId);
+    //     return <div className="button-wrapper">
             
-                <button onClick={() => OpenOrderPage(transaction.transactionId)} >
-                    {transaction.date_Time}
-                </button>
-            <br />
-        </div>
-    }
+    //             <button onClick={() => OpenOrderPage(transaction.transactionId)} >
+    //                 {transaction.date_Time}
+    //             </button>
+    //         <br />
+    //     </div>
+    // }
 
     return (
-        <div >
+        <div>
             {loading ? (
-                // If loading, show skeleton loaders
-                <Col className='loader'>
+                <div className='loader'>
                     <SkeletonLoader />
-                </Col>
+                </div>
             ) : (
-                transactions.map(e => 
-                    <Row className='order' key={e.transactionID}>
-                        <ListRow transaction={e} userID= {userID}/>
-                    </Row>
-                    
-                )
+                <div className="button-container">
+                    {transactions.map(e => (
+                        <button 
+                            key={e.transactionID}
+                            onClick={() => OpenOrderPage(e.transactionId)} 
+                            className="oh-button">
+                            {e.date_Time}
+                        </button>
+                    ))}
+                </div>
             )}
         </div>
-           
     );
     
 }

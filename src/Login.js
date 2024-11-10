@@ -88,7 +88,8 @@ function Login() {
                 {error && <p className="error">{error}</p>}
                 <button type="submit">Login</button>
                 <div className="register-link">
-                    <p>New here? <Link to="/register">Register now</Link></p>
+                    <p>New here? <Link to="/CreateAccount">Register now</Link></p>
+                    <p>For your Password? <Link to="/ForgotPassword">Reset Password</Link></p>
                 </div>
             </form>
         </div>

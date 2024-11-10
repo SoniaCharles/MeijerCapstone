@@ -4,33 +4,51 @@
   margin: 20px auto;
   text-align: center;
   font-family: Arial, sans-serif;
+  margin-bottom: 75px; 
+
 }
 
 /* Styling the streak meter */
 .streak-meter {
   display: flex;
   flex-direction: row;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   background-color: #e0e0e0;
   border-radius: 20px;
-  border-radius: 15px;
   padding: 0;
   height: 120px; /* Adjust to make it bigger */
+  border-radius: 20px;
+  box-shadow: 0 8px 12px #06365d;
+  margin-bottom: 40px; 
 }
 
 /* Each segment of the streak */
 .streak-segment {
-  height: 100%; /* Make segments fill the width of the meter */
-  width: calc(100% / 52); /* Height of each segment to evenly fill the meter */
-  margin-bottom: 0; /* Remove space between segments */
+  height: 100%;
+  width: calc(100% / 52);
+  margin: 0; /* Remove space between segments */
   background-color: #d1d1d1;
   transition: background-color 0.3s ease-in-out;
+  border-radius: 0; /* Reset radius for inner segments */
+  margin-left: 0;
 }
 
 /* Filled segment to represent streak progress */
 .streak-segment.filled {
-  background-color: #0c60a5; /* Color for active streak */
+  height: 100%;
+  background-color: #0c60a5;
+}
+
+/* Add rounded corners to the first and last segment */
+.streak-segment:first-child {
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+.streak-segment:last-child {
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 
 /* Label for the streak */

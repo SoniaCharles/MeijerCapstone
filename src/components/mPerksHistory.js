@@ -15,6 +15,7 @@ const MPerksHistory = React.memo(() => {
     const [loading, setLoading] = useState(true);
     const [loadingImages, setLoadingImages] = useState(true);
     const image_URLs_array = transactions.map(t => t.products_Purchased.split(',')).flat();
+    const uniqueArray = [...new Set(image_URLs_array)];
     const formatted_URLs_array = image_URLs_array.map(product => {
         // split into wors by spaces, hyphens, or periods
         return product.split(/[\s\-\.]/)
@@ -42,11 +43,21 @@ const MPerksHistory = React.memo(() => {
         
     }, []);
 
+
     useEffect(() => {
         
         const fetchData = async () => {
-            console.log("image_URLs_array", image_URLs_array);
-            await GetProductsImgURL(dispatch, image_URLs_array);
+            
+            const numberOfCalls = Math.ceil(uniqueArray.length / 20);
+            
+            console.log("unique", uniqueArray);
+            for (let i = 0; i < numberOfCalls; i++) {
+                const arrayChunk = uniqueArray.slice(i * 20, (i + 1) * 20);
+
+                await GetProductsImgURL(dispatch, arrayChunk);
+
+            }
+            
 
             // await GetProducts(dispatch, props.brand, props.category, props.sort);
             setLoadingImages(false);
@@ -59,13 +70,14 @@ const MPerksHistory = React.memo(() => {
     
 
     
-    console.log("imagesfromselector:", imagesFromSelector);
+    
 
     // Check if images are loaded
     const isImagesLoaded = Object.keys(imagesFromSelector).length > 0;
 
     // Prevent rendering until images are loaded
-    if (loading || loadingImages || !isImagesLoaded) {
+    if (!isImagesLoaded) {
+        console.log("imagesfromselector:", imagesFromSelector);
         return (
             <div className="loader-history">
                 <div className="spinner"></div>
@@ -90,7 +102,8 @@ const ListRow = ({ transaction, imageURLS }) => {
 
     const [loading, setLoading] = useState(true);
     const [images, setImages] = useState([]);
-    
+
+    const handleImageLoad = () => setLoading(false);
 
     const productCount = {};
     const productsArray = transaction.products_Purchased.split(',');
@@ -105,7 +118,14 @@ const ListRow = ({ transaction, imageURLS }) => {
 
     for (const product of productsArray) {
         productCount[product] = (productCount[product] || 0) + 1;
+        
     }
+
+    const imageUrl = imageURLS
+
+    useEffect(() => {
+        setLoading(true);
+    }, [])
 
     const totalProductCount = Object.values(productCount).reduce((sum, count) => sum + count, 0);
     
@@ -124,6 +144,7 @@ const ListRow = ({ transaction, imageURLS }) => {
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
             .join(' ');
     }
+
     
     return (
         <div className="info-row grey">        
@@ -152,7 +173,18 @@ const ListRow = ({ transaction, imageURLS }) => {
                 <div className="history-items grey">
                     {Object.entries(productCount).map(([product, count], index) => (
                         <div className="oh-item" key={product.trimStart()}>
-                            <img src={imageURLS[product.trimStart()]} alt={product.trimStart()} className="oh-item-image" />
+                            {loading && (
+                                <div className="loader-history">
+                                    <div className="spinner"></div>
+                                </div>
+
+                            )}
+                            <img 
+                            src={imageURLS[product.trimStart()]} 
+                            alt={product.trimStart()} 
+                            className="oh-item-image"
+                            onLoad={handleImageLoad}
+                            />
                             {/* <p>{toTitleCase(product)}</p> */}
                             <p>x{count}</p>
                         </div>

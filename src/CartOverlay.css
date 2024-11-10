@@ -112,7 +112,7 @@ body.no-scroll {
 
 }
 
-.mPerks-Points-view
+.mPerks-Points-view, .item-price
 {
     position: absolute;
     bottom: 60px;

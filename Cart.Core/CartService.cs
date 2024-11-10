@@ -150,13 +150,12 @@ namespace Cart.Core
         {
             // Calculates the donation value( if 3 brand items then, donation = highest_value + 50% of the others)
             var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
-            if (items.Count >= 3)
+            if (items.Count > 2)
             {
-                var Prices_List = items.OrderBy((x => x.RetailPrice)).ToList();
-                decimal high_value = Prices_List.Select(y => y.RetailPrice).ToList().Max();
-                var other_value_List = Prices_List.Where(z => z.RetailPrice != high_value).ToList();
-                decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice * 0.5M);
-                return Math.Round(high_value + other_donation_value,2);
+                decimal high_value = items.Max(x => x.RetailPrice *(x.ProductQuantity ?? 0));
+                var other_value_List = items.Where(z => (z.RetailPrice *(z.ProductQuantity ?? 0)) != high_value).ToList();
+                decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice) *  0.5M;
+                return (high_value + other_donation_value);
             }
             else {return 0;}
 
@@ -299,10 +298,13 @@ namespace Cart.Core
 
             var user_coupons = _coupon_context.UserCoupons.Count(x => x.UserId == userID);
 
+            var user_donation = user_transactions.Sum(x => x.Donation);
+            var user_Total = user_transactions.Sum(x => x.Total);
+
 
 
             // $100 dollars spent DONE
-            if (CartValue(userID) >= 100)
+            if ((user_Total + CartValue(userID)) >= 100 || CartValue(userID) >= 100)
             {
                 if (!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Century"))
                 {
@@ -345,7 +347,7 @@ namespace Cart.Core
             }
             
             // $50 in donations DONE
-            if (DonationValue(userID) >= 50)
+            if ((user_donation + DonationValue(userID)) >= 50 ||  DonationValue(userID) >= 50 )
             {
                 if (!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Donation Champion"))
                 {
@@ -404,42 +406,6 @@ namespace Cart.Core
             var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
 
-            // bool hasEarlyBird = user_transactions
-            // .Any(x =>
-            // {
-            //     DateTime transactionTime;
-            //     if (DateTime.TryParseExact(
-            //             x.Date_Time.Replace("@", ""), 
-            //             "MMMM dd, yyyy hh:mm:ss tt", 
-            //             System.Globalization.CultureInfo.InvariantCulture,
-            //             System.Globalization.DateTimeStyles.None, 
-            //             out transactionTime))
-            //     {
-            //         var startTime = transactionTime.Date.AddHours(6); // 6 AM
-            //         var endTime = transactionTime.Date.AddHours(9);   // 9 AM
-            //         return transactionTime >= startTime && transactionTime < endTime;
-            //     }
-            //     return false; // Exclude entries that couldn't be parsed
-            // });
-
-            // // Check if at least one transaction falls between 9 PM and midnight
-            // bool hasNightOwl = user_transactions
-            //     .Any(x =>
-            //     {
-            //         DateTime transactionTime;
-            //         if (DateTime.TryParseExact(
-            //                 x.Date_Time.Replace("@", ""), 
-            //                 "MMMM dd, yyyy hh:mm:ss tt", 
-            //                 System.Globalization.CultureInfo.InvariantCulture,
-            //                 System.Globalization.DateTimeStyles.None, 
-            //                 out transactionTime))
-            //         {
-            //             var startTime = transactionTime.Date.AddHours(21); // 9 PM
-            //             var endTime = transactionTime.Date.AddDays(1).AddHours(0); // Midnight
-            //             return transactionTime >= startTime && transactionTime < endTime;
-            //         }
-            //         return false; // Exclude entries that couldn't be parsed
-            //     });        
 
 
             int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
@@ -501,10 +467,11 @@ namespace Cart.Core
                 });  
 
 
-
+            var user_donation = user_transactions.Sum(x => x.Donation);
+            var user_Total = user_transactions.Sum(x => x.Total);
 
             // $1000 dollars spent DONE
-            if (CartValue(userID) >= 1000)
+            if ((user_Total + CartValue(userID)) >= 1000 || CartValue(userID) >= 1000)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Millennium"))
                 {
@@ -568,7 +535,7 @@ namespace Cart.Core
 
 
             // $100 in donations DONE
-            if (DonationValue(userID) >= 100)
+            if ((user_donation + DonationValue(userID)) >= 100 || DonationValue(userID) >= 100)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Donation Master"))
                 {
@@ -662,7 +629,10 @@ namespace Cart.Core
             var purcahse = user_transactions.Where(x => x.Total > 200).ToList();
 
 
+            
+            var user_donation = user_transactions.Sum(x => x.Donation);
 
+            var user_Total = user_transactions.Sum(x => x.Total);
 
 
 
@@ -678,7 +648,7 @@ namespace Cart.Core
         
 
             // $5000 spent DONE
-            if (CartValue(userID) >= 5000)
+            if ((user_donation + CartValue(userID)) >= 5000 || CartValue(userID) >= 5000)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Eon"))
                 {
@@ -721,7 +691,7 @@ namespace Cart.Core
                 }
             }
             // $500 in donations DONE
-            if (DonationValue(userID) >= 500)
+            if ((user_Total + DonationValue(userID)) >= 500 ||  DonationValue(userID) >= 500)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Donation Legend"))
                 {

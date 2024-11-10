@@ -217,7 +217,7 @@ namespace Coupons.Core
                 if(!_coupons_context.UserCoupons.Any(x => x.UserId == userId && x.CouponId == coupon_id))
                 {
                     mPerks = _cartServices.mPerksPoints(userId) * 2;
-
+                    id = coupon_id;
                 }
                 else
                 {

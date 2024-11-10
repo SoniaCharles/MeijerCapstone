@@ -186,7 +186,8 @@ function CartOverlay({ cartItems, userID, onClose }) {
                     if (!change_tier)
                     {
                         var coupon_points = localStorage.getItem("mPerksCoupun");
-                        var points = await GetmPerkPoints() + coupon_points;
+
+                        var points = await GetmPerkPoints() ;
                         if (teir == 1)
                         {
                             points += 150 * data.length;
@@ -198,6 +199,10 @@ function CartOverlay({ cartItems, userID, onClose }) {
                         if (teir == 3)
                         {
                             points += 500 * data.length;
+                        }
+                        if (coupon_points != 0 )
+                        {
+                            points += coupon_points;
                         }
                         setmPerksPoints(points);
                         setBadges(data);

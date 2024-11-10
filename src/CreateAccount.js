@@ -68,6 +68,11 @@ function CreateAccount() {
         setCurrentStep(currentStep + 1);
     };
 
+    // Function to move to the previous step
+    const previousStep = () => {
+        setCurrentStep(currentStep - 1);
+    };
+
     return (
         <div className="create-account-container">
             <img src={meijer_logo} alt="meijer logo" />
@@ -180,6 +185,7 @@ function CreateAccount() {
                                 required
                             />
                         </div>
+                        <button type="button" onClick={previousStep}>Back</button>
                         <button type="submit">Submit</button>
                     </div>
                 )}

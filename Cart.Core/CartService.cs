@@ -152,9 +152,17 @@ namespace Cart.Core
             var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
             if (items.Count > 2)
             {
-                decimal high_value = items.Max(x => x.RetailPrice *(x.ProductQuantity ?? 0));
-                var other_value_List = items.Where(z => (z.RetailPrice *(z.ProductQuantity ?? 0)) != high_value).ToList();
+                // highest value in the list of cart items. (item retail price)
+                decimal high_value = items.Max(x => x.RetailPrice );
+
+                // List of other items except the highest valued item in the cart.
+                var other_value_List = items.Where(z => (z.RetailPrice) != high_value).ToList();
+
+
+                // the total of rest of teh cart items times 50%.
                 decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice) *  0.5M;
+
+                // Donation = highest value in the cart + 50% of the rest of the items. 
                 return (high_value + other_donation_value);
             }
             else {return 0;}
@@ -184,45 +192,6 @@ namespace Cart.Core
         {
             int price = (int)Math.Floor(CartValue(userID));
             int mPerks = price * 10 ;
-
-
-            // var user_badges = _badge_context.UserBadges.Where(c => c.userID == userID).ToList();
-            // var count_tier_1 = user_badges.Count(c => c.Teir == 1) ;
-            // var count_tier_2 = user_badges.Count(c => c.Teir == 2) ;
-            // var count_tier_3 = user_badges.Count(c => c.Teir == 3) ;
-
-            // if ((0 < count_tier_1 ) && (count_tier_1 <= 9))
-            // {
-            //     badges = TireOneBadges(userID);
-            //     if (badges.Count > 0)
-            //     {
-            //         mPerks += 150 * badges.Count;
-            //     }
-            //     if(count_tier_1 == 9)
-            //     {
-            //         count_tier_2++;
-            //     }
-            // }
-            // if ((0 < count_tier_2) && (count_tier_2 <= 10))
-            // {
-            //     badges = TireTwoBadges(userID);
-            //     if (badges.Count > 0)
-            //     {
-            //         mPerks += 300 * badges.Count;
-            //     }
-            //     if(count_tier_2 == 10)
-            //     {
-            //         count_tier_3++;
-            //     }
-            // }
-            // if ((0 < count_tier_3) && (count_tier_3 <= 10))
-            // {
-            //     badges = TireThreeBadges(userID);
-            //     if (badges.Count > 0)
-            //     {
-            //         mPerks += 500 * badges.Count;
-            //     }
-            // }
 
             return mPerks;
         }
@@ -432,29 +401,30 @@ namespace Cart.Core
             .Any(x =>
             {
                 DateTime transactionTime;
+
                 if (DateTime.TryParseExact(
-                        x.Date_Time.Replace("@", ""), 
-                        "MMMM dd, yyyy hh:mm:ss tt", 
+                        x.Date_Time.Replace("@", "").Replace("  "," ").Trim(), 
+                        "MMMM dd, yyyy h:mm:ss tt", 
                         System.Globalization.CultureInfo.InvariantCulture,
                         System.Globalization.DateTimeStyles.None, 
                         out transactionTime))
                 {
                     var startTime = transactionTime.Date.AddHours(6); // 6 AM
                     var endTime = transactionTime.Date.AddHours(9);   // 9 AM
-                    Console.WriteLine("time: ", startTime);
                     return transactionTime >= startTime && transactionTime < endTime;
                 }
                 return false; // Exclude entries that couldn't be parsed
             });
-
+            
+            Console.WriteLine("time: " + hasEarlyBird );
             // Check if at least one transaction falls between 9 PM and midnight
             bool hasNightOwl = user_transactions
                 .Any(x =>
                 {
                     DateTime transactionTime;
                     if (DateTime.TryParseExact(
-                            x.Date_Time.Replace("@", ""), 
-                            "MMMM dd, yyyy hh:mm:ss tt", 
+                            x.Date_Time.Replace("@", "").Replace("  "," ").Trim(), 
+                            "MMMM dd, yyyy h:mm:ss tt", 
                             System.Globalization.CultureInfo.InvariantCulture,
                             System.Globalization.DateTimeStyles.None, 
                             out transactionTime))
@@ -465,7 +435,8 @@ namespace Cart.Core
                     }
                     return false; // Exclude entries that couldn't be parsed
                 });  
-
+                
+            Console.WriteLine("time: " + hasNightOwl );
 
             var user_donation = user_transactions.Sum(x => x.Donation);
             var user_Total = user_transactions.Sum(x => x.Total);
@@ -477,24 +448,6 @@ namespace Cart.Core
                 {
                     badges_triggered.Add("Millennium");  
                 }
-            }
-
-            if (hasEarlyBird)
-            {
-                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Early Bird"))
-                {
-                    badges_triggered.Add("Early Bird");   
-                }
-
-            }
-
-            if (hasNightOwl)
-            {
-                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Night Owl"))
-                {
-                    badges_triggered.Add("Night Owl");   
-                }
-
             }
 
             //  10 Frederik’s products purchased DONE

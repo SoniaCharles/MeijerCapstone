@@ -89,7 +89,7 @@ function Login() {
                 <button type="submit">Login</button>
                 <div className="register-link">
                     <p>New here? <Link to="/CreateAccount">Register now</Link></p>
-                    <p>For your Password? <Link to="/ForgotPassword">Reset Password</Link></p>
+                    <p>Forgot your Password? <Link to="/ForgotPassword">Reset Password</Link></p>
                 </div>
             </form>
         </div>

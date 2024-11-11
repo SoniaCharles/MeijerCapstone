@@ -155,7 +155,8 @@
 }
 
 .category-item:hover {
-    opacity: 90%;
+    transition: box-shadow 0.3s ease-in-out;
+    box-shadow: 6px 12px 40px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .category-link {

@@ -1,3 +1,5 @@
+import Swal from 'sweetalert2';
+
 let setDiscount = () => {};
 
 export const discountSetter = (setter) =>
@@ -33,22 +35,42 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
                     localStorage.setItem("mPerksCoupun", data.mPerks);
 
                     
-                    alert("Successfully Applied Coupon to your Cart!");
+                    Swal.fire({
+                        title: 'Coupon Applied!',
+                        text: 'Successfully applied the coupon to your cart!',
+                        icon: 'success',
+                        confirmButtonText: 'OK',
+                    });
                     return data.discount;
                 }
                 if (data.discount  == -1)
                 {
-                    alert('Sorry! You have already used the coupon!');
+                    Swal.fire({
+                        title: 'Coupon Already Used',
+                        text: 'Sorry! You have already used this coupon.',
+                        icon: 'warning',
+                        confirmButtonText: 'Got it',
+                    });
                 }
                 else
                 {
-                    alert(`To apply this coupon please ensure to meet the criteria: ${couponCriteria}.`);
+                    Swal.fire({
+                        title: 'Coupon Criteria Not Met',
+                        text: `To apply this coupon, please ensure you meet the criteria: ${couponCriteria}.`,
+                        icon: 'info',
+                        confirmButtonText: 'Understood',
+                    });
                 }
                 
             }
             else
             {
-                alert("Unable to Apply Coupon!");
+                Swal.fire({
+                    title: 'Error',
+                    text: 'Unable to apply the coupon. Please try again later.',
+                    icon: 'error',
+                    confirmButtonText: 'OK',
+                });
             }
         } catch (err) {
             console.error('Error!', err);

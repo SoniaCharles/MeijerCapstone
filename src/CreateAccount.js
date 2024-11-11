@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate for redirection
 import React from 'react';
 import meijer_logo from './assets/meijer_logo.png';
+import Swal from 'sweetalert2';
 
 function CreateAccount() {
     const [firstName, setFirstName] = useState('');
@@ -47,19 +48,38 @@ function CreateAccount() {
             const data = await response.json();
 
             if (response.ok) { // Check if response is OK (status code 200-299)
-                alert('Account created successfully!');
-                navigate('/Login');  // Redirect to mPerks page on successful account creation
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Account created successfully!',
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                }).then(() => navigate('/Login'));  // Redirect to mPerks page on successful account creation
             } else {
                 // Handle error based on the response status and error message
                 if (response.status === 409) { // Email conflict error
-                    alert('Error: Email is already in use.');
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Email is already in use.',
+                        icon: 'error',
+                        confirmButtonText: 'OK',
+                    });
                 } else {
-                    alert('Error creating account: ' + data.message);
+                    Swal.fire({
+                        title: 'Error',
+                        text: `Error creating account: ${data.message}`,
+                        icon: 'error',
+                        confirmButtonText: 'OK',
+                    });
                 }
             }
         } catch (error) {
             console.error('Error:', error);
-            alert('Error creating account');
+            Swal.fire({
+                title: 'Error',
+                text: 'Error creating account. Please try again later.',
+                icon: 'error',
+                confirmButtonText: 'OK',
+            });
         }
     };
 

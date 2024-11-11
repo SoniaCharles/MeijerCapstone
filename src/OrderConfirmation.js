@@ -102,7 +102,7 @@ function OrderConfirmation() {
                                                     .join(' ')}
                                             </h3>
                                             <p className="order-item-price">
-                                                Price: ${item.productQuantity * item.retailPrice}
+                                                Price: ${(item.productQuantity * item.retailPrice).toFixed(2)}
                                             </p>
                                             <p className='order-item-quantity'>
                                                 Quantity: {item.productQuantity}

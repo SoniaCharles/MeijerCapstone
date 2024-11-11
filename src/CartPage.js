@@ -275,7 +275,7 @@ function CartPage({discount, setDiscount}) {
                                             .join(' ')}
                                     </h3>
                                     <p className="cart-page-item-price">
-                                        Price: ${item.productQuantity * item.retailPrice}
+                                        Price: ${ (item.productQuantity * item.retailPrice).toFixed(2)}
                                     </p>
                                     <p className='cart-item-quantity'>
                                         Quantity: {item.productQuantity}

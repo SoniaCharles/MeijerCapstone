@@ -1,6 +1,6 @@
 import './CreateAccount.css';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate for redirection
+import { useNavigate } from 'react-router-dom'; 
 import React from 'react';
 import meijer_logo from './assets/meijer_logo.png';
 import Swal from 'sweetalert2';
@@ -11,29 +11,60 @@ function CreateAccount() {
     const [email, setEmail] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('');
     const [password, setPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
     const [birthdate, setBirthdate] = useState('');
-    const [streetName, setStreetName] = useState(''); // Updated to Street_Name
-    const [city, setCity] = useState('');             // No change needed
-    const [zipCode, setZipCode] = useState('');       // Updated to Zip_Code
-    const [state, setState] = useState('');           // No change needed
-    const [currentStep, setCurrentStep] = useState(1); // State to track current form step
+    const [streetName, setStreetName] = useState('');
+    const [city, setCity] = useState('');
+    const [zipCode, setZipCode] = useState('');
+    const [state, setState] = useState('');
+    const [currentStep, setCurrentStep] = useState(1);
 
-    const navigate = useNavigate();  // Initialize navigate for redirection
+    const [passwordCriteria, setPasswordCriteria] = useState({
+        length: false,
+        hasUppercase: false,
+        hasLowercase: false,
+        hasNumber: false,
+        hasSymbol: false,
+        passwordsMatch: false
+    });
+
+    const navigate = useNavigate();
+
+    const handlePasswordChange = (value) => {
+        setPassword(value);
+        setPasswordCriteria((prevCriteria) => ({
+            ...prevCriteria,
+            length: value.length >= 12,
+            hasUppercase: /[A-Z]/.test(value),
+            hasLowercase: /[a-z]/.test(value),
+            hasNumber: /\d/.test(value),
+            hasSymbol: /[!@#$%^&*(),.?":{}|<>]/.test(value),
+            passwordsMatch: value === confirmPassword
+        }));
+    };
+
+    const handleConfirmPasswordChange = (value) => {
+        setConfirmPassword(value);
+        setPasswordCriteria((prevCriteria) => ({
+            ...prevCriteria,
+            passwordsMatch: password === value
+        }));
+    };
 
     const handleSubmit = async (event) => {
-        event.preventDefault(); // Prevent the default form submission
+        event.preventDefault();
 
         const userData = {
             firstName,
             lastName,
             email,
-            phone1: phoneNumber, // Updated to match backend's property name
+            phone1: phoneNumber,
             password,
-            birthdate,            // Correct property to match backend API
-            Street_Name: streetName,  // Updated to match backend field
-            City: city,               // Updated to match backend field
-            Zip_Code: zipCode,         // Updated to match backend field
-            State: state               // Updated to match backend field
+            birthdate,
+            Street_Name: streetName,
+            City: city,
+            Zip_Code: zipCode,
+            State: state
         };
 
         try {
@@ -48,21 +79,12 @@ function CreateAccount() {
             const data = await response.json();
 
             if (response.ok) { // Check if response is OK (status code 200-299)
-                Swal.fire({
-                    title: 'Success!',
-                    text: 'Account created successfully!',
-                    icon: 'success',
-                    confirmButtonText: 'OK',
-                }).then(() => navigate('/Login'));  // Redirect to mPerks page on successful account creation
+                alert('Account created successfully!');
+                navigate('/Login');  // Redirect to mPerks page on successful account creation
             } else {
                 // Handle error based on the response status and error message
                 if (response.status === 409) { // Email conflict error
-                    Swal.fire({
-                        title: 'Error',
-                        text: 'Email is already in use.',
-                        icon: 'error',
-                        confirmButtonText: 'OK',
-                    });
+                    alert('Error: Email is already in use.');
                 } else {
                     Swal.fire({
                         title: 'Error',
@@ -83,9 +105,12 @@ function CreateAccount() {
         }
     };
 
-    // Function to move to the next step
     const nextStep = () => {
-        setCurrentStep(currentStep + 1);
+        if (Object.values(passwordCriteria).every(Boolean)) {
+            setCurrentStep(currentStep + 1);
+        } else {
+            alert('Please meet all password requirements before proceeding.');
+        }
     };
 
     // Function to move to the previous step
@@ -150,14 +175,34 @@ function CreateAccount() {
                             />
                         </div>
                         <div className="create-account-input-group">
-                            <label>Set a password</label>
+                            <label>Set a Password</label>
                             <input
                                 type="password"
                                 placeholder="Enter your password"
                                 value={password}
-                                onChange={(e) => setPassword(e.target.value)}
+                                onChange={(e) => handlePasswordChange(e.target.value)}
                                 required
                             />
+                        </div>
+                        <div className="create-account-input-group">
+                            <label>Re-enter Password</label>
+                            <input
+                                type="password"
+                                placeholder="Re-enter your password"
+                                value={confirmPassword}
+                                onChange={(e) => handleConfirmPasswordChange(e.target.value)}
+                                required
+                            />
+                        </div>
+                        <div className="password-criteria">
+                            <ul>
+                                <li className={passwordCriteria.length ? 'valid' : 'invalid'}> At least 12 characters</li>
+                                <li className={passwordCriteria.hasUppercase ? 'valid' : 'invalid'}> At least one uppercase letter</li>
+                                <li className={passwordCriteria.hasLowercase ? 'valid' : 'invalid'}> At least one lowercase letter</li>
+                                <li className={passwordCriteria.hasNumber ? 'valid' : 'invalid'}> At least one number</li>
+                                <li className={passwordCriteria.hasSymbol ? 'valid' : 'invalid'}> At least one symbol</li>
+                                <li className={passwordCriteria.passwordsMatch ? 'valid' : 'invalid'}> Passwords match</li>
+                            </ul>
                         </div>
                         <button type="button" onClick={nextStep}>Next</button>
                     </div>
@@ -170,7 +215,7 @@ function CreateAccount() {
                             <input
                                 type="text"
                                 placeholder="Street Address"
-                                value={streetName} // Updated to match backend's Street_Name
+                                value={streetName}
                                 onChange={(e) => setStreetName(e.target.value)}
                                 required
                             />
@@ -190,7 +235,7 @@ function CreateAccount() {
                             <input
                                 type="text"
                                 placeholder="Zip Code"
-                                value={zipCode} // Updated to match backend's Zip_Code
+                                value={zipCode}
                                 onChange={(e) => setZipCode(e.target.value)}
                                 required
                             />
@@ -200,7 +245,7 @@ function CreateAccount() {
                             <input
                                 type="text"
                                 placeholder="State"
-                                value={state} // Updated to match backend's State
+                                value={state}
                                 onChange={(e) => setState(e.target.value)}
                                 required
                             />

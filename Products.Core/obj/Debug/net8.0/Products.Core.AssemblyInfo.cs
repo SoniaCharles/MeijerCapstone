@@ -13,7 +13,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Products.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< Updated upstream
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8bdcf978397fb94010c0d4dd53637e3a9d966a5b")]
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+01cac5d569da682fbec0d9603fceb1707d4f3eb7")]
+>>>>>>> Stashed changes
 [assembly: System.Reflection.AssemblyProductAttribute("Products.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Products.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

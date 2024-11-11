@@ -31,12 +31,9 @@ function Login() {
             });
 
             const data = await response.json();
-            // console.log("Data: ", data);
             if (response.ok) {
-                console.log("login.js customerid:",data.customerID);
                 setUserName(data.firstName);
                 localStorage.setItem('userName', data.firstName);
-                
 
                 // Save nearest store details to localStorage
                 if (data.nearestStore) {
@@ -46,11 +43,9 @@ function Login() {
                     localStorage.setItem("store_ZipCode", data.nearestStore.zip_Code);
                 }
 
-                if (data.customerID)
-                {
+                if (data.customerID) {
                     localStorage.setItem('customerID', data.customerID);
                 }
-                
 
                 Swal.fire({
                     title: 'Login Successful!',
@@ -61,6 +56,8 @@ function Login() {
                     navigate('/mPerks'); // Redirect to mPerks page after the user clicks "Continue"
                 });
                 
+                // Navigate to the home page (or any page you want after successful login)
+                navigate('/'); // Adjust the target route as necessary
             } else {
                 setError(data.message || 'Invalid credentials. Please try again.');
             }
@@ -98,6 +95,14 @@ function Login() {
                 <div className="register-link">
                     <p>New here? <Link to="/CreateAccount">Register now</Link></p>
                     <p>Forgot your Password? <Link to="/ForgotPassword">Reset Password</Link></p>
+                </div>
+
+                <div className="error-checking">
+                    <p>
+                        <Link to="/ForgotPassword" className="forgot-page-nav">
+                            Forgot password?
+                        </Link> 
+                    </p>
                 </div>
             </form>
         </div>

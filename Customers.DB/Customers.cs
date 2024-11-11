@@ -47,5 +47,10 @@ namespace Customers.DB
 
         [Range(-180, 180)]
         public double Longitude { get; set; }
+
+        // New properties for password reset functionality
+        public string? ResetPasswordToken { get; set; } // Token for password reset
+        public DateTime? ResetPasswordTokenExpiration { get; set; } // Token expiration time
+
     }
 }

@@ -41,13 +41,17 @@ namespace Meijer_MSU_WebApi.Controllers
 
             // Generate a token (for simplicity, using a GUID)
             var token = System.Guid.NewGuid().ToString();
+            // Store token and expiration in the database
+            customer.ResetPasswordToken = token;
+            customer.ResetPasswordTokenExpiration = DateTime.UtcNow.AddHours(1); // Token expires in 1 hour
+            await _context.SaveChangesAsync();
+
+            
 
             try
             {
-                // Construct the reset password link
-                var resetLink = $"http://localhost:3000/ResetPassword";
 
-                // Send the reset email
+                var resetLink = $"http://localhost:3000/ResetPassword?token={token}";
                 SendResetEmail(forgotPasswordRequest.Email, resetLink);
 
                 return Ok("Password reset email has been sent.");
@@ -69,10 +73,10 @@ namespace Meijer_MSU_WebApi.Controllers
         // Method to send the reset email
         private void SendResetEmail(string toEmail, string resetLink)
         {
-            var fromEmail = "reports.serenai@gmail.com";
+            var fromEmail = "teammeijercapstone24@gmail.com";
             
             // Use App Password from Google, not your regular Gmail password
-            var fromPassword = "cpvz ufcg mzkl umbf"; // Replace this with your actual App Password
+            var fromPassword = "opah owme ybms ixtx"; // Replace this with your actual App Password
 
             var smtpClient = new SmtpClient("smtp.gmail.com")
             {

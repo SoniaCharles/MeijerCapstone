@@ -78,11 +78,10 @@ public async Task<IActionResult> CreateAccount([FromBody] CreateAccountRequest c
 
 private async Task<(double Latitude, double Longitude)> GetCoordinatesAsync(string address)
 {
-    var client = new HttpClient();
-    var apiKey = "AIzaSyBcbyTGh8kLwGVMeq6rJnmT2VYPbqUKpXs"; // Your API key
-    var requestUri = $"https://maps.googleapis.com/maps/api/geocode/json?address={Uri.EscapeDataString(address)}&key={apiKey}";
+    var subscriptionKey = "FXqDpqz6G3TgMuThoHi618oYff6YN6xLleGEBxJZq4GaZjkEx630JQQJ99AKACYeBjFkClGHAAAgAZMP4Kag"; 
+    var requestUri = $"https://atlas.microsoft.com/search/address/json?api-version=1.0&query={Uri.EscapeDataString(address)}&subscription-key={subscriptionKey}";
 
-    var response = await client.GetAsync(requestUri);
+    var response = await _httpClient.GetAsync(requestUri);
     if (response.IsSuccessStatusCode)
     {
         var json = await response.Content.ReadAsStringAsync();
@@ -91,13 +90,14 @@ private async Task<(double Latitude, double Longitude)> GetCoordinatesAsync(stri
 
         if (results.GetArrayLength() > 0)
         {
-            var location = results[0].GetProperty("geometry").GetProperty("location");
-            return (location.GetProperty("lat").GetDouble(), location.GetProperty("lng").GetDouble());
+            var position = results[0].GetProperty("position");
+            return (position.GetProperty("lat").GetDouble(), position.GetProperty("lon").GetDouble());
         }
     }
 
     throw new Exception("Could not retrieve coordinates for the given address.");
 }
+
     }
 
     public class GeocodeResponse

@@ -71,3 +71,12 @@ button:hover {
     color: red;
     margin-bottom: 10px;
 }
+
+.valid {
+    color: green;
+    font-weight: bold;
+}
+.password-requirements li {
+    margin: 5px 0;
+}
+

@@ -94,11 +94,23 @@
 
 }
 
-.loader {
+.loader-product-list {
+    display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: flex-start;
+    margin-top: 50px;
+    padding-left: 450px;
     
-}
+  }
+  
+  .spinner {
+    border: 4px solid #007bff;
+    border-top: 4px solid #fff; /* Change color as needed */
+    border-radius: 50%;
+    width: 50px; /* Size of the spinner */
+    height: 50px; /* Size of the spinner */
+    animation: spin 1s linear infinite; /* Animation */
+  }
 
 @media (min-width: 375px) {
     .col-xssm-6{

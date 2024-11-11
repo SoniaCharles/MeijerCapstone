@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import './Login.css'; 
 import meijer_logo from './assets/meijer_logo.png';
 import {fetchcartItems} from './services/CartItem';
+import Swal from 'sweetalert2';
 
 function Login() {
     const [email, setEmail] = useState('');
@@ -51,8 +52,15 @@ function Login() {
                 }
                 
 
-                alert(`Login successful! Welcome, ${data.firstName}`);
-                navigate('/mPerks');
+                Swal.fire({
+                    title: 'Login Successful!',
+                    text: `Welcome, ${data.firstName}!`,
+                    icon: 'success',
+                    confirmButtonText: 'Continue',
+                }).then(() => {
+                    navigate('/mPerks'); // Redirect to mPerks page after the user clicks "Continue"
+                });
+                
             } else {
                 setError(data.message || 'Invalid credentials. Please try again.');
             }
@@ -88,7 +96,8 @@ function Login() {
                 {error && <p className="error">{error}</p>}
                 <button type="submit">Login</button>
                 <div className="register-link">
-                    <p>New here? <Link to="/register">Register now</Link></p>
+                    <p>New here? <Link to="/CreateAccount">Register now</Link></p>
+                    <p>Forgot your Password? <Link to="/ForgotPassword">Reset Password</Link></p>
                 </div>
             </form>
         </div>

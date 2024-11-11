@@ -52,9 +52,9 @@ export default (props, { route }) => {
         <Row>
             {loading ? (
                 // If loading, show skeleton loaders
-                <Col className='loader'>
-                    <SkeletonLoader />
-                </Col>
+                <div className="loader-product-list">
+                    <div className="spinner"></div>
+                </div>
             ) : (
                 products.length === 0 ? (
                   // If products array is empty, show a message

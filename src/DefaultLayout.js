@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import './DefaultLayout.css';
 import meijer_logo from './assets/meijer_logo.png';
 import Quantity from './components/Quantity';
+import Swal from 'sweetalert2';
 
 
 function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay, togglePickUpOverlay }) {
@@ -27,7 +28,12 @@ const handleSearch = async (e) => {
 
   // Ensure the search query is not empty before proceeding
   if (!searchQuery.trim()) {
-      alert("Please enter a search term."); // Optional: Alert if the search query is empty
+    Swal.fire({
+      title: 'Search Term Required',
+      text: 'Please enter a search term before proceeding.',
+      icon: 'warning',
+      confirmButtonText: 'OK',
+    }); 
       return;
   }
   navigate('/searchResults', { state: { searchQuery } });

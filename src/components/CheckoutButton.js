@@ -99,6 +99,7 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
 
             localStorage.removeItem("couponId");
 
+            localStorage.removeItem("mPerksCoupon");
 
             ClearCart(dispatch, userID);
 

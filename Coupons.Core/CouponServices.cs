@@ -54,6 +54,7 @@ namespace Coupons.Core
             int mPerks = 0;
             
             var id = 0;
+            
             var coupon_id = _context.Coupons.Where(x => x.mPerksLevel == level && x.CouponType == type && x.CouponCriteria == criteria)
                 .Select(x => x.CouponId).FirstOrDefault();
 
@@ -216,7 +217,7 @@ namespace Coupons.Core
             {
                 if(!_coupons_context.UserCoupons.Any(x => x.UserId == userId && x.CouponId == coupon_id))
                 {
-                    mPerks = _cartServices.mPerksPoints(userId) * 2;
+                    mPerks = 1;
                     id = coupon_id;
                 }
                 else
@@ -368,6 +369,10 @@ namespace Coupons.Core
                 _coupons_context.Add(newCoupon);
                 _coupons_context.SaveChanges();
             } 
+        }
+        public bool FirstCouponCheck(bool check)
+        {
+
         }
 
     }

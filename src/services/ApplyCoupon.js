@@ -22,15 +22,13 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
             });
             const data = await response.json();
             console.log("the discount : ", data);
-
             if (response.ok)
             {
-                if (data.discount > 0)
+                if (data.mPerks != 1 && data.discount > 0)
                 {
 
                     localStorage.setItem("discount", data.discount);
                     localStorage.setItem("couponId", data.coupon);
-                    localStorage.setItem("mPerksCoupun", data.mPerks);
 
                     
                     alert("Successfully Applied Coupon to your Cart!");
@@ -42,7 +40,15 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
                 }
                 else
                 {
-                    alert(`To apply this coupon please ensure to meet the criteria: ${couponCriteria}.`);
+                    if (data.mPerks == 1)
+                    {
+                        localStorage.setItem("mPerksCoupon", data.mPerks);
+                        alert("Successfully Added mPerk Points to your Cart!");
+                    }
+                    else
+                    {
+                        alert(`To apply this coupon please ensure to meet the criteria: ${couponCriteria}.`);
+                    }
                 }
                 
             }

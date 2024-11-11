@@ -27,7 +27,7 @@ function MPerks({setDiscount}) {
     const [currentCoupons, setCoupons] = useState([]);
     const [userId, setUserId] = useState('');
     const [donation, setDonation] = useState(0.00);
-    const [levelNo, setLevelNo] = useState(1);
+    const [levelNo, setLevelNo] = useState();
     const [streak, setStreak] = useState(0);
     const [startLevel, setStarLevel] = useState('');
 
@@ -123,29 +123,29 @@ function MPerks({setDiscount}) {
 
     const Coupons = async () => {
         const user = localStorage.getItem("customerID");
-
+        var level_num = 1;
         if (level == "Bronze")
         {
-            setLevelNo(1);
+            level_num = 1;
             setStarLevel(bronze_star);
         }
         if (level == "Silver")
         {
-            setLevelNo(2);
+            level_num = 2;
             setStarLevel(silver_star);
         }
         if (level == "Gold")
         {
-            setLevelNo(3);
+            level_num = 3;
             setStarLevel(gold_star);
         }
         if (level == "Platinum")
         {
-            setLevelNo(4);
+            level_num = 4;
             setStarLevel(bronze_star);
         }
         try {
-            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + levelNo + '/' + user, {
+            const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + level_num + '/' + user, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -154,6 +154,7 @@ function MPerks({setDiscount}) {
             const data = await response.json();
             if (response.ok)
             {
+                setLevelNo(level_num);
                 setCoupons(data);
             }
         } catch (err) {
@@ -167,7 +168,10 @@ function MPerks({setDiscount}) {
         Coupons();
     }, [level]);
 
-
+    useEffect(() =>
+    {
+        console.log("the level number :" , levelNo);
+    },[levelNo])
 
 
     

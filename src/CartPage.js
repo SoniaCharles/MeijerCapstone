@@ -217,34 +217,34 @@ function CartPage({discount, setDiscount}) {
     
         const Coupons = async () => {
             const user = localStorage.getItem("customerID");
-    
+            var level_num = 1;
             if (level == "Bronze")
             {
-                setLevelNo(1);
+                level_num = 1;
             }
             if (level == "Silver")
             {
-                setLevelNo(2);
+                level_num = 2;
             }
             if (level == "Gold")
             {
-                setLevelNo(3);
+                level_num = 3;
             }
             if (level == "Platinum")
             {
-                setLevelNo(4);
+                level_num = 4;
             }
             try {
-                const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + levelNo + '/' + user, {
+                const response = await fetch('http://localhost:5293/coupons/GetCoupons/' + level_num + '/' + user, {
                     method: 'GET',
                     headers: {
                         'Content-Type': 'application/json',
                     },
                 });
                 const data = await response.json();
-                console.log("the coupons : ",data );
                 if (response.ok)
                 {
+                    setLevelNo(level_num);
                     setCoupons(data);
                 }
             } catch (err) {

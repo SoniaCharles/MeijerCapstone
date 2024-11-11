@@ -42,10 +42,10 @@ const SearchResults = () => {
                                 <h2>Filters</h2>
                             </div>
                             <br />
-                            <h2>shop by category</h2>
+                            {/* <h2>shop by category</h2>
                             <p>Grocery (40)</p>
                             <br />
-                            <hr />
+                            <hr /> */}
                             <h2>sort by</h2>
                             <label>
                             <span 

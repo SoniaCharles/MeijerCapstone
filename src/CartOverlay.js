@@ -357,7 +357,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
                 {cartItems.length > 0 && (<div className='mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
                 {cartItems.length > 0 && (
                     <p className="item-price">
-                        Item Total: ${TotalPrice}
+                        Item Total: ${TotalPrice.toFixed(2)}
                     </p>
                 )}
                 {cartItems.length > 0 && (

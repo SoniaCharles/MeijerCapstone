@@ -103,8 +103,8 @@ function OrderPage() {
                         {Object.entries(productCount).map(([product, count]) => (
                             <tr key={product}>
                                 <td>{product}</td>
-                                <td>{count}</td>
-                                <td>{productPrices[product]}</td>
+                                <td>{count} @ {productPrices[product]}</td>
+                                <td>{(productPrices[product] * count).toFixed(2)}</td>
                             </tr>
                         ))}
                     </tbody>

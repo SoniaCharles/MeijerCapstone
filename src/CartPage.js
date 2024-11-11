@@ -373,7 +373,13 @@ function CartPage({discount, setDiscount}) {
                 </p>
                 <hr></hr>
                 <p className="cart-page-coupons">
-                    <button onClick={OpenCouponOverlay}>Apply Coupons</button> 
+                    <button
+                        onClick={OpenCouponOverlay}
+                        disabled={currentCoupons.length === 0} // Disable button if no coupons are available
+                        className={currentCoupons.length === 0 ? 'disabled-button' : 'apply-coupons-button'}
+                    >
+                        Apply Coupons
+                    </button>
                 </p>
                 <hr></hr>
                 <p className="cart-page-estimated-total">

@@ -339,7 +339,7 @@ function CartPage({discount, setDiscount}) {
                                         <div className="coupon-text-button">
                                             <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
                                             {/* <button className='coupon-apply-button'>Apply</button> */}
-                                            <ApplyCouponButton className='coupon-apply-button' userID = {userID} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
+                                            <ApplyCouponButton className='coupon-apply-button' userID = {userID} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount} onDiscountApplied={CloseCouponOverlay}/>
                                         </div>
     
                                 </div>

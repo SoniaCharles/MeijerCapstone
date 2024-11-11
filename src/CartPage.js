@@ -397,7 +397,7 @@ function CartPage({discount, setDiscount}) {
                                 Thanks to you, <strong>${DonationPrice}</strong>
                             </p>
                             <p>
-                                has been donated to, <Link to="/SimplyGive">Simply Give.</Link>
+                                has been donated to <Link to="/SimplyGive">Simply Give.</Link>
                             </p>
                             <br></br>
                             <p>
@@ -426,7 +426,7 @@ function CartPage({discount, setDiscount}) {
                                         <div className="coupon-text-button">
                                             <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
                                             {/* <button className='coupon-apply-button'>Apply</button> */}
-                                            <ApplyCouponButton className='coupon-apply-button' userID = {userID} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
+                                            <ApplyCouponButton className='coupon-apply-button' userID = {userID} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount} onDiscountApplied={CloseCouponOverlay}/>
                                         </div>
     
                                 </div>
@@ -460,7 +460,13 @@ function CartPage({discount, setDiscount}) {
                 </p>
                 <hr></hr>
                 <p className="cart-page-coupons">
-                    <button onClick={OpenCouponOverlay}>Apply Coupons</button> 
+                    <button
+                        onClick={OpenCouponOverlay}
+                        disabled={currentCoupons.length === 0} // Disable button if no coupons are available
+                        className={currentCoupons.length === 0 ? 'disabled-button' : 'apply-coupons-button'}
+                    >
+                        Apply Coupons
+                    </button>
                 </p>
                 <hr></hr>
                 <p className="cart-page-estimated-total">

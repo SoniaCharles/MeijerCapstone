@@ -99,7 +99,8 @@ nav ul li a:hover {
 .search-bar .search-btn i {
   font-size: 20px;
   color: #0c60a5; /* Icon color */
-  margin-left: 360px;
+  margin-left: 370px;
+  margin-top: 13px;
 }
 
 .search-bar:focus-within {

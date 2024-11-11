@@ -23,6 +23,7 @@ namespace Cart.Core
 
         private CustomersDbContext _customer_context;
 
+        // private readonly ICouponServices _couponServices ;
 
 
 
@@ -34,6 +35,7 @@ namespace Cart.Core
             UserBadgesDbContext badge_context, 
             UserCouponsDbContext coupon_context, 
             CustomersDbContext customer_context)
+            // ICouponServices _couponServices)
         {
             _context = context;
             _product_context = product_context;
@@ -41,10 +43,12 @@ namespace Cart.Core
             _badge_context = badge_context;
             _coupon_context = coupon_context;
             _customer_context = customer_context;
+            // _couponServices = couponServices;
         }
 
         public List<ShoppingCart> GetCartItems(int userID)
         {
+            // gets the cart items of a certain user. 
             var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
             return items;
         }
@@ -58,10 +62,11 @@ namespace Cart.Core
             // if the product in database 
             if (product != null)
             {
-                
+                // Find a instance of a product in the cart.  
                 var db_item = _context.Cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == product.Product_Index );
                 if ( db_item == null)
                 {
+                    // if instance not found add the product as a new product to the cart. 
                     var cartItem = new ShoppingCart
                     {
                         CustomerID = (byte)userID,
@@ -80,9 +85,11 @@ namespace Cart.Core
                 }
                 else
                 {
+                    // If instance found then increase the quantity
                     db_item.ProductQuantity += 1;
                     _context.Cart.Update(db_item);
                 }
+                // save the changes to the database. 
                 _context.SaveChanges();
             }
             return GetCartItems(userID);
@@ -91,7 +98,7 @@ namespace Cart.Core
         }
         public List<ShoppingCart> RevomeProducts(int id, int userID)
         {
-
+            // Find the product to remove and remove the product from the cart. 
             var db_item = _context.Cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == id);
 
             if(db_item != null)
@@ -105,6 +112,7 @@ namespace Cart.Core
 
         public List<ShoppingCart> ReduceQuantity(int id, int userID)
         {
+            // Find the product in the cart and decrease the qunatity and save teh changes to the database. 
             var db_item = _context.Cart.FirstOrDefault(x => x.CustomerID == userID && x.ProductIndex == id);
             if (db_item != null)
             {
@@ -124,6 +132,7 @@ namespace Cart.Core
 
         public List<ShoppingCart> IncreaseQuantity(int id, int userID)
         {
+            // Find the product in the cart and increase the qunatity and save teh changes to the database. 
             var item = _context.Cart.FirstOrDefault(y =>  y.CustomerID == userID && y.ProductIndex == id);
             if (item != null)
             {
@@ -171,6 +180,7 @@ namespace Cart.Core
 
         public void ClearCart(int userID)
         {
+            // Removes all the products of a user from the cart database.
             var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
             _context.Cart.RemoveRange(items);
             _context.SaveChanges();
@@ -178,6 +188,7 @@ namespace Cart.Core
 
         public int ProductsQuantity(int userID)
         {
+            // Returns the quanity of the cart including product qunatity. 
             var items = _context.Cart.Where(x => x.CustomerID == userID).ToList();
             int product_quantity = 0;
             if (items != null)
@@ -190,14 +201,15 @@ namespace Cart.Core
         
         public int mPerksPoints(int userID)
         {
+            // mPerkPoints = $1 * 10
             int price = (int)Math.Floor(CartValue(userID));
             int mPerks = price * 10 ;
-
             return mPerks;
         }
 
         public void StoreBadge(int userID, List<string> badges)
         {
+            // saves the badges earned by the user into the database. 
             int tier = 1;
             var user_badges = _badge_context.UserBadges.Where(c => c.userID == userID).ToList();
             var count_tier_1 = user_badges.Count(c => c.Teir == 1) ;
@@ -207,7 +219,9 @@ namespace Cart.Core
             {
                 tier = 2;
                 if (count_tier_2 == 10)
-                { tier = 3;}
+                { 
+                    tier = 3;
+                }
             }
             
             foreach (var badge in badges)
@@ -232,45 +246,61 @@ namespace Cart.Core
         public List<string> TireOneBadges(int userID)
         {
             List<string> badges_triggered = [];
-
+            
+            // List of transactions of a certain user. 
             var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
 
+            // List of purple cow products bought by the user.
             var pc = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "PURPLE COW");
 
+            // List of true goodness products bought by the user.
             var tg = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "TRUE GOODNESS");
             
+            // List of frederiks products bought by the user.
             var fbm = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "FREDERIKS BY MEIJER");
             
+            // List of fresh products bought by the user.
             var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
 
-
-
+            // Number of frederiks products in the cart.
             int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
-            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 5 );
-            
+
+            // Number of fresh products in the cart.
             int Fresh = _context.Cart.Count(x => x.CustomerID == userID &&  x.BrandID == 2);
+
+            // Number of purple cow products in the cart.
+            int Purple_Cow = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
+
+            // Number of true goodness products in the cart.
+            int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
+
+            // Check to see if the quantity of a frederik branded product is greater or equal to 5.
+            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 5 );
+
+            // Check to see if the quantity of a fresh branded product is greater or equal to 5.
             bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 5);
 
-            int Purple_Cow = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
+            // Check to see if the quantity of a purple cow branded product is greater or equal to 5.
             bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 5);
 
-            int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
+            // Check to see if the quantity of a true goodness branded product is greater or equal to 5.
             bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 5);
 
+            // Count of the transactions made by the user. 
+            var transaction_check = user_transactions.Count;
 
-            var transaction_check = _transactions_context.Transactions_Test.Count(x => x.CustomerId == userID);
-
-
-            var user_coupons = _coupon_context.UserCoupons.Count(x => x.UserId == userID);
-
+            // Sum of donations made by the user. 
             var user_donation = user_transactions.Sum(x => x.Donation);
+
+            // Sum of Total value made by the user. 
             var user_Total = user_transactions.Sum(x => x.Total);
 
-
+            // Count of coupons of a user. 
+            var user_coupons = _coupon_context.UserCoupons.Count(x => x.UserId == userID);
 
             // $100 dollars spent DONE
             if ((user_Total + CartValue(userID)) >= 100 || CartValue(userID) >= 100)
@@ -342,16 +372,6 @@ namespace Cart.Core
                 }
             }
 
-            // Used a coupon for the first time
-            if(user_coupons == 1)
-            {
-                if (!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Smart Saver"))
-                {
-                    badges_triggered.Add("Smart Saver");
-                }
-
-            }
-
             return badges_triggered;
             
         }
@@ -360,43 +380,62 @@ namespace Cart.Core
         {
             List<string> badges_triggered = [];
 
+            // List of transactions of a certain user. 
             var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
-            
 
+            // List of purple cow products bought by the user.
             var pc = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "PURPLE COW");
 
+            // List of true goodness products bought by the user.
             var tg = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "TRUE GOODNESS");
             
+            // List of frederiks products bought by the user.
             var fbm = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "FREDERIKS BY MEIJER");
             
+            // List of fresh products bought by the user.
             var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
 
-
-
+            // Number of frederiks products in the cart.
             int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
+
+            // Number of fresh products in the cart.
+            int Fresh = _context.Cart.Count(x => x.CustomerID == userID &&  x.BrandID == 2);
+
+            // Number of purple cow products in the cart.
+            int Purple_Cow = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
+
+            // Number of true goodness products in the cart.
+            int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
+
+            // Check to see if the quantity of a frederik branded product is greater or equal to 15.
             bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 15 );
 
-            int Fresh = _context.Cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
+            // Check to see if the quantity of a fresh branded product is greater or equal to 15.
             bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 15);
 
-            int Purple_Cow = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
+            // Check to see if the quantity of a purple cow branded product is greater or equal to 15.
             bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 15);
 
-            int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
+            // Check to see if the quantity of a true goodness branded product is greater or equal to 15.
             bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 15);
-            
-            string badge = "";  
 
+            // Sum of discount achieved by the user. 
             var user_coupons = user_transactions.Sum(x => x.Discount);
 
+            // Month of the users Birthday. 
             var customerBday = _customer_context.Customers.Where(x => x.CustomerID == userID).Select(x => x.Birthdate.Month).FirstOrDefault();
 
-            // var Transaction_time = user_transactions.Select(x => x.Date_Time.Split('@')[1].Trim()).ToList();
+            // Sum of donations made by the user. 
+            var user_donation = user_transactions.Sum(x => x.Donation);
 
+            // sum of total value by the user.
+            var user_Total = user_transactions.Sum(x => x.Total);
+
+            // check to see if the user has a transaction between 6AM to 9AM
             bool hasEarlyBird = user_transactions
             .Any(x =>
             {
@@ -417,7 +456,8 @@ namespace Cart.Core
             });
             
             Console.WriteLine("time: " + hasEarlyBird );
-            // Check if at least one transaction falls between 9 PM and midnight
+
+            // check to see if the user has a transaction between 9PM to Midnight. 
             bool hasNightOwl = user_transactions
                 .Any(x =>
                 {
@@ -438,8 +478,7 @@ namespace Cart.Core
                 
             Console.WriteLine("time: " + hasNightOwl );
 
-            var user_donation = user_transactions.Sum(x => x.Donation);
-            var user_Total = user_transactions.Sum(x => x.Total);
+            
 
             // $1000 dollars spent DONE
             if ((user_Total + CartValue(userID)) >= 1000 || CartValue(userID) >= 1000)
@@ -546,56 +585,73 @@ namespace Cart.Core
             List<string> badges_triggered = [];
 
             
-           var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
-            
+            // List of transactions of a certain user. 
+            var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
 
+            // List of purple cow products bought by the user.
             var pc = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "PURPLE COW");
 
+            // List of true goodness products bought by the user.
             var tg = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "TRUE GOODNESS");
             
+            // List of frederiks products bought by the user.
             var fbm = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "FREDERIKS BY MEIJER");
             
+            // List of fresh products bought by the user.
             var fs = user_transactions.SelectMany(x => x.Brands_Purchased.Split(','))
                 .Select(y => y.Trim()).Count(y => y == "FRESH FROM MEIJER");
 
-
+            // Number of frederiks products in the cart.
             int Frederiks = _context.Cart.Count(x =>  x.CustomerID == userID && x.BrandID == 1);
-            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 25 );
 
-            int Fresh = _context.Cart.Count(x =>x.CustomerID == userID &&  x.BrandID == 2);
-            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 25);
+            // Number of fresh products in the cart.
+            int Fresh = _context.Cart.Count(x => x.CustomerID == userID &&  x.BrandID == 2);
 
+            // Number of purple cow products in the cart.
             int Purple_Cow = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 4);
-            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 25);
 
+            // Number of true goodness products in the cart.
             int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
-            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 25);
-            
-            string badge = "";    
 
+            // Check to see if the quantity of a frederik branded product is greater or equal to 20.
+            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 20 );
 
-            var transaction_check = _transactions_context.Transactions_Test.Count(x => x.CustomerId == userID);
+            // Check to see if the quantity of a fresh branded product is greater or equal to 20.
+            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 20);
 
+            // Check to see if the quantity of a purple cow branded product is greater or equal to 20.
+            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 20);
+
+            // Check to see if the quantity of a true goodness branded product is greater or equal to 20.
+            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 20);
+
+            // Number of transactions made by the user. 
+            var transaction_check = user_transactions.Count;
+
+            // List of Transactions where the total was greater than 200$.
             var purcahse = user_transactions.Where(x => x.Total > 200).ToList();
-
-
             
+            // Sum of donations made by the user. 
             var user_donation = user_transactions.Sum(x => x.Donation);
 
+            // Sum of total made by the user. 
             var user_Total = user_transactions.Sum(x => x.Total);
 
-
-
+            // Check to see if the user has made trasanctions during november, december or january (holiday season) and the sum of the total.
             var holiday =  user_transactions
                 .Where(x => x.Date_Time.Split(' ')[0] == "November" || x.Date_Time.Split(' ')[0] == "December" || x.Date_Time.Split(' ')[0] == "January")
                 .Sum(x => x.Total);
             
+            // Hast set of months 
             var months = new HashSet<string> {"January", "February","March", "April", "May", "June", "July", "August" , "Semptember" , "October", "November", "December" };
+            
+            // Set of month user purchased. 
             var streak =  user_transactions.Select(x => x.Date_Time.Split(' ')[0]).ToHashSet();
 
+            // Check to see if a user made transactions every month. 
             var month_check = months.IsSubsetOf(streak);
             
         
@@ -697,34 +753,16 @@ namespace Cart.Core
         }
 
 
-        public List<string> TireFourBadges(int userID)
-        {
-            List<string> badges_triggered = [];
-
-            var user_transactions = _transactions_context.Transactions_Test.Where(x =>  x.CustomerId == userID).ToList();
-
-            var spent = user_transactions.Sum(x => x.Total);
-            if (spent >= 7500)
-            {
-                if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Keyes Club"))
-                {
-                    badges_triggered.Add("Keyes Club");   
-                }
-            }
-
-            return badges_triggered;
-
-        }
-
-
         public decimal SubTotal( int userID)
-        {           
+        {       
+            // Item total +  Tax.     
             return CartValue(userID) * 1.06M;
 
         }
 
         public decimal EstimatedTotal(int userID)
         {
+            // Subtotal - discount. 
             decimal total = 0.00M;
             if (CartValue(userID) > 0)
             {
@@ -736,3 +774,4 @@ namespace Cart.Core
 
     }
 }
+

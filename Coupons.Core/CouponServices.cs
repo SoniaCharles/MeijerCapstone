@@ -25,38 +25,47 @@ namespace Coupons.Core
 
 
 
+
         public CouponServices (CouponsDbContext context, 
                             CartDbContext cart_context, 
                             Transactions_TestDbContext transactions_context, 
                             UserCouponsDbContext coupons_context, 
-                            ICartServices cartServices)
+                            ICartServices cartServices 
+                            )
         {
             _context = context;
             _cart_context = cart_context;
             _transactions_context = transactions_context;
             _coupons_context = coupons_context;
             _cartServices = cartServices;
+            
         }
 
         public List<Coupon> GetCoupons(int level, int userID)
         {
+            // mPerk points earned by the user. 
             var points = _transactions_context.Transactions_Test.Where(x => x.CustomerId == userID).Sum(x => x.mPerks_points);
 
+            // List of coupons earned by the user.
             var user_coupon = _coupons_context.UserCoupons.Where(x => x.UserId == userID).Select(x => x.CouponId).ToList();
-
+            
+            // returns a list of coupons based on teh mPerks threshold and the ones that are not used. 
             return _context.Coupons.Where(x => x.mPerksLevel == level && x.mPerksPointsThreshold <= points && !user_coupon.Contains(x.CouponId)).ToList();
         }
 
         public CouponReturn ApplyCoupon(string type, string criteria, int level, int userId)
         {
-            decimal discount = 0.0M;
 
+            decimal discount = 0.0M;
             int mPerks = 0;
-            
             var id = 0;
+            bool awarded = false;
+
             
+            // Coupon Id from the database. 
             var coupon_id = _context.Coupons.Where(x => x.mPerksLevel == level && x.CouponType == type && x.CouponCriteria == criteria)
                 .Select(x => x.CouponId).FirstOrDefault();
+
 
             // 50% Off One Purple Cow item 
             if (coupon_id == 1 )
@@ -122,7 +131,7 @@ namespace Coupons.Core
                 if(!_coupons_context.UserCoupons.Any(x => x.UserId == userId && x.CouponId == coupon_id))
                 {
                     var fs = _cart_context.Cart.Where(x => x.CustomerID == userId && x.BrandID == 2 && x.ProductCategory == "Produce").ToList();
-                    if (fs.Count != null)
+                    if (fs.Count != 0)
                     {
                         foreach(var item in fs)
                         {
@@ -212,7 +221,8 @@ namespace Coupons.Core
                     discount = -1;
                 }
             }
-
+            
+            // double the mPerk points on Entire Purchase. 
             if (coupon_id == 10)
             {
                 if(!_coupons_context.UserCoupons.Any(x => x.UserId == userId && x.CouponId == coupon_id))
@@ -340,16 +350,23 @@ namespace Coupons.Core
 
             }
 
-
-
+            var coupons = _coupons_context.UserCoupons.Where(x => x.UserId == userId).ToList();
+            if (coupons.Count > 0 && discount > 0)
+            {
+                awarded = true;
+            }
+            else
+            {
+                awarded = false;
+            }
             
 
             var coupon_added = new CouponReturn
             {
                 Discount = discount,
                 Coupon = (byte)id,
-                mPerks = mPerks
-
+                mPerks = mPerks,
+                FirstCoupon = awarded
 
             };
 
@@ -358,6 +375,7 @@ namespace Coupons.Core
 
         public void AddCoupon (int coupon_id, int userId)
         {
+            // If coupon not found in the users coupons then add it and save the changes to the user coupons. 
             if(!_coupons_context.UserCoupons.Any(x => x.UserId == userId && x.CouponId == coupon_id))
             {
                 var newCoupon = new UserCoupon
@@ -369,10 +387,6 @@ namespace Coupons.Core
                 _coupons_context.Add(newCoupon);
                 _coupons_context.SaveChanges();
             } 
-        }
-        public bool FirstCouponCheck(bool check)
-        {
-
         }
 
     }

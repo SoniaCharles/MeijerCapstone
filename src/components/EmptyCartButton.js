@@ -26,6 +26,10 @@ function EmptyCartButton  ()  {
                 else
                 {
                     fetchcartItems([]);
+                    localStorage.removeItem("discount");
+                    localStorage.removeItem("FirstCouponCheck");
+
+
                 }
             } catch (err) {
                 console.error('Error clearing the cart', err);

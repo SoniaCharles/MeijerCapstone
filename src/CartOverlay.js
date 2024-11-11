@@ -163,7 +163,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
     
   
     const handleNavigation = (path) => {
-        navigate(path, { state: { cartItems, mPerkPoints, TotalPrice, DonationPrice ,Badges , userID } });
+        navigate(path, { state: { cartItems, mPerkPoints, TotalPrice, DonationPrice , userID } });
         onClose(); // Close the overlay when navigating
     };
 
@@ -187,25 +187,30 @@ function CartOverlay({ cartItems, userID, onClose }) {
                     {
                         var coupon_points = localStorage.getItem("mPerksCoupon");
                         console.log("mperk coupon points : ", coupon_points);
+                        var badges_triggered = data;
+                        if (localStorage.getItem("FirstCouponCheck") == "true")
+                        {
+                            badges_triggered.push("Smart Saver");
+                        }
                         var points = await GetmPerkPoints() ;
                         if (teir == 1)
                         {
-                            points += 150 * data.length;
+                            points += 150 * badges_triggered.length;
                         }
                         if (teir == 2)
                         {
-                            points += 300 * data.length;
+                            points += 300 * badges_triggered.length;
                         }
                         if (teir == 3)
                         {
-                            points += 500 * data.length;
+                            points += 500 * badges_triggered.length;
                         }
                         if (coupon_points == 1 )
                         {
                             points += points;
                         }
                         setmPerksPoints(points);
-                        setBadges(data);
+                        setBadges(badges_triggered);
                         setLoading(false);
                     }
                     else

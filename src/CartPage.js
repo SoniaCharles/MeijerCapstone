@@ -5,6 +5,8 @@ import meijer_logo from './assets/meijer_logo.png';
 import CheckoutButton from './components/CheckoutButton';
 import store from './app/store';
 import { Provider } from 'react-redux';
+import SkeletonLoader from './components/Skeleton';
+import { Row, Col } from 'react-bootstrap';
 
 // tier 1
 import pc_champ from "./assets/badge-pc-champ.png"
@@ -42,6 +44,7 @@ import haul_hero from "./assets/big-haul-hero.png"
 import holiday_hero from "./assets/holiday-hero.png"
 import m_transparent from "./assets/m-transparent.png"
 import ApplyCouponButton from './components/ApplyCouponButton';
+import { useEffectOnce } from 'react-use';
 
 function CartPage({discount, setDiscount}) {
     const [error, setError] = useState('');
@@ -56,6 +59,10 @@ function CartPage({discount, setDiscount}) {
     const [donation, setDonation] = useState(0.00);
     const [levelNo, setLevelNo] = useState(1);
     const [streak, setStreak] = useState(0);
+    const [Badges, setBadges] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [points, setPoints] = useState(0);
+
 
     const badge_to_image = 
     {
@@ -108,7 +115,7 @@ function CartPage({discount, setDiscount}) {
     };
 
     const location = useLocation(); // Access the location object
-    const {cartItems, mPerkPoints, TotalPrice, DonationPrice, Badges, userID} = location.state || {}; // Get cartItems from state
+    const {cartItems, mPerkPoints, TotalPrice, DonationPrice, userID} = location.state || {}; // Get cartItems from state
 
     const navigate = useNavigate();
 
@@ -259,6 +266,82 @@ function CartPage({discount, setDiscount}) {
         }, [level]);
 
 
+        const getCountOfBadges = async (tier) =>
+        {
+            if (userID)
+            {
+                try {
+                    const response = await fetch('http://localhost:5293/badge/count/' + userID + '/' + tier, {
+                        method: 'GET',
+                    });
+                    const data = await response.json();
+                    if (response.ok) 
+                    {
+                        return data;
+                    } else {
+                       setError(data.messsage); 
+                    }
+                } catch (err) {
+                    console.error('Error sending mPerk points data', err);
+                    setError('An error occurred.');
+                }
+    
+            }
+            
+        }
+    const GetBadges = async (teir) =>
+    {
+        var str = teir.toString();
+        if (userID)
+        {
+            try {
+                const response = await fetch('http://localhost:5293/cart/BadgesTriggered' + str + '/' + userID, {
+                    method: 'GET',
+                });
+                const data = await response.json();
+                console.log("in tire: ", teir);
+                if (response.ok) 
+                {
+                    var change_tier = await getCountOfBadges(teir);
+                    console.log("badges_triggered: ", data);
+                    if (!change_tier)
+                    {
+                        var badges_triggered = data;
+                        var mp = mPerkPoints ;
+                        if (localStorage.getItem("FirstCouponCheck") == "true")
+                        {
+                            badges_triggered.push("Smart Saver");
+                            mp += 150;
+                        }
+                        console.log("the badges in cart page: ", badges_triggered);
+                        
+                        setPoints(mp);
+                        setBadges(badges_triggered);
+                        setLoading(false);
+                    }
+                    else
+                    {
+                        GetBadges(teir+1);
+                    }
+                } 
+                else 
+                {
+                   setError(data.messsage); 
+                }
+            } catch (err) {
+                console.error('Error sending badges data', err);
+                setError('An error occurred.');
+            }
+        }
+        
+    }
+
+    useEffect(() => {
+        GetBadges(1);
+    }, [Badges]);
+    
+
+
     return (
         <div className="cart-page">
             <div className="cart-page-content">
@@ -297,13 +380,17 @@ function CartPage({discount, setDiscount}) {
                 <div className='rewards-page-content'>
                     {cartItems.length > 0 && (
                         <div className='cart-page-Badges'>
-                            {Badges.map((item, index) => (
-                                <img key = {index} src={badge_to_image[item]} alt={item} className="cart-page-badge-image" />
-
-                            ))}
+                            {loading ? (
+                                <Col className='loader'>
+                                    <SkeletonLoader />
+                                </Col>
+                            ) : (
+                            Badges.map((item, index) => (
+                                <img key = {index} src={badge_to_image[item]} alt={item} className="cart-page-badge-image" />)) 
+                            )}
                         </div>
                     )}
-                    {cartItems.length > 0 && (<div className='cart-page-mPerks-Points-view'> mPerks Points: {mPerkPoints} </div>)}
+                    {cartItems.length > 0 && (<div className='cart-page-mPerks-Points-view'> mPerks Points: {points} </div>)}
                     {cartItems.length > 0 && (
                         <div className='cart-page-Donation-value'>
                             <p>
@@ -334,7 +421,7 @@ function CartPage({discount, setDiscount}) {
                             {currentCoupons.length > 0 ? (
                                 <div>
                                 {currentCoupons.map((item, index) => (
-                                    <div className='coupon-content'>
+                                    <div key = {index} className='coupon-content'>
                                         <img src={m_transparent}></img>
                                         <div className="coupon-text-button">
                                             <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
@@ -381,7 +468,7 @@ function CartPage({discount, setDiscount}) {
                 </p>
                 
                 {/* <Provider store={store}> */}
-                <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {(subTotal - discountTotal)} DonationPrice = {DonationPrice} mPerkPoints = {mPerkPoints} Badges = {Badges} discount = {discountTotal}/> 
+                <CheckoutButton cartItems = {cartItems} userID = {userID} TotalPrice = {(subTotal - discountTotal)} DonationPrice = {DonationPrice} mPerkPoints = {points} Badges = {Badges} discount = {discountTotal}/> 
                
             </div>
         </div>

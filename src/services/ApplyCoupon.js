@@ -31,7 +31,7 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
 
                     localStorage.setItem("discount", data.discount);
                     localStorage.setItem("couponId", data.coupon);
-
+                    localStorage.setItem("FirstCouponCheck", data.FirstCoupon);
                     
                     Swal.fire({
                         title: 'Coupon Applied!',
@@ -52,24 +52,26 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
                 }
                 else
                 {
-<<<<<<< HEAD
                     if (data.mPerks == 1)
                     {
                         localStorage.setItem("mPerksCoupon", data.mPerks);
-                        alert("Successfully Added mPerk Points to your Cart!");
+                        Swal.fire({
+                            title: 'mPerks Points Added',
+                            text: `Successfully added mPerks points to your cart.`,
+                            icon: 'success',
+                            confirmButtonText: 'OK',
+                        });
                     }
                     else
                     {
-                        alert(`To apply this coupon please ensure to meet the criteria: ${couponCriteria}.`);
+                        Swal.fire({
+                            title: 'Coupon Criteria Not Met',
+                            text: `To apply this coupon, please ensure you meet the criteria: ${couponCriteria}.`,
+                            icon: 'info',
+                            confirmButtonText: 'Understood',
+                        });
                     }
-=======
-                    Swal.fire({
-                        title: 'Coupon Criteria Not Met',
-                        text: `To apply this coupon, please ensure you meet the criteria: ${couponCriteria}.`,
-                        icon: 'info',
-                        confirmButtonText: 'Understood',
-                    });
->>>>>>> 3250c9937b649ddc145b65c726c1b14562946df6
+                   
                 }
                 
             }

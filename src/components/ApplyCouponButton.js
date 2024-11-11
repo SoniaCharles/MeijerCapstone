@@ -10,6 +10,7 @@ function ApplyCouponButton ({userID, couponType, couponCriteria, level, setDisco
         const coupon = await ApplyCoupon(userID, couponType, couponCriteria, level);
         console.log("here is the coupon : ", coupon);
         setDiscount(coupon);
+        
 
     }
     

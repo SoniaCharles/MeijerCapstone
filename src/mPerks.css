@@ -392,6 +392,7 @@
     border-radius: 20px;
     background: white;
     position: relative;
+    overflow-y: scroll;
 }
 
 .date-col p, .total-col p, .points-col p, .donation-col p, .quantity-col p, .items-col p {
@@ -444,7 +445,6 @@
     font-size: 16px;
     color: black;
     align-items: center;
-
 }
 
 .coupon-content

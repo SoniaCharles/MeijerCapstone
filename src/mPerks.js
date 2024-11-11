@@ -248,11 +248,11 @@ function MPerks({setDiscount}) {
                     <div className="overlay-coupons-content">
                         <button className="overlay-close-coupon" onClick={CloseCouponOverlay}>x</button>
                         <p className="coupon-title">Coupons</p>
-                        <div className='Coupons'>
+                        <div className="Coupons">
                             {currentCoupons.length > 0 ? (
                                 <div>
                                 {currentCoupons.map((item, index) => (
-                                    <div className='coupon-content'>
+                                    <div key = {index} className='coupon-content'>
                                         <img src={m_transparent}></img>
                                         <div className="coupon-text-button">
                                             <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>

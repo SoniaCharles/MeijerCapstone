@@ -94,12 +94,10 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
 
             AddCouponToUser(userID);
 
-
-            localStorage.removeItem("discount");
-
             localStorage.removeItem("couponId");
-
+            localStorage.removeItem("discount");
             localStorage.removeItem("mPerksCoupon");
+            localStorage.removeItem("FirstCouponCheck");
 
             ClearCart(dispatch, userID);
 

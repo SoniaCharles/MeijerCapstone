@@ -310,7 +310,7 @@ function CartPage({discount, setDiscount}) {
                                 Thanks to you, <strong>${DonationPrice}</strong>
                             </p>
                             <p>
-                                has been donated to, <Link to="/SimplyGive">Simply Give.</Link>
+                                has been donated to <Link to="/SimplyGive">Simply Give.</Link>
                             </p>
                             <br></br>
                             <p>

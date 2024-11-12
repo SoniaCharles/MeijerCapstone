@@ -83,26 +83,10 @@ nav ul li a:hover {
   padding: 0 10px;
   color: #666;
   margin-right: 65%;
-  margin-top: 20%; 
 }
 
 .search-bar form input::placeholder {
   color: #999;
-}
-
-.search-bar form button {
-  background: none;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  padding: 0;
-}
-
-.search-bar form button i {
-  font-size: 20px;
-  color: #0c60a5;
-  margin-left: 94%;
-  margin-bottom: 15%;
 }
 
 .search-bar:focus-within {

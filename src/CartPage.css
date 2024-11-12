@@ -245,3 +245,8 @@ button:disabled,
     cursor: not-allowed;
     opacity: 0.6;
 }
+
+.loader {
+    margin-left: 50%; 
+    margin-top: 50%
+}

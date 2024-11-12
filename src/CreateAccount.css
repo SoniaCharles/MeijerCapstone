@@ -55,7 +55,7 @@
     box-sizing: border-box;
 }
 
-button {
+.button {
     width: 100%;
     padding: 10px;
     background-color: #0a4d8c;
@@ -67,7 +67,7 @@ button {
     margin-bottom: 10px;
 }
 
-button:hover {
+.button:hover {
     background-color: #cc1313; 
 }
 

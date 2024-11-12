@@ -73,6 +73,7 @@ nav ul li a:hover {
   display: flex;
   align-items: center;
   width: 100%;
+  flex-direction: row;
 }
 
 .search-bar form input[type="text"] {
@@ -82,8 +83,9 @@ nav ul li a:hover {
   font-size: 16px;
   padding: 0 10px;
   color: #666;
-  margin-right: 65%;
-  margin-top: 20%; 
+  margin-right: 0%;
+  margin-top: 0%;
+  width: 100%; 
 }
 
 .search-bar form input::placeholder {
@@ -96,12 +98,16 @@ nav ul li a:hover {
   outline: none;
   cursor: pointer;
   padding: 0;
+  border-radius: 0px;
+  padding-bottom: 1%;
+  /* margin-top: 0; */
+  width: 7%;
 }
 
 .search-bar form button i {
   font-size: 20px;
   color: #0c60a5;
-  margin-left: 94%;
+  margin-left: 0%;
   margin-bottom: 15%;
 }
 

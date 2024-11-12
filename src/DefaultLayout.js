@@ -4,6 +4,7 @@ import './DefaultLayout.css';
 import meijer_logo from './assets/meijer_logo.png';
 import Quantity from './components/Quantity';
 import Swal from 'sweetalert2';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 
 
 function DefaultLayout({ children, toggleCartOverlay, toggleSignInOverlay, togglePickUpOverlay }) {
@@ -94,7 +95,7 @@ const handleOrderHistory = () => {
           <form onSubmit={handleSearch}>
             <input 
               type="text" 
-              placeholder="Search" 
+              placeholder="Search..." 
               value={searchQuery} 
               onChange={(e) => setSearchQuery(e.target.value)} // Update search query state
             />

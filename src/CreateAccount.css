@@ -1,3 +1,7 @@
+.flex-wrapper {
+    width: 100%
+}
+
 .create-account-container {
     width: 450px !important;
     height: auto; 
@@ -76,7 +80,13 @@ button:hover {
     color: green;
     font-weight: bold;
 }
-.password-requirements li {
-    margin: 5px 0;
+
+.password-criteria  {
+    margin: 0; 
+}
+
+.password-criteria p {
+    text-align: left;
+    margin: 0; 
 }
 

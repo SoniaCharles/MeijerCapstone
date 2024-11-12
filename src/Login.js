@@ -96,14 +96,6 @@ function Login() {
                     <p>New here? <Link to="/CreateAccount">Register now</Link></p>
                     <p>Forgot your Password? <Link to="/ForgotPassword">Reset Password</Link></p>
                 </div>
-
-                <div className="error-checking">
-                    <p>
-                        <Link to="/ForgotPassword" className="forgot-page-nav">
-                            Forgot password?
-                        </Link> 
-                    </p>
-                </div>
             </form>
         </div>
     );

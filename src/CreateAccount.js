@@ -79,12 +79,23 @@ function CreateAccount() {
             const data = await response.json();
 
             if (response.ok) { // Check if response is OK (status code 200-299)
-                alert('Account created successfully!');
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Account created successfully!',
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                }).then(() => navigate('/Login'))
+
                 navigate('/Login');  // Redirect to mPerks page on successful account creation
             } else {
                 // Handle error based on the response status and error message
                 if (response.status === 409) { // Email conflict error
-                    alert('Error: Email is already in use.');
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Email is already in use.',
+                        icon: 'error',
+                        confirmButtonText: 'OK',
+                    });
                 } else {
                     Swal.fire({
                         title: 'Error',
@@ -108,8 +119,15 @@ function CreateAccount() {
     const nextStep = () => {
         if (Object.values(passwordCriteria).every(Boolean)) {
             setCurrentStep(currentStep + 1);
-        } else {
-            alert('Please meet all password requirements before proceeding.');
+        } 
+        else {
+            Swal.fire({
+                title: 'Error',
+                text: 'Please meet all password requirements before proceeding',
+                icon: 'error',
+                confirmButtonText: 'OK',
+            }); 
+
         }
     };
 
@@ -124,7 +142,7 @@ function CreateAccount() {
             <h2>Create Account</h2>
             <form onSubmit={handleSubmit}>
                 {currentStep === 1 && (
-                    <div>
+                    <div className="flex-wrapper">
                         <div className="create-account-input-group">
                             <label>First Name</label>
                             <input
@@ -196,12 +214,12 @@ function CreateAccount() {
                         </div>
                         <div className="password-criteria">
                             <ul>
-                                <li className={passwordCriteria.length ? 'valid' : 'invalid'}> At least 12 characters</li>
-                                <li className={passwordCriteria.hasUppercase ? 'valid' : 'invalid'}> At least one uppercase letter</li>
-                                <li className={passwordCriteria.hasLowercase ? 'valid' : 'invalid'}> At least one lowercase letter</li>
-                                <li className={passwordCriteria.hasNumber ? 'valid' : 'invalid'}> At least one number</li>
-                                <li className={passwordCriteria.hasSymbol ? 'valid' : 'invalid'}> At least one symbol</li>
-                                <li className={passwordCriteria.passwordsMatch ? 'valid' : 'invalid'}> Passwords match</li>
+                                <p className={passwordCriteria.length ? 'valid' : 'invalid'}> At least 12 characters</p>
+                                <p className={passwordCriteria.hasUppercase ? 'valid' : 'invalid'}> At least one uppercase letter</p>
+                                <p className={passwordCriteria.hasLowercase ? 'valid' : 'invalid'}> At least one lowercase letter</p>
+                                <p className={passwordCriteria.hasNumber ? 'valid' : 'invalid'}> At least one number</p>
+                                <p className={passwordCriteria.hasSymbol ? 'valid' : 'invalid'}> At least one symbol</p>
+                                <p className={passwordCriteria.passwordsMatch ? 'valid' : 'invalid'}> Passwords match</p>
                             </ul>
                         </div>
                         <button type="button" onClick={nextStep}>Next</button>
@@ -209,7 +227,7 @@ function CreateAccount() {
                 )}
 
                 {currentStep === 2 && (
-                    <div>
+                    <div className="flex-wrapper">
                         <div className="create-account-input-group">
                             <label>Street Address</label>
                             <input

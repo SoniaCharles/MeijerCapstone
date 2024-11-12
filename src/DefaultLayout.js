@@ -92,18 +92,16 @@ const handleOrderHistory = () => {
           <img src={meijer_logo} style={{ width: '100px', height: 'auto' }} className="App-logo" alt="meijer_logo" />
         </Link>
         <div className="search-bar">
-          <form onSubmit={(e) => e.preventDefault()}>
+          <form onSubmit={handleSearch}>
             <input 
               type="text" 
               placeholder="Search..." 
               value={searchQuery} 
               onChange={(e) => setSearchQuery(e.target.value)} // Update search query state
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  handleSearch(); // Call the search function when "Enter" is pressed
-                }
-              }}
             />
+            <button type="submit" className="search-btn">
+              <i className="fas fa-search"></i>
+            </button>
           </form>
         </div>
 

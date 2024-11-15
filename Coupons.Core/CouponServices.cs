@@ -351,7 +351,7 @@ namespace Coupons.Core
             }
 
             var coupons = _coupons_context.UserCoupons.Where(x => x.UserId == userId).ToList();
-            if (coupons.Count > 0 && discount > 0)
+            if (coupons.Count == 0 && discount > 0)
             {
                 awarded = true;
             }

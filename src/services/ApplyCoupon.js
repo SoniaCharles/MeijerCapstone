@@ -31,8 +31,8 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
 
                     localStorage.setItem("discount", data.discount);
                     localStorage.setItem("couponId", data.coupon);
-                    localStorage.setItem("FirstCouponCheck", data.FirstCoupon);
-                    
+                    localStorage.setItem("FirstCouponCheck", data.firstCoupon);
+                                        
                     Swal.fire({
                         title: 'Coupon Applied!',
                         text: 'Successfully applied the coupon to your cart!',

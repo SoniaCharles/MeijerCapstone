@@ -9,6 +9,7 @@
 
 /* Styling the donation meter */
 .donation-meter {
+  position: relative;
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
@@ -18,7 +19,7 @@
   height: 120px;
   box-shadow: 0 8px 12px #06365d;
   margin-bottom: 40px;
-  overflow: hidden; /* Ensure segments stay within the meter */
+  overflow: hidden;
 }
 
 /* Each segment of the donation meter */
@@ -35,16 +36,41 @@
   background-color: #0c60a5;
 }
 
-/* Rounded corners for the first and last segments */
-.donation-segment:first-child {
-  border-top-left-radius: 20px;
-  border-bottom-left-radius: 20px;
+/* Money bag animation */
+.money-bag {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  opacity: 0;
+  animation: slideRight 2s ease-out forwards, grow 2s ease-out forwards;
 }
 
-/* .donation-segment:last-child {
-  border-top-right-radius: 20px;
-  border-bottom-right-radius: 20px;
-} */
+/* Slide right animation */
+@keyframes slideRight {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+/* Grow animation */
+@keyframes grow {
+  0% {
+    font-size: 1.5rem;
+  }
+  100% {
+    font-size: 8rem;
+  }
+}
 
 /* Label for the donation */
 .donation-label {

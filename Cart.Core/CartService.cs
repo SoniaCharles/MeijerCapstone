@@ -162,14 +162,15 @@ namespace Cart.Core
             if (items.Count > 2)
             {
                 // highest value in the list of cart items. (item retail price)
-                decimal high_value = items.Max(x => x.RetailPrice );
+                var high_value_item = items.OrderByDescending(x => x.RetailPrice).FirstOrDefault();
+
+                decimal high_value = high_value_item.RetailPrice * (high_value_item.ProductQuantity ?? 0);
 
                 // List of other items except the highest valued item in the cart.
-                var other_value_List = items.Where(z => (z.RetailPrice) != high_value).ToList();
-
+                var other_value_List = items.Where(z => z.ProductIndex != high_value_item.ProductIndex).ToList();
 
                 // the total of rest of teh cart items times 50%.
-                decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice) *  0.5M;
+                decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice * (p.ProductQuantity ?? 0)) *  0.5M;
 
                 // Donation = highest value in the cart + 50% of the rest of the items. 
                 return (high_value + other_donation_value);

@@ -332,7 +332,7 @@ function CartOverlay({ cartItems, userID, onClose, setDiscount }) {
                         <p>
                             has been donated to{' '}
                             <span
-                                className="simply-give-link"
+                                className="simply-give-link-cart"
                                 onClick={() => {
                                     navigate('/SimplyGive');
                                     onClose();

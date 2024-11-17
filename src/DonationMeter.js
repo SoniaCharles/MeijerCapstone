@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import './StreakMeter.css';
+import './DonationMeter.css';
 
 function DonationMeter  ({donation}) {
   const [streakCount, setStreakCount] = useState(0); 
@@ -16,16 +16,16 @@ function DonationMeter  ({donation}) {
   }, [donation]);
 
   return (
-    <div className="streak-container">
-      <div className="streak-meter">
+    <div className="donation-container">
+      <div className="donation-meter">
         {[...Array(52)].map((_, index) => (
           <div
             key={index}
-            className={`streak-segment ${index < streakCount ? 'filled' : ''}`}
+            className={`donation-segment ${index < streakCount ? 'filled' : ''}`}
           ></div>
         ))}
       </div>
-      <div className="streak-label">${donation} donated</div>
+      <div className="donation-label">${donation} donated</div>
       {/* <button className="increment-button" onClick={incrementStreak}>Increment Streak</button> */}
     </div>
   );

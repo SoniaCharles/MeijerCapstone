@@ -117,23 +117,35 @@ function CreateAccount() {
     };
 
     const nextStep = () => {
-        if (Object.values(passwordCriteria).every(Boolean)) {
+        if (validateStep1()) {
             setCurrentStep(currentStep + 1);
-        } 
-        else {
+        } else {
             Swal.fire({
-                title: 'Error',
-                text: 'Please meet all password requirements before proceeding',
-                icon: 'error',
+                title: 'Incomplete Form',
+                text: 'Please fill out all required fields and meet the password requirements before proceeding.',
+                icon: 'warning',
                 confirmButtonText: 'OK',
-            }); 
-
+            });
         }
-    };
+    };    
 
     // Function to move to the previous step
     const previousStep = () => {
         setCurrentStep(currentStep - 1);
+    };
+
+    const validateStep1 = () => {
+        // Check if all required fields in Step 1 are filled
+        return (
+            firstName.trim() !== '' &&
+            lastName.trim() !== '' &&
+            birthdate.trim() !== '' &&
+            email.trim() !== '' &&
+            phoneNumber.trim() !== '' &&
+            password.trim() !== '' &&
+            confirmPassword.trim() !== '' &&
+            Object.values(passwordCriteria).every(Boolean)
+        );
     };
 
     return (
@@ -213,14 +225,13 @@ function CreateAccount() {
                             />
                         </div>
                         <div className="password-criteria">
-                            <ul>
-                                <p className={passwordCriteria.length ? 'valid' : 'invalid'}> At least 12 characters</p>
-                                <p className={passwordCriteria.hasUppercase ? 'valid' : 'invalid'}> At least one uppercase letter</p>
-                                <p className={passwordCriteria.hasLowercase ? 'valid' : 'invalid'}> At least one lowercase letter</p>
-                                <p className={passwordCriteria.hasNumber ? 'valid' : 'invalid'}> At least one number</p>
-                                <p className={passwordCriteria.hasSymbol ? 'valid' : 'invalid'}> At least one symbol</p>
-                                <p className={passwordCriteria.passwordsMatch ? 'valid' : 'invalid'}> Passwords match</p>
-                            </ul>
+                            <p>Password Requirements:</p>
+                            <p className={passwordCriteria.length ? 'valid' : 'invalid'}> At least 12 characters</p>
+                            <p className={passwordCriteria.hasUppercase ? 'valid' : 'invalid'}> At least one uppercase letter</p>
+                            <p className={passwordCriteria.hasLowercase ? 'valid' : 'invalid'}> At least one lowercase letter</p>
+                            <p className={passwordCriteria.hasNumber ? 'valid' : 'invalid'}> At least one number</p>
+                            <p className={passwordCriteria.hasSymbol ? 'valid' : 'invalid'}> At least one symbol</p>
+                            <p className={passwordCriteria.passwordsMatch ? 'valid' : 'invalid'}> Passwords match</p>
                         </div>
                         <button type="button" onClick={nextStep}>Next</button>
                     </div>

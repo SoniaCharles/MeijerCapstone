@@ -330,7 +330,16 @@ function CartOverlay({ cartItems, userID, onClose, setDiscount }) {
                             Thanks to you, <strong>${DonationPrice.toFixed(2)}</strong>
                         </p>
                         <p>
-                            has been donated to <Link to="/SimplyGive">Simply Give.</Link>
+                            has been donated to{' '}
+                            <span
+                                className="simply-give-link-cart"
+                                onClick={() => {
+                                    navigate('/SimplyGive');
+                                    onClose();
+                                }}
+                            >
+                                Simply Give.
+                            </span>
                         </p>
                         <br></br>
                         <p>

@@ -76,3 +76,16 @@ button:hover {
     font-size: 12px; 
     color: #0a4d8c
 }
+
+.show-password-toggle {
+    background: none;
+    border: none;
+    color: #0c60a5;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 0.9rem;
+}
+  
+.show-password-toggle:hover {
+    background: none;
+}

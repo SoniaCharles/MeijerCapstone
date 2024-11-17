@@ -230,3 +230,13 @@ body.no-scroll {
     align-items: center;
     justify-content: flex-start;
 }
+
+.simply-give-link {
+    color: #0c60a5;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.simply-give-link:hover {
+    color: #084c8a;
+}

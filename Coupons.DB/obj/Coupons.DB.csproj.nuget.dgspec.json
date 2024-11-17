@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {}
+    "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {}
   },
   "projects": {
-    "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
+    "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
+        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
         "projectName": "Coupons.DB",
-        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
-        "packagesPath": "/Users/apbudget/.nuget/packages/",
-        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/obj/",
+        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
+        "packagesPath": "/Users/virajshah/.nuget/packages/",
+        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
+          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"

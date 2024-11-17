@@ -11,7 +11,10 @@ import SkeletonLoader from './Skeleton';
 
 
 export default (props, { route }) => {
+    // useDispatch is a React-Redux hook that provides access to the dispatch function
+    // This dispatch function allows components to send actions to the Redux store, which in turn triggers reducers to update the store's state.  
     const dispatch = useDispatch();
+    // this is where we store the products we want to be displayed on the page
     const products = useSelector(state => state.productsReducer.products);
     const [loading, setLoading] = useState(true);
 

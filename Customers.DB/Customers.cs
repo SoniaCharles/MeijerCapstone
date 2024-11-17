@@ -22,6 +22,7 @@ namespace Customers.DB
         public string Email { get; set; } 
 
         [Required]
+        [StringLength(128)] //Adjusted for hashing algorithm
         public string Password { get; set; } 
 
         [Required]

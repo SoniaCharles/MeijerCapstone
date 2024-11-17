@@ -74,6 +74,10 @@ const handleLogout = () => {
   localStorage.removeItem('store_State');
   localStorage.removeItem('store_ZipCode');
   localStorage.removeItem('customerID');
+  localStorage.removeItem("couponId");
+  localStorage.removeItem("discount");
+  localStorage.removeItem("mPerksCoupon");
+  localStorage.removeItem("FirstCouponCheck");
   navigate('/');
 };
 

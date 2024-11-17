@@ -384,6 +384,7 @@ function App() {
             cartItems={cartItems} 
             userID = {userID}
             onClose={toggleCartOverlay} 
+            setDiscount = {setDiscount}
           />
         )}
 

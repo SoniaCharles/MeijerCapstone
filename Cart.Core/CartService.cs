@@ -617,16 +617,16 @@ namespace Cart.Core
             int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
 
             // Check to see if the quantity of a frederik branded product is greater or equal to 20.
-            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 20 );
+            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 35 );
 
             // Check to see if the quantity of a fresh branded product is greater or equal to 20.
-            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 20);
+            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 35);
 
             // Check to see if the quantity of a purple cow branded product is greater or equal to 20.
-            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 20);
+            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 35);
 
             // Check to see if the quantity of a true goodness branded product is greater or equal to 20.
-            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 20);
+            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 35);
 
             // Number of transactions made by the user. 
             var transaction_check = user_transactions.Count;
@@ -665,7 +665,7 @@ namespace Cart.Core
                 }
             }
             //  20 Frederik’s products purchased DONE
-            if (Frederiks >= 25 || Frederiks_product_qunatity  || (fbm +Frederiks ) >= 25)
+            if (Frederiks >= 35 || Frederiks_product_qunatity  || (fbm +Frederiks ) >= 35)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Frederiks Legend"))
                 {
@@ -675,7 +675,7 @@ namespace Cart.Core
                 
             }
             // 20 Fresh products purchased DONE
-            if (Fresh >= 25 || Fresh_product_quantity || (fs + Fresh) >= 25)
+            if (Fresh >= 35 || Fresh_product_quantity || (fs + Fresh) >= 35)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Fresh Legend"))
                 {
@@ -683,7 +683,7 @@ namespace Cart.Core
                 }
             }
             // 20 purple cow products purchases DONE
-            if (Purple_Cow >= 25 || Purple_cow_product_quantity  || (Purple_Cow + pc) >= 25)
+            if (Purple_Cow >= 35 || Purple_cow_product_quantity  || (Purple_Cow + pc) >= 35)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Purple Cow Legend"))
                 {
@@ -691,7 +691,7 @@ namespace Cart.Core
                 }
             }
             // 20 True Goodness products purchased DONE
-            if (True_Goodness >= 25 || True_Goodness_product_quantity  || (tg + True_Goodness) >= 25)
+            if (True_Goodness >= 35 || True_Goodness_product_quantity  || (tg + True_Goodness) >= 35)
             {
 
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "True Goodness Legend"))

@@ -6,6 +6,35 @@ export const discountSetter = (setter) =>
 {
     setDiscount = setter;
 }
+export const CheckCoupon = async (userID, couponType, couponCriteria, level) =>
+{
+    try {
+        const response = await fetch('http://localhost:5293/coupons/ApplyCoupon/' + userID , {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({couponType,couponCriteria, level }),
+        });
+        const data = await response.json();
+        if (response.ok)
+        {
+            localStorage.setItem("discount", data.discount);
+            localStorage.setItem("couponId", data.coupon);
+            if (data.discount == 0)
+            {
+                localStorage.removeItem("couponId");
+            }
+            localStorage.setItem("FirstCouponCheck", data.firstCoupon);
+            return data.discount;
+        }
+
+    }
+    catch (err) {
+        console.error('Error!', err);
+    }
+
+}
 export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
     {
         console.log("userid in apply coupons: ",userID );
@@ -26,13 +55,11 @@ export const ApplyCoupon = async (userID, couponType, couponCriteria, level) =>
             console.log("the discount : ", data);
             if (response.ok)
             {
+                localStorage.setItem("discount", data.discount);
+                localStorage.setItem("couponId", data.coupon);
+                localStorage.setItem("FirstCouponCheck", data.firstCoupon);
                 if (data.mPerks != 1 && data.discount > 0)
-                {
-
-                    localStorage.setItem("discount", data.discount);
-                    localStorage.setItem("couponId", data.coupon);
-                    localStorage.setItem("FirstCouponCheck", data.firstCoupon);
-                                        
+                {                
                     Swal.fire({
                         title: 'Coupon Applied!',
                         text: 'Successfully applied the coupon to your cart!',

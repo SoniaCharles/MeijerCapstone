@@ -26,7 +26,9 @@ function EmptyCartButton  ()  {
                 else
                 {
                     fetchcartItems([]);
+                    localStorage.removeItem("couponId");
                     localStorage.removeItem("discount");
+                    localStorage.removeItem("mPerksCoupon");
                     localStorage.removeItem("FirstCouponCheck");
 
 

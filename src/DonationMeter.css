@@ -1,0 +1,75 @@
+/* Container for the donation meter */
+.donation-container {
+  width: 75%;
+  margin: 20px auto;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin-bottom: 75px; 
+
+}
+
+/* Styling the donation meter */
+.donation-meter {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: #e0e0e0;
+  border-radius: 20px;
+  padding: 0;
+  height: 120px; /* Adjust to make it bigger */
+  border-radius: 20px;
+  box-shadow: 0 8px 12px #06365d;
+  margin-bottom: 40px; 
+}
+
+/* Each segment of the donation */
+.donation-segment {
+  height: 100%;
+  width: calc(100% / 52);
+  margin: 0; /* Remove space between segments */
+  background-color: #d1d1d1;
+  transition: background-color 0.3s ease-in-out;
+  border-radius: 0; /* Reset radius for inner segments */
+  margin-left: 0;
+}
+
+/* Filled segment to represent donation progress */
+.donation-segment.filled {
+  height: 100%;
+  background-color: #0c60a5;
+}
+
+/* Add rounded corners to the first and last segment */
+.donation-segment:first-child {
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+.donation-segment:last-child {
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+/* Label for the streak */
+.donation-label {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Increment button styling */
+.increment-button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  background-color: #0c60a5;
+  color: #ffffff;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.increment-button:hover {
+  background-color: #084c8a;
+}

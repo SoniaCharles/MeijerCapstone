@@ -66,7 +66,6 @@ function MPerks({setDiscount}) {
         
     };
 
-
     useEffect(() =>
     {
         const fetchUser =  () =>
@@ -104,14 +103,12 @@ function MPerks({setDiscount}) {
                     setLevel(data.level);
                     setDonation(data.donation);
                     setStreak(data.streak);
-                    
                 }
             }
             catch(err)
             {
                 console.log("Error providing the mPerks points: ", err);
             }
-
        }
     }
 
@@ -162,7 +159,6 @@ function MPerks({setDiscount}) {
         }
     };
 
-
     useEffect(() =>
     {
         Coupons();
@@ -172,9 +168,6 @@ function MPerks({setDiscount}) {
     {
         console.log("the level number :" , levelNo);
     },[levelNo])
-
-
-    
 
     return (
         <div>
@@ -266,7 +259,6 @@ function MPerks({setDiscount}) {
                             (
                                 <p className='no-coupons'> NO COUPONS TO DISPLAY </p>
                             )}
-                            
                         </div>
                     </div>
                 </div>
@@ -322,19 +314,5 @@ function MPerks({setDiscount}) {
         </div>
     );
 }
-
-// function openTab(event, tab) {
-//     var tabContent = document.getElementByClassName('tab-content');
-//     for (var i = 0; i < tabContent.length; i++) {
-//         tabContent[i].style.display = 'none';
-//     }
-//     var tabName = document.getElementByClassName('tab-name');
-//     for(var i = 0; i <tabName.length; i++) {
-//         tabName[i].className = tabName[i].className.replace(' visible', '');
-//     }
-    
-//     document.getElementbyId(tab).style.display = 'block';
-//     event.currentTarget.className += ' active';
-// }
 
 export default MPerks;

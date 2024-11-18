@@ -137,7 +137,6 @@
     width: 90%;
     margin: 0 auto;
     display: flex;
-    /* justify-content: space-between; */
     gap: 10%;
     margin-bottom: 40px;
     position: relative;
@@ -150,8 +149,6 @@
 }
 
 .badges-earned {
-    /* display: flex;
-    justify-content: space-between; */
     width: 100%;
     text-align: center;
 }
@@ -404,7 +401,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5px;
-    /* padding: 10px; */
     height: 100px;
     box-sizing: border-box;
     overflow-y: auto;
@@ -473,12 +469,6 @@
     box-sizing: border-box;
     padding-left: 10px;
 }
-
-/* .coupon-apply-button
-{
-    align-items: center;
-    margin-bottom: 10px;
-} */
 
 .no-coupons
 {

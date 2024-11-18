@@ -16,9 +16,6 @@ function OrderPage() {
     const transaction = useSelector(state => state.transactionsReducer.currentTransaction);
     const locationState  = location.state;
     console.log("transactionID orderpage:", locationState?.transactionId );
-    // const initialIdRef = useRef(data.transactionId);
-
-    
 
     useEffect(() => {
         const fetchData = async () => {
@@ -119,38 +116,6 @@ function OrderPage() {
         </div>
         </DownloadReceiptPdf>
     );
-    
-    // return (
-    //     <div className='main-div'>
-    //         <h1>Order </h1>
-    //         {loading ? (
-    //             // If loading, show skeleton loaders
-    //             <Col className='loader'>
-    //                 <SkeletonLoader />
-    //             </Col>
-    //         ) : (
-    //             transaction ? (
-    //                 <div className='order-list'>
-    //                     {Object.entries(productCount).map(([product, count]) => (
-    //                         <div key={product}>
-    //                             <p>{product}: {count}</p>
-                                
-    //                         </div>
-    //                     ))}
-                    
-    //                     <h3>Discount: ${transaction.discount.toFixed(2)}</h3>
-    //                     <h3>Amount Donated: ${transaction.donation.toFixed(2)}</h3>
-    //                     <h2>Total: ${transaction.total.toFixed(2)}</h2>
-    //                 </div>
-                    
-    //             ) : (
-    //                 <p>No transaction found.</p>
-    //             )        
-    //         )}    
-    //     </div>
-     
-      
-    // );
 }
   
 export default OrderPage;

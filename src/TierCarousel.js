@@ -74,9 +74,6 @@ const TierCarousel = () => {
     const [tier2, setTier2] = useState([]);
     const [tier2Count, setTier2Count] = useState(0);
     const [tier3, setTier3] = useState([]);
-
-
-
     const [error, setError] = useState('');
 
 
@@ -158,7 +155,6 @@ const TierCarousel = () => {
             // tier 4 images
             // "Keyes Club" : 
     
-    
         }
 
     
@@ -197,9 +193,7 @@ const TierCarousel = () => {
                         
                     setTier1(badges);
                     setTier1Count(data.badges_Earned.length);
-                    
-                   
-                    
+                        
                 } else {
                    setError(data.messsage); 
                 }

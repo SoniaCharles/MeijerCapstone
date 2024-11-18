@@ -18,10 +18,7 @@ function OrderHistory() {
             </div>
         <h1 className="order-history-title">Order History</h1>
         <div className='transaction-list'>
-            {/* <Provider store={store}> */}
-            <Orders />
-            
-                
+            <Orders />    
         </div>
        
       </div>

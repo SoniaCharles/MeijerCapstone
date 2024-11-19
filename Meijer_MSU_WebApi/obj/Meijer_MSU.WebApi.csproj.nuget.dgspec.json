@@ -1,33 +1,36 @@
 {
   "format": 1,
   "restore": {
-    "/Users/virajshah/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/Meijer_MSU.WebApi.csproj": {}
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj": {}
   },
   "projects": {
-    "/Users/virajshah/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
         "projectName": "Brands.Core",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.Core/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj"
               }
             }
           }
@@ -68,26 +71,29 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj",
         "projectName": "Brands.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -148,37 +154,40 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.Core\\Cart.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.Core\\Cart.Core.csproj",
         "projectName": "Cart.Core",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.Core\\Cart.Core.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj"
               }
             }
           }
@@ -216,46 +225,49 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj",
         "projectName": "Cart.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Customers.DB\\Customers.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Customers.DB\\Customers.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserBadges.DB\\UserBadges.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserBadges.DB\\UserBadges.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserCoupons.DB\\UserCoupons.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserCoupons.DB\\UserCoupons.DB.csproj"
               }
             }
           }
@@ -311,46 +323,49 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.Core\\Coupons.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.Core\\Coupons.Core.csproj",
         "projectName": "Coupons.Core",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.Core\\Coupons.Core.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.Core\\Cart.Core.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.Core\\Cart.Core.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.DB\\Coupons.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.DB\\Coupons.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserCoupons.DB\\UserCoupons.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserCoupons.DB\\UserCoupons.DB.csproj"
               }
             }
           }
@@ -388,26 +403,29 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.DB\\Coupons.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.DB\\Coupons.DB.csproj",
         "projectName": "Coupons.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.DB\\Coupons.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -467,26 +485,29 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Customers.DB\\Customers.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Customers.DB\\Customers.DB.csproj",
         "projectName": "Customers.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Customers.DB\\Customers.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Customers.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -546,70 +567,73 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/Meijer_MSU.WebApi.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/Meijer_MSU.WebApi.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
         "projectName": "Meijer_MSU.WebApi",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/Meijer_MSU.WebApi.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Meijer_MSU_WebApi/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Meijer_MSU_WebApi\\Meijer_MSU.WebApi.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Meijer_MSU_WebApi\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.Core/Brands.Core.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.Core\\Brands.Core.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.Core\\Cart.Core.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.Core\\Cart.Core.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Cart.DB\\Cart.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.Core\\Coupons.Core.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.Core\\Coupons.Core.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.DB\\Coupons.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Coupons.DB\\Coupons.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Customers.DB\\Customers.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Customers.DB\\Customers.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Products.Core/Products.Core.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.Core/Products.Core.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.Core\\Products.Core.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.Core\\Products.Core.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Stores.DB/Stores.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Stores.DB/Stores.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Stores.DB\\Stores.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Stores.DB\\Stores.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.core\\Transactions_Test.core.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.core\\Transactions_Test.core.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserBadges.DB\\UserBadges.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserBadges.DB\\UserBadges.DB.csproj"
               }
             }
           }
@@ -683,34 +707,37 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Products.Core/Products.Core.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.Core\\Products.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Products.Core/Products.Core.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.Core\\Products.Core.csproj",
         "projectName": "Products.Core",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.Core/Products.Core.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.Core/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.Core\\Products.Core.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj"
               }
             }
           }
@@ -751,37 +778,40 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj",
         "projectName": "Products.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\Products.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Products.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Brands.DB\\Brands.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj"
               }
             }
           }
@@ -832,26 +862,29 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj",
         "projectName": "PurpleCow.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\PurpleCow.DB\\PurpleCow.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\PurpleCow.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -906,26 +939,29 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Stores.DB/Stores.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Stores.DB\\Stores.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Stores.DB/Stores.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Stores.DB\\Stores.DB.csproj",
         "projectName": "Stores.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Stores.DB/Stores.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Stores.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Stores.DB\\Stores.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Stores.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -985,34 +1021,37 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.core\\Transactions_Test.core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.core\\Transactions_Test.core.csproj",
         "projectName": "Transactions_Test.core",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.core/Transactions_Test.core.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.core/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.core\\Transactions_Test.core.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+              "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj": {
+                "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj"
               }
             }
           }
@@ -1053,26 +1092,29 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj",
         "projectName": "Transactions_Test.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\Transactions_Test.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\Transactions_Test.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -1127,26 +1169,29 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserBadges.DB\\UserBadges.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserBadges.DB\\UserBadges.DB.csproj",
         "projectName": "UserBadges.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserBadges.DB\\UserBadges.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserBadges.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -1206,26 +1251,29 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
+    "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserCoupons.DB\\UserCoupons.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
+        "projectUniqueName": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserCoupons.DB\\UserCoupons.DB.csproj",
         "projectName": "UserCoupons.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/obj/",
+        "projectPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserCoupons.DB\\UserCoupons.DB.csproj",
+        "packagesPath": "C:\\Users\\CSE498\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\CSE498\\Desktop\\meijer_capstone_2024\\teammeijercapstone24\\UserCoupons.DB\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\CSE498\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -1285,7 +1333,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -12,12 +12,33 @@ using UserBadges.DB;
 using Coupons.DB;
 using Coupons.Core;
 using UserCoupons.DB;
+using Microsoft.EntityFrameworkCore;
 
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddDbContext<ProductDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<BrandDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<CartDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<CustomersDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<StoresDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<Transactions_TestDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<UserBadgesDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<CouponsDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+builder.Services.AddDbContext<UserCouponsDbContext>(o =>
+    o.UseSqlServer(builder.Configuration.GetConnectionString("DB_CONNECTION_STRING")));
+
+
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

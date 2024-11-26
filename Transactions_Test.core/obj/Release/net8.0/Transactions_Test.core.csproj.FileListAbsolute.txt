@@ -1,0 +1,15 @@
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\bin\Release\net8.0\Transactions_Test.core.deps.json
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\bin\Release\net8.0\Transactions_Test.core.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\bin\Release\net8.0\Transactions_Test.core.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\bin\Release\net8.0\Transactions_Test.DB.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\bin\Release\net8.0\Transactions_Test.DB.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\Transactions_Test.core.csproj.AssemblyReference.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\Transactions_Test.core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\Transactions_Test.core.AssemblyInfoInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\Transactions_Test.core.AssemblyInfo.cs
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\Transactions_Test.core.csproj.CoreCompileInputs.cache
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\Transact.1D0B9582.Up2Date
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\Transactions_Test.core.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\refint\Transactions_Test.core.dll
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\Transactions_Test.core.pdb
+C:\Users\CSE498\Desktop\meijer_capstone_2024\teammeijercapstone24\Transactions_Test.core\obj\Release\net8.0\ref\Transactions_Test.core.dll

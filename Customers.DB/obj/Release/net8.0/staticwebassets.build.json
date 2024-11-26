@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "PGvTXpH4WciaUwOIBoLYECIQzFPwUl8oGX8vAazq9gU=",
+  "Source": "Customers.DB",
+  "BasePath": "_content/Customers.DB",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

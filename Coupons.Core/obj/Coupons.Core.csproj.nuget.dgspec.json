@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj": {}
+    "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj": {}
   },
   "projects": {
-    "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
         "projectName": "Brands.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -84,17 +84,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
         "projectName": "Cart.Core",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -106,11 +106,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
               }
             }
           }
@@ -152,17 +152,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
         "projectName": "Cart.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -174,20 +174,20 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
               }
             }
           }
@@ -247,17 +247,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj",
         "projectName": "Coupons.Core",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.Core/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/Coupons.Core.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.Core/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -269,20 +269,20 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.Core/Cart.Core.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
               }
             }
           }
@@ -324,17 +324,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
         "projectName": "Coupons.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Coupons.DB/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/Coupons.DB.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Coupons.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -403,17 +403,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
         "projectName": "Customers.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Customers.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -482,17 +482,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj",
         "projectName": "Products.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Products.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -504,11 +504,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Brands.DB/Brands.DB.csproj"
               },
-              "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj": {
-                "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj"
+              "/Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj": {
+                "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj"
               }
             }
           }
@@ -563,17 +563,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
         "projectName": "PurpleCow.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/PurpleCow.DB/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/PurpleCow.DB.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/PurpleCow.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -637,17 +637,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
         "projectName": "Transactions_Test.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/Transactions_Test.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -711,17 +711,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
         "projectName": "UserBadges.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserBadges.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -790,17 +790,17 @@
         }
       }
     },
-    "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
+    "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
+        "projectUniqueName": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
         "projectName": "UserCoupons.DB",
-        "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
-        "packagesPath": "/Users/virajshah/.nuget/packages/",
-        "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/obj/",
+        "projectPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj",
+        "packagesPath": "/Users/apbudget/.nuget/packages/",
+        "outputPath": "/Users/apbudget/Desktop/teammeijercapstone24/UserCoupons.DB/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+          "/Users/apbudget/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"

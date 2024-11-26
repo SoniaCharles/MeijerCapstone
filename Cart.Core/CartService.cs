@@ -436,50 +436,8 @@ namespace Cart.Core
             // sum of total value by the user.
             var user_Total = user_transactions.Sum(x => x.Total);
 
-            // check to see if the user has a transaction between 6AM to 9AM
-            bool hasEarlyBird = user_transactions
-            .Any(x =>
-            {
-                DateTime transactionTime;
-
-                if (DateTime.TryParseExact(
-                        x.Date_Time.Replace("@", "").Replace("  "," ").Trim(), 
-                        "MMMM dd, yyyy h:mm:ss tt", 
-                        System.Globalization.CultureInfo.InvariantCulture,
-                        System.Globalization.DateTimeStyles.None, 
-                        out transactionTime))
-                {
-                    var startTime = transactionTime.Date.AddHours(6); // 6 AM
-                    var endTime = transactionTime.Date.AddHours(9);   // 9 AM
-                    return transactionTime >= startTime && transactionTime < endTime;
-                }
-                return false; // Exclude entries that couldn't be parsed
-            });
-            
-            Console.WriteLine("time: " + hasEarlyBird );
-
-            // check to see if the user has a transaction between 9PM to Midnight. 
-            bool hasNightOwl = user_transactions
-                .Any(x =>
-                {
-                    DateTime transactionTime;
-                    if (DateTime.TryParseExact(
-                            x.Date_Time.Replace("@", "").Replace("  "," ").Trim(), 
-                            "MMMM dd, yyyy h:mm:ss tt", 
-                            System.Globalization.CultureInfo.InvariantCulture,
-                            System.Globalization.DateTimeStyles.None, 
-                            out transactionTime))
-                    {
-                        var startTime = transactionTime.Date.AddHours(21); // 9 PM
-                        var endTime = transactionTime.Date.AddDays(1).AddHours(0); // Midnight
-                        return transactionTime >= startTime && transactionTime < endTime;
-                    }
-                    return false; // Exclude entries that couldn't be parsed
-                });  
-                
-            Console.WriteLine("time: " + hasNightOwl );
-
-            
+            // Current Hour. 
+            int current_hour = DateTime.Now.Hour;
 
             // $1000 dollars spent DONE
             if ((user_Total + CartValue(userID)) >= 1000 || CartValue(userID) >= 1000)
@@ -558,7 +516,7 @@ namespace Cart.Core
             }
 
             // Make a purchase between 6AM and 9AM ..
-            if (hasEarlyBird)
+            if ((6 <= current_hour) &&  (current_hour <= 9))
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Early Bird"))
                 {
@@ -568,7 +526,7 @@ namespace Cart.Core
             }
 
             // Make a purchase between 9PM and 12AM..
-            if (hasNightOwl)
+            if ((21 <= current_hour) &&  (current_hour <= 24))
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Night Owl"))
                 {

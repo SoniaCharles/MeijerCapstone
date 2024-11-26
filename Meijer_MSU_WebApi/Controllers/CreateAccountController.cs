@@ -3,7 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Customers.DB; 
+using Customers.DB;
+using System.Security.Cryptography;
+using System.Text; 
 using Meijer_MSU_WebApi.Models;
 
 namespace Meijer_MSU_WebApi.Controllers
@@ -41,6 +43,9 @@ public async Task<IActionResult> CreateAccount([FromBody] CreateAccountRequest c
         return Conflict("Email is already in use.");
     }
 
+    // Hash the password
+    var hashedPassword = HashPassword(createAccountRequest.Password);
+
     // Fetch latitude and longitude
     var address = $"{createAccountRequest.Street_Name}, {createAccountRequest.City}, {createAccountRequest.State} {createAccountRequest.Zip_Code}";
     var coordinates = await GetCoordinatesAsync(address);
@@ -54,15 +59,13 @@ public async Task<IActionResult> CreateAccount([FromBody] CreateAccountRequest c
         Birthdate = createAccountRequest.Birthdate,
         Email = createAccountRequest.Email,
         Phone1 = createAccountRequest.Phone1,
-        Password = createAccountRequest.Password, // Store the plain text password for now (avoid in production)
+        Password = hashedPassword, // Save hashed password
 
-        // Map the new address fields
         Street_Name = createAccountRequest.Street_Name,
         City = createAccountRequest.City,
         Zip_Code = createAccountRequest.Zip_Code,
         State = createAccountRequest.State,
         
-        // Set coordinates
         Latitude = coordinates.Latitude,
         Longitude = coordinates.Longitude
     };
@@ -72,6 +75,30 @@ public async Task<IActionResult> CreateAccount([FromBody] CreateAccountRequest c
     await _context.SaveChangesAsync();
 
     return CreatedAtAction(nameof(CreateAccount), new { id = newUser.CustomerID }, newUser);
+}
+
+// Helper method for hashing passwords
+private string HashPassword(string password)
+{
+    using (var rng = new RNGCryptoServiceProvider())
+    {
+        // Generate a random salt
+        byte[] salt = new byte[16];
+        rng.GetBytes(salt);
+
+        // Derive the hash
+        using (var pbkdf2 = new Rfc2898DeriveBytes(password, salt, 10000, HashAlgorithmName.SHA256))
+        {
+            byte[] hash = pbkdf2.GetBytes(32);
+
+            // Combine salt and hash for storage
+            byte[] hashBytes = new byte[48];
+            Array.Copy(salt, 0, hashBytes, 0, 16);
+            Array.Copy(hash, 0, hashBytes, 16, 32);
+
+            return Convert.ToBase64String(hashBytes);
+        }
+    }
 }
 
 

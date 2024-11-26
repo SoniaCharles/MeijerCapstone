@@ -389,5 +389,11 @@ namespace Coupons.Core
             } 
         }
 
+        public Coupon GetCoupon(int coupon_id)
+        {
+            var coupon = _context.Coupons.FirstOrDefault(x => x.CouponId == coupon_id);
+            return coupon;
+        }
+
     }
 }

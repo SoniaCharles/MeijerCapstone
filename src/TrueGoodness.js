@@ -16,7 +16,7 @@ function TrueGoodness() {
         { name: 'Produce', link: '/TrueGoodnessProduce', image: produce },
         { name: 'Frozen', link: '/TrueGoodnessFrozen', image: frozen },
         { name: 'Pantry', link: '/TrueGoodnessPantry', image: pantry },
-        { name: 'Pet Care', link: '/TrueGoodnessPantry', image: pet },
+        { name: 'Pet Care', link: '/TrueGoodnessPet', image: pet },
     ];
 
     return (

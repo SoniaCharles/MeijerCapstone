@@ -12,5 +12,7 @@ namespace Coupons.Core
 
         // Adds the used coupon to the users earned coupons database. 
         void AddCoupon (int coupon_id, int userId);
+
+        Coupon GetCoupon(int coupon_id);
     }
 }

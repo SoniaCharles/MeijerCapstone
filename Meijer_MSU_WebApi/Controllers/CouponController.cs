@@ -35,6 +35,12 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok("coupon Added!");
         }
 
+        [HttpGet("GetCoupon/{coupon_id}")]
+        public IActionResult GetCoupon(int coupon_id)
+        {
+            return Ok(_couponServices.GetCoupon(coupon_id));
+        }
+
 
 
     }

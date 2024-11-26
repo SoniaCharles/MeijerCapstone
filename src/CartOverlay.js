@@ -46,7 +46,7 @@ import streak_holder from "./assets/streak-holder.png"
 import haul_hero from "./assets/big-haul-hero.png"
 import holiday_hero from "./assets/holiday-hero.png"
 
-function CartOverlay({ cartItems, userID, onClose }) {
+function CartOverlay({ cartItems, userID, onClose, setDiscount }) {
     const [mPerkPoints, setmPerksPoints] = useState(0);
     const [TotalPrice, setTotalPrice] = useState(0.00);
     const [DonationPrice, setDonationPrice] = useState(0.00);
@@ -307,7 +307,7 @@ function CartOverlay({ cartItems, userID, onClose }) {
                                 </h3>
                                 <p className='cart-item-price'>Price: $ {(item.productQuantity * item.retailPrice).toFixed(2)}</p>
                                 <div className='cart-item-quantity'>
-                                    <DecreaseQuantityButton product = {item} userID = {item.customerID}/>
+                                    <DecreaseQuantityButton product = {item} userID = {item.customerID} setDiscount = {setDiscount}/>
                                     <span>{item.productQuantity}</span>
                                     <IncreaseQuantityButton product = {item} userID = {item.customerID}/>
                                 </div> 
@@ -330,7 +330,16 @@ function CartOverlay({ cartItems, userID, onClose }) {
                             Thanks to you, <strong>${DonationPrice.toFixed(2)}</strong>
                         </p>
                         <p>
-                            has been donated to <Link to="/SimplyGive">Simply Give.</Link>
+                            has been donated to{' '}
+                            <span
+                                className="simply-give-link-cart"
+                                onClick={() => {
+                                    navigate('/SimplyGive');
+                                    onClose();
+                                }}
+                            >
+                                Simply Give.
+                            </span>
                         </p>
                         <br></br>
                         <p>

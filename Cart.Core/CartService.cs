@@ -162,14 +162,15 @@ namespace Cart.Core
             if (items.Count > 2)
             {
                 // highest value in the list of cart items. (item retail price)
-                decimal high_value = items.Max(x => x.RetailPrice );
+                var high_value_item = items.OrderByDescending(x => x.RetailPrice).FirstOrDefault();
+
+                decimal high_value = high_value_item.RetailPrice * (high_value_item.ProductQuantity ?? 0);
 
                 // List of other items except the highest valued item in the cart.
-                var other_value_List = items.Where(z => (z.RetailPrice) != high_value).ToList();
-
+                var other_value_List = items.Where(z => z.ProductIndex != high_value_item.ProductIndex).ToList();
 
                 // the total of rest of teh cart items times 50%.
-                decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice) *  0.5M;
+                decimal other_donation_value = other_value_List.Sum( p => p.RetailPrice * (p.ProductQuantity ?? 0)) *  0.5M;
 
                 // Donation = highest value in the cart + 50% of the rest of the items. 
                 return (high_value + other_donation_value);
@@ -435,50 +436,8 @@ namespace Cart.Core
             // sum of total value by the user.
             var user_Total = user_transactions.Sum(x => x.Total);
 
-            // check to see if the user has a transaction between 6AM to 9AM
-            bool hasEarlyBird = user_transactions
-            .Any(x =>
-            {
-                DateTime transactionTime;
-
-                if (DateTime.TryParseExact(
-                        x.Date_Time.Replace("@", "").Replace("  "," ").Trim(), 
-                        "MMMM dd, yyyy h:mm:ss tt", 
-                        System.Globalization.CultureInfo.InvariantCulture,
-                        System.Globalization.DateTimeStyles.None, 
-                        out transactionTime))
-                {
-                    var startTime = transactionTime.Date.AddHours(6); // 6 AM
-                    var endTime = transactionTime.Date.AddHours(9);   // 9 AM
-                    return transactionTime >= startTime && transactionTime < endTime;
-                }
-                return false; // Exclude entries that couldn't be parsed
-            });
-            
-            Console.WriteLine("time: " + hasEarlyBird );
-
-            // check to see if the user has a transaction between 9PM to Midnight. 
-            bool hasNightOwl = user_transactions
-                .Any(x =>
-                {
-                    DateTime transactionTime;
-                    if (DateTime.TryParseExact(
-                            x.Date_Time.Replace("@", "").Replace("  "," ").Trim(), 
-                            "MMMM dd, yyyy h:mm:ss tt", 
-                            System.Globalization.CultureInfo.InvariantCulture,
-                            System.Globalization.DateTimeStyles.None, 
-                            out transactionTime))
-                    {
-                        var startTime = transactionTime.Date.AddHours(21); // 9 PM
-                        var endTime = transactionTime.Date.AddDays(1).AddHours(0); // Midnight
-                        return transactionTime >= startTime && transactionTime < endTime;
-                    }
-                    return false; // Exclude entries that couldn't be parsed
-                });  
-                
-            Console.WriteLine("time: " + hasNightOwl );
-
-            
+            // Current Hour. 
+            int current_hour = DateTime.Now.Hour;
 
             // $1000 dollars spent DONE
             if ((user_Total + CartValue(userID)) >= 1000 || CartValue(userID) >= 1000)
@@ -557,7 +516,7 @@ namespace Cart.Core
             }
 
             // Make a purchase between 6AM and 9AM ..
-            if (hasEarlyBird)
+            if ((6 <= current_hour) &&  (current_hour <= 9))
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Early Bird"))
                 {
@@ -567,7 +526,7 @@ namespace Cart.Core
             }
 
             // Make a purchase between 9PM and 12AM..
-            if (hasNightOwl)
+            if ((21 <= current_hour) &&  (current_hour <= 24))
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Night Owl"))
                 {
@@ -617,16 +576,16 @@ namespace Cart.Core
             int True_Goodness = _context.Cart.Count(x => x.CustomerID == userID && x.BrandID == 5);
 
             // Check to see if the quantity of a frederik branded product is greater or equal to 20.
-            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 20 );
+            bool Frederiks_product_qunatity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 1 && x.ProductQuantity >= 35 );
 
             // Check to see if the quantity of a fresh branded product is greater or equal to 20.
-            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 20);
+            bool Fresh_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 2 && x.ProductQuantity >= 35);
 
             // Check to see if the quantity of a purple cow branded product is greater or equal to 20.
-            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 20);
+            bool Purple_cow_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 4 && x.ProductQuantity >= 35);
 
             // Check to see if the quantity of a true goodness branded product is greater or equal to 20.
-            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 20);
+            bool True_Goodness_product_quantity = _context.Cart.Any(x => x.CustomerID == userID && x.BrandID == 5 && x.ProductQuantity >= 35);
 
             // Number of transactions made by the user. 
             var transaction_check = user_transactions.Count;
@@ -665,7 +624,7 @@ namespace Cart.Core
                 }
             }
             //  20 Frederik’s products purchased DONE
-            if (Frederiks >= 25 || Frederiks_product_qunatity  || (fbm +Frederiks ) >= 25)
+            if (Frederiks >= 35 || Frederiks_product_qunatity  || (fbm +Frederiks ) >= 35)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Frederiks Legend"))
                 {
@@ -675,7 +634,7 @@ namespace Cart.Core
                 
             }
             // 20 Fresh products purchased DONE
-            if (Fresh >= 25 || Fresh_product_quantity || (fs + Fresh) >= 25)
+            if (Fresh >= 35 || Fresh_product_quantity || (fs + Fresh) >= 35)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Fresh Legend"))
                 {
@@ -683,7 +642,7 @@ namespace Cart.Core
                 }
             }
             // 20 purple cow products purchases DONE
-            if (Purple_Cow >= 25 || Purple_cow_product_quantity  || (Purple_Cow + pc) >= 25)
+            if (Purple_Cow >= 35 || Purple_cow_product_quantity  || (Purple_Cow + pc) >= 35)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Purple Cow Legend"))
                 {
@@ -691,7 +650,7 @@ namespace Cart.Core
                 }
             }
             // 20 True Goodness products purchased DONE
-            if (True_Goodness >= 25 || True_Goodness_product_quantity  || (tg + True_Goodness) >= 25)
+            if (True_Goodness >= 35 || True_Goodness_product_quantity  || (tg + True_Goodness) >= 35)
             {
 
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "True Goodness Legend"))

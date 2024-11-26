@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
 function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const [userName, setUserName] = useState('');
 
@@ -67,6 +68,10 @@ function Login() {
         }
     };
 
+    const handleToggle = () => {
+        setShowPassword(!showPassword);
+    };
+
     return (
         <div className="login-container">
             <img src={meijer_logo} alt="meijer logo" />
@@ -84,11 +89,18 @@ function Login() {
                 <div className="input-group">
                     <label>Password</label>
                     <input
-                        type="password"
+                        type={showPassword ? 'text' : 'password'}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
                     />
+                    <button
+                        type="button"
+                        className="show-password-toggle"
+                        onClick={handleToggle}
+                    >
+                        {showPassword ? 'Hide Password' : 'Show Password'}
+                    </button>
                 </div>
                 {error && <p className="error">{error}</p>}
                 <button type="submit">Login</button>

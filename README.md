@@ -39,6 +39,23 @@ Instead, it will copy all the configuration files and the transitive dependencie
 
 You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
+## Backend
+Here is a link to a playlist of videos that we used for a good portion of our backend, specifically videos 1, 2, 3, and 8. Video 8 explains how to deploy the app with Azure. https://www.youtube.com/watch?v=MSTYmdzlU-c&list=PLkdy7hVSP-lhutcR8rXw4M3VJ7rf1AJkK&index=1
+
+I was only able to deploy the site using Visual Studio which is currently unavailable on Mac. When I was deploying the web app with visual studio there would be merge conflicts in hidden files. For example: when I would run the backend I would get an error in the Products.Db project. I would have to click on Products.Db in the solution explorer in Visual Studio then at the top I would click a button to show all files. This shows some hidden folders and in these folders would be a release and debug folder (i'm pretty sure that's what they were called) and in those folders there were folders called net8.0 and in those folders there would be filelistabsolute.txt files and the merge errors would be in these files. I had to go in and manually delete the git merge conflict markers in these files. I had to go into many of the .Db and .core projects. 
+
+# How to run the backend
+You need to navigate to the folder: Meijer_MSU_WebApi. From there you can run the command:
+### `dotnet run`
+
+If you get an error talking about missing nuget packages you need to run:
+### `dotnet restore --force`
+Then
+### `dotnet run`
+
+A lot of warnings will probably pop-up when you run the backend.
+
+
 ## Learn More
 
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).

@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Coupons.DB
 {
+    // response when a coupon is applied
     public class CouponReturn
     {
         public decimal Discount {get; set;}

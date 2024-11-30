@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Coupons.DB
 {
+    // Coupon Databse structure
     public class Coupon
     {
         [Key]

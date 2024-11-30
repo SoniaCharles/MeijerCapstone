@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using UserBadges.DB;
 
 // sends http reqeusts to web app
+// controller for api requests regrading badges. 
 namespace Meijer_MSU_WebApi.Controllers
 {
     [ApiController]
@@ -15,6 +16,7 @@ namespace Meijer_MSU_WebApi.Controllers
             _context = context;
         }
 
+        // response as boolean value to api call asking if the badges tier can change or not. 
         [HttpGet("Count/{userID}/{tier}")]
         public async Task<IActionResult> GetNumberOfBadges(int userID, int tier)
         {

@@ -7,6 +7,8 @@ using Meijer_MSU_WebApi.Models;
 
 namespace Meijer_MSU_WebApi.Controllers
 {
+    // controller that handles all kinds of api calls made regrading the cart. 
+    // Example: Add to cart, Increase/ decrease quntity, item total, estiamted total, mPerks points, donation value, badges earned. 
     [ApiController]
     [Route("cart/")]
     public class CartController : ControllerBase

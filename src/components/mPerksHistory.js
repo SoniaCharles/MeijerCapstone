@@ -7,17 +7,28 @@ import { GetProductsImgURL } from '../services/products';
 import { Row, Col } from 'react-bootstrap';
 import './mPerksHistory.css'
 
+// used in the mperkshistory overlay to display customer's order history
 const MPerksHistory = React.memo(() => {
+    // this is where the user's transactions from the transactions_test table are stored
     const transactions = useSelector(state => state.transactionsReducer.transactions);
+    // this is where we store the img urls from our products table for the users products
     const imagesFromSelector = useSelector(state => state.productsReducer.product_img_urls);
+    // useDispatch is a React-Redux hook that provides access to the dispatch function
+    // This dispatch function allows components to send actions to the Redux store, which in turn triggers reducers to update the store's state.  
     const dispatch = useDispatch();
 
+    // used to keep track of if our data has loaded yet
     const [loading, setLoading] = useState(true);
     const [loadingImages, setLoadingImages] = useState(true);
+
+    // here we are creating an array of the products purchased by the user
+    // we will take this list and pass it to our API call below to get the image urls for all these products 
     const image_URLs_array = transactions.map(t => t.products_Purchased.split(',')).flat();
+    // this removes all duplicates in our array
     const uniqueArray = [...new Set(image_URLs_array)];
+    // in our db our products are stored in all caps, this code correctly formats the words 
     const formatted_URLs_array = image_URLs_array.map(product => {
-        // split into wors by spaces, hyphens, or periods
+        // split into words by spaces, hyphens, or periods
         return product.split(/[\s\-\.]/)
         // capitalize the first letter, lowercase rest of each word
         .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
@@ -27,20 +38,21 @@ const MPerksHistory = React.memo(() => {
     
     
     
-
+    // react hook that allows us to fetch data from our API calls
     useEffect(() => {
         
         const fetchData = async () => {
+            // get the current customer id
             const id = localStorage.getItem('customerID');
-            console.log('id/mperkshistory.js:', id);
+            // make api call
             await GetCustomersTransactions(dispatch, id);
 
-            // await GetProducts(dispatch, props.brand, props.category, props.sort);
+            // change loading variable to have data appear
             setLoading(false);
         };
 
         fetchData();
-        
+    // empty dependency array so this is only called once    
     }, []);
 
 
@@ -48,23 +60,29 @@ const MPerksHistory = React.memo(() => {
         
         const fetchData = async () => {
             
+            // this dictates how many times we need to make our api calls.
+            // since these api calls sometimes require very long urls to make the requests
+            // and microsoft azure only allows a certain number of characters in httpget requests
+            // we need to break up the big url into multiple little urls
+            // I have it set to allow 20 products per call. this number can probably be increased I
+            // just guessed this number and had no problems with it. to reduce the number of api calls
+            // you should increase the 20 here and below in the arrayChunk variable
             const numberOfCalls = Math.ceil(uniqueArray.length / 20);
             
-            console.log("unique", uniqueArray);
+            // for loop
             for (let i = 0; i < numberOfCalls; i++) {
+                // uniqueArray.slice(start, end) takes a portion of the array from the index start up to (but not including) end
                 const arrayChunk = uniqueArray.slice(i * 20, (i + 1) * 20);
 
                 await GetProductsImgURL(dispatch, arrayChunk);
 
             }
             
-
-            // await GetProducts(dispatch, props.brand, props.category, props.sort);
             setLoadingImages(false);
         };
 
         fetchData();
-        
+    // this makes it so everytime transactions changes this is called. idk if this is necessary    
     }, [transactions]);
 
     
@@ -77,7 +95,6 @@ const MPerksHistory = React.memo(() => {
 
     // Prevent rendering until images are loaded
     if (!isImagesLoaded) {
-        console.log("imagesfromselector:", imagesFromSelector);
         return (
             <div className="loader-history">
                 <div className="spinner"></div>
@@ -87,6 +104,8 @@ const MPerksHistory = React.memo(() => {
 
     return (
         <Row>
+            {/* loops through each transaction and pass its values to the ListRow element
+            to have our data show up on our web page*/}
             {transactions.map(t => 
                     <ListRow key={t.transactionID} transaction={t} imageURLS={imagesFromSelector}/>
             )}
@@ -96,7 +115,7 @@ const MPerksHistory = React.memo(() => {
 
 });
 
-
+// this is what causes each row on the mperkshistory overlay to show up in  frontend
 const ListRow = ({ transaction, imageURLS }) => {
     const dispatch = useDispatch();
 
@@ -106,7 +125,7 @@ const ListRow = ({ transaction, imageURLS }) => {
     const handleImageLoad = () => setLoading(false);
 
     const productCount = {};
-    const productsArray = transaction.products_Purchased.split(',');
+    const productsArray = transaction.products_Purchased.split(',').map(product => product.trim());
     const formattedArray = productsArray.map(product => {
         // split into wors by spaces, hyphens, or periods
         return product.split(/[\s\-\.]/)
@@ -127,10 +146,9 @@ const ListRow = ({ transaction, imageURLS }) => {
         setLoading(true);
     }, [])
 
+    // this calculates the total number of products purchased in the transaction
     const totalProductCount = Object.values(productCount).reduce((sum, count) => sum + count, 0);
     
-
-    console.log("transaction mperks", transaction.transactionId);
 
     const CloseOrderOverlay = () => {
         // setOrderOverlayVisible(false);

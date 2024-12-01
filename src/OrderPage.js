@@ -50,7 +50,7 @@ function OrderPage() {
     
     const productCount = {};
     const productPrices = {};
-    const productsArray = transaction.products_Purchased.split(',');
+    const productsArray = transaction.products_Purchased.split(',').map(product => product.trim());
     const pricesArray = transaction.product_Prices.replace(/^,/, "").split(','); 
     const formattedArray = productsArray.map(product => {
         // split into wors by spaces, hyphens, or periods

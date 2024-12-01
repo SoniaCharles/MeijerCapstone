@@ -8,6 +8,7 @@ namespace Meijer_MSU_WebApi.Controllers
     [Route("coupons/")]
     public class CouponsController: ControllerBase
     {
+        // controller that handles all kinds of api calls made regrading the coupon. 
         private ICouponServices _couponServices;
 
         public  CouponsController( ICouponServices couponServices)

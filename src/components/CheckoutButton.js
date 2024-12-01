@@ -24,7 +24,6 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
             fetchData();
         }, []);
 
-        console.log('Badges: ', Badges);
       
 
         const Checkout = async () =>
@@ -46,8 +45,7 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
                     i++;
                 }
 
-                console.log('product list:', product_list, 'brand_list:', brand_list.join(', '), 'total:', TotalPrice );
-                
+            
             });
             
             var currentdate = new Date();
@@ -65,14 +63,9 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
                 + String(currentdate.getSeconds()).padStart(2, '0') + " "
                 + ampm;
 
-            
-
-            console.log("right before payload:", brand_list.join(', ') );
-
-            console.log("number of transactions:",count);
 
             const prices = (price.map(x => x && x.toString())).join(',');
-            console.log("prices :",prices);
+           
 
             
             const transactionPayload = {  
@@ -88,7 +81,7 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
                 "products_Purchased": product_list.join(', '),
                 "product_Prices": prices
             }
-            console.log("right before transaction:", transactionPayload );
+            
             
             NewTransaction(dispatch,  transactionPayload);
 
@@ -109,7 +102,6 @@ export default ({cartItems,userID,TotalPrice, DonationPrice , mPerkPoints, Badge
                 replace: true,
             });
 
-            console.log('Number of Items', number_of_items);
                
          };
         

@@ -3375,19 +3375,19 @@
     ]
   },
   "packageFolders": {
-    "/Users/virajshah/.nuget/packages/": {}
+    "/Users/robbydewar/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
+      "projectUniqueName": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
       "projectName": "Cart.DB",
-      "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
-      "packagesPath": "/Users/virajshah/.nuget/packages/",
-      "outputPath": "/Users/virajshah/Desktop/teammeijercapstone24/Cart.DB/obj/",
+      "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/Cart.DB.csproj",
+      "packagesPath": "/Users/robbydewar/.nuget/packages/",
+      "outputPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Cart.DB/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/virajshah/.nuget/NuGet/NuGet.Config"
+        "/Users/robbydewar/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -3399,20 +3399,20 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
-              "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Customers.DB/Customers.DB.csproj"
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Customers.DB/Customers.DB.csproj"
             },
-            "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj": {
-              "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Products.DB/Products.DB.csproj"
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Products.DB/Products.DB.csproj"
             },
-            "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
-              "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/Transactions_Test.DB/Transactions_Test.DB.csproj"
             },
-            "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
-              "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj"
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/UserBadges.DB/UserBadges.DB.csproj"
             },
-            "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
-              "projectPath": "/Users/virajshah/Desktop/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
+            "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj": {
+              "projectPath": "/Users/robbydewar/Desktop/capstone2024/git_repo_10_16/teammeijercapstone24/UserCoupons.DB/UserCoupons.DB.csproj"
             }
           }
         }

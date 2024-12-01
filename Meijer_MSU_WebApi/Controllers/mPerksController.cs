@@ -8,6 +8,7 @@ using Meijer_MSU_WebApi.Models;
 // sends http reqeusts to web app
 namespace Meijer_MSU_WebApi.Controllers
 {
+    // controller that deals with all kinds of api calls made regarding mPerks page.
     [ApiController]
     [Route("mPerks/")]
 
@@ -23,6 +24,7 @@ namespace Meijer_MSU_WebApi.Controllers
             _badge_context =  badge_context;
         }
 
+        // response to an api call reagrding cummulative doantion value, mPerks points, current user level and transactions made within a year. 
         [HttpGet("{userID}")]
         public async Task<IActionResult> GetUsermPerks(int userID)
         {
@@ -47,6 +49,7 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(mPerkResponse);
         }
 
+        // returns current user level based on the mPerks points user is at. 
         [HttpGet]
         public async Task<string> GetLevel(int userID,int points)
         {
@@ -73,6 +76,7 @@ namespace Meijer_MSU_WebApi.Controllers
             return level;
         }
 
+        // returns brands count for the badge streak when user is in tier 1. 
         [HttpGet("brandCount1/{userID}")]
         public async Task<IActionResult> GetProductCount1(int userID)
         {
@@ -109,6 +113,7 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(count);
         }
 
+        // returns brands count for the badge streak when user is in tier 2.
         [HttpGet("brandCount2/{userID}")]
         public async Task<IActionResult> GetProductCount2(int userID)
         {
@@ -172,6 +177,7 @@ namespace Meijer_MSU_WebApi.Controllers
             return Ok(count);
         }
 
+        // returns brands count for the badge streak when user is in tier 3. 
         [HttpGet("brandCount3/{userID}")]
         public async Task<IActionResult> GetProductCount3(int userID)
         {

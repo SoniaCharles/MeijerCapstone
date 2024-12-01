@@ -698,7 +698,7 @@ namespace Cart.Core
                 }
             }
 
-
+            // Purchase made every month in an year.
             if(month_check)
             {
                 if(!_badge_context.UserBadges.Any(x => x.userID == userID  && x.Badges == "Streak Holder"))

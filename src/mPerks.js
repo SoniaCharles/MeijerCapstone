@@ -182,13 +182,13 @@ function MPerks({setDiscount}) {
             {/* User dashboard */}
             <div className="mperks-shopping">
                 <div>
-                    // shopper level
+                    {/* shopper level */}
                     <h3 className="shopping-status">{level} Level Shopper</h3>
-                    // mPerks history
+                    {/* mPerks history */}
                     <div className="order-history-button">
                         <button onClick={OpenOrderOverlay}>View mPerks History</button>
                     </div>
-                    // coupons
+                    {/* coupons */}
                     <div className="coupons-button">
                         <button onClick={OpenCouponOverlay}>View Rewards</button>
                     </div>

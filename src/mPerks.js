@@ -171,6 +171,7 @@ function MPerks({setDiscount}) {
 
     return (
         <div>
+            // mPerks about banner
             <div className="mperks-about-banner">
                 <h2 className="mperks-about-title">Meijer is commited to making an impact across local communities.</h2>
                 <p className="mperks-about-info">mPerks users can begin making a difference by supporting our Simply Give program by shopping Meijer brands first.</p>
@@ -178,16 +179,21 @@ function MPerks({setDiscount}) {
                     <p className="mperks-about-link">Learn more about Meijer’s Simply Give program </p>
                 </Link>
             </div>
+            // User dashboard
             <div className="mperks-shopping">
                 <div>
+                    // shopper level
                     <h3 className="shopping-status">{level} Level Shopper</h3>
+                    // mPerks history
                     <div className="order-history-button">
                         <button onClick={OpenOrderOverlay}>View mPerks History</button>
                     </div>
+                    // coupons
                     <div className="coupons-button">
                         <button onClick={OpenCouponOverlay}>View Rewards</button>
                     </div>
                 </div>
+                // shopper points
                 <div className="points">
                     <img src={startLevel} className="star-image" alt="star" />
                     <p className="point-count">{mPerksPoints} mPerks Points</p>
@@ -249,7 +255,6 @@ function MPerks({setDiscount}) {
                                         <img src={m_transparent}></img>
                                         <div className="coupon-text-button">
                                             <p className='coupon-names'> {item.couponType} {item.couponCriteria} </p>
-                                            {/* <button className='coupon-apply-button'>Apply</button> */}
                                             <ApplyCouponButton userID = {userId} couponType = {item.couponType} couponCriteria = {item.couponCriteria} level = {levelNo} setDiscount = {setDiscount}/>
                                         </div>
                                     </div>

@@ -1,6 +1,6 @@
 // SkeletonLoader.js
 import React from 'react';
-import './Skeleton.css'; // Import your CSS styles
+import './Skeleton.css';
 
 const SkeletonLoader = () => {
   return (

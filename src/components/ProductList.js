@@ -91,7 +91,6 @@ const ListRow = ({ product, userID }) => {
 
     // Join the words back into a single string
     const formatted_item = words.join(' ');
-    // console.log('formatted: ', formatted_item);
 
     return <div className="product-tile">
         <div className="image-div">

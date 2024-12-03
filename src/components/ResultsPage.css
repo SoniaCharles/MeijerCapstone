@@ -1,36 +1,17 @@
 .product-grid-with-facets__product-grid {
-    /* flex: 0 0 75%;
-    max-width: 75%; */
     padding-left: 12px;
     padding-right: 12px;
     position: relative;
-    /* padding: 10px;  */
     flex-wrap: wrap;
     display: flex;
-    gap: 10px;
-     
+    gap: 10px; 
 }
 
 .product-grid {
     font-size: 16px;
     font-weight: 400;
-
-
 }
-
-/* .filters {
-    /* flex: 0 0 25%;
-    max-width: 25%; */
-    /* padding-left:  12px;
-    padding-right: 12px;
-    position: relative; */
-    /* display: block;
-    text-align: left;
-    width: 160px;
-    margin-left: 0px;
-    top: 116px; */
     
-
 .row {
     display: flex;
     flex-wrap: wrap;
@@ -48,13 +29,10 @@
     position: relative;
     width: 100%;
     box-sizing: border-box;
-
 }
 
 .facet-list-container__header {
     display: flex;
-    
-
 }
 
 @media (min-width: 768px) {

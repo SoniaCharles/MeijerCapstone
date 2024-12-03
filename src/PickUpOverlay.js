@@ -23,7 +23,7 @@ function PickUpOverlay({ onClose }) {
                 state: localStorage.getItem('store_State'),
                 zipcode: localStorage.getItem('store_ZipCode')
             };
-            // console.log("city", city);
+            
             // Check if store data exists and set it to state
             if (storeData.streetName && storeData.city && storeData.state && storeData.zipcode) {
                 setNearestStore(storeData);

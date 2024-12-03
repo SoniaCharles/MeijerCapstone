@@ -8,10 +8,6 @@ const TrackingTrueGoodnessBadges = ({tg}) => {
   {
     setStreakCount(Math.min(tg, 5));
   }, [tg]);
-  // // Function to increase streak for demonstration purposes
-  // const incrementStreak = () => {
-  //   setStreakCount((prevCount) => Math.min(prevCount + 1, 5)); // Limit to max 5 segments
-  // };
 
   return (
     <div className="badges-streak-container">

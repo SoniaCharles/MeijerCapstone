@@ -84,7 +84,7 @@ const TierCarousel = () => {
         {badgename: "True Goodness Champion", description : "Purchase 5 True Goodness products to unlock this badge!"},
         {badgename: "Donation Champion", description: "Reach $50 in donations to unlock this badge!" },
         {badgename: "Century", description: "Spend over $100 to unlock this badge!"},
-        {badgename: "NewBie", description : "Thank you for supporting Meijer by creating an mPerks account!"},
+        {badgename: "Newbie", description : "Thank you for supporting Meijer by creating an mPerks account!"},
         {badgename: "Smart Saver",description: "Use a coupon for the first time to unlock this badge!" },
         {badgename: "First Timer", description: "Place your first order to unlock this badge!"}, 
         {badgename: "Welcome Back", description: "Place your second order to unlock this badge!"}];
@@ -413,7 +413,7 @@ const TierCarousel = () => {
                                 </div>
                                 <div class="badge">
                                     <img src={newbie} className= "collected" />
-                                    <p>New Bie</p>
+                                    <p>Newbie</p>
                                 </div>
                                 <div class="badge">
                                     <img src={badge_to_image[Tier_1_Badges[7].badgename]} className={tier1.some(x => x.name == Tier_1_Badges[7].badgename) ? "collected" : ""}/>

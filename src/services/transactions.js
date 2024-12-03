@@ -29,17 +29,6 @@ export const GetTransaction = async (dispatch,id) => {
     }
 };
 
-// export const GetTransaction = async (dispatch,id) => {
-//     try {
-
-//         const { data } = await axiosInstance.get(`/${id}`);
-//         dispatch(ActionCreators.GetTransaction(data));
-
-//     } catch (error) {
-//         console.error('Error!', error);
-//     }
-// };
-
 export const GetTransactions = async (dispatch) => {
     try {
 

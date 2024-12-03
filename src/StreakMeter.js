@@ -20,7 +20,6 @@ const StreakMeter = ({streak}) => {
         ))}
       </div>
       <div className="streak-label">{streakCount} trips to Meijer</div>
-      {/* <button className="increment-button" onClick={incrementStreak}>Increment Streak</button> */}
     </div>
   );
 };

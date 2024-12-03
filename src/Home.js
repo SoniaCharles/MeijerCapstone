@@ -16,6 +16,7 @@ import React from 'react';
 function Home() {
   return (
     <div>
+        // Simply Give promotion
         <div className="brand-promo">
           <div className="simply-give-graphic">
             <img src={SimplyGive} alt="simply give imgage" />
@@ -26,32 +27,38 @@ function Home() {
             <p className="sg-learn-more">Learn more</p>
           </Link>
         </div>
+        // Shop Meijer brands
       <p className="home-shop">Our Brands</p>
       <div className="brand-all-categories">
+        // Purple Cow
         <div className="brand-category">
           <Link to="/PurpleCow" className="brand-link"> 
             <img src={purplecow} alt="purple cow icon" className="brand-icon" />
             <p>Purple Cow</p>
           </Link>
         </div>
+        // Fresh
         <div className="brand-category">
           <Link to="/Fresh" className="brand-link">
             <img src={fresh} alt="fresh icon" className="brand-icon" />
             <p>Fresh</p> 
           </Link>
         </div>
+        // True Goodness
         <div className="brand-category">
           <Link to="/TrueGoodness" className="brand-link">
             <img src={truegoodness} alt="true goodness icon" className="brand-icon" />
             <p>True Goodness</p>
           </Link>
         </div>
+        // Frederik's
         <div className="brand-category">
           <Link to="/Frederiks" className="brand-link">
             <img src={frederiks} alt="frederiks icon" className="brand-icon" />
             <p>Frederik's</p>
           </Link>
         </div>
+        // Meijer Brand
         <div className="brand-category">
           <Link to="/MeijerBrand" className="brand-link">
             <img src={meijer} alt="meijer brand icon" className="brand-icon" />
@@ -59,6 +66,7 @@ function Home() {
           </Link>
         </div>
       </div>
+      // Rewards promotion
       <div className="rewards-promo">
         <div className="rewards-graphic">
           <img src={mgraphic} alt="meijer image" />
@@ -74,7 +82,6 @@ function Home() {
 
       <script>
         document.addEventListener("DOMContentLoaded", function() {
-          // <Provider className= 'hidden' store={store}>
           <ProductList className='hidden' brand= "Meijer" category= "Bakery"  />
          
 

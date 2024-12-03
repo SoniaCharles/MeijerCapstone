@@ -8,10 +8,6 @@ const TrackingPurpleCowBadges2 = ({pc}) => {
   {
     setStreakCount(Math.min(pc, 10));
   }, [pc]);
-  // // Function to increase streak for demonstration purposes
-  // const incrementStreak = () => {
-  //   setStreakCount((prevCount) => Math.min(prevCount + 1, 10)); // Limit to max 5 segments
-  // };
 
   return (
     <div className="badges-streak-container">

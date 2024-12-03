@@ -167,7 +167,6 @@ const ListRow = ({ transaction, imageURLS }) => {
     return (
         <div className="info-row grey">        
             <div className="date-col">
-                {/* <p>{transaction.date_Time.split('@')[0].trim()}</p> */}
                 <Link className="receipt-link" to="/OrderPage"
                     state={{ transactionId: transaction.transactionId }}
                     onClick={CloseOrderOverlay}
@@ -175,18 +174,23 @@ const ListRow = ({ transaction, imageURLS }) => {
                     <p className="mperks-about-link">{transaction.date_Time.split('@')[0].trim()} </p>
                 </Link>
             </div>
+            {/* transaction total */}
             <div className="total-col">
                 <p>${transaction.total.toFixed(2)}</p>
             </div>
+            {/* points from purchase */}
             <div className="points-col">
                 <p className="point-addition">+{transaction.mPerks_points}</p>
             </div>
+            {/* donation from purchase */}
             <div className="donation-col">
                 <p>${transaction.donation}</p>
             </div>
+            {/* total number of items */}
             <div className="quantity-col">
                 <p>{totalProductCount}</p>
             </div>
+            {/* all items and images from purchase */}
             <div className="items-col">
                 <div className="history-items grey">
                     {Object.entries(productCount).map(([product, count], index) => (
@@ -203,7 +207,6 @@ const ListRow = ({ transaction, imageURLS }) => {
                             className="oh-item-image"
                             onLoad={handleImageLoad}
                             />
-                            {/* <p>{toTitleCase(product)}</p> */}
                             <p>x{count}</p>
                         </div>
                     ))}    

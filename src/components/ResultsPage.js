@@ -37,10 +37,6 @@ export default (props) => {
                             <h2>Filters</h2>
                         </div>
                         <br />
-                        {/* <h2>shop by category</h2>
-                        <p>Grocery (40)</p>
-                        <br />
-                        <hr /> */}
                         <h2>sort by</h2>
                         <label>
                         <span 
@@ -77,7 +73,6 @@ export default (props) => {
                 </div>
                 <div className='product-grid-with-facets__product-grid col-md-9'>
                     <div className='product-grid row'>
-                        {/* <Provider store={store}> */}
                         <ProductList brand= {props.brand} category= {props.category} sort= {sort} />
                          
                     </div>

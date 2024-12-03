@@ -2,9 +2,8 @@
     margin-bottom: 24px;
     width: 100%;
     box-sizing: border-box;
-    /* height: auto; */
-
 } 
+
 .product-name {
     color: #2a2e30;
     font: Source Sans Pro;
@@ -34,12 +33,7 @@
     justify-content: space-between;
     background-color: #fff;
     height: 100%;
-    box-shadow: 0 0 6px rgba(70, 72, 82, 0.2); /* Optional: subtle shadow */
-    /* margin-bottom: 24px;
-    box-sizing: border-box;
-    padding: 15px; */
-    
-    
+    box-shadow: 0 0 6px rgba(70, 72, 82, 0.2); /* Optional: subtle shadow */ 
 }
 
 .name-style {
@@ -100,7 +94,6 @@
     justify-content: center;
     margin-top: 50px;
     padding-left: 450px;
-    
   }
   
   .spinner {

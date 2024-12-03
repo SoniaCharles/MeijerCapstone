@@ -171,7 +171,7 @@ function MPerks({setDiscount}) {
 
     return (
         <div>
-            // mPerks about banner
+            {/* mPerks about banner */}
             <div className="mperks-about-banner">
                 <h2 className="mperks-about-title">Meijer is commited to making an impact across local communities.</h2>
                 <p className="mperks-about-info">mPerks users can begin making a difference by supporting our Simply Give program by shopping Meijer brands first.</p>
@@ -179,7 +179,7 @@ function MPerks({setDiscount}) {
                     <p className="mperks-about-link">Learn more about Meijer’s Simply Give program </p>
                 </Link>
             </div>
-            // User dashboard
+            {/* User dashboard */}
             <div className="mperks-shopping">
                 <div>
                     // shopper level
@@ -193,7 +193,7 @@ function MPerks({setDiscount}) {
                         <button onClick={OpenCouponOverlay}>View Rewards</button>
                     </div>
                 </div>
-                // shopper points
+                {/* shopper points */}
                 <div className="points">
                     <img src={startLevel} className="star-image" alt="star" />
                     <p className="point-count">{mPerksPoints} mPerks Points</p>
